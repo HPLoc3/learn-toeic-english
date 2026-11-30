@@ -6,10 +6,30 @@
   let serial = 0;
 
   const sprites = new Map([
-    ["nam-wipe", {
+    ["nam-wipe", [{
       src: "assets/img/l01/motion/nam-wipe-sheet.webp",
       x: 736, y: 580, width: 608, height: 304, frames: 9, restFrame: 4, duration: 1.5
-    }]
+    }]],
+    ["mai-look", [{
+      src: "assets/img/l01/motion/mai-look-paper-sheet.webp",
+      x: 264, y: 424, width: 496, height: 366, frames: 7,
+      // Each step is [frame, milliseconds].
+      timeline: [
+        [0, 1000],
+        [1, 230], [2, 195], [3, 190], [4, 215], [5, 270],
+        [6, 1300],
+        [5, 270], [4, 215], [3, 190], [2, 195], [1, 230]
+      ]
+    }, {
+      src: "assets/img/l01/motion/mai-look-eyes-sheet.webp",
+      x: 336, y: 246, width: 152, height: 60, frames: 3,
+      timeline: [
+        [0, 3150], [1, 60], [2, 110], [1, 60],
+        [0, 4480], [1, 60], [2, 110], [1, 60],
+        [0, 170], [1, 60], [2, 110], [1, 60],
+        [0, 2670], [1, 60], [2, 110], [1, 60]
+      ]
+    }]]
   ]);
 
   // Coordinates are in pixels of the 1600 × 900 artwork.
@@ -20,7 +40,6 @@
       glow(757, 158, 140, 125, 0, -1)
     )],
     ["mai-look", scene(
-      shine(591, 557, 93, 18, -35), shine(566, 639, 56, 11, -25, -2),
       glow(956, 428, 210, 101, 0, -1)
     )],
     ["mai-type", scene(
@@ -164,23 +183,42 @@
     }</g>`;
   }
 
-  function sprite({ x, y, width, height, frames, restFrame, duration }, id) {
+  function sweep({ frames, restFrame, duration }) {
     const last = frames - 1;
-    const keyframe = (at, frame) => `${at}% { transform:translateY(${-frame * height}px); }`;
-    const stops = [keyframe(0, 0), keyframe(100, 0)];
+    const stops = [[0, 0], [100, 0]];
     // Switch at the half-frame positions of a cosine sweep. This holds the
     // turnaround frames longer and stays discrete even at fractional scales.
     for (let frame = 1; frame <= last; frame++) {
       const at = Math.acos(1 - 2 * (frame - 0.5) / last) * 50 / Math.PI;
-      stops.push(keyframe(at, frame), keyframe(100 - at, frame - 1));
+      stops.push([at, frame], [100 - at, frame - 1]);
     }
     const delay = Math.acos(1 - 2 * restFrame / last) * duration / (2 * Math.PI);
+    return { stops, duration, delay };
+  }
+
+  function timedFrames(timeline) {
+    const total = timeline.reduce((sum, [, ms]) => sum + ms, 0);
+    let elapsed = 0;
+    const stops = timeline.map(([frame, ms]) => {
+      const at = elapsed / total * 100;
+      elapsed += ms;
+      return [at, frame];
+    });
+    stops.push([100, timeline[0][0]]);
+    return { stops, duration: total / 1000, delay: 0 };
+  }
+
+  function sprite(config, id) {
+    const { x, y, width, height, frames, timeline } = config;
+    const { stops, duration, delay } = timeline ? timedFrames(timeline) : sweep(config);
+    const keyframes = stops.map(([at, frame]) =>
+      `${at}% { transform:translateY(${-frame * height}px); }`).join("\n");
     return `
       <style>
         :where(#${id}-sheet) { visibility:hidden; }
         :where(#${id}-sheet)[data-ready] { visibility:visible;
           animation:${id}-sweep ${duration}s step-end ${-delay}s infinite; }
-        @keyframes ${id}-sweep { ${stops.join("\n")} }
+        @keyframes ${id}-sweep { ${keyframes} }
       </style>
       <svg class="sprite" x="${x}" y="${y}" width="${width}" height="${height}" overflow="hidden">
         <image id="${id}-sheet" width="${width}" height="${height * frames}"/>
@@ -395,8 +433,8 @@
     const toggle = host.querySelector('[data-a="toggle"]');
     const panel = host.closest("[role=tabpanel]");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let overlay, name, failed = false, inView = false;
-    let releaseSprite;
+    let overlay, name, failed = false, inView = false, destroyed = false;
+    let releaseSprites = [];
 
     function syncTransform() {
       if (overlay) overlay.style.transform = img.style.transform;
@@ -406,13 +444,14 @@
 
     function removeOverlay() {
       transformObserver.disconnect();
-      releaseSprite?.();
-      releaseSprite = null;
+      for (const release of releaseSprites) release();
+      releaseSprites = [];
       overlay?.remove();
       overlay = null;
     }
 
     function update() {
+      if (destroyed) return;
       const next = imageName(img.src);
       if (next !== name) {
         removeOverlay();
@@ -420,7 +459,7 @@
         failed = false;
       }
 
-      const config = sprites.get(name);
+      const sceneSprites = sprites.get(name) || [];
       if (!hasEffects(name) || reduced.matches || failed || stage.hidden ||
           !img.complete || !img.naturalWidth || imageName(img.currentSrc) !== name) {
         removeOverlay();
@@ -434,14 +473,14 @@
         overlay.setAttribute("preserveAspectRatio", "xMidYMid slice");
         overlay.setAttribute("aria-hidden", "true");
         const draw = effects.get(name) || scene();
-        overlay.innerHTML = (config ? sprite(config, id) : "") + draw(id);
-        if (config) {
-          const sheet = overlay.querySelector(`#${id}-sheet`);
+        overlay.innerHTML = sceneSprites.map((config, i) => sprite(config, `${id}-${i}`)).join("") + draw(id);
+        releaseSprites = sceneSprites.map(({ src }, i) => {
+          const sheet = overlay.querySelector(`#${id}-${i}-sheet`);
           const ready = () => sheet.setAttribute("data-ready", "");
           sheet.addEventListener("load", ready, { once: true });
-          releaseSprite = () => sheet.removeEventListener("load", ready);
-          sheet.setAttribute("href", config.src);
-        }
+          sheet.setAttribute("href", src);
+          return () => sheet.removeEventListener("load", ready);
+        });
         syncTransform();
         stage.insertBefore(overlay, ring);
         transformObserver.observe(img, { attributeFilter: ["style"] });
@@ -491,6 +530,7 @@
     // The player also calls destroy() when the same host is mounted again.
     const destroy = api.destroy;
     api.destroy = function () {
+      destroyed = true;
       stateObserver.disconnect();
       intersection.disconnect();
       img.removeEventListener("load", onLoad);

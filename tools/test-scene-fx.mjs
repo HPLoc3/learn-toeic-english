@@ -11,6 +11,9 @@ const pourHD = hd + "nam-pour-1600.webp";
 const wipe = base + "nam-wipe-800.webp";
 const wipeHD = hd + "nam-wipe-1600.webp";
 const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
+const look = base + "mai-look-800.webp";
+const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
+const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -20,7 +23,7 @@ class Target {
   emit(type, target = this) { for (const fn of this.listeners.get(type) || []) fn({ target }); }
 }
 
-function setup(initial = pour, withEffects = true) {
+function setup(initial = pour, withEffects = true, configuredScene = "nam-pour") {
   const doc = new Target();
   const media = new Target();
   const img = Object.assign(new Target(), {
@@ -39,10 +42,7 @@ function setup(initial = pour, withEffects = true) {
   doc.createElementNS = (ns, tag) => {
     assert.equal(ns, "http://www.w3.org/2000/svg");
     assert.equal(tag, "svg");
-    const sheet = Object.assign(new Target(), {
-      attrs: new Map(),
-      setAttribute(key, value) { this.attrs.set(key, value); }
-    });
+    const sheets = new Map();
     return {
       style: {},
       attrs: new Map(),
@@ -52,10 +52,17 @@ function setup(initial = pour, withEffects = true) {
         else this.attrs.delete(key);
       },
       querySelector(selector) {
-        assert.ok(this.innerHTML.includes(`id="${selector.slice(1)}"`));
-        return sheet;
+        assert.ok(this.innerHTML.includes(`<image id="${selector.slice(1)}"`));
+        if (!sheets.has(selector)) {
+          sheets.set(selector, Object.assign(new Target(), {
+            attrs: new Map(),
+            setAttribute(key, value) { this.attrs.set(key, value); }
+          }));
+        }
+        return sheets.get(selector);
       },
-      sheet,
+      get sheets() { return [...sheets.values()]; },
+      get sheet() { return this.sheets[0]; },
       remove() { stage.children = stage.children.filter(child => child !== this); }
     };
   };
@@ -94,7 +101,7 @@ function setup(initial = pour, withEffects = true) {
   let destroyed = 0;
   const api = { destroy() { return ++destroyed; } };
   window.BSSceneFX.attach(host, api, {
-    scenes: [{ img: withEffects ? "nam-pour" : "unconfigured" }],
+    scenes: [{ img: withEffects ? configuredScene : "unconfigured" }],
     outro: { img: "obj-outro" }
   });
 
@@ -122,7 +129,9 @@ function setup(initial = pour, withEffects = true) {
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-assert.ok(read("sw.js").includes(`"${wipeSheet}"`));
+for (const path of [wipeSheet, paperSheet, eyesSheet]) {
+  assert.ok(read("sw.js").includes(`"${path}"`));
+}
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
 
 const scene = setup();
@@ -290,6 +299,52 @@ missing.mutate(missing.img, "src");
 missingOverlay.sheet.emit("load");
 assert.equal(missingOverlay.sheet.attrs.has("data-ready"), false, "a stale load cannot start a removed sprite");
 missing.api.destroy();
+
+const readingMotion = setup(look, true, "mai-look");
+const readingOverlay = readingMotion.svg();
+const { sheets: [paper, eyes], innerHTML: readingMarkup } = readingOverlay;
+assert.deepEqual(readingOverlay.sheets.map(node => node.attrs.get("href")), [paperSheet, eyesSheet]);
+assert.doesNotMatch(readingMarkup, /class="shine"/);
+assert.equal(readingMarkup.match(/class="glow"/g).length, 1);
+assert.match(readingMarkup, /<svg class="sprite" x="264" y="424" width="496" height="366" overflow="hidden">\s*<image[^>]*width="496" height="2562"/);
+assert.match(readingMarkup, /<svg class="sprite" x="336" y="246" width="152" height="60" overflow="hidden">\s*<image[^>]*width="152" height="180"/);
+
+const timelines = [...readingMarkup.matchAll(
+  /animation:([\w-]+) ([\d.]+)s step-end 0s infinite;\s*}\s*@keyframes \1 \{ ([\s\S]*?) \}\s*<\/style>/g
+)];
+assert.equal(timelines.length, 2);
+assert.notEqual(timelines[0][1], timelines[1][1], "each sheet has its own animation");
+function stepsAt(index, height) {
+  const [, , seconds, keyframes] = timelines[index];
+  return [...keyframes.matchAll(/([\d.]+)% \{ transform:translateY\((-?\d+)px\); \}/g)]
+    .map(([, percent, y]) => [Math.round(percent * seconds * 10), Math.abs(y) / height]);
+}
+const paperSteps = stepsAt(0, 366);
+assert.deepEqual(paperSteps.map(([, frame]) => frame), [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]);
+assert.deepEqual([0, 1, 6, 7, 12].map(index => paperSteps[index][0]), [0, 1000, 2100, 3400, 4500]);
+const eyeSteps = stepsAt(1, 60);
+assert.deepEqual(eyeSteps.map(([, frame]) => frame), [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0]);
+assert.deepEqual([0, 1, 5, 9, 13, 16].map(index => eyeSteps[index][0]), [0, 3150, 7860, 8260, 11160, 11390]);
+for (const index of [1, 5, 9, 13]) {
+  assert.deepEqual(eyeSteps.slice(index, index + 4).map(([ms]) => ms - eyeSteps[index][0]), [0, 60, 170, 230]);
+}
+
+assert.equal(paper.attrs.has("data-ready"), false);
+assert.equal(eyes.attrs.has("data-ready"), false);
+readingMotion.visible(true);
+paper.emit("error");
+eyes.emit("load");
+assert.equal(paper.attrs.has("data-ready"), false);
+assert.equal(eyes.attrs.has("data-ready"), true);
+assert.equal(readingMotion.svg(), readingOverlay);
+assert.equal(readingOverlay.attrs.has("data-running"), true);
+readingMotion.api.destroy();
+assert.equal(readingMotion.svg(), undefined);
+for (const node of [paper, eyes]) assert.equal(node.listeners.get("load").length, 0);
+paper.emit("load");
+assert.equal(paper.attrs.has("data-ready"), false, "a stale load cannot reveal either removed sheet");
+readingMotion.intersection.fn([{ isIntersecting: true }]);
+assert.equal(readingMotion.svg(), undefined, "a queued intersection cannot recreate a destroyed overlay");
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
