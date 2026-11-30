@@ -383,6 +383,7 @@ def desk_props(cv):
 
 BG = {"cafe": cafe_bg, "office": office_bg, "flower": flower_bg}
 CUT_ALIAS = {"focus": "nam-pour", "mc1": "mai-type"}
+DUO_WOMAN_X, DUO_WOMAN_Y = 640, 520   # toa do anh tach nen: ben phai/duoi moc nay chi co co gai
 PIC_SCENES = ["focus", "mc1"]     # exercise pictures: same cut-outs, new backgrounds/props (l01)
 
 
@@ -442,7 +443,7 @@ def make_scene(name, cut_dir):
         bg = office_bg(1)
         t = mk_t(sc, ox, oy)
         desk_top(mid, t, 618, 716)
-        laptop(mid, t)
+        laptop_shadow(mid, t)  # laptop nam san trong anh tach nen (tranh goc)
         desk_front(fg, t, 716)
     elif name == "hanh-wear":
         bg = flower_bg(0)
@@ -466,7 +467,8 @@ def make_scene(name, cut_dir):
         fg.poly([t(-200, 622), t(xe, 622), t(xe, 636), t(-200, 636)], fill=(232, 196, 160, 255), ol=OL, w=1.4)
         for k in range(-1, 3):
             px = 20 + k * 240
-            fg.poly([t(px, 660), t(px + 200, 660), t(px + 200, SH + 140), t(px, SH + 140)], fill=WOOD_D + (255,), ol=OL, w=1.4)
+            right = min(px + 200, xe - 12)  # o tu go khong duoc tho ra ngoai mep quay
+            fg.poly([t(px, 660), t(right, 660), t(right, SH + 140), t(px, SH + 140)], fill=WOOD_D + (255,), ol=OL, w=1.4)
     elif name == "focus":
         bg = kitchen_bg()
         t = mk_t(sc, ox, oy)
@@ -478,7 +480,7 @@ def make_scene(name, cut_dir):
         bg = office_bg(1)
         t = mk_t(sc, ox, oy)
         desk_top(mid, t, 618, 716)
-        laptop(mid, t)
+        laptop_shadow(mid, t)
         desk_props(mid)
         desk_front(fg, t, 716)
     else:
@@ -491,6 +493,11 @@ def make_scene(name, cut_dir):
     layer.paste(person, (int(round(ox)), int(round(oy))), person)
     out = Image.alpha_composite(out, layer)
     out = Image.alpha_composite(out, fg.out())
+    if name == "duo-cafe":  # co gai dung truoc dau quay: ve lai phan cua co de len tren quay
+        x0, y0 = (int(round(v)) for v in t(DUO_WOMAN_X, DUO_WOMAN_Y))
+        front = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        front.paste(layer.crop((x0, y0, W, H)), (x0, y0))
+        out = Image.alpha_composite(out, front)
     return out.convert("RGB")
 
 
@@ -519,6 +526,11 @@ def shop_counter(cv, t, top):
     for k in range(-1, 6):
         px = 30 + k * 280
         cv.rect(*t(px, top + 46), *t(px + 240, SH + 140), fill=(156, 120, 172, 255), ol=OL, w=1.3, r=4)
+
+
+def laptop_shadow(cv, t):
+    """Bong do mem duoi chiec laptop goc."""
+    cv.poly([t(486, 706), t(764, 706), t(800, 712), t(760, 716), t(492, 716)], fill=(150, 110, 90, 80))
 
 
 def laptop(cv, t0):

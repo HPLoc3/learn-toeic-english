@@ -9,6 +9,7 @@ const hd = "https://example.test/assets/img-hd/l01/";
 const pour = base + "nam-pour-800.webp";
 const pourHD = hd + "nam-pour-1600.webp";
 const wipe = base + "nam-wipe-800.webp";
+const collage = base + "obj-outro-800.webp";
 
 class Target {
   listeners = new Map();
@@ -26,7 +27,8 @@ function setup(initial = pour, withEffects = true) {
   });
   const panel = { hidden: false };
   const toggle = { hidden: false, textContent: "Tạm dừng" };
-  const ring = {};
+  const label = { style: {} };
+  const ring = { style: { left: "61%", top: "86%", width: "14%" }, querySelector: () => label };
   const stage = img.parentElement = {
     hidden: false, children: [img, ring],
     querySelector: () => ring,
@@ -47,14 +49,24 @@ function setup(initial = pour, withEffects = true) {
     };
   };
   const mutations = [];
-  let intersection;
-  const window = { matchMedia: () => media, BS: { coach: { isOpen: () => !!doc.camOpen } } };
+  let intersection, resize;
+  const window = {
+    matchMedia: () => media,
+    getComputedStyle: () => ({ boxSizing: "border-box", borderLeftWidth: "3px" }),
+    BS: { coach: { isOpen: () => !!doc.camOpen } }
+  };
   runInNewContext(source, {
     window,
     MutationObserver: class {
       targets = new Map();
       constructor(fn) { this.fn = fn; mutations.push(this); }
       observe(target, opts) { this.targets.set(target, opts); }
+      disconnect() { this.targets.clear(); }
+    },
+    ResizeObserver: class {
+      targets = new Set();
+      constructor(fn) { this.fn = fn; resize = this; }
+      observe(target) { this.targets.add(target); }
       disconnect() { this.targets.clear(); }
     },
     IntersectionObserver: class {
@@ -71,12 +83,18 @@ function setup(initial = pour, withEffects = true) {
   let destroyed = 0;
   const api = { destroy() { return ++destroyed; } };
   window.BSSceneFX.attach(host, api, {
-    scenes: [{ img: withEffects ? "nam-pour" : "nam-wipe" }],
-    outro: { img: "duo-cafe" }
+    scenes: [{ img: withEffects ? "nam-pour" : "unconfigured" }],
+    outro: { img: "obj-outro" }
   });
 
   return {
-    api, doc, img, media, mutations, intersection, panel, ring, stage, toggle,
+    api, doc, img, media, mutations, intersection, label, panel, resize, ring, stage, toggle,
+    size(width, height, labelWidth = 88, labelHeight = 24) {
+      resize.fn([
+        { target: stage, contentRect: { width, height } },
+        { target: label, borderBoxSize: [{ inlineSize: labelWidth, blockSize: labelHeight }] }
+      ]);
+    },
     svg: () => stage.children.find(child => child.attrs?.get("class") === "scene-fx"),
     mutate(target, attr) {
       for (const observer of mutations) {
@@ -150,11 +168,12 @@ toggle.textContent = "Tạm dừng";
 scene.mutate(toggle);
 assert.equal(running(), true);
 
-img.src = wipe;
+img.src = collage;
 scene.mutate(img, "src");
 assert.equal(scene.svg(), undefined, "remove the old overlay as soon as another scene is requested");
-img.currentSrc = wipe;
+img.currentSrc = collage;
 img.emit("load");
+assert.equal(scene.svg(), undefined, "an outro collage has no overlay");
 img.src = pour;
 scene.mutate(img, "src");
 assert.equal(scene.svg(), undefined, "wait for the current source to match");
@@ -183,6 +202,7 @@ assert.equal(scene.api.destroy(), 1);
 assert.equal(scene.svg(), undefined);
 assert.equal(scene.intersection.target, null);
 assert.ok(scene.mutations.every(observer => !observer.targets.size));
+assert.equal(scene.resize.targets.size, 0);
 assert.ok([img, doc, media].every(target => [...target.listeners.values()].every(list => !list.length)));
 
 const broken = setup(wipe);
@@ -193,6 +213,45 @@ broken.img.emit("error");
 assert.equal(broken.svg(), undefined);
 const other = setup(wipe, false);
 assert.equal(other.svg(), undefined);
-assert.equal(other.mutations.length, 0);
+assert.deepEqual(other.mutations.map(observer => [...observer.targets.keys()]), [[other.ring]]);
 assert.equal(other.intersection, undefined);
+
+const reading = setup(wipe);
+assert.match(reading.svg().innerHTML, /class="shine"/);
+reading.size(360, 202.5);
+const offset = value => Number(value.match(/\+ (.+)px/)[1]);
+assert.ok(offset(reading.label.style.top) < 0, "the low focus label goes above the ring");
+reading.ring.style.top = "36%";
+reading.mutate(reading.ring, "style");
+assert.ok(offset(reading.label.style.top) > 0, "the label returns below a higher ring");
+reading.ring.style.left = "98%";
+reading.mutate(reading.ring, "style");
+assert.ok(offset(reading.label.style.left) < -40, "the label stays within the right edge");
+reading.media.matches = true;
+reading.media.emit("change");
+reading.size(720, 405);
+assert.equal(reading.svg(), undefined);
+assert.ok(offset(reading.label.style.left) < -35, "resizing with reduced motion still places the label");
+other.size(360, 202.5);
+assert.ok(offset(other.label.style.top) < 0, "an entirely unconfigured unit still has a visible label");
+other.api.destroy();
+assert.equal(other.resize.targets.size, 0);
+assert.ok(other.mutations.every(observer => !observer.targets.size));
+
+const data = { window: {} };
+for (const unit of ["l01", "l02", "l03", "l04"]) {
+  runInNewContext(read("data/" + unit + "-anim.js"), data);
+  const { scenes, outro } = data.window.BS_ANIMS[unit];
+  for (const name of [...scenes.map(scene => scene.img), ...(unit === "l01" ? [outro.img] : [])]) {
+    const { svg: getOverlay } = setup("https://example.test/assets/img-hd/" + unit + "/" + name + "-1600.webp");
+    const overlay = getOverlay();
+    assert.ok(overlay, name + " has an overlay");
+    if (name === "nam-pour") continue;
+    const count = overlay.innerHTML.match(/class="(?:glint|glow|shine|water-ripple|key-taps)"|class="vapor"/g)?.length;
+    assert.ok(count >= 2 && count <= 4, name + " has two to four animated details");
+  }
+  if (unit !== "l01") {
+    assert.equal(setup(base + outro.img + "-800.webp").svg(), undefined, unit + " collage stays static");
+  }
+}
 console.log("scene-fx: scene, alignment, playback, visibility, failure and cleanup checks passed");

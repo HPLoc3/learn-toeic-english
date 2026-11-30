@@ -2,9 +2,223 @@
 (function () {
   "use strict";
 
-  const effects = new Map([["nam-pour", pour]]);
   const svgNS = "http://www.w3.org/2000/svg";
   let serial = 0;
+
+  // Coordinates are in pixels of the 1600 × 900 artwork.
+  const effects = new Map([
+    ["nam-pour", pour],
+    ["nam-wipe", scene(
+      shine(703, 761, 122, 15, 11), shine(1260, 840, 116, 14, 11, -2),
+      glow(757, 158, 140, 125, 0, -1)
+    )],
+    ["mai-look", scene(
+      shine(591, 557, 93, 18, -35), shine(566, 639, 56, 11, -25, -2),
+      glow(956, 428, 210, 101, 0, -1)
+    )],
+    ["mai-type", scene(
+      glint(963, 626, 5, 92, 17), keyTaps()
+    )],
+    ["hanh-wear", scene(
+      glint(921, 237, 13, 4, -34), glint(1027, 238, 12, 4, 32, -2),
+      glow(275, 283, 142, 156, 0, -1)
+    )],
+    ["hanh-point", scene(
+      glint(1348, 337, 25, 19, -32), glint(1410, 357, 22, 17, 0, -1.7),
+      glow(1469, 405, 91, 85, 0, -1), shine(1388, 575, 56, 12, 0, -2.8)
+    )],
+    ["duo-cafe", scene(
+      steam(624, 562), glow(760, 152, 123, 109, 0, -1),
+      shine(655, 698, 104, 13, 0, -2.5)
+    )],
+
+    ["duo-shake", scene(
+      glow(769, 365, 138, 116), shine(779, 763, 119, 28, 0, -2),
+      glow(1471, 132, 109, 108, 0, -1)
+    )],
+    ["duo-meeting", scene(
+      steam(896, 497), glow(800, 172, 148, 111),
+      shine(833, 574, 58, 11, 0, -2)
+    )],
+    ["trio-line", scene(
+      glow(900, 146, 137, 111), glow(700, 183, 82, 49, 0, -2),
+      glint(1312, 511, 57, 10, 0, -1), shine(1440, 607, 150, 7, 0, -3)
+    )],
+    ["nam-serve", scene(
+      glint(689, 504, 37, 7), shine(620, 683, 65, 12, 0, -1.8),
+      glow(790, 351, 93, 108, 0, -2.7)
+    )],
+    ["duo-flowers", scene(
+      glint(742, 540, 19, 14), glint(825, 543, 24, 16, 0, -1.6),
+      glint(875, 575, 20, 14, 0, -2.6), glow(1429, 320, 104, 109)
+    )],
+    ["duo-walk", scene(
+      shine(807, 787, 71, 34, 0, -1), glint(1130, 481, 46, 63, 0, -2),
+      glow(454, 481, 58, 75)
+    )],
+
+    ["obj-table", scene(
+      shine(803, 418, 172, 32, 0, -1), glint(455, 425, 57, 10, 18, -1.6),
+      glint(1108, 415, 63, 10, -21, -2.7)
+    )],
+    ["obj-boxes", scene(
+      shine(652, 111, 65, 22), shine(650, 291, 65, 22, 0, -2),
+      glint(797, 340, 236, 6, 0, -1.2)
+    )],
+    ["obj-bike", scene(
+      glint(854, 339, 142, 9, -7), glint(1049, 188, 20, 11, -56, -2),
+      glint(1099, 522, 79, 8, 68, -3)
+    )],
+    ["obj-cars", scene(
+      glint(229, 518, 39, 22, -5), glint(619, 516, 39, 21, -5, -.9),
+      glint(991, 516, 39, 21, -5, -1.8), glint(1379, 518, 39, 21, -5, -2.7)
+    )],
+    ["obj-lamp", scene(
+      glow(800, 264, 127, 88), glow(800, 373, 232, 185, 0, -.5),
+      shine(626, 552, 91, 32, 0, -1)
+    )],
+    ["obj-books", scene(
+      glint(238, 432, 13, 181), glint(630, 431, 18, 149, 0, -2),
+      shine(554, 704, 317, 10, 0, -1)
+    )],
+
+    ["scn-boat", scene(
+      ripple("M571 583 Q594 603 661 596 Q743 597 834 571", 7),
+      ripple("M923 550 Q1039 513 1083 453", 7, -1.5),
+      shine(813, 687, 244, 15, -6, -2.5), glow(579, 250, 283, 48)
+    )],
+    ["scn-bridge", scene(
+      waves([690,585,70], [820,615,90], [660,655,110], [860,700,120], [650,760,140]),
+      shine(1073, 795, 235, 18, 0, -2), glow(810, 292, 216, 42)
+    )],
+    ["scn-trees", scene(
+      glow(371, 580, 68, 114), glow(1204, 589, 72, 119, 0, -2),
+      shine(783, 644, 113, 55, 0, -1)
+    )],
+    ["scn-mountains", scene(
+      shine(551, 344, 81, 30, 53), glow(613, 215, 264, 48, 0, -1.7),
+      waves([470,662,90], [800,690,120], [1010,668,80], [600,732,130], [890,752,110]),
+      shine(813, 771, 264, 27, 0, -2.4)
+    )],
+    ["scn-road", scene(
+      glow(884, 224, 352, 64), shine(912, 461, 210, 14, -15, -1.4),
+      shine(470, 524, 248, 18, -8, -2.3)
+    )],
+    ["scn-harbor", scene(
+      glint(506, 438, 11, 23), glint(1144, 440, 12, 23, 0, -1.3),
+      waves([260,826,110], [600,848,140], [990,822,100], [1290,852,130], [840,872,110]),
+      shine(783, 851, 278, 19, 0, -2.4)
+    )]
+  ]);
+
+  function light(kind, x, y, rx, ry, angle, delay, color) {
+    return `<g transform="rotate(${angle} ${x} ${y})">
+      <ellipse class="${kind}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"
+        fill="url(#LIGHT-${color})" style="animation-delay:${delay}s"/>
+    </g>`;
+  }
+
+  function glint(x, y, rx, ry, angle = 0, delay = 0) {
+    return light("glint", x, y, rx, ry, angle, delay, "white");
+  }
+
+  function glow(x, y, rx, ry, angle = 0, delay = 0) {
+    return light("glow", x, y, rx, ry, angle, delay, "gold");
+  }
+
+  function shine(x, y, rx, ry, angle = 0, delay = 0) {
+    // flat and narrow so a still frame never reads as a stain
+    return light("shine", x, y, rx, ry / 2, angle, delay, "white");
+  }
+
+  function ripple(d, width, delay = 0) {
+    return `<path class="water-ripple" d="${d}" fill="none" stroke="#fff9ef"
+      stroke-width="${width}" stroke-linecap="round" style="animation-delay:${delay}s"/>`;
+  }
+
+  function waves(...spots) {
+    return spots.map(([x, y, w], i) => `<path class="wave" d="M${x} ${y} q${w / 4} -7 ${w / 2} 0 t${w / 2} 0"
+      fill="none" stroke="#fffdf7" stroke-width="5" stroke-linecap="round" style="animation-delay:${-0.8 * i}s"/>`).join("");
+  }
+
+  function steam(x, y) {
+    return `<g transform="translate(${x} ${y})" fill="none" stroke="url(#LIGHT-vapor)" stroke-linecap="round">
+      <path class="vapor" d="M-13 -3 C-24 -23 4 -30 -10 -51 S-13 -68 -5 -75" stroke-width="12"/>
+      <path class="vapor" d="M15 -4 C25 -22 7 -26 17 -42 S24 -54 20 -62"
+        stroke-width="10" style="animation-delay:-1.8s"/>
+    </g>`;
+  }
+
+  function keyTaps() {
+    // Tiny light on the painted keys beside her fingertips, in a typing rhythm.
+    return `<g class="key-taps" fill="#cfe4ff">${
+      [[846, 767, 0], [862, 775, -.55], [832, 782, -.2], [853, 790, -.8], [820, 797, -.4]]
+        .map(([x, y, d]) => `<path d="M${x} ${y}h10l-3 5h-10z" style="animation-delay:${d}s"/>`).join("")
+    }</g>`;
+  }
+
+  function scene(...parts) {
+    return id => `
+      <style>
+        .scene-fx { position:absolute; inset:0; width:100%; height:100%;
+          transform-origin:0 0; pointer-events:none; }
+        .scene-fx .glint { animation:scene-fx-glint 3.6s ease-in-out infinite; }
+        .scene-fx .glow { animation:scene-fx-glow 5.6s ease-in-out infinite; }
+        .scene-fx .shine { animation:scene-fx-shine 4.8s ease-in-out infinite; }
+        .scene-fx .wave { animation:scene-fx-wave 4s ease-in-out infinite; }
+        .scene-fx .vapor { animation:scene-fx-vapor 3.7s ease-in-out infinite; }
+        .scene-fx .water-ripple { animation:scene-fx-water-ripple 3.9s ease-in-out infinite;
+          stroke-dasharray:90 23 38 48; }
+        .scene-fx .key-taps path { animation:scene-fx-tap 1.1s ease-in-out infinite; }
+        .scene-fx:not([data-running]) * { animation-play-state:paused; }
+        @media (prefers-reduced-motion:reduce) { .scene-fx { display:none; } }
+        @keyframes scene-fx-glint {
+          0%, 100% { opacity:.06; } 44% { opacity:.95; }
+        }
+        @keyframes scene-fx-glow {
+          0%, 100% { opacity:.12; } 49% { opacity:.76; }
+        }
+        @keyframes scene-fx-shine {
+          0% { transform:translateX(-46px); opacity:0; }
+          49% { opacity:.55; }
+          100% { transform:translateX(46px); opacity:0; }
+        }
+        @keyframes scene-fx-wave {
+          0% { transform:translateX(-22px); opacity:0; }
+          50% { opacity:.9; }
+          100% { transform:translateX(22px); opacity:0; }
+        }
+        @keyframes scene-fx-vapor {
+          0% { transform:translateY(0); opacity:0; }
+          29% { opacity:.94; } 65% { opacity:.64; }
+          100% { transform:translate(12px,-40px); opacity:0; }
+        }
+        @keyframes scene-fx-water-ripple {
+          0% { stroke-dashoffset:0; opacity:.12; }
+          46% { opacity:.78; }
+          100% { stroke-dashoffset:-199; opacity:.12; }
+        }
+        @keyframes scene-fx-tap {
+          0%, 45%, 100% { opacity:0; } 18% { opacity:.8; }
+        }
+      </style>
+      <defs>
+        <radialGradient id="${id}-white">
+          <stop stop-color="#fffdf7"/><stop offset=".5" stop-color="#fffdf7" stop-opacity=".59"/>
+          <stop offset="1" stop-color="#fffdf7" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${id}-gold">
+          <stop stop-color="#ffdb81"/><stop offset=".56" stop-color="#ffe6a8" stop-opacity=".64"/>
+          <stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="${id}-vapor" x2="0%" y2="100%">
+          <stop stop-color="#fff" stop-opacity="0"/><stop offset=".39" stop-color="#fffdf7"/>
+          <stop offset=".7" stop-color="#fffdf7" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${parts.join("\n").replaceAll("url(#LIGHT-", "url(#" + id + "-")}`;
+  }
 
   // Coordinates are in the original 1600 × 900 artwork.
   function pour(id) {
@@ -81,7 +295,66 @@
     return (url.match(/\/([a-z0-9-]+)-(?:800|1600)\.webp$/) || [])[1];
   }
 
+  function keepLabelInStage(stage, ring) {
+    const label = ring.querySelector("span");
+    const ringStyle = window.getComputedStyle(ring);
+    const border = parseFloat(ringStyle.borderLeftWidth);
+    const extraRadius = ringStyle.boxSizing === "border-box" ? 0 : border;
+    const inset = 8;
+    let stageWidth, stageHeight, labelWidth, labelHeight;
+
+    function position() {
+      if (ring.hidden || stage.hidden || !stageWidth || !labelWidth) return;
+      const x = parseFloat(ring.style.left) * stageWidth / 100;
+      const y = parseFloat(ring.style.top) * stageHeight / 100;
+      const radius = parseFloat(ring.style.width) * stageWidth / 200 + extraRadius;
+      const below = y + radius;
+      const above = y - radius - labelHeight;
+      const top = below + labelHeight + inset <= stageHeight ? below : above;
+      const left = Math.min(Math.max(x - labelWidth / 2, inset), stageWidth - labelWidth - inset);
+      const clampedTop = Math.min(Math.max(top, inset), stageHeight - labelHeight - inset);
+      // The ring's percentage styles track the image. Only the label moves
+      // independently, using cached sizes so camera updates need no layout reads.
+      label.style.left = "calc(50% + " + (left + labelWidth / 2 - x) + "px)";
+      label.style.top = "calc(50% + " + (clampedTop - y) + "px)";
+    }
+
+    const sizes = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === stage) {
+          stageWidth = entry.contentRect.width;
+          stageHeight = entry.contentRect.height;
+        } else {
+          labelWidth = entry.borderBoxSize[0].inlineSize;
+          labelHeight = entry.borderBoxSize[0].blockSize;
+        }
+      }
+      position();
+    });
+    sizes.observe(stage);
+    sizes.observe(label, { box: "border-box" });
+
+    const geometry = new MutationObserver(position);
+    geometry.observe(ring, { attributeFilter: ["style", "hidden"] });
+    return () => {
+      geometry.disconnect();
+      sizes.disconnect();
+    };
+  }
+
   function attach(host, api, def) {
+    const stage = host.querySelector(".bss-img").parentElement;
+    const ring = stage.querySelector(".bss-ring");
+    const releaseLabel = keepLabelInStage(stage, ring);
+    const destroy = api.destroy;
+    api.destroy = function () {
+      releaseLabel();
+      return destroy.call(this);
+    };
+    attachEffects(host, api, def);
+  }
+
+  function attachEffects(host, api, def) {
     if (!def.scenes.some(scene => effects.has(scene.img)) && !effects.has(def.outro.img)) return;
 
     const doc = host.ownerDocument;
