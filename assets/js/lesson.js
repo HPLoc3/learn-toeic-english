@@ -112,6 +112,7 @@
         return;
       }
       animApi = api;
+      if (def.kind === "scenes") window.BSSceneFX?.attach(host, api, def);
       if (currentTabId() !== "anim" || BS.coach?.isOpen()) pauseAnim();
     });
   }
