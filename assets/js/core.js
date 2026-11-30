@@ -154,8 +154,11 @@
     } catch (e) { /* bo qua */ }
   }
   function save() {
-    try { window.localStorage.setItem(KEY, JSON.stringify(state)); return true; }
-    catch (e) { announceSaveFail(); return false; }
+    var ok = false;
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); ok = true; }
+    catch (e) { announceSaveFail(); }
+    emit("bs:progress");
+    return ok;
   }
   function unit(id) {
     var u = state.units[id];

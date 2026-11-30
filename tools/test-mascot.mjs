@@ -20,12 +20,14 @@ class FakeDate extends Date {
 class FakeEl {
   constructor(tag) {
     this.tagName = String(tag).toUpperCase(); this.attrs = {}; this.children = []; this.listeners = {};
-    this.style = {}; this.hidden = false; this.innerHTML = ""; this._text = ""; this.parentNode = null; this._cls = new Set();
+    this.style = {}; this.hidden = false; this._html = ""; this._text = ""; this.parentNode = null; this._cls = new Set();
     const self = this;
     this.classList = { add: (...c) => c.forEach((x) => self._cls.add(x)), contains: (c) => self._cls.has(c) };
   }
   set className(v) { this._cls = new Set(String(v).split(/\s+/).filter(Boolean)); }
   get className() { return [...this._cls].join(" "); }
+  set innerHTML(v) { this._html = v; this.textContent = ""; }
+  get innerHTML() { return this._html; }
   set textContent(v) { this._text = String(v); this.children = []; }
   get textContent() { return this._text + this.children.map((c) => c.textContent).join(""); }
   setAttribute(k, v) { this.attrs[k] = String(v); if (k === "class") this.className = v; }
@@ -90,7 +92,7 @@ function t(name, fn) {
 }
 const UNSAFE = /<script|<image|href|\son\w+\s*=|foreignObject|<style|javascript:|<iframe|<use/i;
 
-console.log("Kiem tra linh vat Buoc (goi C)");
+console.log("Kiem tra linh vat Cam (goi C)");
 
 /* 1 */
 t("1 normalize: thieu->1; 0 giu 0; rac->1; khong doi khoa khac", () => {
@@ -176,7 +178,9 @@ t("5 tat: host rong/an, say/react khong lam gi; bat: bs:xp hit:1 -> mini cheer, 
   assert.ok(host.innerHTML.includes("<svg")); assert.equal(host.hidden, false);
   assert.equal(host.getAttribute("data-mood"), "wave");
   m.say("Xin <b>chào</b>");
-  assert.ok(host.innerHTML.includes('<p class="mascot-say">') && !host.innerHTML.includes("<b>") && host.innerHTML.includes("&#60;b&#62;"));
+  assert.equal(host.querySelector(".mascot-say").textContent, "Xin <b>chào</b>");
+  assert.equal(host.querySelector(".mascot-say").children.length, 0);
+  assert.ok(!host.innerHTML.includes("<b>"));
   assert.ok(!/aria-live|role=/.test(host.innerHTML), "bong bong khong aria-live");
   m.set("cheer"); assert.equal(host.getAttribute("data-mood"), "cheer");
   m.set("khong-co"); assert.equal(host.getAttribute("data-mood"), "idle");
@@ -191,7 +195,7 @@ t("5 tat: host rong/an, say/react khong lam gi; bat: bs:xp hit:1 -> mini cheer, 
   BS.setPref("goal", 30);
   BS.addXP(30, { once: "t:1" });
   assert.equal(face.getAttribute("data-mood"), "cheer");
-  assert.ok(host.innerHTML.includes("mascot-say"), "bong bong hero doi sang cau mung");
+  assert.match(host.querySelector(".mascot-say").textContent, /mục tiêu|XP/i);
   e.runTimers();
   // tat
   BS.mascot.setEnabled(false);
@@ -203,11 +207,12 @@ t("5 tat: host rong/an, say/react khong lam gi; bat: bs:xp hit:1 -> mini cheer, 
   BS.mascot.react("goal"); BS.mascot.react("review-done");
   e.emit("bs:xp", { gain: 5, hit: 1 });
   assert.equal(face.getAttribute("data-mood"), "idle", "tat thi khong phan ung");
-  assert.ok(btn.parent === undefined || true);
+  assert.equal(face.hidden, true);
   // bat lai: host hien lai, giu cau da noi
   BS.mascot.setEnabled(true);
   assert.equal(host.hidden, false); assert.ok(host.innerHTML.includes("<svg"));
-  assert.ok(host.innerHTML.includes("mascot-say"));
+  assert.equal(host.querySelector(".mascot-say").textContent, "hello");
+  assert.equal(face.hidden, false);
   // xoa
   m.destroy(); assert.equal(host.innerHTML, "");
   assert.equal(typeof BS.mascot.mount(null, {}).say, "function");
@@ -235,28 +240,32 @@ t("6 mascot.js khong addXP/luu tru/mang/rAF/am thanh; core.js: REP_CAP + addXP k
 });
 
 /* 7 */
-t("7 HUD: nut thu 5 .hud-btn, aria-pressed, nhan Linh vat Buoc, bam de bat/tat", () => {
+t("7 HUD: nút thứ 5, có nhãn, mở bảng Cam và giữ tùy chọn hình", () => {
   const e = makeEnv(undefined, { hud: true });
   const kids = e.hud.children;
   const btn = e.hud.querySelector(".hud-mascot");
   assert.ok(btn && btn.tagName === "BUTTON" && btn.getAttribute("type") === "button");
   assert.ok(btn._cls.has("hud-btn") && btn._cls.has("btn"));
-  assert.equal(btn.getAttribute("aria-label"), "Linh vật Bước");
-  assert.equal(btn.getAttribute("aria-pressed"), "true");
-  assert.ok(btn.textContent.includes("Bước"));
+  assert.equal(btn.getAttribute("aria-label"), "Gợi ý học với Cam");
+  assert.equal(btn.getAttribute("aria-haspopup"), "dialog");
+  assert.equal(btn.getAttribute("aria-controls"), "cam-panel");
+  assert.equal(btn.getAttribute("aria-pressed"), null);
+  assert.ok(btn.textContent.includes("Cam"));
   assert.equal(kids[kids.length - 1], btn, "o cuoi HUD (sau nut giao dien)");
   assert.equal(e.hud.all().filter((x) => x.tagName === "BUTTON").length, 5, "3 nut muc tieu + giao dien + linh vat");
   assert.equal(btn.querySelector(".hud-mascot-face").getAttribute("aria-hidden"), "true");
+  const opened = [];
+  e.BS.coach = { open: (button) => opened.push(button) };
   btn.click();
+  e.BS.mascot.setEnabled(false);
+  btn.click();
+  assert.deepEqual(opened, [btn, btn]);
   assert.equal(e.BS.state.prefs.mascot, 0);
-  assert.equal(btn.getAttribute("aria-pressed"), "false");
-  assert.ok(e.hud.querySelector(".hud-mascot"), "nut van con khi tat");
-  btn.click();
-  assert.equal(e.BS.state.prefs.mascot, 1); assert.equal(btn.getAttribute("aria-pressed"), "true");
-  assert.ok(JSON.parse(e.store["tungbuoc.v1"]).prefs.mascot === 1);
+  assert.equal(JSON.parse(e.store["tungbuoc.v1"]).prefs.mascot, 0);
   // khoi dau o trang thai tat
   const off = makeEnv({ v: 1, units: {}, prefs: { mascot: 0 } }, { hud: true });
-  assert.equal(off.hud.querySelector(".hud-mascot").getAttribute("aria-pressed"), "false");
+  assert.ok(off.hud.querySelector(".hud-mascot"));
+  assert.equal(off.hud.querySelector(".hud-mascot-face").hidden, true);
   // mascot.js khong ton tai (404.html): khong co nut
   assert.equal(makeEnv(undefined, { hud: true, mascot: false }).hud.querySelector(".hud-mascot"), null);
   assert.match(read("assets/css/hud.css"), /\.hud-mascot/);
@@ -290,7 +299,7 @@ t("9 HTML: 3 trang co mascot.css + mascot.js sau core.js; 404.html khong co; tra
   assert.ok(/id="mascot-home"/.test(hero), "khe nam trong .hero");
   assert.ok(!/aria-live|role="status"/.test(hero.slice(hero.indexOf("mascot-home"), hero.indexOf("mascot-home") + 80)));
   assert.ok(!/aria-live/.test(read("assets/js/mascot.js")));
-  assert.ok(/BS\.mascot/.test(read("assets/js/home.js")) && /streak >= 2 && !st\.studiedToday/.test(read("assets/js/home.js")));
+  assert.ok(/BS\.mascot/.test(read("assets/js/coach.js")) && /streak >= 2 && !st\.studiedToday/.test(read("assets/js/coach.js")));
   const rv = read("assets/js/review.js");
   assert.equal((rv.match(/^\s+proudMascot\(box\);/gm) || []).length, 2, "showEnd + nhanh on xong cua showEmpty");
   const empty = rv.slice(rv.indexOf("function showEmpty"), rv.indexOf("function startSession"));

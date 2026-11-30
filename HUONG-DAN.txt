@@ -3,7 +3,7 @@ TOEIC MỖI NGÀY - HƯỚNG DẪN NHANH
 1. Mở terminal trong thư mục dự án, chạy:  python -m http.server 8000
 2. Mở trình duyệt, vào http://localhost:8000/
 3. Bấm nút "Bắt đầu Unit 1" để học. Hiện đã mở đủ 36 unit (Part 1 đến Part 7).
-4. Tiến độ chỉ lưu trong trình duyệt của bạn, không gửi đi đâu.
+4. Tiến độ lưu trong trình duyệt của bạn. Trang không có tài khoản hay đăng nhập.
 5. Phần "Luyện nghe" dùng giọng đọc của trình duyệt (cần giọng tiếng Anh).
 6. Ôn tập: mục "Ôn tập" trên trang chủ gom thẻ đến hạn. Sao lưu tiến độ ở trang chủ (xuất tệp, nhập lại khi đổi máy).
 7. Học khi không có mạng: trang có thể cài như ứng dụng (nút "Cài ứng dụng" ở cuối trang chủ; iPhone: Safari > Chia sẻ > Thêm vào Màn hình chính).
@@ -11,7 +11,9 @@ TOEIC MỖI NGÀY - HƯỚNG DẪN NHANH
 8. Thêm Unit mới: xem tools/templates/HUONG-DAN-UNIT.txt.
 9. MỖI LẦN DEPLOY: chạy  node tools/check-sw.mjs --bump  (tự tăng VERSION trong sw.js và ghi hash), rồi  node tools/check-sw.mjs  (phải đạt). Thêm Unit mới: nhớ thêm file của unit vào PRECACHE trong sw.js.
 10. Hoạt hình: dữ liệu ở data/<id>-anim.js, bật bằng "anim": true trong data/catalog.js (xem README.md, mục Hoạt hình theo dữ liệu; mẫu: tools/templates/unit-template-anim.js). Cả bốn unit Part 1 dùng kiểu "scenes" (ảnh tĩnh Ken Burns): "animKind": "scenes" trong catalog, engine assets/js/anim-scenes.js, mẫu tools/templates/unit-template-scenes.js. Kiểu "rig" (SVG, nhân vật Nam, Mai, cô Hạnh) vẫn được hỗ trợ.
-11. Linh vật Bước (chú cáo con): bật/tắt bằng nút "Linh vật Bước" trên thanh HUD (prefs.mascot).
+11. Bấm nút "Cam" trên thanh tiến độ để xem gợi ý ôn tập và học tiếp dựa trên tiến độ trên thiết bị. Trong bảng, dùng "Ẩn hình Cam" hoặc "Hiện hình Cam". Bạn vẫn mở được bảng khi đã ẩn hình.
+    Khi máy chủ bật tính năng hỏi Cam, bạn có thể hỏi về TOEIC hoặc cách dùng trang. Nút "Hỏi Cam" cạnh câu đã chấm mở cùng bảng với ngữ cảnh câu đó. Dùng "Về hỏi chung" để bắt đầu cuộc trò chuyện mới. Câu trả lời do AI tạo và có thể sai.
+    Khi bạn hỏi Cam, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare. Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi. Cam không gửi tiến độ hay gợi ý học. Trang không lưu nội dung hỏi đáp. Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP và xóa số liệu cũ khi có lượt hỏi vào ngày sau.
 12. Trước khi phát hành lần đầu: LEGACY_ANCHOR trong assets/js/srs.js phải là ngày deploy thật (đã đặt 2026-11-21). Số VERSION xem trong sw.js; mỗi lần deploy chạy node tools/check-sw.mjs --bump.
     Deploy lên Cloudflare Pages: nhánh main, framework preset None, build command  node tools/build-dist.mjs , build output directory  dist , root directory để trống, tên miền hophuloc.online.
     build-dist tự chạy cổng phát hành (check-units --release và check-sw) rồi chỉ chép file của website vào dist/ (không có tools/, .md, .txt). Chi tiết: README.md, mục "Deploy lên Cloudflare Pages".

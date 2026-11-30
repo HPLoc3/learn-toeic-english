@@ -1,4 +1,4 @@
-// fake-chat-d1.mjs - D1 giả chạy trên SQLite có sẵn của Node (node:sqlite, Node 22.5+), chỉ dùng cho test và máy chủ thử của Chat Bot.
+// fake-chat-d1.mjs - D1 giả chạy trên SQLite có sẵn của Node (node:sqlite, Node 22.5+), chỉ dùng cho test và máy chủ thử của Cam.
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";

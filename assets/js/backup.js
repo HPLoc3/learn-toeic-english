@@ -23,6 +23,7 @@
     return d <= new Date(Date.UTC(y, mo, 0)).getUTCDate();
   }
   function isInt(x, lo, hi) { return typeof x === "number" && isFinite(x) && Math.floor(x) === x && x >= lo && x <= hi; }
+  function validVisit(visit) { return isInt(visit, 1, Date.now() + 5 * 60 * 1000); }
 
   function Fail(code, msg) { this.code = code; this.msg = msg; }
   function bad(path) { throw new Fail("SAI_CAU_TRUC", "Tệp không hợp lệ ở mục: " + path + "."); }
@@ -157,7 +158,7 @@
         });
         if (u.last !== undefined) {
           if (!isObj(u.last)) bad(P + ".last");
-          known(u.last, ["tab", "card"]);
+          known(u.last, ["tab", "card", "visit"]);
           ou.last = {};
           ["tab", "card"].forEach(function (k) {
             var v = u.last[k];
@@ -166,6 +167,11 @@
             else if (isInt(v, 0, 1e6)) ou.last[k] = v;
             else bad(P + ".last." + k);
           });
+          if (u.last.visit !== undefined) {
+            if (!isInt(u.last.visit, 1, Number.MAX_SAFE_INTEGER)) bad(P + ".last.visit");
+            if (validVisit(u.last.visit)) ou.last.visit = u.last.visit;
+            else drop();
+          }
         }
         if (u.game !== undefined) {
           if (!isObj(u.game)) bad(P + ".game");
@@ -308,6 +314,10 @@
 
     /* last: giu cua may; chi lay cua tep neu may chua co */
     o.last = keys(sub(a, "last")).length ? copy(a.last) : copy(sub(b, "last"));
+    var av = sub(a, "last").visit, bv = sub(b, "last").visit;
+    var visit = Math.max(validVisit(av) ? av : 0, validVisit(bv) ? bv : 0);
+    if (visit) o.last.visit = visit;
+    else delete o.last.visit;
     return o;
   }
 

@@ -130,7 +130,7 @@
     refs.flip.textContent = s.flipped ? "Lật về mặt trước" : "Lật thẻ";
     live.textContent = s.flipped ? "Mặt sau: " + (w.vi || w.en || "") : "Thẻ " + pos + "/" + s.total + ": " + (w.en || "");
     if (first) { try { c.focus(); } catch (e) { /* bo qua */ } }
-    if (!s.flipped && BS.pref("autoSpeak") !== 0 && w.en) BS.speak(w.en, 0.9);
+    if (!s.flipped && BS.pref("autoSpeak") !== 0 && w.en && !BS.coach?.isOpen()) BS.speak(w.en, 0.9);
   }
 
   function buildShell() {
@@ -209,8 +209,8 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (!session || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest?.("button, a, input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+    if (!session || BS.coach?.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.("button, a, input, textarea, select, [contenteditable=true], dialog, [role=dialog]")) return;
     if (e.key === "ArrowRight") { e.preventDefault(); answer(true); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); answer(false); }
     else if (e.key === " " || e.key === "Spacebar" || e.key === "Enter") {

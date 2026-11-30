@@ -16,12 +16,12 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 - `review.html`: ôn tập. `sw.js`, `manifest.webmanifest`, `assets/icons/`, `_headers`: PWA và cấu hình Cloudflare Pages.
 - `unit.html?u=<id>`: trang một unit với các tab theo thứ tự: Bài học, Hoạt hình, Từ vựng, Luyện nghe, Bài tập, Trò chơi. Tab Trò chơi có nút "Chia sẻ kết quả" (dùng chia sẻ của thiết bị hoặc chép vào bộ nhớ tạm).
 - `data/catalog.js`: mục lục (Part, unit, `available`). `data/<id>.js`: nội dung unit; `data/<id>-game.js`: dữ liệu trò chơi; `data/<id>-anim.js`: dữ liệu hoạt hình (khi catalog có `"anim": true`).
-- `assets/js/`: `core.js` (lưu trữ, tiến độ, HUD), `loader.js`, `home.js`, `lesson.js`, `flashcards.js`, `quiz.js`, `qr.js` (bài tập nghe hỏi - đáp của Part 2), `conv.js` (bài tập nghe hội thoại và bài nói của Part 3, Part 4), `read.js` (bài tập đọc của Part 5, 6, 7), `game.js`, `srs.js`, `review.js`, `backup.js`, `pwa.js`, `fx.js`, `mascot.js` (linh vật Bước), `anim-engine.js`, `anim-rig.js`, `anim-cast.js` (hoạt hình theo dữ liệu, kiểu `rig`), `anim-scenes.js` (hoạt hình ảnh tĩnh, kiểu `scenes`).
+- `assets/js/`: `core.js` (lưu trữ, tiến độ, HUD), `loader.js`, `home.js`, `lesson.js`, `flashcards.js`, `quiz.js`, `qr.js` (bài tập nghe hỏi - đáp của Part 2), `conv.js` (bài tập nghe hội thoại và bài nói của Part 3, Part 4), `read.js` (bài tập đọc của Part 5, 6, 7), `game.js`, `srs.js`, `review.js`, `backup.js`, `pwa.js`, `fx.js`, `mascot.js` (linh vật Cam), `anim-engine.js`, `anim-rig.js`, `anim-cast.js` (hoạt hình theo dữ liệu, kiểu `rig`), `anim-scenes.js` (hoạt hình ảnh tĩnh, kiểu `scenes`).
 - `assets/css/`: `site.css` (token màu, giao diện chung, có chế độ tối), `nav.css`, `home-extra.css` (trang chủ và 404), `hud.css`, `learn.css`, `game.css`, `review.css`, `backup.css`, `pwa.css`, `mascot.css`. `assets/img/<id>/`: hình minh họa.
 
 ## Tiến độ học lưu ở đâu
 
-Bài tập, thẻ đã thuộc, XP, chuỗi ngày học và giao diện sáng/tối chỉ lưu trong trình duyệt của người học (localStorage, khóa `tungbuoc.v1`). Không có máy chủ, không cookie, không công cụ theo dõi. XP từ hoạt động lặp lại (trò chơi, ôn lại thẻ) được tính tối đa 60 XP mỗi ngày. Xóa dữ liệu trình duyệt hoặc đổi trình duyệt/thiết bị thì mất tiến độ.
+Tiến độ bài tập, thẻ đã thuộc, XP, chuỗi ngày học và tùy chọn giao diện lưu trong trình duyệt của người học (localStorage, khóa `tungbuoc.v1`). Trang không có tài khoản, cookie hay công cụ theo dõi. XP từ hoạt động lặp lại (trò chơi, ôn lại thẻ) được tính tối đa 60 XP mỗi ngày. Xóa dữ liệu trình duyệt hoặc đổi trình duyệt/thiết bị thì mất tiến độ nếu chưa sao lưu.
 
 ## Ôn tập và sao lưu
 
@@ -123,9 +123,13 @@ Hoạt hình không còn là mã riêng cho từng unit. Một engine chung (`as
 - Giảm chuyển động của hệ điều hành: hoạt hình dừng tự phát và có nút Trước/Tiếp; rời tab Hoạt hình thì hoạt hình tạm dừng.
 - Lỗi tải: tab hiện "Không tải được hoạt hình" kèm nút "Thử lại"; phần học còn lại không ảnh hưởng.
 
-## Linh vật Bước
+## Linh vật Cam
 
-Bước là chú cáo con (`assets/js/mascot.js`, `assets/css/mascot.css`) xuất hiện ở trang chủ, ôn tập và nút nhỏ trên thanh HUD. Bước chỉ chào, nhắc nhẹ giữ chuỗi ngày học và mừng khi đạt mục tiêu; không gắn XP, không âm thanh. Nút "Linh vật Bước" trên HUD bật/tắt linh vật (lưu ở `prefs.mascot`, mặc định bật, có trong sao lưu). Tắt thì mọi hình và lời nhắn của Bước ẩn, nút vẫn còn để bật lại.
+Bấm nút **Cam** trên thanh tiến độ để mở bảng Cam ở trang chủ, trang bài học hoặc trang ôn tập. Mục **Gợi ý học** dựa trên quy tắc và tiến độ lưu trên thiết bị để gợi ý ôn thẻ đến hạn, luyện lại bài có nhiều câu sai hoặc học tiếp. Gợi ý đầu tiên cũng hiện cạnh hình Cam ở trang chủ, kèm lời nhắc nhẹ khi sắp gián đoạn chuỗi học. Trong bảng, dùng **Ẩn hình Cam** hoặc **Hiện hình Cam** để đổi tùy chọn (`prefs.mascot`, có trong bản sao lưu). Bạn vẫn mở được bảng khi đã ẩn hình.
+
+Khi máy chủ bật tính năng hỏi Cam, bạn có thể hỏi về TOEIC hoặc cách dùng trang. Nút **Hỏi Cam** cạnh câu đã chấm mở cùng bảng với ngữ cảnh câu đó. Dùng **Về hỏi chung** để bắt đầu cuộc trò chuyện mới. Câu trả lời do AI tạo và có thể sai. Gợi ý học vẫn dùng được khi ngoại tuyến.
+
+Khi bạn hỏi Cam, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare. Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi. Cam không gửi thống kê tiến độ hay gợi ý học. Trang không lưu hoặc ghi log nội dung hỏi đáp. Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP trong D1 và xóa số liệu cũ khi có lượt hỏi vào ngày sau. Pages Function `functions/api/chat.js` cần cả hai binding `AI` và `DB` (lược đồ `db/chat-schema.sql`).
 
 ## Chế độ biên tập
 

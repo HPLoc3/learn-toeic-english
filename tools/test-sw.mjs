@@ -156,10 +156,13 @@ const okFetch = (url) => {
 {
   const t = loadSw(okFetch);
   for (const n of ["tb-0", CN, "tb-old", "khac-cache", "tbx"]) await t.caches.open(n);
+  const old = await t.caches.open("tb-old");
+  await old.put(ORIGIN + "/api/chat", okFetch(ORIGIN + "/api/chat"));
   await t.fire("activate", {});
   const left = [...t.caches.stores.keys()].sort().join(",");
   check("activate chỉ xóa tb-* cũ", left === "khac-cache," + CN + ",tbx", left);
   check("activate gọi clients.claim", t.state.claimed === 1);
+  check("activate không chép dữ liệu API sang bản mới", !t.caches.stores.get(CN).has(ORIGIN + "/api/chat"));
 }
 
 // ---------- 3. navigation ----------
@@ -172,6 +175,13 @@ async function installed(fetchImpl) {
   t.caches.stores.get(CN).clear(); // bắt đầu từ cache trống để thấy rõ cái gì được lưu
   t.state.fetchCalls.length = 0;
   return t;
+}
+
+{
+  const t = await installed();
+  for (const req of [t.nav("/api/chat"), t.sub("/api/chat?status=1"), t.sub("/api/test.png")]) {
+    check("service worker bỏ qua " + req.url, !(await t.fire("fetch", req)).responded);
+  }
 }
 {
   const t = await installed();

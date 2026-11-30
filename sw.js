@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 45@23edacd1481c7b8e
+// content-hash: 46@26e50ef5cde22a5f
 "use strict";
 
-var VERSION = "45";
+var VERSION = "46";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -22,6 +22,7 @@ var PRECACHE = [
   "assets/css/hud.css",
   "assets/css/learn.css",
   "assets/css/mascot.css",
+  "assets/css/coach.css",
   "assets/css/nav.css",
   "assets/css/pwa.css",
   "assets/css/review.css",
@@ -98,6 +99,7 @@ var PRECACHE = [
   "assets/js/lesson.js",
   "assets/js/loader.js",
   "assets/js/mascot.js",
+  "assets/js/coach.js",
   "assets/js/pwa.js",
   "assets/js/qr.js",
   "assets/js/quiz.js",
@@ -190,6 +192,10 @@ function inScope(url) {
   return url.origin === scopeUrl().origin && url.pathname.indexOf(scopePath()) === 0;
 }
 
+function isApi(url) {
+  return /^api(?:\/|$)/.test(url.pathname.slice(scopePath().length));
+}
+
 function header(res, name) {
   try { return (res.headers.get(name) || "").toLowerCase(); } catch (e) { return ""; }
 }
@@ -229,7 +235,7 @@ async function purgeOld() {
         var reqs = await oc.keys();
         for (var j = 0; j < reqs.length; j++) {
           var rurl = typeof reqs[j] === "string" ? reqs[j] : reqs[j].url;
-          if (await cur.match(rurl)) continue;
+          if (isApi(new URL(rurl)) || await cur.match(rurl)) continue;
           /* ảnh HD (img-hd/) không chép sang bản mới: có thể là ảnh tạm của bản cũ; ngoại tuyến đã có ảnh 800w precache */
           if (/\/assets\/img-hd\//.test(rurl)) continue;
           var r = await oc.match(rurl);
@@ -360,7 +366,7 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
-  if (!inScope(url)) return; /* khác nguồn hoặc ngoài phạm vi: để trình duyệt tự xử lý */
+  if (!inScope(url) || isApi(url)) return; /* API, khác nguồn hoặc ngoài phạm vi: để trình duyệt tự xử lý */
   if (req.headers && req.headers.has && req.headers.has("range")) return;
   var job = req.mode === "navigate" ? navigate(event) : (STATIC_EXT.test(url.pathname) ? assetSwr(event) : assetNet(event));
   /* lỗi bộ nhớ đệm (caches.open/match ném lỗi): rơi về mạng thay vì làm hỏng trang */

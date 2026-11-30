@@ -150,7 +150,7 @@
       if (w && w.en) BS.speak(w.en, 0.9);
     }
     function autoSpeak() {
-      if (BS.pref("autoSpeak") !== 0 && voiceOk && !root.closest("[hidden]")) speakCur();
+      if (BS.pref("autoSpeak") !== 0 && voiceOk && !root.closest("[hidden]") && !BS.coach?.isOpen()) speakCur();
     }
 
     /* chuyen the; doSpeak = tu doc mat EN cua the moi */

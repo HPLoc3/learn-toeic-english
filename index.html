@@ -18,8 +18,10 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/hud.css">
 <link rel="stylesheet" href="assets/css/mascot.css">
+<link rel="stylesheet" href="assets/css/coach.css">
+<link rel="stylesheet" href="assets/css/chat.css">
 <link rel="stylesheet" href="assets/css/home-extra.css">
-<script>(function(){try{var o=JSON.parse(localStorage.getItem("tungbuoc.v1"));var t=o&&o.prefs&&o.prefs.theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script>(function(){try{var o=JSON.parse(localStorage.getItem("tungbuoc.v1"));var p=o&&o.prefs;if(!p)return;if(p.theme==="light"||p.theme==="dark")document.documentElement.setAttribute("data-theme",p.theme);if(p.mascot===0||p.mascot===false)document.documentElement.setAttribute("data-cam-hidden","");}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#catalog">Bỏ qua tới mục lục</a>
@@ -53,7 +55,13 @@
           </g>
           <path d="M355 25h16m-8-8v16M34 99h14m-7-7v14M186 120h16m-8-8v16" stroke="#d3f566" stroke-width="3" stroke-linecap="round"/>
         </svg>
-        <div id="mascot-home" class="mascot-slot"></div>
+        <div id="mascot-home" class="coach-hero">
+          <div class="coach-fox"></div>
+          <div class="mascot-say">
+            <p class="coach-hero-text">Cam đang tải gợi ý…</p>
+            <a class="coach-hero-action" hidden></a>
+          </div>
+        </div>
       </div>
     </div>
     <div id="hud" class="hud-panel"></div>
@@ -77,12 +85,12 @@
     <h2 id="about-h">Về trang này</h2>
     <p>TOEIC Mỗi Ngày là trang web miễn phí giúp bạn luyện thi TOEIC theo từng Part, học từng unit một. Hiện đã có bài học cho Part 1 (nghe mô tả hình ảnh), Part 2 (nghe hỏi - đáp), Part 3 (hội thoại), Part 4 (bài nói), Part 5 (hoàn thành câu), Part 6 (hoàn thành đoạn văn) và Part 7 (đọc hiểu), tổng cộng 36 unit.</p>
     <p>Toàn bộ bài học và hình minh họa đều là nội dung gốc, do dự án tự biên soạn.</p>
-    <p>Tiến độ học chỉ lưu trên máy bạn (trong trình duyệt). Trang không dùng cookie hay công cụ theo dõi. Nếu bạn dùng Chat Bot trong bài học, những gì sau đây được gửi đến AI của Cloudflare: câu bạn hỏi, vài lượt trò chuyện gần nhất, nội dung bài tập, câu trả lời của bạn và lời giải. Trang không lưu nội dung đó; để giới hạn lượt, trang lưu số lượt hỏi kèm mã băm địa chỉ IP, và xóa số liệu cũ khi có lượt hỏi ở ngày sau.</p>
+    <p>Tiến độ học lưu trong trình duyệt của bạn. Trang không dùng cookie hay công cụ theo dõi. Khi bạn hỏi Cam, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare. Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi. Cam không gửi tiến độ hay gợi ý học. Trang không lưu nội dung hỏi đáp. Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP và xóa số liệu cũ khi có lượt hỏi vào ngày sau.</p>
     <p id="contact" hidden></p>
     <div id="pwa-root"></div>
   </div>
 </section>
-<footer class="site-footer"><div class="wrap"><p>TOEIC Mỗi Ngày - Luyện thi TOEIC từng bước</p><p>Tiến độ chỉ lưu trên máy bạn.</p><p>TOEIC là nhãn hiệu của ETS. Trang này độc lập, không liên kết với hay được ETS chứng nhận.</p></div></footer>
+<footer class="site-footer"><div class="wrap"><p>TOEIC Mỗi Ngày - Luyện thi TOEIC từng bước</p><p>Tiến độ học lưu trong trình duyệt của bạn. Trang không dùng cookie hay công cụ theo dõi. Khi bạn hỏi Cam, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare. Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi. Cam không gửi tiến độ hay gợi ý học. Trang không lưu nội dung hỏi đáp. Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP và xóa số liệu cũ khi có lượt hỏi vào ngày sau.</p><p>TOEIC là nhãn hiệu của ETS. Trang này độc lập, không liên kết với hay được ETS chứng nhận.</p></div></footer>
 <script src="data/catalog.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/mascot.js"></script>
@@ -90,6 +98,8 @@
 <script src="assets/js/fx.js"></script>
 <script src="assets/js/home.js"></script>
 <script defer src="assets/js/srs.js"></script>
+<script defer src="assets/js/chat.js"></script>
+<script defer src="assets/js/coach.js"></script>
 <script defer src="assets/js/backup.js"></script>
 <script defer src="assets/js/pwa.js"></script>
 </body>

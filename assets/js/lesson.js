@@ -77,6 +77,9 @@
   }
 
   var animApi = null;
+  function pauseAnim() {
+    if (animApi) { try { animApi.pause(); } catch (e) { /* bo qua */ } }
+  }
   function mountAnim(id) {
     var host = document.getElementById("anim-root");
     if (!host) return;
@@ -109,7 +112,7 @@
         return;
       }
       animApi = api;
-      if (currentTabId() !== "anim") { try { api.pause(); } catch (e) { /* bo qua */ } }
+      if (currentTabId() !== "anim" || BS.coach?.isOpen()) pauseAnim();
     });
   }
   var curTab = "lesson";
@@ -137,7 +140,9 @@
   function init() {
     var main = document.getElementById("unit-main");
     if (!main) return;
-    var id = (new URLSearchParams(window.location.search).get("u") || "l01");
+    document.addEventListener("bs:cam-open", pauseAnim);
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get("u") || "l01";
     if (!/^[a-z0-9_-]+$/i.test(id)) id = "l01";
     var holder = null;
     function clearHolder() { if (holder && holder.parentNode) holder.parentNode.removeChild(holder); holder = null; }
@@ -150,7 +155,19 @@
         if (done) return;
         done = true;
         clearHolder();
-        if (u) { build(u, id); return; }
+        if (u) {
+          build(u, id, params.get("tab"));
+          if (params.has("tab") && typeof window.history?.replaceState === "function") {
+            try {
+              var url = new URL(window.location.href);
+              url.search = url.search.slice(1).split("&").filter(function (part) {
+                return !new URLSearchParams("?" + part).has("tab");
+              }).join("&");
+              window.history.replaceState(window.history.state, "", url.href);
+            } catch (e) { /* bo qua */ }
+          }
+          return;
+        }
         if (err === "not-found") { showNotFound(main); return; }
         holder = el("div", { class: "card nf-card", role: "alert" }, [
           el("h2", { text: "Không tải được bài học" }),
@@ -174,7 +191,7 @@
     return null;
   }
 
-  function build(u, id) {
+  function build(u, id, requestedTab) {
     var entry = (typeof BS.catalogUnit === "function" && BS.catalogUnit(id)) || {};
     var TABS = ALL_TABS.filter(function (t) {
       if (t.id === "anim") return entry.anim === true;
@@ -246,11 +263,19 @@
     });
 
     var currentTab = TABS[0].id;
+    function rememberTab(tid) {
+      var last = BS.unit(id).last;
+      last.tab = tid;
+      last.visit = Date.now();
+      BS.save();
+    }
+    window.addEventListener("pageshow", function (e) { if (e.persisted) rememberTab(currentTab); });
+
     function select(tid, persist) {
       currentTab = tid;
       curTab = tid;
       BS.stopSpeak();
-      if (tid !== "anim" && animApi) { try { animApi.pause(); } catch (e) { /* bo qua */ } }
+      if (tid !== "anim") pauseAnim();
       TABS.forEach(function (t) {
         var on = t.id === tid;
         btns[t.id].setAttribute("aria-selected", on ? "true" : "false");
@@ -270,7 +295,8 @@
       }
       revealTab(tid, persist);
       renderNext(tid);
-      if (persist) { st.last.tab = tid; BS.save(); }
+      rememberTab(tid);
+      if (BS.coach) BS.coach.setUnit(id, tid);
       emitTab(tid);
     }
 
@@ -345,7 +371,7 @@
     tablist.addEventListener("scroll", updateFade, { passive: true });
     window.addEventListener("resize", function () { revealTab(currentTab, false); });
 
-    var start = st.last.tab;
+    var start = TABS.some(function (t) { return t.id === requestedTab; }) ? requestedTab : st.last.tab;
     if (!TABS.some(function (t) { return t.id === start; })) start = "lesson";
     select(start, false);
   }

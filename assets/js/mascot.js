@@ -1,4 +1,4 @@
-/* mascot.js - linh vat "Buoc" (cao con, SVG tu ve). Khong rAF/am thanh/mang/XP. Chi dung prefs.mascot qua BS.pref/setPref. */
+/* mascot.js - linh vat "Cam" (cao con, SVG tu ve). Khong rAF/am thanh/mang/XP. Chi dung prefs.mascot qua BS.pref/setPref. */
 (function () {
   "use strict";
   var BS = window.BS;
@@ -7,9 +7,6 @@
   var DOC = typeof document !== "undefined" ? document : null;
 
   function mood(m) { return MOODS.indexOf(m) >= 0 ? m : "idle"; }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
-  }
 
   /* hinh (ham thuan): o.mini cat ve dau; o.bare bo data-mood (host giu) */
   function svg(m, o) {
@@ -42,19 +39,19 @@
     return a[Math.floor(r * a.length)];
   }
   var GREET = [
-    "Chào bạn! Hôm nay mình học một chút nhé?",
+    "Chào bạn! Cần gợi ý học gì hôm nay thì bấm vào Cam nhé.",
     "Xin chào! Mỗi bước nhỏ đều đáng giá đấy.",
     "Chào mừng quay lại! Sẵn sàng cho vài phút học chưa?",
-    "Mình là Bước. Cùng đi từng bậc một nhé!",
+    "Mình là Cam. Mình có thể gợi ý bài để bạn học tiếp.",
     "Rất vui được gặp lại bạn!"
   ];
   var GREET_DONE = ["Hôm nay bạn đã học rồi, tuyệt! Học thêm hay nghỉ đều ổn.", "Hôm nay bạn đã có một bước rồi. Giỏi lắm!"];
-  var GREET_NEW = ["Chào bạn mới! Mình là Bước, mình đi cùng bạn nhé."];
+  var GREET_NEW = ["Chào bạn mới! Mình là Cam. Bấm vào mình khi chưa biết nên học gì nhé."];
   var RISK = [
     function (n) { return "Chuỗi " + n + " ngày vẫn đang chờ bạn. Vài phút là đủ nhé."; },
     function (n) { return "Mình nhớ chuỗi " + n + " ngày của bạn. Một thẻ nhỏ cũng được!"; },
     function (n) { return "Chưa học hôm nay cũng không sao. Một bước nhỏ giữ chuỗi " + n + " ngày."; },
-    function (n) { return "Chuỗi " + n + " ngày đang đợi, không vội đâu. Sẵn sàng thì mình đi nhé."; }
+    function (n) { return "Chuỗi " + n + " ngày đang đợi. Bạn có thể ôn một thẻ khi sẵn sàng."; }
   ];
   var GOAL = ["Đạt mục tiêu hôm nay rồi! Bạn giỏi quá!", "Đủ XP hôm nay rồi. Nghỉ ngơi cũng là một bước đấy!", "Mục tiêu xong! Mình tự hào về bạn."];
   var DONE = [
@@ -85,8 +82,8 @@
     var h = it.host;
     if (!enabled()) { h.innerHTML = ""; h.hidden = true; return; }
     h.hidden = false;
-    h.innerHTML = svg(it.mood, { mini: it.variant === "mini", bare: true }) +
-      (it.text && it.variant !== "mini" ? '<p class="mascot-say">' + esc(it.text) + "</p>" : "");
+    h.innerHTML = svg(it.mood, { mini: it.variant === "mini", bare: true });
+    if (it.text && it.variant !== "mini") h.appendChild(BS.el("p", { class: "mascot-say", text: it.text }));
     h.setAttribute("data-mood", it.mood);
   }
 
@@ -95,7 +92,8 @@
     if (!host) return noop;
     o = o || {};
     live(); insts = insts.filter(function (x) { return x.host !== host; });
-    var it = { host: host, variant: o.variant === "mini" || o.variant === "inline" ? o.variant : "hero", mood: mood(o.mood), text: "", timer: null, dead: false };
+    var it = { host: host, variant: o.variant === "mini" || o.variant === "inline" ? o.variant : "hero",
+      mood: mood(o.mood), silent: o.silent, text: "", timer: null, dead: false };
     try { host.classList.add("mascot-host", "mascot-" + it.variant); } catch (e) { /* bo qua */ }
     insts.push(it);
     draw(it);
@@ -132,7 +130,9 @@
       faceMood("cheer", 2500);
       live().forEach(function (it) {
         if (it.variant !== "hero" || it.dead) return;
-        it.mood = "cheer"; it.text = pickLine("goal", BS.stats()); draw(it);
+        it.mood = "cheer";
+        if (!it.silent) it.text = pickLine("goal", BS.stats());
+        draw(it);
         if (it.timer) clearTimeout(it.timer);
         it.timer = setTimeout(function () { it.timer = null; it.mood = "idle"; if (enabled()) it.host.setAttribute("data-mood", "idle"); }, 2500);
       });
@@ -143,10 +143,11 @@
     var hud = DOC && DOC.getElementById("hud");
     if (!hud || (hud.querySelector && hud.querySelector(".hud-mascot"))) return;
     face = BS.el("span", { class: "hud-mascot-face", "aria-hidden": "true" });
-    var b = BS.el("button", { type: "button", class: "btn hud-btn hud-mascot", "aria-pressed": "false", "aria-label": "Linh vật Bước" },
-      [face, BS.el("span", { class: "hud-mascot-tx", text: " Bước" })]);
-    function sync() { b.setAttribute("aria-pressed", enabled() ? "true" : "false"); }
-    b.addEventListener("click", function () { setEnabled(!enabled()); });
+    var b = BS.el("button", { type: "button", class: "btn hud-btn hud-mascot", "aria-haspopup": "dialog",
+      "aria-controls": "cam-panel", "aria-label": "Gợi ý học với Cam" },
+      [face, BS.el("span", { class: "hud-mascot-tx", text: " Cam" })]);
+    function sync() { face.hidden = !enabled(); if (!enabled()) faceMood("idle"); }
+    b.addEventListener("click", function () { if (BS.coach) BS.coach.open(b); });
     face.innerHTML = svg("idle", { mini: true, bare: true });
     face.setAttribute("data-mood", "idle");
     sync();

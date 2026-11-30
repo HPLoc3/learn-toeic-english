@@ -426,9 +426,10 @@
       if (t !== "game") pauseGame();
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden) pauseGame(); });
+    document.addEventListener("bs:cam-open", pauseGame);
     window.addEventListener("pagehide", pauseGame);
     document.addEventListener("keydown", function (e) {
-      if (!S || !panelVisible() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!S || !panelVisible() || BS.coach?.isOpen() || e.ctrlKey || e.metaKey || e.altKey) return;
       var tg = e.target && e.target.tagName;
       if (tg === "INPUT" || tg === "TEXTAREA" || tg === "SELECT") return;
       if (e.key >= "1" && e.key <= "4") {

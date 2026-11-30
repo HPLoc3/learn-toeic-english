@@ -1,10 +1,10 @@
-// Kiem tra Chat Bot (ham may chu functions/api/chat.js va phan thuan cua assets/js/chat.js). AI gia, D1 gia. Chay: node tools/test-chat.mjs
+// Kiểm tra Cam với AI và D1 giả. Chạy: node tools/test-chat.mjs
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { handle, buildMessages, readReply, ipKey, LIMITS, DEFAULT_MODEL, onRequest } from "../functions/api/chat.js";
+import { handle, buildMessages, readReply, ipKey, LIMITS, DEFAULT_MODEL, GENERAL_SYSTEM_PROMPT, SYSTEM_PROMPT, onRequest } from "../functions/api/chat.js";
 import { fakeChatD1 } from "./fake-chat-d1.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,6 +16,7 @@ async function t(name, fn) {
 
 const ORIGIN = "https://site.test";
 const good = () => ({ context: { question: "He ___ to work. A. go B. goes", result: "Chua dung. Dap an: B", picked: "A" }, messages: [{ role: "user", content: "Vi sao?" }] });
+const general = () => ({ mode: "general", messages: [{ role: "user", content: "Nên bắt đầu học thế nào?" }] });
 function req(body, o = {}) {
   const headers = { "content-type": "application/json", origin: ORIGIN, "cf-connecting-ip": "203.0.113.7", ...(o.headers || {}) };
   for (const k of Object.keys(headers)) if (headers[k] === null) delete headers[k];
@@ -74,6 +75,43 @@ await t("loi goi AI: chi thi he thong o may chu, du lieu bai nam trong the bai_t
   assert.equal(env.calls[0].model, DEFAULT_MODEL); assert.equal(env.calls[0].input.max_completion_tokens, LIMITS.tokens);
   assert.deepEqual(env.calls[0].input.chat_template_kwargs, { enable_thinking: false });
   assert.equal(r.headers.get("cache-control"), "no-store");
+});
+await t("Cam nhận câu hỏi chung và lượt trước, tách biệt với ngữ cảnh bài tập cũ", async () => {
+  const env = makeEnv();
+  assert.equal((await call(env, good(), {}, DAY1)).status, 200);
+  const b = general();
+  b.messages.push({ role: "assistant", content: "Hãy mở bài học đầu tiên." }, { role: "user", content: "Rồi làm gì nữa?" });
+  assert.equal((await call(env, b, {}, DAY1)).status, 200);
+  const exercise = env.calls[0].input.messages;
+  assert.deepEqual(exercise[0], { role: "system", content: SYSTEM_PROMPT });
+  assert.match(exercise[1].content, /<bai_tap>\nNội dung câu:\nHe ___ to work/);
+  assert.deepEqual(env.calls[1].input.messages, [{ role: "system", content: GENERAL_SYSTEM_PROMPT }, ...b.messages]);
+  assert.doesNotMatch(JSON.stringify(env.calls[1].input.messages), /bai_tap|He ___|Chua dung/);
+});
+await t("Chế độ hỏi chung từ chối ngữ cảnh, trường lạ và lượt không hợp lệ trước khi trừ lượt", async () => {
+  const env = makeEnv();
+  const bad = [
+    { ...general(), context: good().context }, { ...general(), context: null },
+    { ...general(), status: true }, { ...general(), progress: {} },
+    { mode: "exercise", ...good() }, { ...general(), mode: "other" }, { mode: "general" },
+    { ...general(), messages: [] },
+    { ...general(), messages: [{ role: "user", content: "x", context: good().context }] },
+    { ...general(), messages: [{ role: "assistant", content: "x" }] },
+    { ...general(), messages: [{ role: "user", content: "x".repeat(LIMITS.user + 1) }] },
+    { ...general(), messages: Array.from({ length: LIMITS.turns + 2 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "x" })) }
+  ];
+  for (const b of bad) assert.equal((await call(env, b, {}, DAY1)).status, 400);
+  assert.equal(env.calls.length, 0);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS c FROM chat_quota").get().c, 0);
+});
+await t("Hỏi chung và hỏi bài dùng chung cả giới hạn theo IP lẫn giới hạn toàn trang", async () => {
+  const env = makeEnv({ CHAT_DAILY_PER_IP: "2", CHAT_DAILY_TOTAL: "2" });
+  assert.equal((await call(env, general(), {}, DAY1)).body.remaining, 1);
+  assert.equal((await call(env, good(), {}, DAY1)).body.remaining, 0);
+  assert.deepEqual((await call(env, general(), {}, DAY1)).body, { error: "limit" });
+  const other = { headers: { "cf-connecting-ip": "203.0.113.8" } };
+  assert.deepEqual((await call(env, general(), other, DAY1)).body, { error: "total" });
+  assert.equal(env.calls.length, 2);
 });
 await t("yeu cau lon nhat ma trang co the gui (chu co dau) van duoc nhan", async () => {
   const big = (n) => "ệ".repeat(n);
@@ -167,6 +205,12 @@ await t("trinh duyet: lich su dai van thanh yeu cau hop le voi may chu", async (
     history.push({ role: "user", content: "cau " + i }, { role: "assistant", content: "y".repeat(5000) });
   }
 });
+await t("Trình duyệt chỉ gửi chế độ và tin nhắn khi hỏi chung", async () => {
+  const { messages } = general();
+  const p = JSON.parse(JSON.stringify(C.payload(null, [], messages[0].content)));
+  assert.deepEqual(p, general());
+  assert.ok(buildMessages(p));
+});
 await t("trinh duyet va may chu dung cung gioi han do dai", async () => {
   const m = /var API = "api\/chat", MAX = (\{[^}]*\})/.exec(fs.readFileSync(path.join(root, "assets/js/chat.js"), "utf8"));
   const max = vm.runInNewContext("(" + m[1] + ")");
@@ -180,9 +224,13 @@ await t("trinh duyet: khong chen HTML tu cau tra loi, khong luu hoi dap vao may"
   const s = fs.readFileSync(path.join(root, "assets/js/chat.js"), "utf8");
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage|eval\(/.test(s));
 });
-await t("unit.html nap chat.js va chat.css", async () => {
-  const h = fs.readFileSync(path.join(root, "unit.html"), "utf8");
-  assert.ok(h.includes('src="assets/js/chat.js"') && h.includes('href="assets/css/chat.css"'));
+await t("Ba trang nạp tài nguyên chat một lần và nạp chat.js trước coach.js", async () => {
+  for (const page of ["index.html", "unit.html", "review.html"]) {
+    const h = fs.readFileSync(path.join(root, page), "utf8");
+    assert.equal(h.split('src="assets/js/chat.js"').length, 2, page);
+    assert.equal(h.split('href="assets/css/chat.css"').length, 2, page);
+    assert.match(h, /src="assets\/js\/chat\.js"[\s\S]*src="assets\/js\/coach\.js"/);
+  }
 });
 
 console.log("\ntest-chat: " + pass + " dat, " + fail + " loi");
