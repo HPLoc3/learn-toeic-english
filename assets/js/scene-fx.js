@@ -5,11 +5,18 @@
   const svgNS = "http://www.w3.org/2000/svg";
   let serial = 0;
 
+  const sprites = new Map([
+    ["nam-wipe", {
+      src: "assets/img/l01/motion/nam-wipe-sheet.webp",
+      x: 736, y: 580, width: 608, height: 304, frames: 9, restFrame: 4, duration: 1.5
+    }]
+  ]);
+
   // Coordinates are in pixels of the 1600 × 900 artwork.
   const effects = new Map([
     ["nam-pour", pour],
     ["nam-wipe", scene(
-      shine(703, 761, 122, 15, 11), shine(1260, 840, 116, 14, 11, -2),
+      shine(635, 748, 55, 12, 11),
       glow(757, 158, 140, 125, 0, -1)
     )],
     ["mai-look", scene(
@@ -155,6 +162,29 @@
       [[846, 767, 0], [862, 775, -.55], [832, 782, -.2], [853, 790, -.8], [820, 797, -.4]]
         .map(([x, y, d]) => `<path d="M${x} ${y}h10l-3 5h-10z" style="animation-delay:${d}s"/>`).join("")
     }</g>`;
+  }
+
+  function sprite({ x, y, width, height, frames, restFrame, duration }, id) {
+    const last = frames - 1;
+    const keyframe = (at, frame) => `${at}% { transform:translateY(${-frame * height}px); }`;
+    const stops = [keyframe(0, 0), keyframe(100, 0)];
+    // Switch at the half-frame positions of a cosine sweep. This holds the
+    // turnaround frames longer and stays discrete even at fractional scales.
+    for (let frame = 1; frame <= last; frame++) {
+      const at = Math.acos(1 - 2 * (frame - 0.5) / last) * 50 / Math.PI;
+      stops.push(keyframe(at, frame), keyframe(100 - at, frame - 1));
+    }
+    const delay = Math.acos(1 - 2 * restFrame / last) * duration / (2 * Math.PI);
+    return `
+      <style>
+        :where(#${id}-sheet) { visibility:hidden; }
+        :where(#${id}-sheet)[data-ready] { visibility:visible;
+          animation:${id}-sweep ${duration}s step-end ${-delay}s infinite; }
+        @keyframes ${id}-sweep { ${stops.join("\n")} }
+      </style>
+      <svg class="sprite" x="${x}" y="${y}" width="${width}" height="${height}" overflow="hidden">
+        <image id="${id}-sheet" width="${width}" height="${height * frames}"/>
+      </svg>`;
   }
 
   function scene(...parts) {
@@ -355,7 +385,8 @@
   }
 
   function attachEffects(host, api, def) {
-    if (!def.scenes.some(scene => effects.has(scene.img)) && !effects.has(def.outro.img)) return;
+    const hasEffects = name => effects.has(name) || sprites.has(name);
+    if (!def.scenes.some(scene => hasEffects(scene.img)) && !hasEffects(def.outro.img)) return;
 
     const doc = host.ownerDocument;
     const img = host.querySelector(".bss-img");
@@ -365,6 +396,7 @@
     const panel = host.closest("[role=tabpanel]");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let overlay, name, failed = false, inView = false;
+    let releaseSprite;
 
     function syncTransform() {
       if (overlay) overlay.style.transform = img.style.transform;
@@ -374,6 +406,8 @@
 
     function removeOverlay() {
       transformObserver.disconnect();
+      releaseSprite?.();
+      releaseSprite = null;
       overlay?.remove();
       overlay = null;
     }
@@ -386,19 +420,28 @@
         failed = false;
       }
 
-      const draw = effects.get(name);
-      if (!draw || reduced.matches || failed || stage.hidden ||
+      const config = sprites.get(name);
+      if (!hasEffects(name) || reduced.matches || failed || stage.hidden ||
           !img.complete || !img.naturalWidth || imageName(img.currentSrc) !== name) {
         removeOverlay();
         return;
       }
       if (!overlay) {
+        const id = "scene-fx-" + ++serial;
         overlay = doc.createElementNS(svgNS, "svg");
         overlay.setAttribute("class", "scene-fx");
         overlay.setAttribute("viewBox", "0 0 1600 900");
         overlay.setAttribute("preserveAspectRatio", "xMidYMid slice");
         overlay.setAttribute("aria-hidden", "true");
-        overlay.innerHTML = draw("scene-fx-" + ++serial);
+        const draw = effects.get(name) || scene();
+        overlay.innerHTML = (config ? sprite(config, id) : "") + draw(id);
+        if (config) {
+          const sheet = overlay.querySelector(`#${id}-sheet`);
+          const ready = () => sheet.setAttribute("data-ready", "");
+          sheet.addEventListener("load", ready, { once: true });
+          releaseSprite = () => sheet.removeEventListener("load", ready);
+          sheet.setAttribute("href", config.src);
+        }
         syncTransform();
         stage.insertBefore(overlay, ring);
         transformObserver.observe(img, { attributeFilter: ["style"] });

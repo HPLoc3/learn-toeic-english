@@ -9,6 +9,8 @@ const hd = "https://example.test/assets/img-hd/l01/";
 const pour = base + "nam-pour-800.webp";
 const pourHD = hd + "nam-pour-1600.webp";
 const wipe = base + "nam-wipe-800.webp";
+const wipeHD = hd + "nam-wipe-1600.webp";
+const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -37,6 +39,10 @@ function setup(initial = pour, withEffects = true) {
   doc.createElementNS = (ns, tag) => {
     assert.equal(ns, "http://www.w3.org/2000/svg");
     assert.equal(tag, "svg");
+    const sheet = Object.assign(new Target(), {
+      attrs: new Map(),
+      setAttribute(key, value) { this.attrs.set(key, value); }
+    });
     return {
       style: {},
       attrs: new Map(),
@@ -45,6 +51,11 @@ function setup(initial = pour, withEffects = true) {
         if (enabled) this.attrs.set(key, "");
         else this.attrs.delete(key);
       },
+      querySelector(selector) {
+        assert.ok(this.innerHTML.includes(`id="${selector.slice(1)}"`));
+        return sheet;
+      },
+      sheet,
       remove() { stage.children = stage.children.filter(child => child !== this); }
     };
   };
@@ -111,6 +122,7 @@ function setup(initial = pour, withEffects = true) {
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
+assert.ok(read("sw.js").includes(`"${wipeSheet}"`));
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
 
 const scene = setup();
@@ -218,6 +230,8 @@ assert.equal(other.intersection, undefined);
 
 const reading = setup(wipe);
 assert.match(reading.svg().innerHTML, /class="shine"/);
+assert.match(reading.svg().innerHTML, /class="glow"/);
+assert.equal(reading.svg().innerHTML.match(/class="shine"/g).length, 1);
 reading.size(360, 202.5);
 const offset = value => Number(value.match(/\+ (.+)px/)[1]);
 assert.ok(offset(reading.label.style.top) < 0, "the low focus label goes above the ring");
@@ -238,6 +252,45 @@ other.api.destroy();
 assert.equal(other.resize.targets.size, 0);
 assert.ok(other.mutations.every(observer => !observer.targets.size));
 
+const motion = setup(wipeHD);
+const motionOverlay = motion.svg();
+const { sheet, innerHTML: markup } = motionOverlay;
+assert.match(markup, /<svg class="sprite" x="736" y="580" width="608" height="304" overflow="hidden">/);
+assert.match(markup, /<image[^>]*width="608" height="2736"/);
+assert.match(markup, /visibility:hidden/);
+assert.match(markup, /\[data-ready\] \{ visibility:visible;\s+animation:[\w-]+ 1\.5s step-end -0\.375s infinite/);
+const stops = [...markup.matchAll(/([\d.]+)% \{ transform:translateY\((-?\d+)px\); \}/g)]
+  .map(([, percent, y]) => ({ percent: +percent, y: +y }))
+  .sort((a, b) => a.percent - b.percent);
+const frames = stops.map(({ y }) => Math.abs(y) / 304);
+assert.deepEqual(frames, [0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0]);
+assert.ok(stops[9].percent - stops[8].percent > stops[5].percent - stops[4].percent);
+assert.ok(stops[4].percent < 25 && stops[5].percent > 25, "the delay starts in frame 4");
+assert.equal(sheet.attrs.get("href"), wipeSheet);
+assert.equal(sheet.attrs.has("data-ready"), false);
+motion.visible(true);
+sheet.emit("load");
+assert.equal(sheet.attrs.has("data-ready"), true);
+motion.toggle.textContent = "Phát";
+motion.mutate(motion.toggle);
+assert.equal(motionOverlay.attrs.has("data-running"), false);
+assert.equal(sheet.attrs.has("data-ready"), true, "pausing leaves the loaded sprite in place");
+motion.api.destroy();
+assert.equal(sheet.listeners.get("load").length, 0);
+
+const missing = setup(wipe);
+const missingOverlay = missing.svg();
+missingOverlay.sheet.emit("error");
+missing.visible(true);
+assert.equal(missing.svg(), missingOverlay, "a missing sprite preserves the other effects");
+assert.equal(missingOverlay.sheet.attrs.has("data-ready"), false);
+assert.equal(missingOverlay.attrs.has("data-running"), true);
+missing.img.src = collage;
+missing.mutate(missing.img, "src");
+missingOverlay.sheet.emit("load");
+assert.equal(missingOverlay.sheet.attrs.has("data-ready"), false, "a stale load cannot start a removed sprite");
+missing.api.destroy();
+
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
   runInNewContext(read("data/" + unit + "-anim.js"), data);
@@ -247,7 +300,7 @@ for (const unit of ["l01", "l02", "l03", "l04"]) {
     const overlay = getOverlay();
     assert.ok(overlay, name + " has an overlay");
     if (name === "nam-pour") continue;
-    const count = overlay.innerHTML.match(/class="(?:glint|glow|shine|water-ripple|key-taps)"|class="vapor"/g)?.length;
+    const count = overlay.innerHTML.match(/class="(?:glint|glow|shine|water-ripple|key-taps|sprite)"|class="vapor"/g)?.length;
     assert.ok(count >= 2 && count <= 4, name + " has two to four animated details");
   }
   if (unit !== "l01") {
