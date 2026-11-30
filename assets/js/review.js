@@ -99,7 +99,13 @@
     drawCard(true);
   }
 
-  var refs = null;
+  var refs = null, voiceOk = false;
+  function syncVoice() {
+    if (!refs) return;
+    refs.listen.setAttribute("aria-disabled", String(!voiceOk));
+    refs.voiceNotice.hidden = voiceOk;
+  }
+  BS.onVoices(function (ok) { voiceOk = ok; syncVoice(); });
   function drawCard(first) {
     var s = session;
     if (!s.queue.length) { showEnd(); return; }
@@ -136,16 +142,18 @@
     var flip = el("button", { type: "button", class: "btn btn-primary", text: "Lật thẻ" });
     var no = el("button", { type: "button", class: "btn btn-review" }, ["Chưa nhớ ", el("span", { "aria-hidden": "true", text: "✗" })]);
     var yes = el("button", { type: "button", class: "btn btn-known" }, ["Nhớ rồi ", el("span", { "aria-hidden": "true", text: "✓" })]);
-    var listen = el("button", { type: "button", class: "btn", "aria-label": "Nghe phát âm" }, [el("span", { "aria-hidden": "true", text: "🔊" }), " Nghe"]);
+    var listen = el("button", { type: "button", class: "btn", "aria-label": "Nghe phát âm" }, [BS.icon("say"), " Nghe"]);
+    var voiceNotice = el("p", { class: "notice", role: "status", text: "Thiết bị này không có giọng đọc tiếng Anh." });
     var hint = el("p", { class: "muted flash-hint", text: "Phím: Space/Enter lật thẻ, mũi tên phải = nhớ rồi, mũi tên trái = chưa nhớ." });
     var root = el("section", { class: "review-session", "aria-label": "Phiên ôn tập" }, [
       count, bar, el("div", { class: "flash-wrap" }, [card]),
       el("div", { class: "row review-actions" }, [no, flip, yes]),
       el("div", { class: "row" }, [listen]),
-      hint, live
+      voiceNotice, hint, live
     ]);
     app.appendChild(root);
-    refs = { root: root, card: card, count: count, bar: fill, flip: flip };
+    refs = { root: root, card: card, count: count, bar: fill, flip: flip, listen: listen, voiceNotice: voiceNotice };
+    syncVoice();
     function toggle() { if (session.busy) return; session.flipped = !session.flipped; drawCard(false); }
     card.addEventListener("click", toggle);
     flip.addEventListener("click", toggle);
@@ -153,7 +161,7 @@
     yes.addEventListener("click", function () { answer(true); });
     listen.addEventListener("click", function () {
       var it = session && session.queue[0];
-      if (it && it.card.en) BS.speak(it.card.en, 0.9);
+      if (voiceOk && it && it.card.en) BS.speak(it.card.en, 0.9);
     });
   }
 
@@ -202,11 +210,10 @@
 
   document.addEventListener("keydown", function (e) {
     if (!session || e.ctrlKey || e.metaKey || e.altKey) return;
-    var tag = e.target && e.target.tagName;
+    if (e.target.closest?.("button, a, input, textarea, select, [contenteditable=true], [role=dialog]")) return;
     if (e.key === "ArrowRight") { e.preventDefault(); answer(true); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); answer(false); }
     else if (e.key === " " || e.key === "Spacebar" || e.key === "Enter") {
-      if (tag === "BUTTON" || tag === "A" || tag === "INPUT") return;
       e.preventDefault();
       if (!session.busy) { session.flipped = !session.flipped; drawCard(false); }
     }

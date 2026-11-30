@@ -67,7 +67,9 @@
     later.type = "button";
     later.addEventListener("click", function () { bar.hidden = true; });
     bar.appendChild(later);
-    doc.body.appendChild(bar);
+    var header = doc.body.querySelector && doc.body.querySelector(".site-header");
+    if (header) header.after(bar);
+    else doc.body.appendChild(bar);
   }
   function watch(reg) {
     if (reg.waiting && sw.controller) showUpdate(reg.waiting);

@@ -22,7 +22,7 @@
     kids.push(el("p", { class: "en", lang: "en" }, [
       q ? el("strong", { text: "Đáp: " }) : null, ex.en || "", " ",
       el("button", { type: "button", class: "btn btn-speak", "aria-label": (q ? "Nghe câu hỏi và câu trả lời: " : "Nghe câu: ") + (q ? q + " " : "") + (ex.en || ""), onclick: play },
-        [el("span", { "aria-hidden": "true", text: "🔊" }), " Nghe"]),
+        [BS.icon("say"), " Nghe"]),
       " ", BS.badgeUnverified(ex.v)
     ]));
     if (q && ex.q_vi) kids.push(el("p", { class: "vi-line" }, ["Hỏi: " + ex.q_vi]));
@@ -64,12 +64,12 @@
   };
 
   var ALL_TABS = [
-    { id: "lesson", label: "Bài học", icon: "📖" },
-    { id: "anim", label: "Hoạt hình", icon: "🎬" },
-    { id: "vocab", label: "Từ vựng", icon: "🃏" },
-    { id: "listen", label: "Luyện nghe", icon: "🎧" },
-    { id: "quiz", label: "Bài tập", icon: "✏️" },
-    { id: "game", label: "Trò chơi", icon: "🎮" }
+    { id: "lesson", label: "Bài học" },
+    { id: "anim", label: "Hoạt hình" },
+    { id: "vocab", label: "Từ vựng" },
+    { id: "listen", label: "Luyện nghe" },
+    { id: "quiz", label: "Bài tập" },
+    { id: "game", label: "Trò chơi" }
   ];
 
   function emitTab(tab) {
@@ -194,12 +194,43 @@
     var rendered = {};
     var tablist = document.getElementById("unit-tabs");
     var btns = {};
+    var tabBar = tablist.closest(".tabs-wrap");
+    function sizeTabs() {
+      document.documentElement.style.setProperty("--tabs-h", tabBar.offsetHeight + "px");
+    }
+    sizeTabs();
+    if (typeof ResizeObserver === "function") new ResizeObserver(sizeTabs).observe(tabBar);
+    else window.addEventListener("resize", sizeTabs);
+
+    document.addEventListener("focusin", function (e) {
+      var target = e.target;
+      if (!target.matches(":focus-visible")) return;
+      var panel = target.closest("#unit-main [role=tabpanel]");
+      if (!panel) return;
+      requestAnimationFrame(function () {
+        if (document.activeElement !== target) return;
+        var rect = target.getBoundingClientRect(), top = tabBar.getBoundingClientRect().bottom;
+        var bottom = document.documentElement.clientHeight;
+        var pin = target.closest(".rd-set")?.querySelector(".rd-pin");
+        if (pin && !pin.contains(target)) {
+          var pinned = pin.getBoundingClientRect();
+          if (pinned.top <= top + 1 && pinned.right > rect.left && pinned.left < rect.right) top = Math.max(top, pinned.bottom);
+        }
+        panel.querySelectorAll(".sticky-actions").forEach(function (actions) {
+          if (actions.contains(target) || !actions.getClientRects().length) return;
+          var bar = actions.getBoundingClientRect();
+          if (bar.bottom >= document.documentElement.clientHeight - 1 && bar.top < bottom) bottom = bar.top;
+        });
+        if (rect.top < top + 6 && rect.height < bottom - top - 12) window.scrollBy(0, rect.top - top - 6);
+        else if (rect.bottom > bottom - 6 && rect.height < bottom - top - 12) window.scrollBy(0, rect.bottom - bottom + 6);
+      });
+    });
 
     TABS.forEach(function (t) {
       panels[t.id] = document.getElementById("panel-" + t.id);
       var b = el("button", { type: "button", role: "tab", id: "tab-" + t.id, class: "tab",
         "aria-controls": "panel-" + t.id, "aria-selected": "false", tabindex: "-1" },
-        [el("span", { "aria-hidden": "true", text: t.icon }), " " + t.label]);
+        [BS.icon(t.id), " " + t.label]);
       b.addEventListener("click", function () { select(t.id, true); });
       b.addEventListener("keydown", function (e) {
         var i = TABS.findIndex(function (x) { return x.id === t.id; });

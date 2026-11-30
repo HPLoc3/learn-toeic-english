@@ -1,4 +1,6 @@
 /* backup.css - giao dien Sao luu & khoi phuc. Dung bien mau cua site.css (tu doi sang/toi). */
+.bk>summary h2{margin:0;font:inherit}
+.bk-msg:focus{outline:3px solid var(--focus);outline-offset:2px}
 .bk-body{padding:12px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm)}
 .bk-body *{box-sizing:border-box}
 .bk-h{font-size:1.05rem;margin:16px 0 6px;color:var(--ink)}

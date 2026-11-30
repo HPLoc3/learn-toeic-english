@@ -30,6 +30,31 @@
     return n;
   }
 
+  var iconPaths = {
+    say: "M3 9h4l5-4v14l-5-4H3z M15 9q3 3 0 6 M18 6q6 6 0 12",
+    flame: "M12 22c-4 0-7-3-7-7 0-3 2-5 4-7 0 3 2 4 2 4 2-2 3-5 2-10 4 4 6 8 6 13 0 4-3 7-7 7z",
+    bolt: "M13 2 4 14h7l-1 8 10-12h-8z",
+    moon: "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z",
+    chat: "M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2z M7 9h10 M7 13h6",
+    lesson: "M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2v15",
+    anim: "M3 9h18v11H3z M3 9l-1-5 18-3 1 5z M7 3l3 5 M14 2l3 5",
+    vocab: "M7 7h13v15H7z M15 3 3 1 1 17l3 1 M10 12h7 M10 16h5",
+    listen: "M3 14v-3a9 9 0 0 1 18 0v3 M3 13h4v7H5a2 2 0 0 1-2-2z M21 13h-4v7h2a2 2 0 0 0 2-2z",
+    quiz: "m4 15-1 6 6-1L21 8l-5-5z M13 6l5 5 M4 15l5 5",
+    game: "M7 7h10c2 0 3 2 4 4l1 5c1 4-3 4-6 0H8c-3 4-7 4-6 0l1-5c1-2 2-4 4-4z M7 10v5 M5 12.5h4 M15 11h.1 M18 14h.1"
+  };
+  function icon(name) {
+    if (!DOC || !DOC.createElementNS || !iconPaths[name]) return null;
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = DOC.createElementNS(ns, "svg"), path = DOC.createElementNS(ns, "path");
+    var attrs = { viewBox: "0 0 24 24", class: "ui-icon", "aria-hidden": "true", focusable: "false",
+      fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" };
+    Object.keys(attrs).forEach(function (key) { svg.setAttribute(key, attrs[key]); });
+    path.setAttribute("d", iconPaths[name]);
+    svg.appendChild(path);
+    return svg;
+  }
+
   function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
 
   /* ---------- ngay (gio may, khong dung toISOString) ---------- */
@@ -507,13 +532,13 @@
   /* Ảnh .webp (kể cả có ?query/#hash) là ảnh 16:9; dùng chung cho .fig và ô ảnh của game. */
   function isWide(src) { return /\.webp(?:[?#]|$)/i.test(String(src || "")); }
 
+  function imageFallback(event) {
+    var image = event.currentTarget;
+    var message = el("p", { class: "muted fig-missing", text: "(Chưa có ảnh: " + image.alt + ")" });
+    if (image.parentNode) image.parentNode.replaceChild(message, image);
+  }
   function img(src, alt) {
-    var i = el("img", { src: src, alt: alt, class: "fig" + (isWide(src) ? " fig--wide" : "") });
-    i.addEventListener("error", function () {
-      var p = el("p", { class: "muted fig-missing", text: "(Chưa có ảnh: " + alt + ")" });
-      if (i.parentNode) i.parentNode.replaceChild(p, i);
-    });
-    return i;
+    return el("img", { alt: alt, class: "fig" + (isWide(src) ? " fig--wide" : ""), onerror: imageFallback, src: src });
   }
 
   function norm(s) {
@@ -581,7 +606,7 @@
 
     var streakTxt = el("span", { class: "hud-streak-n" });
     var streak = el("span", { class: "hud-item hud-streak" }, [
-      el("span", { "aria-hidden": "true", text: "🔥" }), " ",
+      icon("flame"), " ",
       el("span", { class: "hud-sr", text: "Chuỗi học liên tiếp: " }), streakTxt
     ]);
     var xpTxt = el("span", { class: "hud-xp-n" });
@@ -589,7 +614,7 @@
     var meter = el("div", { class: "hud-meter bar", role: "progressbar", "aria-label": "XP hôm nay",
       "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, [fill]);
     var xp = el("span", { class: "hud-item hud-xp" }, [
-      el("span", { "aria-hidden": "true", text: "⚡" }), " ", xpTxt, meter
+      icon("bolt"), " ", xpTxt, meter
     ]);
     var goalBtns = {};
     var goalLbl = el("span", { class: "hud-goal-lbl", "aria-hidden": "true", text: "Mục tiêu/ngày:" });
@@ -601,7 +626,7 @@
       goals.appendChild(b);
     });
     var themeBtn = el("button", { type: "button", class: "btn hud-btn hud-theme", "aria-pressed": "false" }, [
-      el("span", { "aria-hidden": "true", class: "hud-theme-ic", text: "🌙" }),
+      icon("moon"),
       el("span", { class: "hud-theme-tx", text: " Tối" })
     ]);
     themeBtn.addEventListener("click", function () { setPref("theme", effectiveDark() ? "light" : "dark"); });
@@ -635,8 +660,8 @@
   }
 
   window.BS = {
-    el: el, state: state, save: save, unit: unit, countUnverified: countUnverified,
-    badgeUnverified: badgeUnverified, viLine: viLine, img: img, isWide: isWide, norm: norm, KEY: KEY,
+    el: el, icon: icon, state: state, save: save, unit: unit, countUnverified: countUnverified,
+    badgeUnverified: badgeUnverified, viLine: viLine, img: img, imageFallback: imageFallback, isWide: isWide, norm: norm, KEY: KEY,
     dayKey: dayKey, addXP: addXP, stats: stats, pref: pref, setPref: setPref, isEdit: isEdit,
     speak: speak, speakSeq: speakSeq, castVoices: castVoices, stopSpeak: stopSpeak, hasVoice: hasVoice, onVoices: onVoices,
     reload: reload, exportState: exportState, importState: importState, REP_CAP: REP_CAP, celebrate: celebrate, mountHud: mountHud, unitProgress: unitProgress, bar: bar,

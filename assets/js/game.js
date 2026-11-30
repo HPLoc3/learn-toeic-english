@@ -197,7 +197,7 @@
 
       var sentBox = el("div", { class: "game-sent", lang: "en" });
       var listenBtn = el("button", { type: "button", class: "btn game-btn", onclick: function () { say(); } },
-        [el("span", { "aria-hidden": "true", text: "🔊" }), " Nghe lại"]);
+        [BS.icon("say"), " Nghe lại"]);
       var prompt = el("div", { class: "game-prompt" }, [
         el("p", { class: "game-q", id: "game-q", text: S.voice ? "Nghe câu và chọn hình đúng." : "Đọc câu và chọn hình đúng." })
       ]);
@@ -209,7 +209,8 @@
         var b = el("button", { type: "button", class: "game-opt", "aria-keyshortcuts": String(i + 1), "aria-label": "Hình " + (i + 1),
           onclick: function () { choose(i); } }, [
           el("span", { class: "game-num", "aria-hidden": "true", text: String(i + 1) }),
-          el("img", { src: src, alt: "Hình " + (i + 1), draggable: "false", class: "game-img" + (BS.isWide(src) ? " game-img--wide" : "") }),
+          el("img", { alt: "Hình " + (i + 1), draggable: "false", class: "game-img" + (BS.isWide(src) ? " game-img--wide" : ""),
+            onerror: BS.imageFallback, src: src }),
           el("span", { class: "game-mark", "aria-hidden": "true" })
         ]);
         grid.appendChild(b);

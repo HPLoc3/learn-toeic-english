@@ -15,7 +15,7 @@
 .pwa-sum{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--pri)}
 .pwa-help{margin:6px 0;color:var(--muted)}
 .pwa-bar[hidden]{display:none}
-.pwa-bar{position:fixed;left:16px;right:16px;top:12px;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;max-width:520px;margin:0 auto;padding:10px 12px;background:var(--review-bg);color:var(--review-ink);border:1px solid var(--review-ink);border-radius:var(--radius);box-shadow:var(--overlay-shadow)}
+.pwa-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 32px);max-width:520px;margin:12px auto;padding:10px 12px;background:var(--review-bg);color:var(--review-ink);border:1px solid var(--review-ink);border-radius:var(--radius);box-shadow:var(--overlay-shadow)}
 .pwa-bar-msg{flex:1 1 10rem;font-weight:800}
 @media (max-width:479px){.pwa-bar-msg{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.pwa-box *,.pwa-bar,.pwa-bar *{transition:none!important;animation:none!important}}

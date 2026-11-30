@@ -352,10 +352,15 @@
       document.head.appendChild(lk);
     }
 
-    var errBox = el("p", { class: "bk-msg bk-err", role: "alert" });
-    var okBox = el("p", { class: "bk-msg bk-ok", role: "status" });
-    function showErr(m) { okBox.textContent = ""; errBox.textContent = m || ""; }
-    function showOk(m) { errBox.textContent = ""; okBox.textContent = m || ""; }
+    var errBox = el("p", { class: "bk-msg bk-err", role: "alert", tabindex: "-1" });
+    var okBox = el("p", { class: "bk-msg bk-ok", role: "status", tabindex: "-1" });
+    function feedback(anchor, box, message, keepFocus) {
+      errBox.textContent = okBox.textContent = "";
+      if (!message) return;
+      anchor.after(box);
+      box.textContent = message;
+      if (!keepFocus) box.focus();
+    }
 
     var mine = el("p", { class: "bk-mine" });
     function refreshMine() {
@@ -376,14 +381,14 @@
         a.href = url; a.download = "toeic-moi-ngay-tien-do-" + BS.dayKey() + ".json";
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        showOk("Đã tạo tệp sao lưu. Hãy cất tệp ở nơi an toàn.");
-      } catch (e) { showErr("Không tạo được tệp. Hãy dùng cách dự phòng bên dưới (sao chép văn bản)."); }
+        feedback(dl.parentNode, okBox, "Đã tạo tệp sao lưu. Hãy cất tệp ở nơi an toàn.");
+      } catch (e) { feedback(dl.parentNode, errBox, "Không tạo được tệp. Hãy dùng cách dự phòng bên dưới (sao chép văn bản)."); }
     });
     var cp = el("button", { type: "button", class: "btn bk-btn", text: "Sao chép" });
     cp.addEventListener("click", function () {
       fillExport();
-      var done = function () { showOk("Đã sao chép. Hãy dán vào ghi chú hoặc tin nhắn cho chính bạn."); };
-      var fallback = function () { ta.focus(); ta.select(); showOk("Văn bản đã được chọn sẵn, hãy dùng chức năng Sao chép của máy."); };
+      var done = function () { feedback(cp.parentNode, okBox, "Đã sao chép. Hãy dán vào ghi chú hoặc tin nhắn cho chính bạn."); };
+      var fallback = function () { ta.focus(); ta.select(); feedback(cp.parentNode, okBox, "Văn bản đã được chọn sẵn, hãy dùng chức năng Sao chép của máy.", true); };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fallback);
         else { ta.focus(); ta.select(); if (document.execCommand && document.execCommand("copy")) done(); else fallback(); }
@@ -397,26 +402,26 @@
     var paste = el("textarea", { class: "bk-ta", id: "bk-paste", rows: "4", "aria-label": "Dán văn bản sao lưu", spellcheck: "false", placeholder: "Dán văn bản sao lưu vào đây" });
     var readPaste = el("button", { type: "button", class: "btn bk-btn", text: "Kiểm tra văn bản đã dán" });
 
-    function handleText(text) {
+    function handleText(text, anchor) {
       panel.textContent = "";
       pending = null;
       var r = parse(text, BS.dayKey());
-      if (!r.ok) { showErr(r.msg); return; }
+      if (!r.ok) { feedback(anchor, errBox, r.msg); return; }
       pending = r;
-      showOk("");
+      feedback(anchor, okBox, "");
       renderPanel(r);
     }
     fileIn.addEventListener("change", function () {
       var f = fileIn.files && fileIn.files[0];
       panel.textContent = ""; pending = null;
       if (!f) return;
-      if (f.size > MAX_BYTES) { showErr(MSG.QUA_LON); return; }
+      if (f.size > MAX_BYTES) { feedback(fileIn, errBox, MSG.QUA_LON); return; }
       var rd = new FileReader();
-      rd.onerror = function () { showErr(MSG.KHONG_PHAI_JSON); };
-      rd.onload = function () { handleText(String(rd.result)); };
+      rd.onerror = function () { feedback(fileIn, errBox, MSG.KHONG_PHAI_JSON); };
+      rd.onload = function () { handleText(String(rd.result), fileIn); };
       rd.readAsText(f);
     });
-    readPaste.addEventListener("click", function () { handleText(paste.value); });
+    readPaste.addEventListener("click", function () { handleText(paste.value, readPaste.parentNode); });
 
     function row(label, a, b) {
       return el("tr", null, [el("th", { scope: "row", text: label }), el("td", { text: String(a) }), el("td", { text: String(b) })]);
@@ -448,10 +453,10 @@
         var replace = rRepl.checked;
         var cur = BS.exportState();
         var next = replace ? pending.data : merge(cur, pending.data);
-        if (!safeApply(localStorage, BAK, cur, function () { return BS.importState(next); })) { showErr(MSG.KHONG_LUU_DUOC); return; }
+        if (!safeApply(localStorage, BAK, cur, function () { return BS.importState(next); })) { feedback(go, errBox, MSG.KHONG_LUU_DUOC); return; }
         var extra = pending.dropped ? " Đã bỏ qua " + pending.dropped + " mục không nhận ra." : "";
         panel.textContent = ""; pending = null; fileIn.value = ""; paste.value = "";
-        showOk((replace ? "Đã thay thế toàn bộ tiến độ." : "Đã gộp tiến độ từ tệp (XP không bị cộng dồn).") + extra + " Bạn có thể hoàn tác lần nhập này.");
+        feedback(panel, okBox, (replace ? "Đã thay thế toàn bộ tiến độ." : "Đã gộp tiến độ từ tệp (XP không bị cộng dồn).") + extra + " Bạn có thể hoàn tác lần nhập này.");
         refreshUndo(); refreshMine();
       });
       panel.appendChild(el("h4", { class: "bk-h", text: "Bước 2. So sánh" }));
@@ -493,9 +498,9 @@
       no.addEventListener("click", function () { undoBox.textContent = ""; undo.focus(); });
       yes.addEventListener("click", function () {
         var cur = BS.exportState();
-        if (!safeApply(localStorage, BAK, cur, function () { return BS.importState(b.data); })) { showErr(MSG.KHONG_LUU_DUOC); return; }
+        if (!safeApply(localStorage, BAK, cur, function () { return BS.importState(b.data); })) { feedback(yes.parentNode, errBox, MSG.KHONG_LUU_DUOC); return; }
         undoBox.textContent = ""; panel.textContent = ""; pending = null;
-        showOk("Đã khôi phục bản lúc " + fmtT(b.t) + ". Bản trước đó vẫn được cất, bạn có thể hoàn tác lại.");
+        feedback(undoBox, okBox, "Đã khôi phục bản lúc " + fmtT(b.t) + ". Bản trước đó vẫn được cất, bạn có thể hoàn tác lại.");
         refreshUndo(); refreshMine();
       });
       undoBox.appendChild(el("p", { class: "bk-note", text: "Bản tự động cất lúc " + fmtT(b.t) + ": " + sm.xp + " XP, " + sm.units + " bài, " + sm.cards + " thẻ đã thuộc. Tiến độ hiện tại sẽ được thay thế bằng bản này (bản hiện tại được cất lại để hoàn tác)." }));
@@ -521,10 +526,9 @@
       el("p", { class: "bk-note", text: "Bước 1. Chọn tệp sao lưu (.json) hoặc dán văn bản ở mục Cách khác." }),
       el("label", { class: "bk-lbl", for: "bk-file", text: "Chọn tệp sao lưu" }),
       fileIn, alt, panel,
-      el("div", { class: "bk-row" }, [undo]), undoBox,
-      errBox, okBox
+      el("div", { class: "bk-row" }, [undo]), undoBox
     ]);
-    root.appendChild(el("details", { class: "fold bk" }, [el("summary", { text: "Sao lưu & khôi phục" }), body]));
+    root.appendChild(el("details", { class: "fold bk" }, [el("summary", null, [el("h2", { text: "Sao lưu & khôi phục" })]), body]));
     refreshMine(); refreshUndo();
     document.addEventListener("bs:import", refreshMine);
     document.addEventListener("bs:xp", refreshMine);

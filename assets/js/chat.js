@@ -63,6 +63,7 @@
     return p;
   }
   function busy(b) {
+    if (b && (document.activeElement === ui.send || ui.quick.contains(document.activeElement))) ui.input.focus();
     ui.send.disabled = b; ui.input.readOnly = b;
     Array.prototype.forEach.call(ui.quick.children, function (x) { x.disabled = b; });
   }
@@ -106,7 +107,17 @@
     panel = el("div", { class: "cb-panel", role: "dialog", "aria-labelledby": "cb-title", hidden: true }, [
       el("div", { class: "cb-head" }, [el("h2", { id: "cb-title", text: "Chat Bot" }), el("button", { type: "button", class: "btn cb-close", "aria-label": "Đóng Chat Bot", text: "✕", onclick: close })]),
       el("p", { class: "muted cb-note", text: NOTE }), ui.log, ui.quick, form, ui.left]);
-    panel.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") close(); });
+    panel.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      var stops = Array.from(panel.querySelectorAll("button:not(:disabled), textarea:not(:disabled)"));
+      var edge = e.shiftKey ? stops[0] : stops[stops.length - 1];
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+      }
+    });
     document.body.appendChild(panel);
   }
   function open(fb, btn) {
@@ -126,7 +137,7 @@
     Array.prototype.forEach.call(root.querySelectorAll(".fb"), function (fb) {
       var btn = fb.cbBtn, has = !!fb.textContent.trim();
       if (has && (!btn || !btn.isConnected)) {
-        btn = el("button", { type: "button", class: "btn cb-ask", text: "💬 Hỏi Chat Bot" });
+        btn = el("button", { type: "button", class: "btn cb-ask" }, [BS.icon("chat"), " Hỏi Chat Bot"]);
         btn.addEventListener("click", function (b) { return function () { open(fb, b); }; }(btn));
         fb.cbBtn = btn;
         fb.parentNode.insertBefore(btn, fb.nextSibling);

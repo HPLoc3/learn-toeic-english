@@ -21,14 +21,18 @@
     var info = el("p", { class: "muted", "aria-live": "polite" });
     var hint = el("p", { class: "muted flash-hint", text: "Chạm thẻ để lật. Vuốt phải = đã thuộc, vuốt trái = ôn lại (hoặc phím mũi tên phải / trái)." });
     var card = el("div", { class: "flash flash-swipe", role: "button", tabindex: "0" });
-    var wrap = el("div", { class: "flash-wrap" }, [card]);
+    var wrap = el("div", { class: "flash-wrap" }, [
+      card,
+      el("span", { class: "flash-drag-label flash-drag-left", "aria-hidden": "true", text: "Ôn lại" }),
+      el("span", { class: "flash-drag-label flash-drag-right", "aria-hidden": "true", text: "Đã thuộc" })
+    ]);
     var summary = el("div", { class: "card flash-summary", hidden: true });
     var dueLine = el("p", { class: "muted flash-due", hidden: true });
 
     var reviewBtn = el("button", { type: "button", class: "btn btn-review" }, [el("span", { "aria-hidden": "true", text: "↺" }), " Ôn lại"]);
     var flipBtn = el("button", { type: "button", class: "btn btn-primary", text: "Lật thẻ" });
     var knownBtn = el("button", { type: "button", class: "btn btn-known" }, ["Thuộc ", el("span", { "aria-hidden": "true", text: "✓" })]);
-    var listenBtn = el("button", { type: "button", class: "btn" }, [el("span", { "aria-hidden": "true", text: "🔊" }), " Nghe"]);
+    var listenBtn = el("button", { type: "button", class: "btn" }, [BS.icon("say"), " Nghe"]);
     var prev = el("button", { type: "button", class: "btn", text: "Thẻ trước" });
     var next = el("button", { type: "button", class: "btn", text: "Thẻ sau" });
     var filter = el("button", { type: "button", class: "btn", "aria-pressed": "false", text: "Chỉ hiện thẻ chưa thuộc" });
