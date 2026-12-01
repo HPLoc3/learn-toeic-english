@@ -8,8 +8,26 @@
   border-block: 6px solid transparent;
   border-right: 7px solid var(--speech-bg);
 }
-.about p { margin: .6em 0; }
-.about #contact { padding-top: .6em; border-top: 1px dashed var(--line); }
+.about { margin-top: clamp(28px, 5vw, 56px); }
+.about > h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.about > p { max-width: 84ch; }
+.about-panels { display: grid; gap: 12px; margin-top: 16px; }
+.about-panels > .card { margin: 0; }
+.about-panels h3 { margin: 0 0 12px; }
+.about-privacy .privacy-facts dd,
+.about-offline > p { color: var(--muted); }
+.about-offline { background: var(--card-2); }
+.about-offline > p { margin: 0; }
+.about-offline #pwa-root { margin-top: 0; }
+.about-offline .pwa-sum { display: list-item; padding-block: 9px; }
+
+@media (min-width: 720px) {
+  .about-panels {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+}
 .later-fold .unit-row { color: var(--ink); }
 
 .play-404 body { display: flex; flex-direction: column; min-height: 100vh; }

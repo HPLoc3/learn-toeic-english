@@ -22,7 +22,32 @@ a{color:var(--pri);font-weight:600;text-underline-offset:.15em}
 .muted-on-dark{color:var(--hd-sub);margin:0}
 .site-header .hud-item{color:var(--hd-ink)}
 .site-header .hud-meter{background:var(--hd-track)}
-.site-footer{margin-top:36px;padding:18px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+.site-footer {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--muted);
+}
+.site-footer p { margin: 0; }
+.footer-privacy { margin: 0 0 4px; }
+.footer-privacy > summary {
+  width: fit-content;
+  min-width: 44px;
+  max-width: 100%;
+  padding-inline: 8px 12px;
+  color: var(--pri);
+}
+.footer-privacy > summary:hover { background: var(--card); }
+.footer-privacy > .privacy-facts { max-width: 76ch; margin-block: 10px 16px; }
+.privacy-facts { margin: 0; }
+.privacy-facts > div + div {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.privacy-facts dt { font-weight: 700; color: var(--ink); }
+.privacy-facts dd { margin: 2px 0 0; }
 .muted{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
 main.wrap{padding-top:8px}
@@ -267,9 +292,6 @@ main.wrap{padding-top:8px}
 .playground .badge { max-width: 100%; white-space: normal; }
 .playground .bar { border-radius: 4px; }
 .playground :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
-.playground .site-footer { text-align: start; padding-block: 24px; }
-.playground .site-footer p { max-width: 72ch; }
-.playground .site-footer p:first-child { font-weight: 800; color: var(--ink); }
 
 /* The same HUD sits on the start board and on the unit masthead. */
 .playground .site-header .hud {
@@ -516,9 +538,7 @@ main.wrap{padding-top:8px}
   border-radius: 4px;
   font-size: .85rem;
 }
-.play-home :is(#backup-root, .about) a { display: inline-block; min-height: 44px; min-width: 44px; }
-.play-home .about > .card { padding: 0; border: 0; background: transparent; }
-.play-home .about p { max-width: 72ch; }
+.play-home #backup-root a { display: inline-block; min-height: 44px; min-width: 44px; }
 
 @media (max-width: 479px) {
   .play-home .site-header { padding-top: 8px; }
