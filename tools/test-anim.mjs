@@ -265,7 +265,7 @@ for (const n of [1, 2, 5]) {
   ok(!!api && api.duration === n * 7 + 2, 'N=' + n + ' duration ' + (api && api.duration));
   const ch = E.chips();
   ok(ch.length === n, 'N=' + n + ' co dung ' + n + ' nut');
-  ok(ch.every((b, i) => b.textContent === 'Bước ' + (i + 1) && b.attrs['aria-label'] === 'Chuyển tới động tác ' + (i + 1) + ': nhãn cảnh ' + (i + 1)), 'nhan + aria nut N=' + n);
+  ok(ch.every((b, i) => b.textContent === 'Step ' + (i + 1) && b.attrs['aria-label'] === 'Chuyển tới động tác ' + (i + 1) + ': nhãn cảnh ' + (i + 1)), 'nhan + aria nut N=' + n);
   const bar = E.byR('bsa.bar');
   ok(bar.attrs.role === 'progressbar' && bar.attrs['aria-valuemin'] === '0' && bar.attrs['aria-valuemax'] === '100' && /^\d+$/.test(bar.attrs['aria-valuenow']) && !!bar.attrs['aria-label'], 'progressbar aria N=' + n);
   ok(ch[0].attrs['aria-current'] === 'step' && ch.slice(1).every((b) => !('aria-current' in b.attrs)), 'aria-current o buoc 1');

@@ -171,7 +171,7 @@
       '<div class="bsa-row" role="group" aria-label="Điều khiển hoạt hình">' +
       btn('a="play"', 'Phát', 0) + btn('a="pause"', 'Tạm dừng', 1) + btn('a="prev" hidden', 'Trước', 1) + btn('a="next" hidden', 'Tiếp', 0) + btn('a="replay"', 'Xem lại', 1) + '</div>' +
       '<div class="bsa-row" role="group" aria-label="Chọn động tác">' +
-      SC.map((s, i) => btn('s="' + i + '"', 'Bước ' + (i + 1), 1)).join('') + '</div>' +
+      SC.map((s, i) => btn('s="' + i + '"', 'Step ' + (i + 1), 1)).join('') + '</div>' +
       '<p class="bsa-note" data-r="bsa.rnote" hidden>Bạn đang tắt chuyển động trên thiết bị, nên hoạt hình hiện từng bước tĩnh. Bấm “Tiếp” để sang bước sau.</p>' +
       '<p class="bsa-src">Hoạt hình minh họa do TOEIC Mỗi Ngày soạn.</p><div class="bsa-sr" aria-live="polite" data-r="bsa.sr"></div></div>';
 

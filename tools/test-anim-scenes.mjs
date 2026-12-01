@@ -200,7 +200,7 @@ sect('3 mount markup');
   ok(idx('bss-fig') >= 0 && idx('bss-cap') > idx('bss-stage'), 'figure/stage truoc figcaption (caption duoi anh)');
   ok(E.all.find((e) => e.classes.has('bss-cap')).tag === 'figcaption' && E.all.find((e) => e.classes.has('bss-fig')).tag === 'figure', 'figure/figcaption');
   ok(E.chips().length === 7, '7 chip buoc (6 + outro)');
-  ok(E.chips().every((c, i) => c.textContent === 'Bước ' + (i + 1) && c.attrs['aria-label'].startsWith(c.textContent + ':') && c.attrs.type === 'button'), 'chip nhan + aria-label bat dau bang chu hien thi (WCAG 2.5.3) + type=button');
+  ok(E.chips().every((c, i) => c.textContent === 'Step ' + (i + 1) && c.attrs['aria-label'].startsWith(c.textContent + ':') && c.attrs.type === 'button'), 'chip nhan + aria-label bat dau bang chu hien thi (WCAG 2.5.3) + type=button');
   ok(E.chips()[0].attrs['aria-current'] === 'step' && E.chips().filter((c) => 'aria-current' in c.attrs).length === 1, 'chi chip hien tai co aria-current');
   ok(/pour → pouring/.test(E.chips()[0].attrs['aria-label']), 'aria-label chip dung note_vi');
   ['toggle', 'prev', 'next', 'replay'].forEach((a) => ok(E.byA(a) && E.byA(a).attrs.type === 'button', 'nut ' + a));

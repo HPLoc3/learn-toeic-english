@@ -83,7 +83,7 @@
   function at(e, a, v) { e.setAttribute(a, v); }
   function b(a, x, c, h) { return '<button type="button" class="bss-btn' + c + '" data-' + a + (h ? '" hidden' : '"') + '>' + x + '</button>'; }
   function sp(par, p, c) { var e = doc.createElement('span'); e.className = c + (p[1] ? ' bss-' + p[1] : ''); e.textContent = p[0]; par.appendChild(e); return e; }
-  for (i = 0; i <= N; i++) l += b('s="' + i, 'Bước ' + (i + 1), ' bss-sec');
+  for (i = 0; i <= N; i++) l += b('s="' + i, 'Step ' + (i + 1), ' bss-sec');
   host.textContent = '';
   host.innerHTML = '<style>' + CSS + '</style><div class="bss-root" role="region" data-r="root"><figure class="bss-fig">' +
    '<div class="bss-stage" style="aspect-ratio:16/9" data-r="stage"><img class="bss-img" sizes="(max-width:720px) 100vw, 720px" width="800" height="450" decoding="async" draggable="false" data-r="img">' +
@@ -99,7 +99,7 @@
   for (i = 0; i < l.length; i++) { n[l[i].getAttribute('data-r')] = X[l[i].getAttribute('data-a')] = l[i]; if (l[i].getAttribute('data-s') !== null) ch[+l[i].getAttribute('data-s')] = l[i]; }
   at(n.root, 'aria-label', d.region_vi); at(X.say, 'aria-label', 'Nghe câu tiếng Anh');
   d.formula.forEach((p) => { sp(n.fm, p, 'bss-f'); });
-  ch.forEach((e, j) => { at(e, 'aria-label', 'Bước ' + (j + 1) + ': ' + (j < N ? SC[j].note_vi || SC[j].en : O.title_vi)); });
+  ch.forEach((e, j) => { at(e, 'aria-label', 'Step ' + (j + 1) + ': ' + (j < N ? SC[j].note_vi || SC[j].en : O.title_vi)); });
 
   function url(j, hd) { return (hd ? d.img.hd : d.img.base) + (j < N ? SC[j].img : O.img) + (hd ? '-1600' : '-800') + '.webp'; }
   function kOf(x) { var j, r = 0; for (j = 0; j < N; j++) if (x >= P.scenes[j].start) r = j; return x >= P.outroStart ? N : r; }

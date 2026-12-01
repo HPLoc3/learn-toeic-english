@@ -130,7 +130,7 @@ const KEYS = (set) => set.questions.map((q) => q.answer);
   check("read.js <= 20480 byte", size <= 20480, String(size));
   check("read.js khong dung speechSynthesis/speakSeq/setTimeout/URL", !/speechSynthesis|speakSeq|setTimeout|fetch\(|XMLHttp|https?:\/\//.test(src_));
   check("read.js khong dong doc to: khong dung K.makeNotice", !/makeNotice\(/.test(src_));
-  check("conv.js, qr.js, anim-scenes.js con nguyen (kich thuoc)", Buffer.byteLength(src("conv.js"), "utf8") === 16376 && Buffer.byteLength(src("qr.js"), "utf8") === 11650 && Buffer.byteLength(src("anim-scenes.js"), "utf8") === 16347);
+  check("conv.js, qr.js, anim-scenes.js con nguyen (kich thuoc)", Buffer.byteLength(src("conv.js"), "utf8") === 16376 && Buffer.byteLength(src("qr.js"), "utf8") === 11650 && Buffer.byteLength(src("anim-scenes.js"), "utf8") === 16341);
   const html = fs.readFileSync(path.join(ROOT, "unit.html"), "utf8");
   check("unit.html: read.js nap ngay sau conv.js", /assets\/js\/conv\.js"><\/script>\s*<script src="assets\/js\/read\.js"><\/script>/.test(html));
   check("unit.html van noindex; index.html giu the lien he rong", /noindex/.test(html) && /<p id="contact" hidden><\/p>/.test(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")));
