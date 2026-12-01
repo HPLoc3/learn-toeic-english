@@ -14,6 +14,8 @@ const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
 const look = base + "mai-look-800.webp";
 const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
 const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
+const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
+const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -129,7 +131,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [wipeSheet, paperSheet, eyesSheet]) {
+for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -309,20 +311,20 @@ assert.equal(readingMarkup.match(/class="glow"/g).length, 1);
 assert.match(readingMarkup, /<svg class="sprite" x="264" y="424" width="496" height="366" overflow="hidden">\s*<image[^>]*width="496" height="2562"/);
 assert.match(readingMarkup, /<svg class="sprite" x="336" y="246" width="152" height="60" overflow="hidden">\s*<image[^>]*width="152" height="180"/);
 
-const timelines = [...readingMarkup.matchAll(
+const timelinesIn = markup => [...markup.matchAll(
   /animation:([\w-]+) ([\d.]+)s step-end 0s infinite;\s*}\s*@keyframes \1 \{ ([\s\S]*?) \}\s*<\/style>/g
 )];
+const timelines = timelinesIn(readingMarkup);
 assert.equal(timelines.length, 2);
 assert.notEqual(timelines[0][1], timelines[1][1], "each sheet has its own animation");
-function stepsAt(index, height) {
-  const [, , seconds, keyframes] = timelines[index];
+function stepsOf([, , seconds, keyframes], height) {
   return [...keyframes.matchAll(/([\d.]+)% \{ transform:translateY\((-?\d+)px\); \}/g)]
     .map(([, percent, y]) => [Math.round(percent * seconds * 10), Math.abs(y) / height]);
 }
-const paperSteps = stepsAt(0, 366);
+const paperSteps = stepsOf(timelines[0], 366);
 assert.deepEqual(paperSteps.map(([, frame]) => frame), [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]);
 assert.deepEqual([0, 1, 6, 7, 12].map(index => paperSteps[index][0]), [0, 1000, 2100, 3400, 4500]);
-const eyeSteps = stepsAt(1, 60);
+const eyeSteps = stepsOf(timelines[1], 60);
 assert.deepEqual(eyeSteps.map(([, frame]) => frame), [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0]);
 assert.deepEqual([0, 1, 5, 9, 13, 16].map(index => eyeSteps[index][0]), [0, 3150, 7860, 8260, 11160, 11390]);
 for (const index of [1, 5, 9, 13]) {
@@ -345,6 +347,44 @@ paper.emit("load");
 assert.equal(paper.attrs.has("data-ready"), false, "a stale load cannot reveal either removed sheet");
 readingMotion.intersection.fn([{ isIntersecting: true }]);
 assert.equal(readingMotion.svg(), undefined, "a queued intersection cannot recreate a destroyed overlay");
+
+const handshake = setup(shake, true, "duo-shake");
+const handshakeOverlay = handshake.svg();
+const { sheet: hands, innerHTML: handshakeMarkup } = handshakeOverlay;
+assert.equal(hands.attrs.get("href"), shakeSheet);
+assert.match(handshakeMarkup, /<svg class="sprite" x="492" y="549" width="510" height="209" overflow="hidden">\s*<image[^>]*width="510" height="1881"/);
+assert.doesNotMatch(handshakeMarkup, /class="shine"/);
+assert.equal(handshakeMarkup.match(/class="glow"/g).length, 2);
+const shakeTimelines = timelinesIn(handshakeMarkup);
+assert.equal(shakeTimelines.length, 1);
+const shakeSteps = stepsOf(shakeTimelines[0], 209);
+assert.deepEqual(shakeSteps[0], [0, 4]);
+const turns = shakeSteps.slice(1, -1).filter(([, frame], index) => {
+  const before = shakeSteps[index][1];
+  const after = shakeSteps[index + 2][1];
+  return (frame - before) * (after - frame) < 0;
+});
+assert.deepEqual(turns.map(([, frame]) => frame), [0, 8, 1, 7], "the second pump has a smaller range");
+assert.equal(shakeSteps.at(-2)[1], 4);
+assert.equal(shakeSteps.at(-1)[1], 4);
+assert.equal(shakeSteps.at(-1)[0] - shakeSteps.at(-2)[0], 1250);
+
+handshake.visible(true);
+assert.equal(handshakeOverlay.attrs.has("data-running"), true);
+hands.emit("error");
+assert.equal(hands.attrs.has("data-ready"), false, "a missing handshake sheet leaves the still visible");
+assert.equal(handshake.svg(), handshakeOverlay, "ambient effects survive a sprite failure");
+hands.emit("load");
+assert.equal(hands.attrs.has("data-ready"), true);
+handshake.toggle.textContent = "Phát";
+handshake.mutate(handshake.toggle);
+assert.equal(handshakeOverlay.attrs.has("data-running"), false);
+assert.equal(hands.attrs.has("data-ready"), true);
+handshake.media.matches = true;
+handshake.media.emit("change");
+assert.equal(handshake.svg(), undefined);
+assert.equal(hands.listeners.get("load").length, 0);
+handshake.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
