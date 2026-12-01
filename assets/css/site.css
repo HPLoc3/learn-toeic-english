@@ -457,10 +457,10 @@ main.wrap{padding-top:8px}
 .play-home #catalog > section:nth-of-type(7) { --part-color: #cbd9ff; }
 .play-home .stage-head {
   display: flex;
-  flex-wrap: wrap;
-  align-content: center;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 6px 12px;
   padding: 12px;
   background: var(--part-color);
@@ -583,7 +583,7 @@ main.wrap{padding-top:8px}
     display: grid;
     grid-template-columns: 175px minmax(0, 1fr);
   }
-  .play-home .stage-head { align-content: start; padding: 18px 14px; border-radius: 11px 0 0 11px; }
+  .play-home .stage-head { padding: 18px 14px; border-radius: 11px 0 0 11px; }
   .play-home .journey { gap: 10px; padding: 10px; }
   .play-home .journey .node { padding: 10px; }
   .play-home #catalog .soon-fold { grid-column: 2; }
