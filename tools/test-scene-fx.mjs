@@ -16,6 +16,8 @@ const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
 const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
+const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
+const serveSheet = "assets/img/l02/motion/nam-serve-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -131,7 +133,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet]) {
+for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -385,6 +387,41 @@ handshake.media.emit("change");
 assert.equal(handshake.svg(), undefined);
 assert.equal(hands.listeners.get("load").length, 0);
 handshake.api.destroy();
+
+const handoff = setup(serve, true, "nam-serve");
+const handoffOverlay = handoff.svg();
+const { sheet: cup, innerHTML: handoffMarkup } = handoffOverlay;
+assert.equal(cup.attrs.get("href"), serveSheet);
+assert.match(handoffMarkup, /<svg class="sprite" x="438" y="453" width="640" height="335" overflow="hidden">\s*<image[^>]*width="640" height="3015"/);
+assert.doesNotMatch(handoffMarkup, /class="(?:glint|shine)"/);
+assert.equal(handoffMarkup.match(/class="glow"/g).length, 1);
+const serveTimelines = timelinesIn(handoffMarkup);
+assert.equal(serveTimelines.length, 1);
+const serveSteps = stepsOf(serveTimelines[0], 335);
+assert.deepEqual(serveSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => serveSteps[index][0]), [
+  0, 300, 1245, 1905, 2850, 4000
+]);
+
+handoff.visible(true);
+assert.equal(cup.attrs.has("data-ready"), false);
+cup.emit("error");
+assert.equal(cup.attrs.has("data-ready"), false, "a failed handoff sprite leaves the still visible");
+assert.equal(handoff.svg(), handoffOverlay);
+cup.emit("load");
+assert.equal(cup.attrs.has("data-ready"), true);
+assert.equal(handoffOverlay.attrs.has("data-running"), true);
+handoff.toggle.textContent = "Phát";
+handoff.mutate(handoff.toggle);
+assert.equal(handoffOverlay.attrs.has("data-running"), false);
+assert.equal(cup.attrs.has("data-ready"), true);
+handoff.media.matches = true;
+handoff.media.emit("change");
+assert.equal(handoff.svg(), undefined);
+assert.equal(cup.listeners.get("load").length, 0);
+handoff.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
