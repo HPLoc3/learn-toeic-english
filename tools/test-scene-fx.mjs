@@ -42,6 +42,8 @@ const flowersSheet = "assets/img/l02/motion/duo-flowers-hand-sheet.webp";
 const walk = "https://example.test/assets/img/l02/scene/duo-walk-800.webp";
 const baristaEyes = "assets/img/l02/motion/duo-walk-barista-eyes-sheet.webp";
 const girlEyes = "assets/img/l02/motion/duo-walk-girl-eyes-sheet.webp";
+const lamp = "https://example.test/assets/img/l03/scene/obj-lamp-800.webp";
+const lampSheet = "assets/img/l03/motion/obj-lamp-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -159,7 +161,7 @@ assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
 for (const path of [
   pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet,
-  linePhoneSheet, lineEyesSheet
+  linePhoneSheet, lineEyesSheet, lampSheet
 ]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
@@ -787,6 +789,44 @@ cafeMotion.media.emit("change");
 assert.equal(cafeMotion.svg(), undefined);
 assert.equal(cafeCup.listeners.get("load").length, 0);
 cafeMotion.api.destroy();
+
+const lampMotion = setup(lamp, true, "obj-lamp");
+const lampOverlay = lampMotion.svg();
+const { sheet: pendant, innerHTML: lampMarkup } = lampOverlay;
+assert.equal(lampOverlay.sheets.length, 1);
+assert.equal(pendant.attrs.get("href"), lampSheet);
+assert.match(lampMarkup, /<svg class="sprite" x="675" y="0" width="250" height="298" overflow="hidden">\s*<image[^>]*width="250" height="2682"/);
+assert.match(lampMarkup, /visibility:hidden/);
+assert.doesNotMatch(lampMarkup, /class="(?:glow|glint|wave|water-ripple)"/);
+const lampTimelines = timelinesIn(lampMarkup);
+assert.equal(lampTimelines.length, 1);
+const lampSteps = stepsOf(lampTimelines[0], 298);
+assert.deepEqual(lampSteps.map(([, frame]) => frame), [
+  4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 4
+]);
+assert.deepEqual([0, 4, 8, 12, 17].map(index => lampSteps[index][0]), [
+  0, 848, 2400, 3348, 5000
+]);
+assert.equal(lampSteps[5][0] - lampSteps[4][0], lampSteps[13][0] - lampSteps[12][0]);
+assert.equal(lampSteps[1][0], lampSteps.at(-1)[0] - lampSteps.at(-2)[0],
+  "the vertical pose is evenly timed across the loop boundary");
+
+lampMotion.visible(true);
+assert.equal(pendant.attrs.has("data-ready"), false);
+pendant.emit("error");
+assert.equal(pendant.attrs.has("data-ready"), false, "a missing lamp sprite leaves the still visible");
+pendant.emit("load");
+assert.equal(pendant.attrs.has("data-ready"), true);
+assert.equal(lampOverlay.attrs.has("data-running"), true);
+lampMotion.toggle.textContent = "Phát";
+lampMotion.mutate(lampMotion.toggle);
+assert.equal(lampOverlay.attrs.has("data-running"), false);
+assert.equal(pendant.attrs.has("data-ready"), true);
+lampMotion.media.matches = true;
+lampMotion.media.emit("change");
+assert.equal(lampMotion.svg(), undefined);
+assert.equal(pendant.listeners.get("load").length, 0);
+lampMotion.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {

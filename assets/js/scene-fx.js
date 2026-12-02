@@ -155,6 +155,15 @@
       timeline: [
         [0, 2750], [1, 55], [2, 95], [1, 65], [0, 1235]
       ]
+    }]],
+    ["obj-lamp", [{
+      src: "assets/img/l03/motion/obj-lamp-sheet.webp",
+      x: 675, y: 0, width: 250, height: 298, frames: 9,
+      // Start at the vertical pose and spend longer at each turnaround.
+      timeline: [
+        [4, 100], [5, 206], [6, 231], [7, 311], [8, 804], [7, 311], [6, 231], [5, 206],
+        [4, 200], [3, 206], [2, 231], [1, 311], [0, 804], [1, 311], [2, 231], [3, 206], [4, 100]
+      ]
     }]]
   ]);
 
@@ -218,7 +227,6 @@
       glint(991, 516, 39, 21, -5, -1.8), glint(1379, 518, 39, 21, -5, -2.7)
     )],
     ["obj-lamp", scene(
-      glow(800, 264, 127, 88), glow(800, 373, 232, 185, 0, -.5),
       shine(626, 552, 91, 32, 0, -1)
     )],
     ["obj-books", scene(
