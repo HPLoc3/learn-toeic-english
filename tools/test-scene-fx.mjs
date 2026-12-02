@@ -8,6 +8,7 @@ const base = "https://example.test/assets/img/l01/scene/";
 const hd = "https://example.test/assets/img-hd/l01/";
 const pour = base + "nam-pour-800.webp";
 const pourHD = hd + "nam-pour-1600.webp";
+const pourSheet = "assets/img/l01/motion/nam-pour-sheet.webp";
 const wipe = base + "nam-wipe-800.webp";
 const wipeHD = hd + "nam-wipe-1600.webp";
 const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
@@ -133,7 +134,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet]) {
+for (const path of [pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -323,6 +324,40 @@ function stepsOf([, , seconds, keyframes], height) {
   return [...keyframes.matchAll(/([\d.]+)% \{ transform:translateY\((-?\d+)px\); \}/g)]
     .map(([, percent, y]) => [Math.round(percent * seconds * 10), Math.abs(y) / height]);
 }
+
+const pouring = setup(pourHD);
+const pourOverlay = pouring.svg();
+const { sheet: kettle, innerHTML: pourMarkup } = pourOverlay;
+assert.equal(kettle.attrs.get("href"), pourSheet);
+assert.match(pourMarkup, /<svg class="sprite" x="810" y="421" width="340" height="334" overflow="hidden">\s*<image[^>]*width="340" height="3006"/);
+assert.doesNotMatch(pourMarkup, /class="(?:water|steam|glint|shine)"/);
+const pourTimelines = timelinesIn(pourMarkup);
+assert.equal(pourTimelines.length, 1);
+const pourSteps = stepsOf(pourTimelines[0], 334);
+assert.deepEqual(pourSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => pourSteps[index][0]), [
+  0, 400, 1310, 1960, 2870, 4000
+]);
+pouring.visible(true);
+assert.equal(kettle.attrs.has("data-ready"), false, "the kettle sprite is hidden until it loads");
+kettle.emit("error");
+assert.equal(kettle.attrs.has("data-ready"), false, "the still stays visible on sprite failure");
+assert.equal(pouring.svg(), pourOverlay, "the cup and lamp effects survive a sprite failure");
+kettle.emit("load");
+assert.equal(kettle.attrs.has("data-ready"), true);
+assert.equal(pourOverlay.attrs.has("data-running"), true);
+pouring.toggle.textContent = "Phát";
+pouring.mutate(pouring.toggle);
+assert.equal(pourOverlay.attrs.has("data-running"), false);
+assert.equal(kettle.attrs.has("data-ready"), true);
+pouring.media.matches = true;
+pouring.media.emit("change");
+assert.equal(pouring.svg(), undefined);
+assert.equal(kettle.listeners.get("load").length, 0);
+pouring.api.destroy();
+
 const paperSteps = stepsOf(timelines[0], 366);
 assert.deepEqual(paperSteps.map(([, frame]) => frame), [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]);
 assert.deepEqual([0, 1, 6, 7, 12].map(index => paperSteps[index][0]), [0, 1000, 2100, 3400, 4500]);
