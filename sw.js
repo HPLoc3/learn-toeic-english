@@ -3,7 +3,7 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 56@8bf82d72e2a96be3
+// content-hash: 56@69b8dfb15a10eee5
 "use strict";
 
 var VERSION = "56";
@@ -91,6 +91,8 @@ var PRECACHE = [
   "assets/img/l04/mc2.svg",
   "assets/img/l04/mc3.svg",
   "assets/img/l04/mc4.svg",
+  "assets/img/l04/motion/scn-trees-left-sheet.webp",
+  "assets/img/l04/motion/scn-trees-right-sheet.webp",
   "assets/img/l04/scene/scn-boat-800.webp",
   "assets/img/l04/scene/scn-bridge-800.webp",
   "assets/img/l04/scene/scn-harbor-800.webp",
