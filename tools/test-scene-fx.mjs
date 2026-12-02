@@ -20,6 +20,9 @@ const typeSheet = "assets/img/l01/motion/mai-type-sheet.webp";
 
 const wear = base + "hanh-wear-800.webp";
 const wearSheet = "assets/img/l01/motion/hanh-wear-sheet.webp";
+
+const point = base + "hanh-point-800.webp";
+const pointSheet = "assets/img/l01/motion/hanh-point-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
@@ -139,7 +142,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet]) {
+for (const path of [pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -532,6 +535,42 @@ handoff.media.emit("change");
 assert.equal(handoff.svg(), undefined);
 assert.equal(cup.listeners.get("load").length, 0);
 handoff.api.destroy();
+
+const pointing = setup(point, true, "hanh-point");
+const pointOverlay = pointing.svg();
+const { sheet: arm, innerHTML: pointMarkup } = pointOverlay;
+assert.equal(arm.attrs.get("href"), pointSheet);
+assert.match(pointMarkup, /<svg class="sprite" x="688" y="430" width="482" height="360" overflow="hidden">\s*<image[^>]*width="482" height="3240"/);
+assert.match(pointMarkup, /visibility:hidden/);
+assert.equal(pointMarkup.match(/class="glint"/g).length, 2);
+assert.doesNotMatch(pointMarkup, /class="(?:glow|shine|vapor|key-taps)"/);
+const pointTimelines = timelinesIn(pointMarkup);
+assert.equal(pointTimelines.length, 1);
+const pointSteps = stepsOf(pointTimelines[0], 360);
+assert.deepEqual(pointSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => pointSteps[index][0]), [
+  0, 740, 1650, 2140, 3050, 4000
+]);
+
+pointing.visible(true);
+assert.equal(arm.attrs.has("data-ready"), false);
+arm.emit("error");
+assert.equal(arm.attrs.has("data-ready"), false, "a missing pointing sheet leaves the still visible");
+assert.equal(pointing.svg(), pointOverlay, "flower glints survive a sprite failure");
+arm.emit("load");
+assert.equal(arm.attrs.has("data-ready"), true);
+assert.equal(pointOverlay.attrs.has("data-running"), true);
+pointing.toggle.textContent = "Phát";
+pointing.mutate(pointing.toggle);
+assert.equal(pointOverlay.attrs.has("data-running"), false);
+assert.equal(arm.attrs.has("data-ready"), true);
+pointing.media.matches = true;
+pointing.media.emit("change");
+assert.equal(pointing.svg(), undefined);
+assert.equal(arm.listeners.get("load").length, 0);
+pointing.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
