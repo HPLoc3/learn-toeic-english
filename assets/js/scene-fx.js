@@ -30,6 +30,17 @@
         [0, 2670], [1, 60], [2, 110], [1, 60]
       ]
     }]],
+    ["hanh-wear", [{
+      src: "assets/img/l01/motion/hanh-wear-sheet.webp",
+      x: 914, y: 229, width: 132, height: 43, frames: 7,
+      timeline: [
+        [0, 3310],
+        [1, 46], [2, 42], [3, 38], [4, 34], [5, 30],
+        [6, 95],
+        [5, 39], [4, 45], [3, 49], [2, 55], [1, 57],
+        [0, 360]
+      ]
+    }]],
     ["duo-shake", [{
       src: "assets/img/l02/motion/duo-shake-sheet.webp",
       x: 492, y: 549, width: 510, height: 209, frames: 9,
@@ -68,7 +79,6 @@
       glint(963, 626, 5, 92, 17), keyTaps()
     )],
     ["hanh-wear", scene(
-      glint(921, 237, 13, 4, -34), glint(1027, 238, 12, 4, 32, -2),
       glow(275, 283, 142, 156, 0, -1)
     )],
     ["hanh-point", scene(

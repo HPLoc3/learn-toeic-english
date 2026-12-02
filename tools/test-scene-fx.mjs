@@ -14,6 +14,8 @@ const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
 const look = base + "mai-look-800.webp";
 const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
 const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
+const wear = base + "hanh-wear-800.webp";
+const wearSheet = "assets/img/l01/motion/hanh-wear-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
@@ -133,7 +135,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet]) {
+for (const path of [wipeSheet, paperSheet, eyesSheet, wearSheet, shakeSheet, serveSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -349,6 +351,39 @@ paper.emit("load");
 assert.equal(paper.attrs.has("data-ready"), false, "a stale load cannot reveal either removed sheet");
 readingMotion.intersection.fn([{ isIntersecting: true }]);
 assert.equal(readingMotion.svg(), undefined, "a queued intersection cannot recreate a destroyed overlay");
+
+const blink = setup(wear, true, "hanh-wear");
+const blinkOverlay = blink.svg();
+const { sheet: lids, innerHTML: blinkMarkup } = blinkOverlay;
+assert.equal(lids.attrs.get("href"), wearSheet);
+assert.match(blinkMarkup, /<svg class="sprite" x="914" y="229" width="132" height="43" overflow="hidden">\s*<image[^>]*width="132" height="301"/);
+assert.doesNotMatch(blinkMarkup, /class="(?:glint|shine)"/);
+assert.equal(blinkMarkup.match(/class="glow"/g).length, 1);
+const blinkTimelines = timelinesIn(blinkMarkup);
+assert.equal(blinkTimelines.length, 1);
+const blinkSteps = stepsOf(blinkTimelines[0], 43);
+assert.deepEqual(blinkSteps.map(([, frame]) => frame), [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0, 0]);
+assert.deepEqual([0, 1, 6, 7, 12, 13].map(index => blinkSteps[index][0]), [
+  0, 3310, 3500, 3595, 3840, 4200
+]);
+
+blink.visible(true);
+assert.equal(lids.attrs.has("data-ready"), false);
+lids.emit("error");
+assert.equal(lids.attrs.has("data-ready"), false, "a missing blink sheet leaves the still visible");
+assert.equal(blink.svg(), blinkOverlay, "the background glow survives a sprite failure");
+lids.emit("load");
+assert.equal(lids.attrs.has("data-ready"), true);
+assert.equal(blinkOverlay.attrs.has("data-running"), true);
+blink.toggle.textContent = "Phát";
+blink.mutate(blink.toggle);
+assert.equal(blinkOverlay.attrs.has("data-running"), false);
+assert.equal(lids.attrs.has("data-ready"), true);
+blink.media.matches = true;
+blink.media.emit("change");
+assert.equal(blink.svg(), undefined);
+assert.equal(lids.listeners.get("load").length, 0);
+blink.api.destroy();
 
 const handshake = setup(shake, true, "duo-shake");
 const handshakeOverlay = handshake.svg();
