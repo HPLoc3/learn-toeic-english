@@ -13,6 +13,12 @@
     [0, 550], [1, 550], [2, 550], [3, 550], [4, 550],
     [5, 550], [6, 550], [7, 550], [8, 550]
   ];
+  const roadBreeze = [
+    [4, 120], [5, 215], [6, 240], [7, 310], [8, 650],
+    [7, 310], [6, 240], [5, 215], [4, 205],
+    [3, 215], [2, 240], [1, 310], [0, 650],
+    [1, 310], [2, 240], [3, 215], [4, 155]
+  ];
 
   const sprites = new Map([
     ["nam-pour", [{
@@ -201,6 +207,13 @@
       src: "assets/img/l04/motion/scn-mountains-clouds-sheet.webp",
       x: 554, y: 204, width: 626, height: 87, frames: 9,
       timeline: mountainsTimeline
+    }]],
+    ["scn-road", [{
+      src: "assets/img/l04/motion/scn-road-bush-sheet.webp",
+      x: 0, y: 388, width: 560, height: 448, frames: 9, timeline: roadBreeze
+    }, {
+      src: "assets/img/l04/motion/scn-road-grass-sheet.webp",
+      x: 1088, y: 632, width: 512, height: 268, frames: 9, timeline: roadBreeze
     }]]
   ]);
 
@@ -276,10 +289,6 @@
     )],
     ["scn-bridge", scene(
       glow(810, 210, 216, 42)
-    )],
-    ["scn-road", scene(
-      glow(884, 224, 352, 64), shine(912, 461, 210, 14, -15, -1.4),
-      shine(470, 524, 248, 18, -8, -2.3)
     )],
     ["scn-harbor", scene(
       glint(506, 438, 11, 23), glint(1144, 440, 12, 23, 0, -1.3),
