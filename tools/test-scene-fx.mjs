@@ -904,6 +904,43 @@ assert.equal(bridge.svg(), undefined);
 assert.equal(water.listeners.get("load").length, 0);
 bridge.api.destroy();
 
+const trees = setup("https://example.test/assets/img/l04/scene/scn-trees-800.webp", true, "scn-trees");
+const treeOverlay = trees.svg();
+const { sheets: canopies, innerHTML: treeMarkup } = treeOverlay;
+assert.deepEqual(canopies.map(sheet => sheet.attrs.get("href")), [
+  "assets/img/l04/motion/scn-trees-left-sheet.webp",
+  "assets/img/l04/motion/scn-trees-right-sheet.webp"
+]);
+for (const x of [0, 816]) {
+  assert.match(treeMarkup, new RegExp(
+    `<svg class="sprite" x="${x}" y="0" width="784" height="476" overflow="hidden">\\s*<image[^>]*width="784" height="4284"`
+  ));
+}
+assert.doesNotMatch(treeMarkup, /class="(?:glow|shine|glint|water-ripple|wave)"/);
+const treeTimelines = timelinesIn(treeMarkup);
+assert.equal(treeTimelines.length, 2);
+for (const timeline of treeTimelines) {
+  const steps = stepsOf(timeline, 476);
+  assert.deepEqual(steps.map(([, frame]) => frame), [0, 1, 2, 3, 4, 3, 2, 1, 0, 5, 6, 7, 8, 7, 6, 5, 0]);
+  assert.equal(steps.at(-1)[0], 4720);
+}
+
+trees.visible(true);
+for (const canopy of canopies) assert.equal(canopy.attrs.has("data-ready"), false);
+canopies[0].emit("error");
+assert.equal(canopies[0].attrs.has("data-ready"), false, "a failed canopy sheet leaves that row still");
+canopies[1].emit("load");
+assert.equal(canopies[1].attrs.has("data-ready"), true);
+assert.equal(treeOverlay.attrs.has("data-running"), true);
+trees.toggle.textContent = "Phát";
+trees.mutate(trees.toggle);
+assert.equal(treeOverlay.attrs.has("data-running"), false);
+trees.media.matches = true;
+trees.media.emit("change");
+assert.equal(trees.svg(), undefined);
+for (const canopy of canopies) assert.equal(canopy.listeners.get("load").length, 0);
+trees.api.destroy();
+
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
   runInNewContext(read("data/" + unit + "-anim.js"), data);

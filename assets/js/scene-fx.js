@@ -5,6 +5,11 @@
   const svgNS = "http://www.w3.org/2000/svg";
   let serial = 0;
 
+  const treeBreeze = [
+    [0, 240], [1, 200], [2, 220], [3, 280], [4, 720], [3, 280], [2, 220], [1, 200],
+    [0, 240], [5, 200], [6, 220], [7, 280], [8, 720], [7, 280], [6, 220], [5, 200]
+  ];
+
   const sprites = new Map([
     ["nam-pour", [{
       src: "assets/img/l01/motion/nam-pour-sheet.webp",
@@ -176,6 +181,13 @@
     ["scn-bridge", [{
       src: "assets/img/l04/motion/scn-bridge-water-sheet.webp",
       x: 212, y: 496, width: 1388, height: 404, frames: 9, restFrame: 4, duration: 5.2
+    }]],
+    ["scn-trees", [{
+      src: "assets/img/l04/motion/scn-trees-left-sheet.webp",
+      x: 0, y: 0, width: 784, height: 476, frames: 9, timeline: treeBreeze
+    }, {
+      src: "assets/img/l04/motion/scn-trees-right-sheet.webp",
+      x: 816, y: 0, width: 784, height: 476, frames: 9, timeline: treeBreeze
     }]]
   ]);
 
@@ -251,10 +263,6 @@
     )],
     ["scn-bridge", scene(
       glow(810, 210, 216, 42)
-    )],
-    ["scn-trees", scene(
-      glow(371, 580, 68, 114), glow(1204, 589, 72, 119, 0, -2),
-      shine(783, 644, 113, 55, 0, -1)
     )],
     ["scn-mountains", scene(
       shine(551, 344, 81, 30, 53), glow(613, 215, 264, 48, 0, -1.7),
