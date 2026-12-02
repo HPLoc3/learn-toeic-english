@@ -106,6 +106,21 @@
         [0, 1240]
       ]
     }]],
+    ["trio-line", [{
+      src: "assets/img/l02/motion/trio-line-phone-sheet.webp",
+      x: 165, y: 332, width: 309, height: 236, frames: 9,
+      timeline: [
+        [0, 550],
+        [1, 105], [2, 90], [3, 80], [4, 80], [5, 80], [6, 90], [7, 110],
+        [8, 500],
+        [7, 110], [6, 90], [5, 80], [4, 80], [3, 80], [2, 90], [1, 105],
+        [0, 1880]
+      ]
+    }, {
+      src: "assets/img/l02/motion/trio-line-eyes-sheet.webp",
+      x: 639, y: 264, width: 67, height: 38, frames: 3,
+      timeline: [[0, 2930], [1, 85], [2, 125], [1, 100], [0, 960]]
+    }]],
     ["nam-serve", [{
       src: "assets/img/l02/motion/nam-serve-sheet.webp",
       x: 438, y: 453, width: 640, height: 335, frames: 9,
@@ -150,8 +165,7 @@
       glow(800, 172, 148, 111)
     )],
     ["trio-line", scene(
-      glow(900, 146, 137, 111), glow(700, 183, 82, 49, 0, -2),
-      glint(1312, 511, 57, 10, 0, -1), shine(1440, 607, 150, 7, 0, -3)
+      glow(900, 146, 137, 111), glow(700, 183, 82, 49, 0, -2)
     )],
     ["nam-serve", scene(
       glow(790, 351, 93, 108, 0, -2.7)
