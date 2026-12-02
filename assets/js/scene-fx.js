@@ -41,6 +41,17 @@
         [0, 2670], [1, 60], [2, 110], [1, 60]
       ]
     }]],
+    ["mai-type", [{
+      src: "assets/img/l01/motion/mai-type-sheet.webp",
+      x: 349, y: 654, width: 519, height: 195, frames: 9,
+      timeline: [
+        [0, 520],
+        [1, 62], [2, 49], [3, 93], [2, 55], [1, 68],
+        [7, 54], [5, 53], [6, 106], [5, 60], [4, 77], [0, 235],
+        [1, 61], [2, 80], [8, 62], [7, 57], [5, 54], [6, 87],
+        [5, 61], [4, 81], [0, 1085]
+      ]
+    }]],
     ["duo-shake", [{
       src: "assets/img/l02/motion/duo-shake-sheet.webp",
       x: 492, y: 549, width: 510, height: 209, frames: 9,
@@ -76,7 +87,7 @@
       glow(956, 428, 210, 101, 0, -1)
     )],
     ["mai-type", scene(
-      glint(963, 626, 5, 92, 17), keyTaps()
+      glint(963, 626, 5, 92, 17)
     )],
     ["hanh-wear", scene(
       glint(921, 237, 13, 4, -34), glint(1027, 238, 12, 4, 32, -2),
@@ -207,14 +218,6 @@
     </g>`;
   }
 
-  function keyTaps() {
-    // Tiny light on the painted keys beside her fingertips, in a typing rhythm.
-    return `<g class="key-taps" fill="#cfe4ff">${
-      [[846, 767, 0], [862, 775, -.55], [832, 782, -.2], [853, 790, -.8], [820, 797, -.4]]
-        .map(([x, y, d]) => `<path d="M${x} ${y}h10l-3 5h-10z" style="animation-delay:${d}s"/>`).join("")
-    }</g>`;
-  }
-
   function sweep({ frames, restFrame, duration }) {
     const last = frames - 1;
     const stops = [[0, 0], [100, 0]];
@@ -269,7 +272,6 @@
         .scene-fx .vapor { animation:scene-fx-vapor 3.7s ease-in-out infinite; }
         .scene-fx .water-ripple { animation:scene-fx-water-ripple 3.9s ease-in-out infinite;
           stroke-dasharray:90 23 38 48; }
-        .scene-fx .key-taps path { animation:scene-fx-tap 1.1s ease-in-out infinite; }
         .scene-fx:not([data-running]) * { animation-play-state:paused; }
         @media (prefers-reduced-motion:reduce) { .scene-fx { display:none; } }
         @keyframes scene-fx-glint {
@@ -297,9 +299,6 @@
           0% { stroke-dashoffset:0; opacity:.12; }
           46% { opacity:.78; }
           100% { stroke-dashoffset:-199; opacity:.12; }
-        }
-        @keyframes scene-fx-tap {
-          0%, 45%, 100% { opacity:0; } 18% { opacity:.8; }
         }
       </style>
       <defs>
