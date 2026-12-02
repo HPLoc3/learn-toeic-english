@@ -48,6 +48,9 @@ const lampSheet = "assets/img/l03/motion/obj-lamp-sheet.webp";
 const mountains = "https://example.test/assets/img/l04/scene/scn-mountains-800.webp";
 const lakeSheet = "assets/img/l04/motion/scn-mountains-water-sheet.webp";
 const cloudSheet = "assets/img/l04/motion/scn-mountains-clouds-sheet.webp";
+
+const harbor = "https://example.test/assets/img/l04/scene/scn-harbor-800.webp";
+const harborSheet = "assets/img/l04/motion/scn-harbor-water-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 const road = "https://example.test/assets/img/l04/scene/scn-road-800.webp";
 const roadBushSheet = "assets/img/l04/motion/scn-road-bush-sheet.webp";
@@ -172,7 +175,7 @@ for (const path of [
 ]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
-for (const path of [baristaEyes, girlEyes]) {
+for (const path of [baristaEyes, girlEyes, harborSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -1028,6 +1031,40 @@ assert.equal(roadMotion.svg(), undefined);
 for (const sheet of [roadBush, roadGrass]) assert.equal(sheet.listeners.get("load").length, 0);
 roadMotion.api.destroy();
 
+const harborMotion = setup(harbor, true, "scn-harbor");
+const harborOverlay = harborMotion.svg();
+const { sheet: water, innerHTML: harborMarkup } = harborOverlay;
+assert.equal(harborOverlay.sheets.length, 1);
+assert.equal(water.attrs.get("href"), harborSheet);
+assert.match(harborMarkup, /<svg class="sprite" x="0" y="788" width="1600" height="112" overflow="hidden">\s*<image[^>]*width="1600" height="1008"/);
+assert.doesNotMatch(harborMarkup, /class="(?:glint|glow|shine|wave|water-ripple)"/);
+assert.match(harborMarkup, /\{ visibility:hidden; \}/);
+assert.match(harborMarkup, /\[data-ready\] \{ visibility:visible;\s+animation:/);
+const harborTimelines = timelinesIn(harborMarkup);
+assert.equal(harborTimelines.length, 1);
+const harborSteps = stepsOf(harborTimelines[0], 112).sort(([a], [b]) => a - b);
+assert.deepEqual(harborSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([harborSteps[0], harborSteps.at(-1)], [[0, 0], [5200, 0]]);
+
+harborMotion.visible(true);
+assert.equal(water.attrs.has("data-ready"), false);
+water.emit("error");
+assert.equal(water.attrs.has("data-ready"), false, "a missing water sheet leaves the still visible");
+assert.equal(harborMotion.svg(), harborOverlay);
+water.emit("load");
+assert.equal(water.attrs.has("data-ready"), true);
+assert.equal(harborOverlay.attrs.has("data-running"), true);
+harborMotion.toggle.textContent = "Phát";
+harborMotion.mutate(harborMotion.toggle);
+assert.equal(harborOverlay.attrs.has("data-running"), false);
+harborMotion.media.matches = true;
+harborMotion.media.emit("change");
+assert.equal(harborMotion.svg(), undefined);
+assert.equal(water.listeners.get("load").length, 0);
+harborMotion.api.destroy();
+
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
   runInNewContext(read("data/" + unit + "-anim.js"), data);
@@ -1038,6 +1075,10 @@ for (const unit of ["l01", "l02", "l03", "l04"]) {
     assert.ok(overlay, name + " has an overlay");
     if (name === "nam-pour") continue;
     const count = overlay.innerHTML.match(/class="(?:glint|glow|shine|water-ripple|key-taps|sprite)"|class="vapor"/g)?.length;
+    if (name === "scn-harbor") {
+      assert.equal(count, 1, "scn-harbor has only the water sprite");
+      continue;
+    }
     assert.ok(count >= 2 && count <= 4, name + " has two to four animated details");
   }
   if (unit !== "l01") {

@@ -214,6 +214,10 @@
     }, {
       src: "assets/img/l04/motion/scn-road-grass-sheet.webp",
       x: 1088, y: 632, width: 512, height: 268, frames: 9, timeline: roadBreeze
+    }]],
+    ["scn-harbor", [{
+      src: "assets/img/l04/motion/scn-harbor-water-sheet.webp",
+      x: 0, y: 788, width: 1600, height: 112, frames: 9, restFrame: 0, duration: 5.2
     }]]
   ]);
 
@@ -289,11 +293,6 @@
     )],
     ["scn-bridge", scene(
       glow(810, 210, 216, 42)
-    )],
-    ["scn-harbor", scene(
-      glint(506, 438, 11, 23), glint(1144, 440, 12, 23, 0, -1.3),
-      waves([260,826,110], [600,848,140], [990,822,100], [1290,852,130], [840,872,110]),
-      shine(783, 851, 278, 19, 0, -2.4)
     )]
   ]);
 
