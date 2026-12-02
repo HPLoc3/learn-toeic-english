@@ -828,6 +828,42 @@ assert.equal(lampMotion.svg(), undefined);
 assert.equal(pendant.listeners.get("load").length, 0);
 lampMotion.api.destroy();
 
+const boat = setup("https://example.test/assets/img/l04/scene/scn-boat-800.webp", true, "scn-boat");
+const boatOverlay = boat.svg();
+const { sheet: bob, innerHTML: boatMarkup } = boatOverlay;
+assert.equal(boatOverlay.sheets.length, 1);
+assert.equal(bob.attrs.get("href"), "assets/img/l04/motion/scn-boat-sheet.webp");
+assert.match(boatMarkup, /<svg class="sprite" x="424" y="264" width="768" height="440" overflow="hidden">\s*<image[^>]*width="768" height="3960"/);
+assert.match(boatMarkup, /visibility:hidden/);
+assert.doesNotMatch(boatMarkup, /class="(?:water-ripple|wave|shine|glint)"/);
+assert.equal(boatMarkup.match(/class="glow"/g).length, 1);
+const boatTimelines = timelinesIn(boatMarkup);
+assert.equal(boatTimelines.length, 1);
+assert.deepEqual(stepsOf(boatTimelines[0], 440), [
+  [0, 4], [270, 5], [520, 6], [800, 7], [1150, 8], [1800, 7], [2150, 6], [2430, 5],
+  [2680, 4], [2940, 3], [3190, 2], [3470, 1], [3820, 0], [4470, 1], [4820, 2], [5100, 3],
+  [5350, 4]
+]);
+
+boat.visible(true);
+assert.equal(boatOverlay.attrs.has("data-running"), true);
+assert.equal(bob.attrs.has("data-ready"), false);
+bob.emit("error");
+assert.equal(bob.attrs.has("data-ready"), false, "a missing boat sprite leaves the still visible");
+assert.equal(boat.svg(), boatOverlay);
+bob.emit("load");
+assert.equal(bob.attrs.has("data-ready"), true);
+boat.toggle.textContent = "Phát";
+boat.mutate(boat.toggle);
+assert.equal(boatOverlay.attrs.has("data-running"), false);
+assert.equal(bob.attrs.has("data-ready"), true);
+boat.media.matches = true;
+boat.media.emit("change");
+assert.equal(boat.svg(), undefined);
+assert.equal(bob.listeners.get("load").length, 0);
+assert.equal(bob.listeners.get("error")?.length ?? 0, 0);
+boat.api.destroy();
+
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
   runInNewContext(read("data/" + unit + "-anim.js"), data);

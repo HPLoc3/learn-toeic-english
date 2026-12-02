@@ -164,6 +164,14 @@
         [4, 100], [5, 206], [6, 231], [7, 311], [8, 804], [7, 311], [6, 231], [5, 206],
         [4, 200], [3, 206], [2, 231], [1, 311], [0, 804], [1, 311], [2, 231], [3, 206], [4, 100]
       ]
+    }]],
+    ["scn-boat", [{
+      src: "assets/img/l04/motion/scn-boat-sheet.webp",
+      x: 424, y: 264, width: 768, height: 440, frames: 9,
+      timeline: [
+        [4, 270], [5, 250], [6, 280], [7, 350], [8, 650], [7, 350], [6, 280], [5, 250],
+        [4, 260], [3, 250], [2, 280], [1, 350], [0, 650], [1, 350], [2, 280], [3, 250]
+      ]
     }]]
   ]);
 
@@ -235,9 +243,7 @@
     )],
 
     ["scn-boat", scene(
-      ripple("M571 583 Q594 603 661 596 Q743 597 834 571", 7),
-      ripple("M923 550 Q1039 513 1083 453", 7, -1.5),
-      shine(813, 687, 244, 15, -6, -2.5), glow(579, 250, 283, 48)
+      glow(265, 319, 136, 16)
     )],
     ["scn-bridge", scene(
       waves([690,585,70], [820,615,90], [660,655,110], [860,700,120], [650,760,140]),
@@ -281,11 +287,6 @@
   function shine(x, y, rx, ry, angle = 0, delay = 0) {
     // flat and narrow so a still frame never reads as a stain
     return light("shine", x, y, rx, ry / 2, angle, delay, "white");
-  }
-
-  function ripple(d, width, delay = 0) {
-    return `<path class="water-ripple" d="${d}" fill="none" stroke="#fff9ef"
-      stroke-width="${width}" stroke-linecap="round" style="animation-delay:${delay}s"/>`;
   }
 
   function waves(...spots) {
@@ -360,8 +361,6 @@
         .scene-fx .shine { animation:scene-fx-shine 4.8s ease-in-out infinite; }
         .scene-fx .wave { animation:scene-fx-wave 4s ease-in-out infinite; }
         .scene-fx .vapor { animation:scene-fx-vapor 3.7s ease-in-out infinite; }
-        .scene-fx .water-ripple { animation:scene-fx-water-ripple 3.9s ease-in-out infinite;
-          stroke-dasharray:90 23 38 48; }
         .scene-fx:not([data-running]) * { animation-play-state:paused; }
         @media (prefers-reduced-motion:reduce) { .scene-fx { display:none; } }
         @keyframes scene-fx-glint {
@@ -384,11 +383,6 @@
           0% { transform:translateY(0); opacity:0; }
           29% { opacity:.94; } 65% { opacity:.64; }
           100% { transform:translate(12px,-40px); opacity:0; }
-        }
-        @keyframes scene-fx-water-ripple {
-          0% { stroke-dashoffset:0; opacity:.12; }
-          46% { opacity:.78; }
-          100% { stroke-dashoffset:-199; opacity:.12; }
         }
       </style>
       <defs>
