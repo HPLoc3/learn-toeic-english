@@ -74,6 +74,17 @@
         [0, 950]
       ]
     }]],
+    ["duo-cafe", [{
+      src: "assets/img/l01/motion/duo-cafe-sheet.webp",
+      x: 315, y: 535, width: 535, height: 164, frames: 9,
+      timeline: [
+        [0, 400],
+        [1, 135], [2, 135], [3, 135], [4, 135], [5, 135], [6, 135], [7, 135],
+        [8, 600],
+        [7, 135], [6, 135], [5, 135], [4, 135], [3, 135], [2, 135], [1, 135],
+        [0, 1110]
+      ]
+    }]],
     ["duo-shake", [{
       src: "assets/img/l02/motion/duo-shake-sheet.webp",
       x: 492, y: 549, width: 510, height: 209, frames: 9,
@@ -118,8 +129,7 @@
       glint(1348, 337, 25, 19, -32), glint(1410, 357, 22, 17, 0, -1.7)
     )],
     ["duo-cafe", scene(
-      steam(624, 562), glow(760, 152, 123, 109, 0, -1),
-      shine(655, 698, 104, 13, 0, -2.5)
+      glow(760, 152, 123, 109, 0, -1)
     )],
 
     ["duo-shake", scene(
