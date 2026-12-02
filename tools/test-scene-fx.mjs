@@ -43,6 +43,9 @@ const walk = "https://example.test/assets/img/l02/scene/duo-walk-800.webp";
 const baristaEyes = "assets/img/l02/motion/duo-walk-barista-eyes-sheet.webp";
 const girlEyes = "assets/img/l02/motion/duo-walk-girl-eyes-sheet.webp";
 const collage = base + "obj-outro-800.webp";
+const road = "https://example.test/assets/img/l04/scene/scn-road-800.webp";
+const roadBushSheet = "assets/img/l04/motion/scn-road-bush-sheet.webp";
+const roadGrassSheet = "assets/img/l04/motion/scn-road-grass-sheet.webp";
 
 class Target {
   listeners = new Map();
@@ -159,7 +162,7 @@ assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
 for (const path of [
   pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet,
-  linePhoneSheet, lineEyesSheet
+  linePhoneSheet, lineEyesSheet, roadBushSheet, roadGrassSheet
 ]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
@@ -787,6 +790,48 @@ cafeMotion.media.emit("change");
 assert.equal(cafeMotion.svg(), undefined);
 assert.equal(cafeCup.listeners.get("load").length, 0);
 cafeMotion.api.destroy();
+
+const roadMotion = setup(road, true, "scn-road");
+const roadOverlay = roadMotion.svg();
+const { sheets: [roadBush, roadGrass], innerHTML: roadMarkup } = roadOverlay;
+assert.deepEqual(roadOverlay.sheets.map(sheet => sheet.attrs.get("href")), [roadBushSheet, roadGrassSheet]);
+assert.match(roadMarkup, /<svg class="sprite" x="0" y="388" width="560" height="448" overflow="hidden">\s*<image[^>]*width="560" height="4032"/);
+assert.match(roadMarkup, /<svg class="sprite" x="1088" y="632" width="512" height="268" overflow="hidden">\s*<image[^>]*width="512" height="2412"/);
+assert.doesNotMatch(roadMarkup, /class="(?:glow|glint|shine|wave|water-ripple)"/);
+const roadTimelines = timelinesIn(roadMarkup);
+assert.equal(roadTimelines.length, 2);
+const roadSteps = stepsOf(roadTimelines[0], 448);
+assert.deepEqual(stepsOf(roadTimelines[1], 268), roadSteps);
+assert.deepEqual(roadSteps.map(([, frame]) => frame), [4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 4]);
+assert.deepEqual(roadSteps.at(-1), [4840, 4]);
+
+roadMotion.visible(true);
+assert.equal(roadOverlay.attrs.has("data-running"), true);
+assert.equal(roadBush.attrs.has("data-ready"), false);
+assert.equal(roadGrass.attrs.has("data-ready"), false);
+roadGrass.emit("error");
+roadBush.emit("load");
+assert.equal(roadBush.attrs.has("data-ready"), true);
+assert.equal(roadGrass.attrs.has("data-ready"), false, "the missing grass sheet leaves its patch still");
+assert.equal(roadMotion.svg(), roadOverlay, "the bush can play when the grass sheet is missing");
+roadGrass.emit("load");
+assert.equal(roadGrass.attrs.has("data-ready"), true);
+const roadPauseLabel = roadMotion.toggle.textContent;
+roadMotion.toggle.textContent = "Phát";
+roadMotion.mutate(roadMotion.toggle);
+assert.equal(roadOverlay.attrs.has("data-running"), false);
+roadMotion.toggle.textContent = roadPauseLabel;
+roadMotion.mutate(roadMotion.toggle);
+assert.equal(roadOverlay.attrs.has("data-running"), true);
+roadMotion.visible(false);
+assert.equal(roadOverlay.attrs.has("data-running"), false);
+roadMotion.visible(true);
+assert.equal(roadOverlay.attrs.has("data-running"), true);
+roadMotion.media.matches = true;
+roadMotion.media.emit("change");
+assert.equal(roadMotion.svg(), undefined);
+for (const sheet of [roadBush, roadGrass]) assert.equal(sheet.listeners.get("load").length, 0);
+roadMotion.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {

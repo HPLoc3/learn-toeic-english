@@ -5,6 +5,13 @@
   const svgNS = "http://www.w3.org/2000/svg";
   let serial = 0;
 
+  const roadBreeze = [
+    [4, 120], [5, 215], [6, 240], [7, 310], [8, 650],
+    [7, 310], [6, 240], [5, 215], [4, 205],
+    [3, 215], [2, 240], [1, 310], [0, 650],
+    [1, 310], [2, 240], [3, 215], [4, 155]
+  ];
+
   const sprites = new Map([
     ["nam-pour", [{
       src: "assets/img/l01/motion/nam-pour-sheet.webp",
@@ -155,6 +162,13 @@
       timeline: [
         [0, 2750], [1, 55], [2, 95], [1, 65], [0, 1235]
       ]
+    }]],
+    ["scn-road", [{
+      src: "assets/img/l04/motion/scn-road-bush-sheet.webp",
+      x: 0, y: 388, width: 560, height: 448, frames: 9, timeline: roadBreeze
+    }, {
+      src: "assets/img/l04/motion/scn-road-grass-sheet.webp",
+      x: 1088, y: 632, width: 512, height: 268, frames: 9, timeline: roadBreeze
     }]]
   ]);
 
@@ -243,10 +257,6 @@
       shine(551, 344, 81, 30, 53), glow(613, 215, 264, 48, 0, -1.7),
       waves([470,662,90], [800,690,120], [1010,668,80], [600,732,130], [890,752,110]),
       shine(813, 771, 264, 27, 0, -2.4)
-    )],
-    ["scn-road", scene(
-      glow(884, 224, 352, 64), shine(912, 461, 210, 14, -15, -1.4),
-      shine(470, 524, 248, 18, -8, -2.3)
     )],
     ["scn-harbor", scene(
       glint(506, 438, 11, 23), glint(1144, 440, 12, 23, 0, -1.3),
