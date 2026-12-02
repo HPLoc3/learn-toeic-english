@@ -14,6 +14,8 @@ const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
 const look = base + "mai-look-800.webp";
 const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
 const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
+const type = base + "mai-type-800.webp";
+const typeSheet = "assets/img/l01/motion/mai-type-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
@@ -133,7 +135,7 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet]) {
+for (const path of [wipeSheet, paperSheet, eyesSheet, typeSheet, shakeSheet, serveSheet]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -349,6 +351,43 @@ paper.emit("load");
 assert.equal(paper.attrs.has("data-ready"), false, "a stale load cannot reveal either removed sheet");
 readingMotion.intersection.fn([{ isIntersecting: true }]);
 assert.equal(readingMotion.svg(), undefined, "a queued intersection cannot recreate a destroyed overlay");
+
+const typing = setup(type, true, "mai-type");
+const typingOverlay = typing.svg();
+const { sheet: keyboard, innerHTML: typingMarkup } = typingOverlay;
+assert.equal(typingOverlay.sheets.length, 1);
+assert.equal(keyboard.attrs.get("href"), typeSheet);
+assert.match(typingMarkup, /<svg class="sprite" x="349" y="654" width="519" height="195" overflow="hidden">\s*<image[^>]*width="519" height="1755"/);
+assert.doesNotMatch(typingMarkup, /class="(?:key-taps|shine|glow|vapor)"/);
+assert.equal(typingMarkup.match(/class="glint"/g).length, 1);
+const typeTimelines = timelinesIn(typingMarkup);
+assert.equal(typeTimelines.length, 1);
+const typeSteps = stepsOf(typeTimelines[0], 195);
+assert.deepEqual(typeSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 2, 1, 7, 5, 6, 5, 4, 0, 1, 2, 8, 7, 5, 6, 5, 4, 0, 0
+]);
+assert.deepEqual(typeSteps.slice(0, 2), [[0, 0], [520, 1]]);
+const typeDuration = typeSteps.at(-1)[0];
+assert.ok(typeDuration >= 3000 && typeDuration <= 5000);
+assert.equal(typeDuration - typeSteps.at(-2)[0], 1085);
+
+typing.visible(true);
+assert.equal(keyboard.attrs.has("data-ready"), false);
+keyboard.emit("error");
+assert.equal(keyboard.attrs.has("data-ready"), false, "a failed typing sheet leaves the still visible");
+assert.equal(typing.svg(), typingOverlay, "the stationary screen glint survives a sprite failure");
+keyboard.emit("load");
+assert.equal(keyboard.attrs.has("data-ready"), true);
+assert.equal(typingOverlay.attrs.has("data-running"), true);
+typing.toggle.textContent = "Phát";
+typing.mutate(typing.toggle);
+assert.equal(typingOverlay.attrs.has("data-running"), false);
+assert.equal(keyboard.attrs.has("data-ready"), true);
+typing.media.matches = true;
+typing.media.emit("change");
+assert.equal(typing.svg(), undefined);
+assert.equal(keyboard.listeners.get("load").length, 0);
+typing.api.destroy();
 
 const handshake = setup(shake, true, "duo-shake");
 const handshakeOverlay = handshake.svg();
