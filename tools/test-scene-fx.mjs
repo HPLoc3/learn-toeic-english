@@ -28,6 +28,8 @@ const cafe = base + "duo-cafe-800.webp";
 const cafeSheet = "assets/img/l01/motion/duo-cafe-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
+const meeting = "https://example.test/assets/img/l02/scene/duo-meeting-800.webp";
+const meetingSheet = "assets/img/l02/motion/duo-meeting-writing-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
 const serveSheet = "assets/img/l02/motion/nam-serve-sheet.webp";
 const collage = base + "obj-outro-800.webp";
@@ -503,6 +505,43 @@ handshake.media.emit("change");
 assert.equal(handshake.svg(), undefined);
 assert.equal(hands.listeners.get("load").length, 0);
 handshake.api.destroy();
+
+const writing = setup(meeting, true, "duo-meeting");
+const writingOverlay = writing.svg();
+const { sheet: pen, innerHTML: writingMarkup } = writingOverlay;
+assert.equal(writingOverlay.sheets.length, 1);
+assert.equal(pen.attrs.get("href"), meetingSheet);
+assert.match(writingMarkup, /<svg class="sprite" x="501" y="436" width="289" height="196" overflow="hidden">\s*<image[^>]*width="289" height="1764"/);
+assert.match(writingMarkup, /visibility:hidden/);
+assert.doesNotMatch(writingMarkup, /class="(?:shine|glint|vapor)"/);
+assert.equal(writingMarkup.match(/class="glow"/g).length, 1);
+const writingTimelines = timelinesIn(writingMarkup);
+assert.equal(writingTimelines.length, 1);
+const writingSteps = stepsOf(writingTimelines[0], 196);
+assert.deepEqual(writingSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 2, 3, 4, 5, 4, 5, 6, 7, 5, 7, 6, 7, 8, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 4, 8, 14, 18, 19].map(index => writingSteps[index][0]), [
+  0, 570, 910, 1365, 2190, 2740, 3980
+]);
+
+writing.visible(true);
+assert.equal(writingOverlay.attrs.has("data-running"), true);
+assert.equal(pen.attrs.has("data-ready"), false);
+pen.emit("error");
+assert.equal(pen.attrs.has("data-ready"), false, "a failed writing sheet leaves the still visible");
+assert.equal(writing.svg(), writingOverlay, "the lamp glow survives a sprite failure");
+pen.emit("load");
+assert.equal(pen.attrs.has("data-ready"), true);
+writing.toggle.textContent = "Phát";
+writing.mutate(writing.toggle);
+assert.equal(writingOverlay.attrs.has("data-running"), false);
+assert.equal(pen.attrs.has("data-ready"), true);
+writing.media.matches = true;
+writing.media.emit("change");
+assert.equal(writing.svg(), undefined);
+assert.equal(pen.listeners.get("load").length, 0);
+writing.api.destroy();
 
 const handoff = setup(serve, true, "nam-serve");
 const handoffOverlay = handoff.svg();

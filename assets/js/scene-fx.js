@@ -96,6 +96,16 @@
         [6, 51], [5, 63], [4, 1250]
       ]
     }]],
+    ["duo-meeting", [{
+      src: "assets/img/l02/motion/duo-meeting-writing-sheet.webp",
+      x: 501, y: 436, width: 289, height: 196, frames: 9,
+      timeline: [
+        [0, 570], [1, 115], [2, 120], [3, 105], [2, 90], [3, 110],
+        [4, 120], [5, 135], [4, 190], [5, 110], [6, 165], [7, 120],
+        [5, 125], [7, 115], [6, 190], [7, 115], [8, 120], [1, 125],
+        [0, 1240]
+      ]
+    }]],
     ["nam-serve", [{
       src: "assets/img/l02/motion/nam-serve-sheet.webp",
       x: 438, y: 453, width: 640, height: 335, frames: 9,
@@ -137,8 +147,7 @@
       glow(1471, 132, 109, 108, 0, -1)
     )],
     ["duo-meeting", scene(
-      steam(896, 497), glow(800, 172, 148, 111),
-      shine(833, 574, 58, 11, 0, -2)
+      glow(800, 172, 148, 111)
     )],
     ["trio-line", scene(
       glow(900, 146, 137, 111), glow(700, 183, 82, 49, 0, -2),
