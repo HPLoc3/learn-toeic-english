@@ -1033,9 +1033,9 @@ roadMotion.api.destroy();
 
 const harborMotion = setup(harbor, true, "scn-harbor");
 const harborOverlay = harborMotion.svg();
-const { sheet: water, innerHTML: harborMarkup } = harborOverlay;
+const { sheet: harborWater, innerHTML: harborMarkup } = harborOverlay;
 assert.equal(harborOverlay.sheets.length, 1);
-assert.equal(water.attrs.get("href"), harborSheet);
+assert.equal(harborWater.attrs.get("href"), harborSheet);
 assert.match(harborMarkup, /<svg class="sprite" x="0" y="788" width="1600" height="112" overflow="hidden">\s*<image[^>]*width="1600" height="1008"/);
 assert.doesNotMatch(harborMarkup, /class="(?:glint|glow|shine|wave|water-ripple)"/);
 assert.match(harborMarkup, /\{ visibility:hidden; \}/);
@@ -1049,12 +1049,12 @@ assert.deepEqual(harborSteps.map(([, frame]) => frame), [
 assert.deepEqual([harborSteps[0], harborSteps.at(-1)], [[0, 0], [5200, 0]]);
 
 harborMotion.visible(true);
-assert.equal(water.attrs.has("data-ready"), false);
-water.emit("error");
-assert.equal(water.attrs.has("data-ready"), false, "a missing water sheet leaves the still visible");
+assert.equal(harborWater.attrs.has("data-ready"), false);
+harborWater.emit("error");
+assert.equal(harborWater.attrs.has("data-ready"), false, "a missing water sheet leaves the still visible");
 assert.equal(harborMotion.svg(), harborOverlay);
-water.emit("load");
-assert.equal(water.attrs.has("data-ready"), true);
+harborWater.emit("load");
+assert.equal(harborWater.attrs.has("data-ready"), true);
 assert.equal(harborOverlay.attrs.has("data-running"), true);
 harborMotion.toggle.textContent = "Phát";
 harborMotion.mutate(harborMotion.toggle);
@@ -1062,7 +1062,7 @@ assert.equal(harborOverlay.attrs.has("data-running"), false);
 harborMotion.media.matches = true;
 harborMotion.media.emit("change");
 assert.equal(harborMotion.svg(), undefined);
-assert.equal(water.listeners.get("load").length, 0);
+assert.equal(harborWater.listeners.get("load").length, 0);
 harborMotion.api.destroy();
 
 const data = { window: {} };
