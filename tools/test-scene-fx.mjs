@@ -30,6 +30,9 @@ const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
 const serveSheet = "assets/img/l02/motion/nam-serve-sheet.webp";
+const walk = "https://example.test/assets/img/l02/scene/duo-walk-800.webp";
+const baristaEyes = "assets/img/l02/motion/duo-walk-barista-eyes-sheet.webp";
+const girlEyes = "assets/img/l02/motion/duo-walk-girl-eyes-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -146,6 +149,9 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
 for (const path of [pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet]) {
+  assert.ok(read("sw.js").includes(`"${path}"`));
+}
+for (const path of [baristaEyes, girlEyes]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -538,6 +544,50 @@ handoff.media.emit("change");
 assert.equal(handoff.svg(), undefined);
 assert.equal(cup.listeners.get("load").length, 0);
 handoff.api.destroy();
+
+const walking = setup(walk, true, "duo-walk");
+const walkOverlay = walking.svg();
+const { sheets: [baristaLids, girlLids], innerHTML: walkMarkup } = walkOverlay;
+assert.equal(walkOverlay.sheets.length, 2);
+assert.equal(baristaLids.attrs.get("href"), baristaEyes);
+assert.equal(girlLids.attrs.get("href"), girlEyes);
+assert.match(walkMarkup, /<svg class="sprite" x="650" y="192" width="87" height="50" overflow="hidden">\s*<image[^>]*width="87" height="150"/);
+assert.match(walkMarkup, /<svg class="sprite" x="848" y="235" width="93" height="50" overflow="hidden">\s*<image[^>]*width="93" height="150"/);
+assert.equal(walkMarkup.match(/class="glow"/g).length, 1);
+assert.doesNotMatch(walkMarkup, /class="(?:glint|shine|vapor)"/);
+const walkTimelines = timelinesIn(walkMarkup);
+assert.equal(walkTimelines.length, 2);
+assert.equal([...walkMarkup.matchAll(/:where\(#scene-fx-\d+-[01]-sheet\) \{ animation:/g)].length, 2,
+  "both animation clocks start independently of their sheets' load events");
+assert.deepEqual(walkTimelines.map(timeline => stepsOf(timeline, 50)), [
+  [[0, 0], [1300, 1], [1355, 2], [1450, 1], [1515, 0], [4200, 0]],
+  [[0, 0], [2750, 1], [2805, 2], [2900, 1], [2965, 0], [4200, 0]]
+], "both blinks start and finish at rest and their active intervals never overlap");
+
+walking.visible(true);
+assert.equal(walkOverlay.attrs.has("data-running"), true);
+assert.equal(baristaLids.attrs.has("data-ready"), false);
+assert.equal(girlLids.attrs.has("data-ready"), false);
+baristaLids.emit("load");
+girlLids.emit("error");
+assert.equal(baristaLids.attrs.has("data-ready"), true);
+assert.equal(girlLids.attrs.has("data-ready"), false, "a failed sheet leaves that face still");
+assert.equal(walking.svg(), walkOverlay);
+girlLids.emit("load");
+assert.equal(girlLids.attrs.has("data-ready"), true);
+walking.toggle.textContent = "Phát";
+walking.mutate(walking.toggle);
+assert.equal(walkOverlay.attrs.has("data-running"), false);
+assert.equal(baristaLids.attrs.has("data-ready"), true);
+assert.equal(girlLids.attrs.has("data-ready"), true);
+walking.media.matches = true;
+walking.media.emit("change");
+assert.equal(walking.svg(), undefined);
+for (const lids of [baristaLids, girlLids]) {
+  assert.equal(lids.listeners.get("load").length, 0);
+  assert.equal(lids.listeners.get("error")?.length ?? 0, 0);
+}
+walking.api.destroy();
 
 const pointing = setup(point, true, "hanh-point");
 const pointOverlay = pointing.svg();
