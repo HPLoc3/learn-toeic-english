@@ -30,6 +30,9 @@ const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
 const serveSheet = "assets/img/l02/motion/nam-serve-sheet.webp";
+const line = "https://example.test/assets/img/l02/scene/trio-line-800.webp";
+const linePhoneSheet = "assets/img/l02/motion/trio-line-phone-sheet.webp";
+const lineEyesSheet = "assets/img/l02/motion/trio-line-eyes-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -145,7 +148,10 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet]) {
+for (const path of [
+  pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet,
+  linePhoneSheet, lineEyesSheet
+]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
@@ -503,6 +509,49 @@ handshake.media.emit("change");
 assert.equal(handshake.svg(), undefined);
 assert.equal(hands.listeners.get("load").length, 0);
 handshake.api.destroy();
+
+const queue = setup(line, true, "trio-line");
+const lineOverlay = queue.svg();
+const { sheets: [phone, lineEyes], innerHTML: lineMarkup } = lineOverlay;
+assert.deepEqual(lineOverlay.sheets.map(node => node.attrs.get("href")), [linePhoneSheet, lineEyesSheet]);
+assert.match(lineMarkup, /<svg class="sprite" x="165" y="332" width="309" height="236" overflow="hidden">\s*<image[^>]*width="309" height="2124"/);
+assert.match(lineMarkup, /<svg class="sprite" x="639" y="264" width="67" height="38" overflow="hidden">\s*<image[^>]*width="67" height="114"/);
+assert.doesNotMatch(lineMarkup, /class="(?:glint|shine|vapor)"/);
+assert.equal(lineMarkup.match(/class="glow"/g).length, 2);
+const lineTimelines = timelinesIn(lineMarkup);
+assert.equal(lineTimelines.length, 2);
+assert.notEqual(lineTimelines[0][1], lineTimelines[1][1]);
+const phoneSteps = stepsOf(lineTimelines[0], 236);
+assert.deepEqual(phoneSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => phoneSteps[index][0]), [
+  0, 550, 1185, 1685, 2320, 4200
+]);
+assert.deepEqual(stepsOf(lineTimelines[1], 38), [
+  [0, 0], [2930, 1], [3015, 2], [3140, 1], [3240, 0], [4200, 0]
+]);
+
+queue.visible(true);
+assert.equal(lineOverlay.attrs.has("data-running"), true);
+assert.equal(phone.attrs.has("data-ready"), false);
+assert.equal(lineEyes.attrs.has("data-ready"), false);
+phone.emit("error");
+lineEyes.emit("load");
+assert.equal(phone.attrs.has("data-ready"), false, "a missing phone sheet leaves the still visible");
+assert.equal(lineEyes.attrs.has("data-ready"), true, "the blink sheet loads independently");
+assert.equal(queue.svg(), lineOverlay);
+phone.emit("load");
+assert.equal(phone.attrs.has("data-ready"), true);
+queue.toggle.textContent = "Phát";
+queue.mutate(queue.toggle);
+assert.equal(lineOverlay.attrs.has("data-running"), false);
+assert.equal(phone.attrs.has("data-ready"), true);
+queue.media.matches = true;
+queue.media.emit("change");
+assert.equal(queue.svg(), undefined);
+for (const node of [phone, lineEyes]) assert.equal(node.listeners.get("load").length, 0);
+queue.api.destroy();
 
 const handoff = setup(serve, true, "nam-serve");
 const handoffOverlay = handoff.svg();
