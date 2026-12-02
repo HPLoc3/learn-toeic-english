@@ -14,6 +14,8 @@ const wipeSheet = "assets/img/l01/motion/nam-wipe-sheet.webp";
 const look = base + "mai-look-800.webp";
 const paperSheet = "assets/img/l01/motion/mai-look-paper-sheet.webp";
 const eyesSheet = "assets/img/l01/motion/mai-look-eyes-sheet.webp";
+const cafe = base + "duo-cafe-800.webp";
+const cafeSheet = "assets/img/l01/motion/duo-cafe-sheet.webp";
 const shake = "https://example.test/assets/img/l02/scene/duo-shake-800.webp";
 const shakeSheet = "assets/img/l02/motion/duo-shake-sheet.webp";
 const serve = "https://example.test/assets/img/l02/scene/nam-serve-800.webp";
@@ -422,6 +424,41 @@ handoff.media.emit("change");
 assert.equal(handoff.svg(), undefined);
 assert.equal(cup.listeners.get("load").length, 0);
 handoff.api.destroy();
+
+const cafeMotion = setup(cafe, true, "duo-cafe");
+const cafeOverlay = cafeMotion.svg();
+const { sheet: cafeCup, innerHTML: cafeMarkup } = cafeOverlay;
+assert.equal(cafeCup.attrs.get("href"), cafeSheet);
+assert.match(cafeMarkup, /<svg class="sprite" x="315" y="535" width="535" height="164" overflow="hidden">\s*<image[^>]*width="535" height="1476"/);
+assert.doesNotMatch(cafeMarkup, /class="(?:vapor|glint|shine|key-taps)"/);
+assert.equal(cafeMarkup.match(/class="glow"/g).length, 1);
+const cafeTimelines = timelinesIn(cafeMarkup);
+assert.equal(cafeTimelines.length, 1);
+const cafeSteps = stepsOf(cafeTimelines[0], 164);
+assert.deepEqual(cafeSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => cafeSteps[index][0]), [
+  0, 400, 1345, 1945, 2890, 4000
+]);
+
+cafeMotion.visible(true);
+assert.equal(cafeCup.attrs.has("data-ready"), false);
+cafeCup.emit("error");
+assert.equal(cafeCup.attrs.has("data-ready"), false, "a missing café sprite leaves the still visible");
+assert.equal(cafeMotion.svg(), cafeOverlay);
+cafeCup.emit("load");
+assert.equal(cafeCup.attrs.has("data-ready"), true);
+assert.equal(cafeOverlay.attrs.has("data-running"), true);
+cafeMotion.toggle.textContent = "Phát";
+cafeMotion.mutate(cafeMotion.toggle);
+assert.equal(cafeOverlay.attrs.has("data-running"), false);
+assert.equal(cafeCup.attrs.has("data-ready"), true);
+cafeMotion.media.matches = true;
+cafeMotion.media.emit("change");
+assert.equal(cafeMotion.svg(), undefined);
+assert.equal(cafeCup.listeners.get("load").length, 0);
+cafeMotion.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
