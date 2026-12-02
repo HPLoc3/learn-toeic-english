@@ -44,6 +44,10 @@ const baristaEyes = "assets/img/l02/motion/duo-walk-barista-eyes-sheet.webp";
 const girlEyes = "assets/img/l02/motion/duo-walk-girl-eyes-sheet.webp";
 const lamp = "https://example.test/assets/img/l03/scene/obj-lamp-800.webp";
 const lampSheet = "assets/img/l03/motion/obj-lamp-sheet.webp";
+
+const mountains = "https://example.test/assets/img/l04/scene/scn-mountains-800.webp";
+const lakeSheet = "assets/img/l04/motion/scn-mountains-water-sheet.webp";
+const cloudSheet = "assets/img/l04/motion/scn-mountains-clouds-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -161,7 +165,7 @@ assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
 for (const path of [
   pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet,
-  linePhoneSheet, lineEyesSheet, lampSheet
+  linePhoneSheet, lineEyesSheet, lampSheet, lakeSheet, cloudSheet
 ]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
@@ -940,6 +944,44 @@ trees.media.emit("change");
 assert.equal(trees.svg(), undefined);
 for (const canopy of canopies) assert.equal(canopy.listeners.get("load").length, 0);
 trees.api.destroy();
+
+const mountainMotion = setup(mountains, true, "scn-mountains");
+const mountainOverlay = mountainMotion.svg();
+const { sheets: mountainSheets, innerHTML: mountainMarkup } = mountainOverlay;
+assert.deepEqual(mountainSheets.map(sheet => sheet.attrs.get("href")), [lakeSheet, cloudSheet]);
+assert.match(mountainMarkup, /<svg class="sprite" x="0" y="624" width="1520" height="276" overflow="hidden">\s*<image[^>]*width="1520" height="2484"/);
+assert.match(mountainMarkup, /<svg class="sprite" x="554" y="204" width="626" height="87" overflow="hidden">\s*<image[^>]*width="626" height="783"/);
+assert.doesNotMatch(mountainMarkup, /class="(?:wave|water-ripple|glint|shine|glow)"/);
+const mountainTimelines = timelinesIn(mountainMarkup);
+assert.equal(mountainTimelines.length, 2);
+const mountainSteps = [[0, 0], [550, 1], [1100, 2], [1650, 3], [2200, 4],
+  [2750, 5], [3300, 6], [3850, 7], [4400, 8], [4950, 0]];
+assert.deepEqual(stepsOf(mountainTimelines[0], 276), mountainSteps);
+assert.deepEqual(stepsOf(mountainTimelines[1], 87), mountainSteps);
+for (const [path, width, height] of [[lakeSheet, 1520, 2484], [cloudSheet, 626, 783]]) {
+  const webp = readFileSync(new URL("../" + path, import.meta.url));
+  assert.equal(webp.toString("ascii", 8, 16), "WEBPVP8X");
+  assert.equal(webp[20], 0x10, "sprite has alpha and no metadata");
+  assert.equal(webp.readUIntLE(24, 3) + 1, width);
+  assert.equal(webp.readUIntLE(27, 3) + 1, height);
+}
+mountainMotion.visible(true);
+assert.equal(mountainOverlay.attrs.has("data-running"), true);
+const [lake, clouds] = mountainSheets;
+for (const sheet of mountainSheets) assert.equal(sheet.attrs.has("data-ready"), false);
+clouds.emit("error");
+lake.emit("load");
+assert.equal(lake.attrs.has("data-ready"), true);
+assert.equal(clouds.attrs.has("data-ready"), false, "a failed cloud sheet leaves the original sky visible");
+assert.equal(mountainMotion.svg(), mountainOverlay, "a cloud sheet failure leaves the lake running");
+mountainMotion.toggle.textContent = "Phát";
+mountainMotion.mutate(mountainMotion.toggle);
+assert.equal(mountainOverlay.attrs.has("data-running"), false);
+mountainMotion.media.matches = true;
+mountainMotion.media.emit("change");
+assert.equal(mountainMotion.svg(), undefined);
+assert.equal(clouds.listeners.get("load").length, 0);
+mountainMotion.api.destroy();
 
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {

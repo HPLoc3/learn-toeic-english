@@ -9,6 +9,10 @@
     [0, 240], [1, 200], [2, 220], [3, 280], [4, 720], [3, 280], [2, 220], [1, 200],
     [0, 240], [5, 200], [6, 220], [7, 280], [8, 720], [7, 280], [6, 220], [5, 200]
   ];
+  const mountainsTimeline = [
+    [0, 550], [1, 550], [2, 550], [3, 550], [4, 550],
+    [5, 550], [6, 550], [7, 550], [8, 550]
+  ];
 
   const sprites = new Map([
     ["nam-pour", [{
@@ -188,6 +192,15 @@
     }, {
       src: "assets/img/l04/motion/scn-trees-right-sheet.webp",
       x: 816, y: 0, width: 784, height: 476, frames: 9, timeline: treeBreeze
+    }]],
+    ["scn-mountains", [{
+      src: "assets/img/l04/motion/scn-mountains-water-sheet.webp",
+      x: 0, y: 624, width: 1520, height: 276, frames: 9,
+      timeline: mountainsTimeline
+    }, {
+      src: "assets/img/l04/motion/scn-mountains-clouds-sheet.webp",
+      x: 554, y: 204, width: 626, height: 87, frames: 9,
+      timeline: mountainsTimeline
     }]]
   ]);
 
@@ -263,11 +276,6 @@
     )],
     ["scn-bridge", scene(
       glow(810, 210, 216, 42)
-    )],
-    ["scn-mountains", scene(
-      shine(551, 344, 81, 30, 53), glow(613, 215, 264, 48, 0, -1.7),
-      waves([470,662,90], [800,690,120], [1010,668,80], [600,732,130], [890,752,110]),
-      shine(813, 771, 264, 27, 0, -2.4)
     )],
     ["scn-road", scene(
       glow(884, 224, 352, 64), shine(912, 461, 210, 14, -15, -1.4),
