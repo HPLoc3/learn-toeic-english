@@ -788,6 +788,46 @@ assert.equal(cafeMotion.svg(), undefined);
 assert.equal(cafeCup.listeners.get("load").length, 0);
 cafeMotion.api.destroy();
 
+const bridge = setup("https://example.test/assets/img/l04/scene/scn-bridge-800.webp", true, "scn-bridge");
+const bridgeOverlay = bridge.svg();
+const { sheet: water, innerHTML: bridgeMarkup } = bridgeOverlay;
+assert.equal(water.attrs.get("href"), "assets/img/l04/motion/scn-bridge-water-sheet.webp");
+assert.match(bridgeMarkup, /<svg class="sprite" x="212" y="496" width="1388" height="404" overflow="hidden">\s*<image[^>]*width="1388" height="3636"/);
+assert.match(bridgeMarkup, /visibility:hidden/);
+assert.doesNotMatch(bridgeMarkup, /class="(?:wave|water-ripple|shine|glint)"/);
+assert.match(bridgeMarkup, /class="glow" cx="810" cy="210" rx="216" ry="42"/);
+const bridgeSweep = bridgeMarkup.match(
+  /animation:([\w-]+) ([\d.]+)s step-end -([\d.]+)s infinite;\s*}\s*@keyframes \1 \{ ([\s\S]*?) \}\s*<\/style>/
+);
+assert.ok(bridgeSweep, "the bridge uses the cosine sweep");
+const [, bridgeKeyframes, bridgeSeconds, bridgeDelay, bridgeStops] = bridgeSweep;
+assert.equal(Number(bridgeSeconds), 5.2);
+const bridgeSteps = stepsOf([null, bridgeKeyframes, bridgeSeconds, bridgeStops], 404)
+  .sort(([a], [b]) => a - b);
+assert.deepEqual(bridgeSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.equal(bridgeSteps.filter(([ms]) => ms <= Number(bridgeDelay) * 1000).at(-1)[1], 4,
+  "the first visible water frame is the transparent still pose");
+
+bridge.visible(true);
+assert.equal(water.attrs.has("data-ready"), false);
+water.emit("error");
+assert.equal(water.attrs.has("data-ready"), false, "a failed water sprite leaves the still visible");
+assert.equal(bridge.svg(), bridgeOverlay);
+water.emit("load");
+assert.equal(water.attrs.has("data-ready"), true);
+assert.equal(bridgeOverlay.attrs.has("data-running"), true);
+bridge.toggle.textContent = "Phát";
+bridge.mutate(bridge.toggle);
+assert.equal(bridgeOverlay.attrs.has("data-running"), false);
+assert.equal(water.attrs.has("data-ready"), true);
+bridge.media.matches = true;
+bridge.media.emit("change");
+assert.equal(bridge.svg(), undefined);
+assert.equal(water.listeners.get("load").length, 0);
+bridge.api.destroy();
+
 const data = { window: {} };
 for (const unit of ["l01", "l02", "l03", "l04"]) {
   runInNewContext(read("data/" + unit + "-anim.js"), data);
