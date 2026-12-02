@@ -35,6 +35,9 @@ const serveSheet = "assets/img/l02/motion/nam-serve-sheet.webp";
 const line = "https://example.test/assets/img/l02/scene/trio-line-800.webp";
 const linePhoneSheet = "assets/img/l02/motion/trio-line-phone-sheet.webp";
 const lineEyesSheet = "assets/img/l02/motion/trio-line-eyes-sheet.webp";
+
+const flowers = "https://example.test/assets/img/l02/scene/duo-flowers-800.webp";
+const flowersSheet = "assets/img/l02/motion/duo-flowers-hand-sheet.webp";
 const collage = base + "obj-outro-800.webp";
 
 class Target {
@@ -626,6 +629,42 @@ handoff.media.emit("change");
 assert.equal(handoff.svg(), undefined);
 assert.equal(cup.listeners.get("load").length, 0);
 handoff.api.destroy();
+
+const flowerShop = setup(flowers, true, "duo-flowers");
+const flowersOverlay = flowerShop.svg();
+const { sheet: flowerHand, innerHTML: flowersMarkup } = flowersOverlay;
+assert.equal(flowerHand.attrs.get("href"), flowersSheet);
+assert.match(flowersMarkup, /<svg class="sprite" x="383" y="489" width="379" height="310" overflow="hidden">\s*<image[^>]*width="379" height="2790"/);
+assert.match(flowersMarkup, /visibility:hidden/);
+assert.doesNotMatch(flowersMarkup, /class="(?:glint|shine|vapor)"/);
+assert.equal(flowersMarkup.match(/class="glow"/g).length, 1);
+const flowersTimelines = timelinesIn(flowersMarkup);
+assert.equal(flowersTimelines.length, 1);
+const flowersSteps = stepsOf(flowersTimelines[0], 310);
+assert.deepEqual(flowersSteps.map(([, frame]) => frame), [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0
+]);
+assert.deepEqual([0, 1, 8, 9, 16, 17].map(index => flowersSteps[index][0]), [
+  0, 700, 1645, 2165, 3110, 4000
+]);
+
+flowerShop.visible(true);
+assert.equal(flowerHand.attrs.has("data-ready"), false);
+flowerHand.emit("error");
+assert.equal(flowerHand.attrs.has("data-ready"), false, "the still remains visible if the flower sprite fails");
+assert.equal(flowerShop.svg(), flowersOverlay);
+flowerHand.emit("load");
+assert.equal(flowerHand.attrs.has("data-ready"), true);
+assert.equal(flowersOverlay.attrs.has("data-running"), true);
+flowerShop.toggle.textContent = "Phát";
+flowerShop.mutate(flowerShop.toggle);
+assert.equal(flowersOverlay.attrs.has("data-running"), false);
+assert.equal(flowerHand.attrs.has("data-ready"), true);
+flowerShop.media.matches = true;
+flowerShop.media.emit("change");
+assert.equal(flowerShop.svg(), undefined);
+assert.equal(flowerHand.listeners.get("load").length, 0);
+flowerShop.api.destroy();
 
 const pointing = setup(point, true, "hanh-point");
 const pointOverlay = pointing.svg();
