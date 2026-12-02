@@ -142,6 +142,19 @@
         [7, 135], [6, 135], [5, 135], [4, 135], [3, 135], [2, 135], [1, 135],
         [0, 890]
       ]
+    }]],
+    ["duo-walk", [{
+      src: "assets/img/l02/motion/duo-walk-barista-eyes-sheet.webp",
+      x: 650, y: 192, width: 87, height: 50, frames: 3, syncStart: true,
+      timeline: [
+        [0, 1300], [1, 55], [2, 95], [1, 65], [0, 2685]
+      ]
+    }, {
+      src: "assets/img/l02/motion/duo-walk-girl-eyes-sheet.webp",
+      x: 848, y: 235, width: 93, height: 50, frames: 3, syncStart: true,
+      timeline: [
+        [0, 2750], [1, 55], [2, 95], [1, 65], [0, 1235]
+      ]
     }]]
   ]);
 
@@ -185,7 +198,6 @@
       glow(1429, 320, 104, 109)
     )],
     ["duo-walk", scene(
-      shine(807, 787, 71, 34, 0, -1), glint(1130, 481, 46, 63, 0, -2),
       glow(454, 481, 58, 75)
     )],
 
@@ -307,15 +319,22 @@
   }
 
   function sprite(config, id) {
-    const { x, y, width, height, frames, timeline } = config;
+    const { x, y, width, height, frames, timeline, syncStart } = config;
     const { stops, duration, delay } = timeline ? timedFrames(timeline) : sweep(config);
     const keyframes = stops.map(([at, frame]) =>
       `${at}% { transform:translateY(${-frame * height}px); }`).join("\n");
+    const sheet = `:where(#${id}-sheet)`;
+    const animation = `animation:${id}-sweep ${duration}s step-end ${-delay}s infinite;`;
+    // Synchronized sheets share a start time even if their images load separately.
+    const ready = syncStart
+      ? `${sheet}[data-ready] { visibility:visible; }
+        ${sheet} { ${animation} }`
+      : `${sheet}[data-ready] { visibility:visible;
+          ${animation} }`;
     return `
       <style>
-        :where(#${id}-sheet) { visibility:hidden; }
-        :where(#${id}-sheet)[data-ready] { visibility:visible;
-          animation:${id}-sweep ${duration}s step-end ${-delay}s infinite; }
+        ${sheet} { visibility:hidden; }
+        ${ready}
         @keyframes ${id}-sweep { ${keyframes} }
       </style>
       <svg class="sprite" x="${x}" y="${y}" width="${width}" height="${height}" overflow="hidden">
