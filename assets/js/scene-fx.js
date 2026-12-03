@@ -652,5 +652,27 @@
     update();
   }
 
-  window.BSSceneFX = { attach };
+  // Khung tranh dung le (khong qua trinh phat): chay chuyen dong cua mot canh trong box co anh nen.
+  function preview(box, name) {
+    const configs = sprites.get(name);
+    if (!configs || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+    const id = "scene-fx-" + ++serial;
+    const overlay = box.ownerDocument.createElementNS(svgNS, "svg");
+    overlay.setAttribute("class", "scene-fx");
+    overlay.setAttribute("viewBox", "0 0 1600 900");
+    overlay.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.setAttribute("data-running", "");
+    overlay.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
+    overlay.innerHTML = configs.map((config, i) => sprite(config, `${id}-${i}`)).join("");
+    configs.forEach(({ src }, i) => {
+      const sheet = overlay.querySelector(`#${id}-${i}-sheet`);
+      sheet.addEventListener("load", () => sheet.setAttribute("data-ready", ""), { once: true });
+      sheet.setAttribute("href", src);
+    });
+    box.appendChild(overlay);
+    return () => overlay.remove();
+  }
+
+  window.BSSceneFX = { attach, preview };
 })();

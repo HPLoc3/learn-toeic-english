@@ -23,6 +23,10 @@
 <link rel="stylesheet" href="assets/css/game.css">
 <link rel="stylesheet" href="assets/css/nav.css">
 <link rel="stylesheet" href="assets/css/chat.css">
+<link rel="stylesheet" href="assets/css/lab.css">
+<link rel="stylesheet" href="assets/css/lab-trap.css">
+<link rel="stylesheet" href="assets/css/lab-teach.css">
+<link rel="stylesheet" href="assets/css/lab-build.css">
 <script>(function(){try{var o=JSON.parse(localStorage.getItem("tungbuoc.v1"));var t=o&&o.prefs&&o.prefs.theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
 <body>
@@ -49,6 +53,7 @@
     <h2>Hoạt hình</h2>
     <div id="anim-root"></div>
   </section>
+  <section id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="0" hidden></section>
   <div id="unit-next" class="next-nav" hidden></div>
   <noscript><p class="card">Trang này cần JavaScript.</p></noscript>
 </main>
@@ -91,6 +96,11 @@
 <script src="assets/js/conv.js"></script>
 <script src="assets/js/read.js"></script>
 <script src="assets/js/game.js"></script>
+<script src="data/l01-lab.js"></script>
+<script src="assets/js/lab.js"></script>
+<script src="assets/js/lab-trap.js"></script>
+<script src="assets/js/lab-teach.js"></script>
+<script src="assets/js/lab-build.js"></script>
 <script defer src="assets/js/chat.js"></script>
 <script defer src="assets/js/srs.js"></script>
 <script defer src="assets/js/coach.js"></script>

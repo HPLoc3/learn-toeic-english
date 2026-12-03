@@ -11,7 +11,8 @@ window.BS_CATALOG = {
           "available": true,
           "game": true,
           "anim": true,
-          "animKind": "scenes"
+          "animKind": "scenes",
+          "lab": true
         },
         {
           "id": "l02",

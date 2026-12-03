@@ -69,7 +69,8 @@
     { id: "vocab", label: "Từ vựng" },
     { id: "listen", label: "Luyện nghe" },
     { id: "quiz", label: "Bài tập" },
-    { id: "game", label: "Trò chơi" }
+    { id: "game", label: "Trò chơi" },
+    { id: "lab", label: "Thử mới" }
   ];
 
   function emitTab(tab) {
@@ -197,6 +198,7 @@
     var TABS = ALL_TABS.filter(function (t) {
       if (t.id === "anim") return entry.anim === true;
       if (t.id === "game") return !!entry.game;
+      if (t.id === "lab") return entry.lab === true;
       return true;
     });
     document.title = "Unit " + u.unitNo + ": " + u.title_vi + " | TOEIC Mỗi Ngày";

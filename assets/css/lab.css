@@ -1,0 +1,6 @@
+/* khung tab "Thu moi" */
+.lab-menu { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: 1rem; }
+.lab-pick { display: flex; flex-direction: column; gap: .25rem; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: .8rem 1rem; min-height: 44px; border: 2px solid currentColor; border-radius: 14px; background: transparent; }
+.lab-pick span { font-size: .9em; }
+.lab-pick[aria-pressed="true"] { background: #153e34; border-color: #153e34; color: #fff; }
