@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 56@d482c6643271c206
+// content-hash: 57@6cdb9e5b401d79e3
 "use strict";
 
-var VERSION = "56";
+var VERSION = "57";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -23,6 +23,10 @@ var PRECACHE = [
   "assets/css/learn.css",
   "assets/css/mascot.css",
   "assets/css/coach.css",
+  "assets/css/lab-build.css",
+  "assets/css/lab-teach.css",
+  "assets/css/lab-trap.css",
+  "assets/css/lab.css",
   "assets/css/nav.css",
   "assets/css/pwa.css",
   "assets/css/review.css",
@@ -127,6 +131,10 @@ var PRECACHE = [
   "assets/js/loader.js",
   "assets/js/mascot.js",
   "assets/js/coach.js",
+  "assets/js/lab-build.js",
+  "assets/js/lab-teach.js",
+  "assets/js/lab-trap.js",
+  "assets/js/lab.js",
   "assets/js/pwa.js",
   "assets/js/qr.js",
   "assets/js/quiz.js",
@@ -136,6 +144,7 @@ var PRECACHE = [
   "data/catalog.js",
   "data/l01-anim.js",
   "data/l01-game.js",
+  "data/l01-lab.js",
   "data/l01.js",
   "data/l02-anim.js",
   "data/l02-game.js",

@@ -98,6 +98,7 @@ const okFetch = (url) => {
       need.push("data/" + u.id + ".js");
       if (u.game === true) need.push("data/" + u.id + "-game.js");
       if (u.anim === true) need.push("data/" + u.id + "-anim.js");
+      if (u.lab === true) need.push("data/" + u.id + "-lab.js");
       const walkImg = (rel) => { for (const e of readdirSync(join(ROOT, rel), { withFileTypes: true })) { if (e.isDirectory()) walkImg(rel + "/" + e.name); else need.push(rel + "/" + e.name); } };
       if (existsSync(join(ROOT, "assets/img/" + u.id))) walkImg("assets/img/" + u.id);
     }
@@ -112,7 +113,7 @@ const okFetch = (url) => {
     const sb = { window: {} };
     vm.runInNewContext(readFileSync(join(ROOT, "data/catalog.js"), "utf8"), sb);
     const open = new Set([].concat(...sb.window.BS_CATALOG.parts.map((p) => p.units)).filter((u) => u.available === true).map((u) => u.id));
-    const owner = (f) => (/^data\/([a-z0-9-]+?)(?:-(?:game|anim))?\.js$/.exec(f) || /^assets\/img\/([a-z0-9-]+)\//.exec(f) || [])[1];
+    const owner = (f) => (/^data\/([a-z0-9-]+?)(?:-(?:game|anim|lab))?\.js$/.exec(f) || /^assets\/img\/([a-z0-9-]+)\//.exec(f) || [])[1];
     const bad = t.PRECACHE.filter((f) => f !== "data/catalog.js" && (/^data\//.test(f) || /^assets\/img\//.test(f)) && !open.has(owner(f)));
     check("PRECACHE không chứa unit chưa available", open.size > 0 && bad.length === 0, bad.join());
   }

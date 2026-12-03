@@ -3,4 +3,6 @@
 .lab-pick { display: flex; flex-direction: column; gap: .25rem; text-align: left; font: inherit; color: inherit; cursor: pointer;
   padding: .8rem 1rem; min-height: 44px; border: 2px solid currentColor; border-radius: 14px; background: transparent; }
 .lab-pick span { font-size: .9em; }
-.lab-pick[aria-pressed="true"] { background: #153e34; border-color: #153e34; color: #fff; }
+.lab-pick[aria-pressed="true"] { background: #dcf77f; border-color: #153e34; color: #11231c; }
+/* 7 tab tren man hep: tab cuoi trai het hang, khong le loi */
+@media (max-width: 600px) { #tab-lab { grid-column: 1 / -1; } }

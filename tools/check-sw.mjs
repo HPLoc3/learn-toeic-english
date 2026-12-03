@@ -48,6 +48,7 @@ for (const u of units) {
   unitFiles.push("data/" + u.id + ".js");
   if (u.game === true) unitFiles.push("data/" + u.id + "-game.js");
   if (u.anim === true) unitFiles.push("data/" + u.id + "-anim.js"); // anim chỉ nhận true; engine/rig/cast nằm trong assets/js (khung)
+  if (u.lab === true) unitFiles.push("data/" + u.id + "-lab.js");
   unitFiles.push(...walk("assets/img/" + u.id));
 }
 const expected = new Set([

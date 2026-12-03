@@ -1,0 +1,158 @@
+.lab-teach-game {
+  padding: clamp(12px, 2.5vw, 24px);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.lab-teach-progress {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-teach-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.lab-teach-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.lab-teach-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.lab-teach-dialogue {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+
+.lab-teach-dialogue .lab-teach-portrait {
+  flex: 0 0 auto;
+  margin: 6px 0 0;
+}
+
+.lab-teach-portrait:empty { display: none; }
+
+.lab-teach-bubble {
+  min-width: 0;
+  padding: 10px 14px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-line);
+  border-radius: 4px var(--radius) var(--radius) var(--radius);
+}
+
+.lab-teach-claim { margin: 2px 0 0; }
+
+.lab-teach-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lab-teach-subtitle { margin: 0; }
+
+.lab-teach-button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.lab-teach-choices .lab-teach-button { text-align: start; }
+
+.lab-teach-checks {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.lab-teach-instruction { color: var(--muted); }
+
+.lab-teach-sentence {
+  margin: 8px 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.lab-teach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lab-teach-status { margin: 8px 0; }
+.lab-teach-status:empty { margin: 0; }
+
+.lab-teach-status[data-tone] {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.lab-teach-status[data-tone="ok"] {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.lab-teach-status[data-tone="try"] {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+}
+
+.lab-teach-ai {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card-2);
+}
+
+.lab-teach-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.lab-teach-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  resize: vertical;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 400;
+}
+
+.lab-teach-note {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.lab-teach-ai-reply { white-space: pre-wrap; }
+
+@media (min-width: 760px) {
+  .lab-teach-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-teach-game * { animation: none !important; transition: none !important; }
+}

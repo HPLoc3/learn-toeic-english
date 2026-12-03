@@ -1,0 +1,150 @@
+.lab-trap-game {
+  min-width: 0;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.lab-trap-screen {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lab-trap-screen > :is(h3, h4, p, ol) { margin: 0; }
+.lab-trap-screen h3 { scroll-margin-top: 4rem; }
+
+.lab-trap-scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lab-trap-button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.lab-trap-button:hover { background: var(--card-2); }
+.lab-trap-button[aria-pressed="true"] {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  box-shadow: inset 0 -3px var(--ok);
+  color: var(--ok);
+}
+
+.lab-trap-primary {
+  border-color: var(--pri);
+  background: var(--pri);
+  color: var(--pri-ink);
+}
+
+.lab-trap-primary:hover { background: var(--pri-hover); }
+
+.lab-trap-scene {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 5px 8px;
+}
+
+.lab-trap-image, .lab-trap-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--card-2);
+}
+
+.lab-trap-image { max-width: 360px; }
+.lab-trap-thumbnail { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.lab-trap-actions, .lab-trap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-trap-field {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 6px 10px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.lab-trap-field legend { padding-inline: 5px; font-weight: 700; }
+.lab-trap-field[data-mismatch] { border-color: var(--bad); }
+.lab-trap-field[data-mismatch] legend { color: var(--bad); }
+
+.lab-trap-preview, .lab-trap-status:not(:empty) {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+.lab-trap-preview { font-weight: 650; }
+.lab-trap-status { margin: 0; }
+.lab-trap-status:not(:empty) { margin-top: 12px; }
+.lab-trap-status[data-tone="error"] { background: var(--bad-bg); color: var(--bad); }
+.lab-trap-status[data-tone="success"] { background: var(--ok-bg); color: var(--ok); }
+
+.lab-trap-list { display: grid; gap: 8px; padding: 0; list-style: decimal inside; }
+.lab-trap-list > li {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card-2);
+}
+
+.lab-trap-meta { gap: 4px 8px; margin-top: 4px; font-size: .9rem; }
+.lab-trap-tag, .lab-trap-stars { padding: 2px 7px; border-radius: 5px; font-weight: 650; }
+.lab-trap-tag { background: var(--info-bg); color: var(--info-ink); }
+.lab-trap-stars { background: var(--warn-bg); color: var(--warn-ink); }
+
+.lab-trap-results { list-style: none; }
+.lab-trap-results > [data-result="correct"] { border-color: var(--ok); background: var(--ok-bg); }
+.lab-trap-results > [data-result="trap"] > strong { color: var(--bad); }
+.lab-trap-results > [data-result="correct"] > strong { color: var(--ok); }
+
+.lab-trap-label { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); font-weight: 700; }
+.lab-trap-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.lab-trap-answers { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lab-trap-answers:has(span:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+.lab-trap-answers:has(span:not([hidden])) .lab-trap-button { text-align: start; }
+.lab-trap-answers span[hidden] { display: none; }
+
+@media (min-width: 580px) {
+  .lab-trap-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
