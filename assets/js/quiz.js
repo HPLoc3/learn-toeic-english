@@ -90,7 +90,7 @@
       notice.textContent = ok ? "" : "Thiết bị này không có giọng đọc tiếng Anh (en-*). Bạn không nghe được âm thanh; hãy dùng nút \"Hiện lời thoại câu này\" để đọc chữ.";
     });
 
-    root.appendChild(el("p", { text: "Nghe từng câu (chậm 0.7, vừa 0.9 hoặc bình thường 1.0 như đề thi), gõ lại điều bạn nghe được rồi bấm Nộp hoặc nhấn Enter để xem lời thoại. Nhấn Enter lần nữa để sang câu kế." }));
+    root.appendChild(el("p", { text: "Nghe từng câu (chậm 0.7, vừa 0.9 hoặc bình thường 1.0), gõ lại điều bạn nghe được rồi bấm Nộp hoặc nhấn Enter để xem lời thoại. Nhấn Enter lần nữa để sang câu kế." }));
     root.appendChild(notice);
     if (!items.length) { root.appendChild(el("p", { text: "Chưa có câu để nghe." })); return; }
 

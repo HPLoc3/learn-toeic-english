@@ -153,7 +153,7 @@
     examBtn.addEventListener("click", function () { exam = !exam; syncs.forEach(function (f) { f(exam); }); });
     syncs.push(function (on) { if (on) rows.forEach(function (r) { if (!r.isAnswered()) r.reset(); }); syncCtl(); });
     card.appendChild(el("div", { class: "row qr-ctl" }, [el("span", { class: "listen-btns", role: "group", "aria-label": "Tốc độ nghe" }, speedBtns.map(function (x) { return x.b; })), examBtn]));
-    card.appendChild(el("p", { class: "muted qr-keys", text: "Phím tắt khi đang chọn một câu: 1, 2, 3 chọn đáp án A, B, C; R nghe lại. Đề thi thật chỉ đọc một lần: hãy thử Chế độ thi." }));
+    card.appendChild(el("p", { class: "muted qr-keys", text: "Phím tắt khi đang chọn một câu: 1, 2, 3 chọn đáp án A, B, C; R nghe lại. Muốn thử thách hơn, hãy bật Chế độ thi để chỉ nghe một lần." }));
     items.forEach(function (it, i) { var r = buildItem(ex, it, i + 1, items.length, ctx); rows.push(r); card.appendChild(r.node); });
     if (typeof BS.onVoices === "function") BS.onVoices(function (ok) { noVoice = !ok; rows.forEach(function (r) { if (!r.isAnswered()) r.peek.hidden = ok; }); });
     var redo = el("button", { type: "button", class: "btn", text: "Làm lại" });

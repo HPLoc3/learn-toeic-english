@@ -231,7 +231,7 @@
     examBtn.addEventListener("click", function () { exam = !exam; syncs.forEach(function (f) { f(exam); }); });
     syncs.push(function (on) { if (on) rows.forEach(function (r) { if (!r.isGraded()) r.reset(); }); syncCtl(); });
     card.appendChild(el("div", { class: "row cv-ctl" }, [el("span", { class: "listen-btns", role: "group", "aria-label": "Tốc độ nghe" }, speedBtns.map(function (x) { return x.b; })), examBtn]));
-    card.appendChild(el("p", { class: "muted cv-keys", text: "Đọc 3 câu hỏi trước khi nghe. Phím tắt: trong một câu, 1, 2, 3, 4 chọn A, B, C, D; R nghe lại cả đoạn. Đề thật chỉ đọc một lần: hãy thử Chế độ thi." }));
+    card.appendChild(el("p", { class: "muted cv-keys", text: "Đọc 3 câu hỏi trước khi nghe. Phím tắt: trong một câu, 1, 2, 3, 4 chọn A, B, C, D; R nghe lại cả đoạn. Muốn khó hơn, bật Chế độ thi để nghe một lần." }));
     var qa = 1;
     sets.forEach(function (s, i) { var r = buildSet(s, i + 1, sets.length, qa, ctx); qa += (s.questions || []).length; rows.push(r); card.appendChild(r.node); });
     var firstCb = true; /* lan dau bao khong co giong: tam thoi, cho voiceschanged/800 ms */
