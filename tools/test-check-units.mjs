@@ -656,7 +656,7 @@ try {
     /* Kiểm mục lục và cổng phát hành của bản thử. */
     const cw = {}; cw.window = cw; vm.runInNewContext(fs.readFileSync(path.join(REAL, "data/catalog.js"), "utf8"), cw);
     const avail = [].concat(...cw.BS_CATALOG.parts.map((p) => p.units)).filter((x) => x.available === true).map((x) => x.id);
-    check("cây thật --release: " + avail.length + " unit (theo catalog), 0 lỗi, 0 cảnh báo", r.status === 0 && cw.BS_CATALOG.parts.length === 4 && cw.BS_CATALOG.parts.every((p) => p.units.length === 9) && avail.join() === "c01" && r.stdout.includes("Đã kiểm " + avail.length + " unit (" + avail.join(", ") + "): 0 lỗi, 0 cảnh báo."), r.stdout);
+    check("cây thật --release: " + avail.length + " unit (theo catalog), 0 lỗi, 0 cảnh báo", r.status === 0 && cw.BS_CATALOG.parts.length === 4 && cw.BS_CATALOG.parts.every((p) => p.units.length === 9) && avail.join() === "c01,c02,c03,c04,c05,c06,c07,c08,c09" && r.stdout.includes("Đã kiểm " + avail.length + " unit (" + avail.join(", ") + "): 0 lỗi, 0 cảnh báo."), r.stdout);
 
     /* bộ triple (fixtures/read-triple.js): luật như bộ double */
     {

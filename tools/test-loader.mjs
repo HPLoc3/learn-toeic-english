@@ -210,11 +210,11 @@ t("ma nguon loader: khong con dang duong dan anim, khong chuoi mang", async () =
   assert.ok(!/validAnim/.test(s));
   assert.ok(!/https?:\/\/|fetch\s*\(|XMLHttpRequest/.test(s));
 });
-t("catalog thật chỉ mở c01, nạp bài và hoạt hình theo yêu cầu", async () => {
+t("catalog thật mở chặng 1, nạp bài và hoạt hình theo yêu cầu", async () => {
   const E = env({ real: true });
-  assert.deepEqual(Array.from(E.BS.availableUnits(), (u) => u.id), ["c01"]);
+  assert.deepEqual(Array.from(E.BS.availableUnits(), (u) => u.id), ["c01","c02","c03","c04","c05","c06","c07","c08","c09"]);
   assert.equal(E.BS.catalogUnit("l01"), null);
-  assert.equal((await later(E.BS, "loadUnit", "c02")).v, null);
+  assert.equal((await later(E.BS, "loadUnit", "c10")).v, null);
   assert.equal((await later(E.BS, "loadUnit", "c01")).v.id, "c01");
   assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js"]);
   assert.equal(E.BS.catalogUnit("c01").animKind, "scenes");

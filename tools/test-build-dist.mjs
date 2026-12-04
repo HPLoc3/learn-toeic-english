@@ -174,7 +174,7 @@ try {
   const closed = all.filter((u) => u.available !== true).map((u) => u.id), opened = all.filter((u) => u.available === true).map((u) => u.id);
   check("catalog thật: unavailableIds đúng bằng các unit chưa mở theo catalog (" + closed.length + "/" + all.length + ")", all.length >= 36 && JSON.stringify(realSkip) === JSON.stringify(closed), realSkip.join());
   check("catalog thật: unit đã mở không bị loại, unit chưa mở bị loại khỏi dist (cả tệp -game, -anim)", opened.every((id) => ["", "-game", "-anim"].every((x) => !isUnreleasedData("data/" + id + x + ".js", realSkip))) && closed.every((id) => ["", "-game", "-anim"].every((x) => isUnreleasedData("data/" + id + x + ".js", realSkip))));
-  check("catalog thật: chỉ mở c01", opened.join() === "c01", opened.join());
+  check("catalog thật: mở chặng 1 (c01-c09)", opened.join() === "c01,c02,c03,c04,c05,c06,c07,c08,c09", opened.join());
 }
 
 {

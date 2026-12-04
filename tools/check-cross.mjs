@@ -2,7 +2,7 @@
 // Chay: node tools/check-cross.mjs [--names <tep.json>] [--root <thu muc>] [--list-names]
 // Kiem moi unit trong catalog co tep data/<id>.js (ke ca unit chua mo). Thoat: 0 = khong loi; 1 = co loi; 2 = sai tham so/tep.
 //   X1  mot cau tieng Anh (>= 5 tu, sau chuan hoa; tru vai cau chao trong STOCK) xuat hien o hai unit. Khong tinh de cau hoi Part 3/4/6/7 va dap an ngan (lap lai tu nhien).
-//   X2  mot ten rieng xuat hien o hai unit (13 unit cu dung chung vai ten: nam trong danh sach BASELINE).
+//   X2  mot ten rieng xuat hien o hai unit (13 unit cu dung chung vai ten: nam trong danh sach BASELINE). Các bài giao tiếp cNN là một loạt truyện có nhân vật, địa danh lặp lại, nên không tính giữa chúng.
 //   X3  (--names) ten rieng khong thuoc danh sach cua unit. Tep: { "<unitId>": ["Ho Ten", "Ten To Chuc", ...] }; chi kiem unit co trong tep.
 //   X4  (unit moi) chu cai dap an tuan hoan: co 8 cau lien tiep (cung loai, theo thu tu du lieu) lap theo chu ky <= 4;
 //       hoac thu tu dap an cua cac nhom (bo conv/read, bai qr/gram; nhom >= 3 cau) giong het: >= 3 nhom giong nhau, hoac tat ca (>= 2) nhom giong nhau.
@@ -260,7 +260,7 @@ export function checkCross(units, names = null) {
 
   const nameAt = new Map();
   for (const [id, found] of byUnit) for (const [k, v] of found) { if (!nameAt.has(k)) nameAt.set(k, []); nameAt.get(k).push([id, v]); }
-  for (const [k, l] of [...nameAt].sort()) if (l.length > 1) put("X2", k, l.map((x) => x[0]), "ten \"" + l[0][1].name + "\" dung chung o " + l.map(([i, v]) => i + " (" + v.where + ")").join(", "));
+  for (const [k, l] of [...nameAt].sort()) if (l.length > 1 && !l.every((x) => /^c[0-9]{2}$/.test(x[0]))) put("X2", k, l.map((x) => x[0]), "ten \"" + l[0][1].name + "\" dung chung o " + l.map(([i, v]) => i + " (" + v.where + ")").join(", "));
 
   if (names) {
     for (const [id, pool] of Object.entries(names)) {

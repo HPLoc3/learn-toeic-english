@@ -16,49 +16,49 @@ window.BS_CATALOG = {
           "id": "c02",
           "no": 2,
           "title_vi": "Quê quán và nghề nghiệp",
-          "available": false
+          "available": true
         },
         {
           "id": "c03",
           "no": 3,
           "title_vi": "Con số, giờ và lịch hẹn",
-          "available": false
+          "available": true
         },
         {
           "id": "c04",
           "no": 4,
           "title_vi": "Đồ vật quanh ta và mượn đồ",
-          "available": false
+          "available": true
         },
         {
           "id": "c05",
           "no": 5,
           "title_vi": "Gia đình",
-          "available": false
+          "available": true
         },
         {
           "id": "c06",
           "no": 6,
           "title_vi": "Một ngày của bạn",
-          "available": false
+          "available": true
         },
         {
           "id": "c07",
           "no": 7,
           "title_vi": "Sở thích",
-          "available": false
+          "available": true
         },
         {
           "id": "c08",
           "no": 8,
           "title_vi": "Gọi món ở quán",
-          "available": false
+          "available": true
         },
         {
           "id": "c09",
           "no": 9,
           "title_vi": "Ôn chặng 1",
-          "available": false
+          "available": true
         }
       ]
     },

@@ -109,7 +109,7 @@ const okFetch = (url) => {
     const def = scenes.window.BS_ANIMS.c01;
     const images = [...new Set([...def.scenes, def.outro].map((scene) => def.img.base + scene.img + "-800.webp"))].sort();
     check("PRECACHE chỉ có ba ảnh cảnh 800w dùng trong Bài 1", images.length === 3 && JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/") && !f.includes("/motion/")).sort()) === JSON.stringify(images) && !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
-    check("PRECACHE chỉ chứa dữ liệu catalog và Bài 1", t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === "data/c01-anim.js,data/c01.js,data/catalog.js");
+    check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1", t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === "data/c01-anim.js,data/c01.js,data/c02.js,data/c03.js,data/c04.js,data/c05.js,data/c06.js,data/c07.js,data/c08.js,data/c09.js,data/catalog.js");
   }
   await t.fire("install", {});
   const c = t.caches.stores.get(CN);

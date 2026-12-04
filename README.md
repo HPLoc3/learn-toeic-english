@@ -1,6 +1,6 @@
 # Tiếng Anh Mỗi Ngày
 
-Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Bản thử mở Bài 1, **Chào hỏi và làm quen** (A1). Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Toàn bộ nội dung học do dự án tự soạn.
+Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Hiện mở chặng 1 gồm 9 bài, bắt đầu từ **Chào hỏi và làm quen** (A1). Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Toàn bộ nội dung học do dự án tự soạn.
 
 ## Chạy thử
 
@@ -16,7 +16,7 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 - `review.html`: ôn tập. `sw.js`, `manifest.webmanifest`, `assets/icons/`, `_headers`: PWA và cấu hình Cloudflare Pages.
 - `unit.html?u=c01` mở Bài 1. Các tab gồm Bài học, Hoạt hình, Từ vựng, Luyện nghe và Bài tập.
 - `data/catalog.js` khai báo các chặng và bài học. Bài có `available: true` xuất hiện dưới dạng liên kết. Các bài còn lại có nhãn **Sắp có**.
-- `data/c01.js` chứa nội dung Bài 1. `data/c01-anim.js` chứa dữ liệu ba cảnh ở quán cà phê. Hai tệp được nạp theo yêu cầu qua `assets/js/loader.js`.
+- `data/c01.js` đến `data/c09.js` chứa nội dung 9 bài. `data/c01-anim.js` chứa dữ liệu ba cảnh ở quán cà phê. Hai tệp được nạp theo yêu cầu qua `assets/js/loader.js`.
 - `assets/css/`: `site.css` (token màu, giao diện chung, có chế độ tối), `nav.css`, `home-extra.css` (trang chủ và 404), `hud.css`, `learn.css`, `game.css`, `review.css`, `backup.css`, `pwa.css`, `mascot.css`. `assets/img/<id>/`: hình minh họa.
 
 ## Tiến độ học lưu ở đâu
