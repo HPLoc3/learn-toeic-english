@@ -803,7 +803,7 @@ window.BS_UNITS.c02 = {
             {
               "s": "M",
               "en": "Thanks, Nam. See you tomorrow!",
-              "vi": "Cảm ơn Nam. Mai gặp lại nhé!"
+              "vi": "Cảm ơn Nam. Hẹn gặp bạn ngày mai!"
             }
           ],
           "questions": [

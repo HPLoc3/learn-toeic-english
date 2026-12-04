@@ -773,8 +773,8 @@ window.BS_UNITS.c03 = {
             },
             {
               "s": "H",
-              "en": "Okay, I'll take three. One is for my friend.",
-              "vi": "Ừ, cho bà ba ly nhé. Một ly cho bạn bà."
+              "en": "Okay, I'll take three. Two are for my friends.",
+              "vi": "Ừ, cho bà ba ly nhé. Hai ly cho các bạn của bà."
             },
             {
               "s": "N",

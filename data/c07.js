@@ -685,7 +685,7 @@ window.BS_UNITS.c07 = {
             {
               "label": "A",
               "en": "I'm busy today. Can we go tomorrow?",
-              "vi": "Hôm nay mình bận. Mai tụi mình đi được không?"
+              "vi": "Hôm nay mình bận. Ngày mai tụi mình đi được không?"
             },
             {
               "label": "B",
