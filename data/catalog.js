@@ -1,273 +1,244 @@
 window.BS_CATALOG = {
   "parts": [
     {
-      "id": "p1",
-      "title": "Part 1 - Mô tả hình ảnh",
+      "id": "stage1",
+      "title": "Làm quen và sinh tồn",
       "units": [
         {
-          "id": "l01",
+          "id": "c01",
           "no": 1,
-          "title_vi": "Mô tả một người trong hình",
+          "title_vi": "Chào hỏi và làm quen",
           "available": true,
-          "game": true,
           "anim": true,
-          "animKind": "scenes",
-          "lab": true
+          "animKind": "scenes"
         },
         {
-          "id": "l02",
+          "id": "c02",
           "no": 2,
-          "title_vi": "Mô tả nhiều người trong hình",
-          "available": true,
-          "game": true,
-          "anim": true,
-          "animKind": "scenes"
+          "title_vi": "Quê quán và nghề nghiệp",
+          "available": false
         },
         {
-          "id": "l03",
+          "id": "c03",
           "no": 3,
-          "title_vi": "Mô tả đồ vật và vị trí",
-          "available": true,
-          "game": true,
-          "anim": true,
-          "animKind": "scenes"
+          "title_vi": "Con số, giờ và lịch hẹn",
+          "available": false
         },
         {
-          "id": "l04",
+          "id": "c04",
           "no": 4,
-          "title_vi": "Mô tả cảnh vật và khung cảnh",
-          "available": true,
-          "game": true,
-          "anim": true,
-          "animKind": "scenes"
-        }
-      ]
-    },
-    {
-      "id": "p2",
-      "title": "Part 2 - Hỏi - đáp",
-      "units": [
+          "title_vi": "Đồ vật quanh ta và mượn đồ",
+          "available": false
+        },
         {
-          "id": "p2-01",
+          "id": "c05",
           "no": 5,
-          "title_vi": "Câu hỏi Who và Where",
-          "available": true
+          "title_vi": "Gia đình",
+          "available": false
         },
         {
-          "id": "p2-02",
+          "id": "c06",
           "no": 6,
-          "title_vi": "Câu hỏi When và Why",
-          "available": true
+          "title_vi": "Một ngày của bạn",
+          "available": false
         },
         {
-          "id": "p2-03",
+          "id": "c07",
           "no": 7,
-          "title_vi": "Câu hỏi What, Which và How",
-          "available": true
+          "title_vi": "Sở thích",
+          "available": false
         },
         {
-          "id": "p2-04",
+          "id": "c08",
           "no": 8,
-          "title_vi": "Câu hỏi Yes/No, phủ định và câu hỏi đuôi",
-          "available": true
+          "title_vi": "Gọi món ở quán",
+          "available": false
         },
         {
-          "id": "p2-05",
+          "id": "c09",
           "no": 9,
-          "title_vi": "Lời đề nghị, gợi ý và yêu cầu",
-          "available": true
-        },
+          "title_vi": "Ôn chặng 1",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "stage2",
+      "title": "Đời sống hằng ngày",
+      "units": [
         {
-          "id": "p2-06",
+          "id": "c10",
           "no": 10,
-          "title_vi": "Câu hỏi lựa chọn và câu trần thuật",
-          "available": true
+          "title_vi": "Nhà và khu phố",
+          "available": false
         },
         {
-          "id": "p2-07",
+          "id": "c11",
           "no": 11,
-          "title_vi": "Bẫy thường gặp và câu trả lời gián tiếp",
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "p3",
-      "title": "Part 3 - Hội thoại ngắn",
-      "units": [
+          "title_vi": "Hỏi đường",
+          "available": false
+        },
         {
-          "id": "p3-01",
+          "id": "c12",
           "no": 12,
-          "title_vi": "Hội thoại nơi công sở",
-          "available": true
+          "title_vi": "Mua sắm",
+          "available": false
         },
         {
-          "id": "p3-02",
+          "id": "c13",
           "no": 13,
-          "title_vi": "Hội thoại mua sắm và dịch vụ",
-          "available": true
+          "title_vi": "Món ăn Việt",
+          "available": false
         },
         {
-          "id": "p3-03",
+          "id": "c14",
           "no": 14,
-          "title_vi": "Nghe hiểu ý định và lý do",
-          "available": true
+          "title_vi": "Hẹn và mời đi chơi",
+          "available": false
         },
         {
-          "id": "p3-04",
+          "id": "c15",
           "no": 15,
-          "title_vi": "Hội thoại có kèm biểu đồ hoặc bảng",
-          "available": true
+          "title_vi": "Ngoại hình và tính cách",
+          "available": false
         },
         {
-          "id": "p3-05",
+          "id": "c16",
           "no": 16,
-          "title_vi": "Hội thoại ba người",
-          "available": true
+          "title_vi": "Khả năng và nhờ giúp",
+          "available": false
         },
         {
-          "id": "p3-06",
+          "id": "c17",
           "no": 17,
-          "title_vi": "Hội thoại về đi lại, khách sạn và nhà hàng",
-          "available": true
+          "title_vi": "Sức khoẻ và xin nghỉ",
+          "available": false
         },
         {
-          "id": "p3-07",
+          "id": "c18",
           "no": 18,
-          "title_vi": "Bẫy thường gặp và luyện tổng hợp",
-          "available": true
+          "title_vi": "Ôn chặng 2",
+          "available": false
         }
       ]
     },
     {
-      "id": "p4",
-      "title": "Part 4 - Bài nói ngắn",
+      "id": "stage3",
+      "title": "Kể chuyện, kế hoạch, dịch vụ",
       "units": [
         {
-          "id": "p4-01",
+          "id": "c19",
           "no": 19,
-          "title_vi": "Thông báo và quảng cáo",
-          "available": true
+          "title_vi": "Cuối tuần vừa rồi",
+          "available": false
         },
         {
-          "id": "p4-02",
+          "id": "c20",
           "no": 20,
-          "title_vi": "Tin nhắn thoại và cuộc gọi",
-          "available": true
+          "title_vi": "Kỷ niệm đáng nhớ",
+          "available": false
         },
         {
-          "id": "p4-03",
+          "id": "c21",
           "no": 21,
-          "title_vi": "Bài phát biểu và giới thiệu",
-          "available": true
+          "title_vi": "Bạn đã từng...?",
+          "available": false
         },
         {
-          "id": "p4-04",
+          "id": "c22",
           "no": 22,
-          "title_vi": "Bài nói có kèm sơ đồ hoặc lịch trình",
-          "available": true
+          "title_vi": "Kế hoạch sắp tới",
+          "available": false
         },
         {
-          "id": "p4-05",
+          "id": "c23",
           "no": 23,
-          "title_vi": "Bản tin và chương trình phát thanh",
-          "available": true
+          "title_vi": "Sân bay và khách sạn",
+          "available": false
         },
         {
-          "id": "p4-06",
+          "id": "c24",
           "no": 24,
-          "title_vi": "Hướng dẫn tham quan và trích đoạn cuộc họp",
-          "available": true
+          "title_vi": "Khi có sự cố",
+          "available": false
         },
         {
-          "id": "p4-07",
+          "id": "c25",
           "no": 25,
-          "title_vi": "Bẫy thường gặp và luyện tổng hợp",
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "p5",
-      "title": "Part 5 - Hoàn thành câu",
-      "units": [
+          "title_vi": "So sánh lựa chọn",
+          "available": false
+        },
         {
-          "id": "p5-01",
+          "id": "c26",
           "no": 26,
-          "title_vi": "Từ loại trong câu",
-          "available": true
+          "title_vi": "Lời khuyên",
+          "available": false
         },
         {
-          "id": "p5-02",
+          "id": "c27",
           "no": 27,
-          "title_vi": "Thì và sự hòa hợp chủ ngữ - động từ",
-          "available": true
-        },
+          "title_vi": "Ôn chặng 3",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "title": "Công việc và thảo luận",
+      "units": [
         {
-          "id": "p5-03",
+          "id": "c28",
           "no": 28,
-          "title_vi": "Giới từ và liên từ",
-          "available": true
+          "title_vi": "Bắt chuyện và giữ chuyện",
+          "available": false
         },
         {
-          "id": "p5-04",
+          "id": "c29",
           "no": 29,
-          "title_vi": "Từ vựng theo ngữ cảnh",
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "p6",
-      "title": "Part 6 - Điền từ vào đoạn văn",
-      "units": [
+          "title_vi": "Công việc và kỹ năng",
+          "available": false
+        },
         {
-          "id": "p6-01",
+          "id": "c30",
           "no": 30,
-          "title_vi": "Điền từ vào đoạn văn",
-          "available": true
+          "title_vi": "Điện thoại và họp online",
+          "available": false
         },
         {
-          "id": "p6-02",
+          "id": "c31",
           "no": 31,
-          "title_vi": "Điền câu vào đoạn văn",
-          "available": true
+          "title_vi": "Nêu ý kiến",
+          "available": false
         },
         {
-          "id": "p6-03",
+          "id": "c32",
           "no": 32,
-          "title_vi": "Liên kết ý trong đoạn văn",
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "p7",
-      "title": "Part 7 - Đọc hiểu",
-      "units": [
+          "title_vi": "Đồng ý, phản đối, ngắt lời lịch sự",
+          "available": false
+        },
         {
-          "id": "p7-01",
+          "id": "c33",
           "no": 33,
-          "title_vi": "Thư điện tử và thư tín",
-          "available": true
+          "title_vi": "Công nghệ",
+          "available": false
         },
         {
-          "id": "p7-02",
+          "id": "c34",
           "no": 34,
-          "title_vi": "Quảng cáo và thông báo",
-          "available": true
+          "title_vi": "Cân bằng cuộc sống",
+          "available": false
         },
         {
-          "id": "p7-03",
+          "id": "c35",
           "no": 35,
-          "title_vi": "Bài viết và bản tin",
-          "available": true
+          "title_vi": "Kể chuyện và tóm tắt tin",
+          "available": false
         },
         {
-          "id": "p7-04",
+          "id": "c36",
           "no": 36,
-          "title_vi": "Đoạn văn kép và đoạn văn ba",
-          "available": true
+          "title_vi": "Ôn chặng 4",
+          "available": false
         }
       ]
     }

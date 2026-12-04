@@ -6,7 +6,7 @@
   var el = BS.el;
 
   function unitLabel(un) {
-    return "Unit " + un.no + (un.title_vi && un.title_vi !== "Unit " + un.no ? ": " + un.title_vi : "");
+    return "Bài " + un.no + (un.title_vi && un.title_vi !== "Bài " + un.no ? ": " + un.title_vi : "");
   }
 
   function soonList(units) {
@@ -14,7 +14,7 @@
     units.forEach(function (un) {
       ul.appendChild(el("li", { class: "unit-row" }, [
         el("span", { class: "unit-name", text: unitLabel(un) }),
-        el("span", { class: "badge badge-soon", text: "Sắp ra mắt" })
+        el("span", { class: "badge badge-soon", text: "Sắp có" })
       ]));
     });
     return ul;
@@ -78,7 +78,7 @@
       root.appendChild(el("p", { class: "card", role: "alert", text: "Chưa có mục lục." }));
       return;
     }
-    var sum = 0, n = 0, stageNo = 0, idleParts = [];
+    var sum = 0, n = 0;
     cat.parts.forEach(function (p) {
       (p.units || []).forEach(function (un) {
         if (un.available && window.BS_UNITS && window.BS_UNITS[un.id]) { sum += BS.unitProgress(un.id).pct; n++; }
@@ -88,43 +88,31 @@
     if (prog && !loaded) {
       prog.appendChild(el("p", { class: "label", role: "status", text: "Đang tải tiến độ..." }));
     } else if (prog) {
-      prog.appendChild(el("p", { class: "label", text: "Tiến độ chung (các unit đã mở): " + overall + "%" }));
+      prog.appendChild(el("p", { class: "label", text: "Tiến độ chung (các bài đã mở): " + overall + "%" }));
       prog.appendChild(BS.bar(overall, "Tiến độ chung"));
     }
 
-    cat.parts.forEach(function (p) {
+    cat.parts.forEach(function (p, index) {
       var open = [], soon = [];
       (p.units || []).forEach(function (un) { (un.available ? open : soon).push(un); });
-      if (!open.length) {
-        if (soon.length) { idleParts.push({ title: p.title }); }
-        return;
-      }
-      stageNo++;
       var ol = el("ol", { class: "journey" });
       open.forEach(function (un) { ol.appendChild(node(un)); });
       var kids = [
         el("div", { class: "stage-head" }, [
           el("h2", { text: p.title }),
-          el("p", { class: "stage-no", text: "Chặng " + stageNo })
-        ]),
-        ol
+          el("p", { class: "stage-no", text: "Chặng " + (index + 1) })
+        ])
       ];
+      if (open.length) kids.push(ol);
       if (soon.length) {
         kids.push(el("details", { class: "fold soon-fold" }, [
-          el("summary", { text: "Sắp ra mắt (" + soon.length + ")" }),
+          el("summary", { text: "Sắp có (" + soon.length + ")" }),
           soonList(soon)
         ]));
       }
       root.appendChild(el("section", { class: "card", "aria-label": p.title }, kids));
     });
 
-    if (idleParts.length) {
-      var ul = el("ul", { class: "units later-list" });
-      idleParts.forEach(function (ip) { ul.appendChild(el("li", { class: "unit-row" }, [el("span", { class: "unit-name", text: ip.title })])); });
-      root.appendChild(el("details", { class: "fold soon-fold later-fold" }, [
-        el("summary", { text: "Lộ trình các Part còn lại (sắp ra mắt)" }), ul
-      ]));
-    }
     cta(cat);
   }
 
@@ -145,7 +133,7 @@
     var pr = loaded ? BS.unitProgress(first.id) : { pct: 0 };
     a.hidden = false;
     a.setAttribute("href", "unit.html?u=" + encodeURIComponent(first.id));
-    a.textContent = pr.pct > 0 ? "Tiếp tục Unit " + first.no + " (" + pr.pct + "%)" : "Bắt đầu Unit " + first.no + " →";
+    a.textContent = pr.pct > 0 ? "Tiếp tục Bài " + first.no + " (" + pr.pct + "%)" : "Bắt đầu Bài " + first.no + " →";
   }
 
   /* nap cac unit da mo (loader), ve ngay lan dau roi ve lai khi co du lieu */

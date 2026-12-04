@@ -31,12 +31,11 @@ check("X5: tim 'Dòng 3' va 'line 12' trong khoa *_vi (ke ca long ben trong), kh
     fs.writeFileSync(path.join(bt, "data/catalog.js"), "window.BS_CATALOG={parts:[{id:'p',units:" + JSON.stringify(BASELINE_UNITS.map((id) => ({ id, available: true }))) + "}]};");
     const real = run(["--root", bt]);
     check("13 unit cu: 0 loi; baseline chi gom X1, X2, X4", real.code === 0 && /13 unit .*; 0 loi \[/.test(real.out) && /baseline \d+ \[X1=\d+ X2=\d+ X3=0 X4=\d+ X5=0\]/.test(real.out), real.out);
+
+    const r = checkCross(loadAll(bt).units);
+    const keys = (k) => r.baseline.filter((x) => x.rule === k).map((x) => x.key).sort().join("|");
+    check("danh sach BASELINE khop dung voi du lieu 13 unit cu (khong thieu, khong thua)", r.errors.length === 0 && ["x1", "x2", "x4", "x5"].every((k) => keys(k.toUpperCase()) === BASELINE[k].slice().sort().join("|")), JSON.stringify(r.errors.map((x) => x.msg)));
   } finally { fs.rmSync(bt, { recursive: true, force: true }); }
-}
-{
-  const all = loadAll(REAL), r = checkCross(all.units.filter((u) => BASELINE_UNITS.includes(u.id)));
-  const keys = (k) => r.baseline.filter((x) => x.rule === k).map((x) => x.key).sort().join("|");
-  check("danh sach BASELINE khop dung voi du lieu 13 unit cu (khong thieu, khong thua)", r.errors.length === 0 && ["x1", "x2", "x4", "x5"].every((k) => keys(k.toUpperCase()) === BASELINE[k].slice().sort().join("|")), JSON.stringify(r.errors.map((x) => x.msg)));
 }
 
 /* ---------- cay tam: 13 unit cu + hai unit moi ---------- */

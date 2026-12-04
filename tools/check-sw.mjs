@@ -42,12 +42,30 @@ const sandbox = { window: {} };
 vm.runInNewContext(catalogText, sandbox);
 const units = [];
 for (const p of (sandbox.window.BS_CATALOG && sandbox.window.BS_CATALOG.parts) || []) for (const u of p.units || []) units.push(u);
+const fxSandbox = { window: {} };
+vm.runInNewContext(read("assets/js/scene-fx.js").toString("utf8"), fxSandbox, { filename: "scene-fx.js", timeout: 5000 });
 const unitFiles = [];
 for (const u of units) {
   if (u.available !== true) continue;
   unitFiles.push("data/" + u.id + ".js");
   if (u.game === true) unitFiles.push("data/" + u.id + "-game.js");
-  if (u.anim === true) unitFiles.push("data/" + u.id + "-anim.js"); // anim chỉ nhận true; engine/rig/cast nằm trong assets/js (khung)
+  if (u.anim === true) {
+    const file = "data/" + u.id + "-anim.js";
+    unitFiles.push(file);
+    if (u.animKind === "scenes" && existsSync(join(ROOT, file))) {
+      try {
+        const sceneSandbox = { window: {} };
+        vm.runInNewContext(read(file).toString("utf8"), sceneSandbox, { filename: file, timeout: 5000 });
+        const def = sceneSandbox.window.BS_ANIMS[u.id];
+        const base = def.img.base;
+        if (!/^assets\/img\/[a-z0-9_-]+\/(?:scene\/)?$/.test(base)) throw new Error("img.base không hợp lệ");
+        for (const scene of [...def.scenes, def.outro]) {
+          if (!/^[a-z0-9-]{1,32}$/.test(scene.img)) throw new Error("Tên ảnh cảnh không hợp lệ");
+          unitFiles.push(base + scene.img + "-800.webp", ...fxSandbox.window.BSSceneFX.spriteFiles(scene.img));
+        }
+      } catch (e) { fail(file + ": " + e.message); }
+    }
+  }
   if (u.lab === true) unitFiles.push("data/" + u.id + "-lab.js");
   unitFiles.push(...walk("assets/img/" + u.id));
 }

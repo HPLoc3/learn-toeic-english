@@ -19,6 +19,10 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cu-"));
 for (const d of ["data", "assets/js", "assets/img", "assets/img-hd"]) {
   fs.cpSync(path.join(REAL, d), path.join(tmp, d), { recursive: true });
 }
+const legacyWindow = {}; legacyWindow.window = legacyWindow;
+vm.runInNewContext(fs.readFileSync(path.join(tmp, "data/l02.js"), "utf8"), legacyWindow);
+const legacy = legacyWindow.BS_UNITS.l02;
+fs.writeFileSync(path.join(tmp, "data/catalog.js"), "window.BS_CATALOG = " + JSON.stringify({ parts: [{ id: "legacy", units: [{ id: legacy.id, no: legacy.unitNo, title_vi: legacy.title_vi, available: true, game: true, anim: true, animKind: "scenes" }] }] }));
 const gameFile = path.join(tmp, "data/l02-game.js");
 const baseGame = fs.readFileSync(gameFile, "utf8");
 const SCENES = fs.readdirSync(path.join(tmp, "assets/img/l02/scene")).filter((f) => /-800\.webp$/.test(f)).map((f) => "assets/img/l02/scene/" + f);
@@ -649,10 +653,10 @@ try {
     check("read-pass: 0 lỗi, 0 cảnh báo kể cả --release", r.code === 0 && /0 lỗi, 0 cảnh báo/.test(r.out), r.out);
     check("read-pass: unit p7 không bị hỏi câu đúng/sai", !/câu đúng\/sai/.test(r.out), r.out);
     r = spawnSync(process.execPath, [path.join(REAL, "tools/check-units.mjs"), "--release"], { encoding: "utf8" });
-    /* so unit va danh sach id lay tu catalog (dung ca truoc va sau khi mo them unit) */
+    /* Kiểm mục lục và cổng phát hành của bản thử. */
     const cw = {}; cw.window = cw; vm.runInNewContext(fs.readFileSync(path.join(REAL, "data/catalog.js"), "utf8"), cw);
     const avail = [].concat(...cw.BS_CATALOG.parts.map((p) => p.units)).filter((x) => x.available === true).map((x) => x.id);
-    check("cây thật --release: " + avail.length + " unit (theo catalog), 0 lỗi, 0 cảnh báo", r.status === 0 && avail.length >= 13 && r.stdout.includes("Đã kiểm " + avail.length + " unit (" + avail.join(", ") + "): 0 lỗi, 0 cảnh báo."), r.stdout);
+    check("cây thật --release: " + avail.length + " unit (theo catalog), 0 lỗi, 0 cảnh báo", r.status === 0 && cw.BS_CATALOG.parts.length === 4 && cw.BS_CATALOG.parts.every((p) => p.units.length === 9) && avail.join() === "c01" && r.stdout.includes("Đã kiểm " + avail.length + " unit (" + avail.join(", ") + "): 0 lỗi, 0 cảnh báo."), r.stdout);
 
     /* bộ triple (fixtures/read-triple.js): luật như bộ double */
     {

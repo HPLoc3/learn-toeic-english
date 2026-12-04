@@ -31,7 +31,7 @@ test("due, weak spot and latest unfinished unit appear in priority order", () =>
   assert.deepEqual(kinds(result), ["due", "weak", "resume"]);
   assert.match(result[0].reason, /\b9 thẻ/);
   assert.equal(result[0].href, "review.html");
-  assert.match(result[1].reason, /Unit 1.*sai 4\/5/);
+  assert.match(result[1].reason, /Bài 1.*sai 4\/5/);
   assert.equal(result[1].href, "unit.html?u=l01&tab=quiz");
   assert.equal(result[2].href, "unit.html?u=l02");
 });
@@ -46,7 +46,7 @@ test("weak spot requires 5 graded, 3 wrong and at least 40% wrong", () => {
     l01: { res: graded(0, 0, 0, 1, 1, 1, 1) },
     l02: { res: graded(0, 0, 0, 0, 1, 1, 1, 1, 1, 1) },
   });
-  assert.match(result[0].reason, /Unit 1.*sai 3\/7/);
+  assert.match(result[0].reason, /Bài 1.*sai 3\/7/);
   assert.match(tips({ l02: { res: graded(0, 0, 0, 0, 1, 1, 1, 1, 1, 1) } })[0].reason, /sai 4\/10/);
 });
 

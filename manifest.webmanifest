@@ -1,7 +1,7 @@
 {
-  "name": "TOEIC Mỗi Ngày",
-  "short_name": "TOEIC Mỗi Ngày",
-  "description": "Luyện thi TOEIC từng bước, học được cả khi không có mạng.",
+  "name": "Tiếng Anh Mỗi Ngày",
+  "short_name": "Tiếng Anh Mỗi Ngày",
+  "description": "Học tiếng Anh giao tiếp, học được cả khi không có mạng.",
   "id": "/",
   "lang": "vi",
   "dir": "ltr",

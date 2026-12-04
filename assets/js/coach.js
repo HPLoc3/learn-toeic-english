@@ -8,7 +8,7 @@
     return "unit.html?u=" + encodeURIComponent(u.id) + (tab ? "&tab=" + tab : "");
   }
 
-  function unitName(u) { return "Unit " + u.no + " – " + u.title_vi; }
+  function unitName(u) { return "Bài " + u.no + " – " + u.title_vi; }
 
   function visitOf(st) {
     var visit = st.last && st.last.visit;
@@ -58,7 +58,7 @@
     if (available.length && !available.some(function (u) { return hasHistory(stateOf(u)); })) {
       var first = available[0];
       if (Object.hasOwn(progress, first.id) && first.id !== view.unit) {
-        add("start", "Mở bài đầu tiên, học từ vựng rồi làm bài tập nhé.", "Bắt đầu Unit " + first.no, unitUrl(first, "lesson"));
+        add("start", "Mở bài đầu tiên, học từ vựng rồi làm bài tập nhé.", "Bắt đầu Bài " + first.no, unitUrl(first, "lesson"));
       }
     } else if (!recent) {
       var next = loaded.find(function (u) { return u.id !== view.unit && !hasHistory(stateOf(u)); });

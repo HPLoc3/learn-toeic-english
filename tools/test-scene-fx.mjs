@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -169,14 +169,12 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
 assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [
-  pourSheet, wipeSheet, paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet,
-  linePhoneSheet, lineEyesSheet, lampSheet, lakeSheet, cloudSheet, roadBushSheet, roadGrassSheet
-]) {
+for (const path of [pourSheet, wipeSheet, "assets/img/l01/motion/duo-cafe-sheet.webp"]) {
   assert.ok(read("sw.js").includes(`"${path}"`));
 }
-for (const path of [baristaEyes, girlEyes, harborSheet]) {
-  assert.ok(read("sw.js").includes(`"${path}"`));
+for (const path of [paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet, linePhoneSheet, lineEyesSheet, lampSheet, lakeSheet, cloudSheet, roadBushSheet, roadGrassSheet, baristaEyes, girlEyes, harborSheet]) {
+  assert.ok(existsSync(new URL("../" + path, import.meta.url)));
+  assert.ok(!read("sw.js").includes(`"${path}"`));
 }
 assert.match(read("assets/js/lesson.js"), /BSSceneFX\?\.attach\(host, api, def\)/);
 

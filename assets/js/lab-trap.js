@@ -101,7 +101,7 @@
 
     function pickScene(focus) {
       startScreen("1. Chọn tranh", focus);
-      screen.appendChild(el("p", { text: "Chọn một tranh để ra đề nghe TOEIC Part 1 cho bạn bè." }));
+      screen.appendChild(el("p", { text: "Chọn một tranh để soạn câu nghe mô tả hình cho bạn bè." }));
       const grid = el("div", { class: "lab-trap-scenes" });
       data.scenes.forEach((scene, i) => {
         const pick = button("", () => buildCorrect(scene), { "aria-label": "Tranh " + (i + 1) + ". " + scene.alt_vi });

@@ -92,9 +92,9 @@
    '<div class="bss-row">' + b('a="say', '🔊', ' bss-sec') + b('a="auto', 'Tự đọc', ' bss-sec') + '<span class="bss-note" hidden data-r="hint">Bấm 🔊 để nghe</span></div><div class="bss-vi" data-r="vi"><span data-r="vt"></span><span class="bss-fm" data-r="fm"></span><small data-r="note"></small></div></figcaption></figure>' +
    '<div class="bss-bar" role="progressbar" aria-label="Tiến độ hoạt hình" aria-valuemin="0" aria-valuemax="100" data-r="bar"><div class="bss-fill" data-r="fill"></div></div>' +
    '<div class="bss-row" role="group" aria-label="Điều khiển hoạt hình">' + b('a="toggle', 'Phát', '') + b('a="prev', 'Trước', ' bss-sec', 1) + b('a="next', 'Tiếp', '', 1) + b('a="replay', 'Xem lại', ' bss-sec') + '</div>' +
-   '<div class="bss-row" role="group" aria-label="Chọn động tác">' + l + '</div>' +
+   '<div class="bss-row" role="group" aria-label="Chọn cảnh">' + l + '</div>' +
    '<p class="bss-note" hidden data-r="rn">Bạn đang tắt chuyển động trên thiết bị, nên hoạt hình hiện từng bước tĩnh. Bấm “Tiếp” để sang bước sau.</p>' +
-   '<p class="bss-src">Ảnh minh họa do TOEIC Mỗi Ngày tạo.</p><div class="bss-sr" aria-live="polite" data-r="sr"></div></div>';
+   '<p class="bss-src">Ảnh minh họa do Tiếng Anh Mỗi Ngày tạo.</p><div class="bss-sr" aria-live="polite" data-r="sr"></div></div>';
   l = host.querySelectorAll('[data-r],[data-a],[data-s]');
   for (i = 0; i < l.length; i++) { n[l[i].getAttribute('data-r')] = X[l[i].getAttribute('data-a')] = l[i]; if (l[i].getAttribute('data-s') !== null) ch[+l[i].getAttribute('data-s')] = l[i]; }
   at(n.root, 'aria-label', d.region_vi); at(X.say, 'aria-label', 'Nghe câu tiếng Anh');
@@ -110,7 +110,7 @@
    k = j; ps = [];
    at(n.img, 'alt', al); at(n.img, 'srcset', url(j) + ' 800w, ' + url(j, 1) + ' 1600w'); at(n.img, 'src', url(j));
    at(n.fb, 'aria-label', al); n.fb.textContent = out ? O.title_vi : s.en; n.stage.hidden = (err[j] | 0) > 1; n.fb.hidden = !n.stage.hidden;
-   n.step.textContent = out ? O.title_vi : 'Động tác ' + (j + 1) + '/' + N; n.sent.textContent = ''; at(n.sent, 'lang', out ? 'vi' : 'en');
+   n.step.textContent = out ? O.title_vi : 'Cảnh ' + (j + 1) + '/' + N; n.sent.textContent = ''; at(n.sent, 'lang', out ? 'vi' : 'en');
    (out ? O.segs : s.pieces).forEach((p) => { ps.push(sp(n.sent, p, 'bss-p')); });
    n.vi.hidden = out; n.vt.textContent = out ? '' : s.vi; n.note.textContent = out ? '' : s.note_vi; n.lab.textContent = !out && s.focus ? s.focus.label_vi : '';
    ch.forEach((e, x) => { if (x === j) at(e, 'aria-current', 'step'); else e.removeAttribute('aria-current'); });

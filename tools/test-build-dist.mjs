@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { build, isSiteFile, isPublicMeta, copySite, runGate, gitFiles, parsePrecache, localRefs, verifyDist, walkFiles, unavailableIds, isUnreleasedData, GATE, ROOT } from "./build-dist.mjs";
+import { build, isSiteFile, isPublicMeta, copySite, releaseFiles, runGate, gitFiles, parsePrecache, localRefs, verifyDist, walkFiles, unavailableIds, isUnreleasedData, GATE, ROOT } from "./build-dist.mjs";
 
 let total = 0, failed = 0;
 function check(name, cond, extra) {
@@ -41,11 +41,11 @@ try {
     check("dist không có dist/ lồng nhau", !set.has("dist/index.html"));
     const sw = readFileSync(join(dist, "sw.js"), "utf8");
     const pre = parsePrecache(sw);
-    check("đọc được PRECACHE", Array.isArray(pre) && pre.length > 50, pre && pre.length);
+    check("đọc được PRECACHE", Array.isArray(pre) && pre.length > 0, pre && pre.length);
     check("mọi mục PRECACHE có trong dist", pre.every((f) => set.has(f)), pre.filter((f) => !set.has(f)));
     // dist = đúng tập file được theo dõi và nằm trong allowlist
     const skipIds = unavailableIds(ROOT);
-    const expected = gitFiles(ROOT).filter(isSiteFile).filter((f) => !isUnreleasedData(f, skipIds)).filter((f) => existsSync(join(ROOT, f))).sort();
+    const expected = releaseFiles(gitFiles(ROOT), pre).filter(isSiteFile).filter((f) => !isUnreleasedData(f, skipIds)).filter((f) => existsSync(join(ROOT, f))).sort();
     check("dist khớp git ls-files ∩ allowlist (trừ dữ liệu unit chưa mở)", JSON.stringify(expected) === JSON.stringify([...files].sort()));
     check("verifyDist không báo lỗi", verifyDist(dist).errors.length === 0);
     check("số file/byte báo cáo khớp", r.count === files.length && r.bytes === files.reduce((s, f) => s + statSync(join(dist, f)).size, 0));
@@ -77,10 +77,13 @@ const tmp = mkdtempSync(join(tmpdir(), "tb-build-"));
 try {
   const copy = (rel) => { mkdirSync(dirname(join(tmp, rel)), { recursive: true }); copyFileSync(join(ROOT, rel), join(tmp, rel)); };
   for (const f of gitFiles(ROOT)) if (/^(data|assets|tools)\//.test(f) || /^[^/]+\.(html|js|webmanifest|ico)$/.test(f)) copy(f);
-  const anim = join(tmp, "data", "l01-anim.js");
-  appendFileSync(anim, "\n;window.BS_ANIMS.l01.placeholder = true;\n");
+  // Dữ liệu thử cổng phải có cả hai tệp mới khi chạy từ cây làm việc chưa theo dõi chúng.
+  copy("data/c01.js");
+  copy("data/c01-anim.js");
+  const anim = join(tmp, "data", "c01-anim.js");
+  appendFileSync(anim, "\n;window.BS_ANIMS.c01.placeholder = true;\n");
   const g = spawnSync(process.execPath, [join(tmp, "tools", "check-units.mjs"), "--release", "--root", tmp], { encoding: "utf8" });
-  check("check-units --release thất bại với placeholder:true", g.status !== 0, g.status);
+  check("check-units --release thất bại với placeholder:true", g.status === 1 && /placeholder/.test(g.stdout + g.stderr), g.stdout + g.stderr);
   const g2 = spawnSync(process.execPath, [join(tmp, "tools", "check-units.mjs"), "--release", "--root", ROOT], { encoding: "utf8" });
   check("check-units --release đạt trên dữ liệu thật", g2.status === 0, g2.stdout + g2.stderr);
   // build với cổng trỏ vào bản sao lỗi phải dừng, kể cả khi lệnh chạy bằng node thật
@@ -161,13 +164,17 @@ try {
     check("unavailableIds: catalog hỏng -> rỗng, không nem", unavailableIds(join(t, "none")).length === 0);
   } finally { rmSync(t, { recursive: true, force: true }); }
   /* cay that: ky vong suy tu catalog, dung ca truoc va sau khi mo them unit */
+  const released = ["data/catalog.js", "data/c01.js", "data/c01-anim.js", "assets/img/l01/scene/duo-cafe-800.webp"];
+  const hd = "assets/img-hd/l01/duo-cafe-1600.webp";
+  const oldFiles = ["data/l01.js", "data/l01-lab.js", "data/c02.js", "assets/img/l01/scene/mai-type-800.webp", "assets/img-hd/l01/mai-type-1600.webp"];
+  check("releaseFiles giữ ảnh dùng lại và bản HD, lọc dữ liệu và ảnh cũ", JSON.stringify(releaseFiles([...released, hd, ...oldFiles], released)) === JSON.stringify([...released, hd]));
   const realSkip = unavailableIds(ROOT);
   const sb = {}; sb.window = sb; vm.runInNewContext(readFileSync(join(ROOT, "data", "catalog.js"), "utf8"), sb);
   const all = [].concat(...sb.BS_CATALOG.parts.map((p) => p.units));
   const closed = all.filter((u) => u.available !== true).map((u) => u.id), opened = all.filter((u) => u.available === true).map((u) => u.id);
   check("catalog thật: unavailableIds đúng bằng các unit chưa mở theo catalog (" + closed.length + "/" + all.length + ")", all.length >= 36 && JSON.stringify(realSkip) === JSON.stringify(closed), realSkip.join());
   check("catalog thật: unit đã mở không bị loại, unit chưa mở bị loại khỏi dist (cả tệp -game, -anim)", opened.every((id) => ["", "-game", "-anim"].every((x) => !isUnreleasedData("data/" + id + x + ".js", realSkip))) && closed.every((id) => ["", "-game", "-anim"].every((x) => isUnreleasedData("data/" + id + x + ".js", realSkip))));
-  check("catalog thật: 13 unit đã có từ trước vẫn mở", ["l01", "l02", "l03", "l04", "p2-01", "p2-02", "p3-01", "p3-02", "p4-01", "p4-02", "p5-01", "p6-01", "p7-01"].every((id) => opened.includes(id)), opened.join());
+  check("catalog thật: chỉ mở c01", opened.join() === "c01", opened.join());
 }
 
 {

@@ -42,9 +42,8 @@ function env(opts) {
   };
   const ctx = vm.createContext({ window: win, document: doc, setTimeout, clearTimeout, console, CustomEvent: function (n, o) { this.type = n; this.detail = o && o.detail; } });
   win.BS = { isEdit: () => !!opts.edit };
-  vm.runInContext(rd("data/catalog.js"), ctx);
-  /* l01, l02, l03 va l04 that la unit "scenes"; cac ca rig dung muc gia: bo animKind (mac dinh rig) truoc khi ap dung opts.catalog */
-  if (!opts.real) { delete win.BS_CATALOG.parts[0].units[0].animKind; delete win.BS_CATALOG.parts[0].units[1].animKind; delete win.BS_CATALOG.parts[0].units[2].animKind; delete win.BS_CATALOG.parts[0].units[3].animKind; }
+  if (opts.real) vm.runInContext(rd("data/catalog.js"), ctx);
+  else win.BS_CATALOG = { parts: [{ units: ["l01", "l02", "l03", "l04"].map((id) => ({ id, available: true, game: true, anim: true })) }] };
   if (opts.catalog) opts.catalog(win.BS_CATALOG);
   vm.runInContext(rd("assets/js/loader.js"), ctx);
   return { win, added, BS: win.BS };
@@ -211,39 +210,22 @@ t("ma nguon loader: khong con dang duong dan anim, khong chuoi mang", async () =
   assert.ok(!/validAnim/.test(s));
   assert.ok(!/https?:\/\/|fetch\s*\(|XMLHttpRequest/.test(s));
 });
-t("catalog that: l01 co anim === true va animKind scenes; nap bang bo scenes", async () => {
+t("catalog thật chỉ mở c01, nạp bài và hoạt hình theo yêu cầu", async () => {
   const E = env({ real: true });
-  assert.strictEqual(E.BS.catalogUnit("l01").anim, true);
-  assert.strictEqual(E.BS.catalogUnit("l01").animKind, "scenes");
-  assert.ok((await later(E.BS, "loadAnim", "l01")).v);
-  assert.deepEqual(E.added.map((x) => x.src), [SCENES, "data/l01-anim.js"]);
+  assert.deepEqual(Array.from(E.BS.availableUnits(), (u) => u.id), ["c01"]);
+  assert.equal(E.BS.catalogUnit("l01"), null);
+  assert.equal((await later(E.BS, "loadUnit", "c02")).v, null);
+  assert.equal((await later(E.BS, "loadUnit", "c01")).v.id, "c01");
+  assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js"]);
+  assert.equal(E.BS.catalogUnit("c01").animKind, "scenes");
+  assert.equal((await later(E.BS, "loadAnim", "c01")).v.id, "c01");
+  assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js", SCENES, "data/c01-anim.js"]);
 });
-t("catalog that: l02 co anim === true va animKind scenes; bo scenes nap mot lan cho ca hai unit", async () => {
-  const E = env({ real: true });
-  assert.strictEqual(E.BS.catalogUnit("l02").anim, true);
-  assert.strictEqual(E.BS.catalogUnit("l02").animKind, "scenes");
-  await later(E.BS, "loadAnim", "l01");
-  assert.ok((await later(E.BS, "loadAnim", "l02")).v);
-  assert.deepEqual(E.added.map((x) => x.src), [SCENES, "data/l01-anim.js", "data/l02-anim.js"]);
-});
-t("catalog that: l03 co anim === true va animKind scenes; bo scenes nap mot lan cho ca ba unit", async () => {
-  const E = env({ real: true });
-  assert.strictEqual(E.BS.catalogUnit("l03").anim, true);
-  assert.strictEqual(E.BS.catalogUnit("l03").animKind, "scenes");
-  await later(E.BS, "loadAnim", "l01");
-  await later(E.BS, "loadAnim", "l02");
-  assert.ok((await later(E.BS, "loadAnim", "l03")).v);
-  assert.deepEqual(E.added.map((x) => x.src), [SCENES, "data/l01-anim.js", "data/l02-anim.js", "data/l03-anim.js"]);
-});
-t("catalog that: l04 co anim === true va animKind scenes; bo scenes nap mot lan cho ca bon unit", async () => {
-  const E = env({ real: true });
-  assert.strictEqual(E.BS.catalogUnit("l04").anim, true);
-  assert.strictEqual(E.BS.catalogUnit("l04").animKind, "scenes");
-  await later(E.BS, "loadAnim", "l01");
-  await later(E.BS, "loadAnim", "l02");
-  await later(E.BS, "loadAnim", "l03");
-  assert.ok((await later(E.BS, "loadAnim", "l04")).v);
-  assert.deepEqual(E.added.map((x) => x.src), [SCENES, "data/l01-anim.js", "data/l02-anim.js", "data/l03-anim.js", "data/l04-anim.js"]);
+
+t("loadUnit chỉ nạp dữ liệu Thử mới khi catalog bật lab", async () => {
+  const E = env({ catalog: (c) => { c.parts[0].units[0].lab = true; } });
+  assert.ok((await later(E.BS, "loadUnit", "l01")).v);
+  assert.deepEqual(E.added.map((x) => x.src), ["data/l01.js", "data/l01-game.js", "data/l01-lab.js"]);
 });
 
 for (const [name, fn] of queue) {

@@ -10,7 +10,6 @@ const facts = [
   "Trang không lưu nội dung hỏi đáp.",
   "Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP và xóa số liệu cũ khi có lượt hỏi vào ngày sau.",
 ];
-const disclaimer = "TOEIC là nhãn hiệu của ETS. Trang này độc lập, không liên kết với hay được ETS chứng nhận.";
 const pages = ["index.html", "unit.html", "review.html", "404.html"];
 
 function plainText(html) {
@@ -35,8 +34,7 @@ for (const page of pages) {
     assert.ok(privacyText.includes(fact), `${page}: missing privacy fact "${fact}"`);
     assert.equal(text.split(fact).length - 1, 1, `${page}: expected one copy of "${fact}"`);
   }
-  assert.ok(plainText(footer).includes(disclaimer), `${page}: missing ETS disclaimer`);
-  assert.equal(text.split(disclaimer).length - 1, 1, `${page}: expected one ETS disclaimer`);
+  assert.doesNotMatch(text, /\bETS\b/i, page + ": remove the old trademark disclaimer");
   assert.ok(html.includes('<meta name="robots" content="noindex,nofollow">'), `${page}: missing noindex`);
   if (home) {
     assert.ok(html.includes('<p id="contact" hidden></p>'), "index.html: keep contact empty and hidden");

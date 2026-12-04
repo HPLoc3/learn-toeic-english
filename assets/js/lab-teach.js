@@ -20,7 +20,7 @@
 
   function buildQuestion(situation, explanation) {
     if (!explanation.trim() || explanation.length > MAX_EXPLANATION) return null;
-    const intro = "Nhận xét ngắn lời giảng TOEIC sau. Tình huống: ";
+    const intro = "Nhận xét ngắn lời giảng tiếng Anh sau. Tình huống: ";
     const label = "\nLời giảng: ";
     const room = MAX_QUESTION - intro.length - label.length - explanation.length;
     const context = situation.length <= room ? situation : situation.slice(0, room - 1).trimEnd() + "…";

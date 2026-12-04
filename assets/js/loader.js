@@ -62,6 +62,7 @@
     pending[id] = [cb];
     var files = ["data/" + id + ".js"];
     if (entry.game === true) files.push("data/" + id + "-game.js");
+    if (entry.lab === true) files.push("data/" + id + "-lab.js");
     var left = files.length, finished = false, timer = null;
     function end(ok, err) {
       if (finished) return;
@@ -78,7 +79,7 @@
     timer = setTimeout(function () { end(false, "timeout"); }, TIMEOUT);
     files.forEach(function (f, i) {
       addScript(f, step, function () {
-        /* chi file du lieu chinh la bat buoc; game loi thi van mo bai */
+        /* chi file du lieu chinh la bat buoc; game/lab loi thi van mo bai */
         if (i === 0) end(false, "load-error"); else step();
       });
     });

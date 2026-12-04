@@ -312,6 +312,7 @@ function checkUnit(entry) {
   });
   const exs = arr(u.exercises, "exercises");
   let fillN = 0, tfN = 0, qrN = 0, cvN = 0;
+  const communication = /^c\d{2}$/.test(id);
   const cvSets = [], cvQs = [];
   let gmN = 0, rdN = 0;
   const gmItems = [], rdSets = [], rdQs = [], gmSeenEn = {};
@@ -363,7 +364,8 @@ function checkUnit(entry) {
       ln.en.split(/(?<=[.!?])\s+/).forEach((t) => { if (t.length > CV_MAX_SENT) w(wl + ": có câu dài " + t.length + " ký tự (> " + CV_MAX_SENT + "), nên tách ngắn hơn."); });
     });
     Object.keys(ids).forEach((k) => { if (!used[k]) e(ws + ": người nói '" + k + "' không có dòng nào."); });
-    if (okLines && lines.length && (words < CV_WORDS_MIN || words > CV_WORDS_MAX)) w(ws + ": lời thoại " + words + " từ, nên nằm trong " + CV_WORDS_MIN + "-" + CV_WORDS_MAX + ".");
+    const minWords = communication ? 20 : CV_WORDS_MIN;
+    if (okLines && lines.length && (words < minWords || words > CV_WORDS_MAX)) w(ws + ": lời thoại " + words + " từ, nên nằm trong " + minWords + "-" + CV_WORDS_MAX + ".");
     const lnN = lines.map((ln) => (isObj(ln) ? cvNorm(ln.en) : ""));
     if (s.graphic !== undefined) cvGraphic(s.graphic, ws + ".graphic");
     const qs = Array.isArray(s.questions) ? s.questions : (e(ws + ": questions phải là mảng."), []);
@@ -709,6 +711,7 @@ function checkUnit(entry) {
         fillN++;
         if (typeof it.before !== "string" || typeof it.after !== "string") e(wi + ": thiếu before/after.");
         if (!Array.isArray(it.answers) || !it.answers.length || it.answers.some((a) => !nonEmpty(a))) e(wi + ": answers rỗng hoặc có đáp án rỗng.");
+        if (communication && (!Array.isArray(it.answers) || it.answers.length !== 1 || !nonEmpty(it.explain_vi))) e(wi + ": câu điền từ cần một đáp án và giải thích tiếng Việt.");
         if (it.join !== undefined) { /* "điền nốt từ": đáp án nối liền vào chữ cuối của before */
           if (it.join !== true) e(wi + ": join chỉ nhận true (bỏ trường này nếu chỗ trống là cả từ).");
           else if (!/\p{L}$/u.test(String(it.before || "")) || (Array.isArray(it.answers) && it.answers.some((a) => !/^\p{L}/u.test(String(a))))) e(wi + ": join: before phải kết thúc bằng chữ cái (không dấu cách) và mỗi đáp án bắt đầu bằng chữ cái.");
@@ -807,6 +810,11 @@ function checkUnit(entry) {
   cnt(tips.length, MIN.tips, "mẹo (tips)"); cnt(vocab.length, MIN.vocab, "từ vựng");
   cnt(phrases.length, MIN.phrases, "cụm từ");
   cnt(exs.length, MIN.exercises, "bài tập"); cnt(fillN, MIN.fillItems, "câu điền từ");
+  if (communication) {
+    if (qrN < 10) e("Bài giao tiếp cần ít nhất 10 câu hỏi đáp (qr).");
+    if (cvSets.length < 2) e("Bài giao tiếp cần ít nhất hai đoạn nghe (conv).");
+    if (fillN < 10) e("Bài giao tiếp cần ít nhất 10 câu điền từ (fill).");
+  }
   const isP2 = /^p2-/.test(id); /* chỉ unit Part 2 (không có ảnh) được bỏ mức tối thiểu của câu tả hình và câu đúng/sai */
   if (qrN) {
     if (isP2) cnt(qrN, QR_MIN_ITEMS, "câu hỏi đáp (qr)");
@@ -826,7 +834,7 @@ function checkUnit(entry) {
     });
   }
   const isP34 = /^p[34]-/.test(id); /* unit Part 3/4 (chỉ nghe, không ảnh) chỉ được bỏ mức tối thiểu của câu đúng/sai */
-  if (!(qrN && isP2)) { cnt(sentences.length, MIN.sentences, "câu luyện tập"); if (!(cvN && isP34) && !((gmN || rdN) && /^p[567]-/.test(id))) cnt(tfN, MIN.tfItems, "câu đúng/sai"); }
+  if (!(qrN && isP2)) { cnt(sentences.length, MIN.sentences, "câu luyện tập"); if (!communication && !(cvN && isP34) && !((gmN || rdN) && /^p[567]-/.test(id))) cnt(tfN, MIN.tfItems, "câu đúng/sai"); }
   if (cvN || rdN || gmN) {
     /* canh bao doan duoc (xq, intent-ctx, idiom, len, grow, sum): chi CANH BAO, khong leo thang khi --release */
     const cvAllow = (k) => CV_WARN_ALLOW.includes(k) || RD_WARN_ALLOW.includes(k) || (!RELEASE && QR_LEAK_ALLOW_TEST.includes(k));

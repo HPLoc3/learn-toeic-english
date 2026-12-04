@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var API = "api/chat", MAX = { question: 9000, result: 6000, picked: 300, user: 500, assistant: 1500, history: 6 };
-  var QUICK_EXERCISE = ["Vì sao đáp án này đúng?", "Vì sao lựa chọn khác sai?", "Cho mình thêm 2 ví dụ."];
-  var QUICK_GENERAL = ["Mình nên bắt đầu học trên trang thế nào?", "Nên luyện gì cho TOEIC Part 2?"];
+  var QUICK_EXERCISE = ["Vì sao đáp án này đúng?", "Vì sao lựa chọn khác sai?", "Cho mình hai ví dụ trong hội thoại."];
+  var QUICK_GENERAL = ["Chào khách ở quán cà phê thế nào?", "Đóng vai Nam để mình tập làm quen nhé.", "Sửa giúp mình một câu giới thiệu tên."];
   var NOTE = "Khi bạn hỏi, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare. Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi. Cam không gửi tiến độ hay gợi ý học. Trang không lưu nội dung hỏi đáp. Để giới hạn lượt, trang lưu số lượt hỏi mỗi ngày kèm mã băm địa chỉ IP và xóa số liệu cũ khi có lượt hỏi vào ngày sau. Đừng nhập thông tin cá nhân.";
 
   function clip(s, n) { s = String(s || "").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); return s.length > n ? s.slice(0, n) : s; }
@@ -136,7 +136,7 @@
     function reset(fb) {
       session = { fb: fb, context: fb ? contextOf(fb) : null, history: [], busy: false };
       if (!ui.area) return;
-      ui.mode.textContent = fb ? "Cam đang trả lời về câu bài tập vừa chấm." : "Hỏi Cam về TOEIC hoặc cách dùng trang.";
+      ui.mode.textContent = fb ? "Cam đang trả lời về câu bài tập vừa chấm." : "Hỏi Cam về tiếng Anh giao tiếp hoặc cách dùng trang.";
       ui.back.hidden = !fb;
       ui.log.textContent = "";
       ui.left.textContent = "";

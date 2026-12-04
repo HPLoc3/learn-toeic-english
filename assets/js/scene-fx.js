@@ -674,5 +674,9 @@
     return () => overlay.remove();
   }
 
-  window.BSSceneFX = { attach, preview };
+  function spriteFiles(name) {
+    return (sprites.get(name) || []).map(({ src }) => src);
+  }
+
+  window.BSSceneFX = { attach, preview, spriteFiles };
 })();

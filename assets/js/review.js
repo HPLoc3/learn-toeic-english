@@ -84,7 +84,7 @@
       msg = "Bạn đã ôn xong rồi, giỏi lắm! Lần ôn tiếp theo: " + nt + ".";
     } else {
       box.appendChild(el("h2", { text: "Chưa có thẻ để ôn" }));
-      msg = "Bạn chưa học thẻ từ vựng nào. Hãy học từ vựng trong các unit để có thẻ ôn lại.";
+      msg = "Bạn chưa học thẻ từ vựng nào. Hãy học từ vựng trong các bài để có thẻ ôn lại.";
     }
     box.appendChild(el("p", { text: msg }));
     box.appendChild(el("a", { class: "btn btn-primary", href: "index.html", text: "Về trang chủ" }));

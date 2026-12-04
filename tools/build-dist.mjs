@@ -88,11 +88,23 @@ export function unavailableIds(root = ROOT) {
 }
 // data/<id>.js, data/<id>-game.js, data/<id>-anim.js của unit chưa mở không được phát hành (nội dung nháp/chưa kiểm).
 export function isUnreleasedData(rel, ids) {
-  const m = /^data\/([a-z0-9-]+?)(?:-(?:game|anim))?\.js$/.exec(rel);
+  const m = /^data\/([a-z0-9-]+?)(?:-(?:game|anim|lab))?\.js$/.exec(rel);
   return !!m && ids.includes(m[1]);
 }
 
 /* ---------- chép ---------- */
+// File bài học và ảnh 800w phải nằm trong danh sách đã qua check-sw. Giữ bản HD
+// tương ứng ngoài precache để trình duyệt chỉ tải khi cần.
+export function releaseFiles(files, precache) {
+  const required = new Set(precache);
+  return files.filter((file) => {
+    if (/^(?:data|assets\/img)\//.test(file)) return required.has(file);
+    if (!file.startsWith("assets/img-hd/")) return true;
+    const hd = /^assets\/img-hd\/([^/]+)\/(.+)-1600\.webp$/.exec(file);
+    return !!hd && required.has("assets/img/" + hd[1] + "/scene/" + hd[2] + "-800.webp");
+  });
+}
+
 export function copySite(root, dist, files, skipIds = []) {
   const list = files.filter(isSiteFile).filter((f) => !isUnreleasedData(f, skipIds)).filter((f) => existsSync(join(root, f)));
   let bytes = 0;
@@ -169,10 +181,16 @@ export function build(root = ROOT, opts = {}) {
   if (gerr.length) return { ok: false, errors: ["Cổng phát hành không qua, dừng build (không đụng dist/):", ...gerr] };
   let tracked;
   try { tracked = gitFiles(root); } catch (e) { return { ok: false, errors: [e.message] }; }
+  const precache = parsePrecache(readFileSync(join(root, "sw.js"), "utf8"));
+  if (!precache) return { ok: false, errors: ["Không thấy PRECACHE trong sw.js."] };
+  const publish = releaseFiles(tracked, precache);
+  const publishSet = new Set(publish);
+  const missing = precache.filter((f) => !publishSet.has(f));
+  if (missing.length) return { ok: false, errors: missing.map((f) => "File PRECACHE chưa được Git theo dõi: " + f) };
   const dist = safeDist(root);
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(dist, { recursive: true });
-  const { bytes } = copySite(root, dist, tracked, unavailableIds(root));
+  const { bytes } = copySite(root, dist, publish, unavailableIds(root));
   const v = verifyDist(dist);
   if (v.errors.length) return { ok: false, errors: v.errors };
   return { ok: true, count: v.files.length, bytes, dist, files: v.files };

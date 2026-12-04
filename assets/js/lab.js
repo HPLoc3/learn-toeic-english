@@ -17,7 +17,7 @@
   BS.render.lab = function (u, root) {
     var data = (window.BS_LABS || {})[u.id];
     root.appendChild(el("h2", { text: "Thử mới" }));
-    if (!data) { root.appendChild(el("p", { class: "card", role: "status", text: "Unit này chưa có phần thử mới." })); return; }
+    if (!data) { root.appendChild(el("p", { class: "card", role: "status", text: "Bài này chưa có phần thử mới." })); return; }
     var menu = el("div", { class: "lab-menu" });
     var stage = el("div", { class: "lab-stage" });
     var buttons = {}, cleanup = null, current = null;

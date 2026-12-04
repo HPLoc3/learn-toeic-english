@@ -276,6 +276,7 @@
       r.fb.textContent = "";
       r.fb.className = "fb " + (ok ? "ok" : "bad");
       r.fb.appendChild(document.createTextNode(ok ? "Đúng" : "Chưa đúng. Đáp án: " + ((r.it.answers || []).join(" / ") || "(chưa có đáp án)")));
+      if (!ok && r.it.explain_vi) r.fb.appendChild(el("p", { class: "explain", text: r.it.explain_vi }));
       r.inp.readOnly = true;
       r.reveal();
     }

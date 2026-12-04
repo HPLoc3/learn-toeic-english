@@ -193,7 +193,7 @@ for (const [name, it, want] of CASES) {
     "p5-04": ["pay attention to", "an agreement on", "take care of", "into account before", "an appointment with"]
   };
   const joined = [], bad = [];
-  for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^[lp][\d-]+\.js$/.test(f)).sort()) {
+  for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^[clp][\d-]+\.js$/.test(f)).sort()) {
     const w = {}; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data", f), "utf8"), w);
     for (const u of Object.values(w.BS_UNITS || {})) for (const ex of (u.exercises || []).filter((x) => x.type === "fill")) {
       const partial = /hậu tố|tiền tố|phần còn thiếu của từ|nốt từ/i.test(ex.instruction_vi || "");
@@ -223,7 +223,7 @@ for (const [name, it, want] of CASES) {
   /* data/ hien chi co ngoac goi y: cau hoan chinh khong duoc con ngoac nao. Them ngoac co nghia vao data/ thi sua dieu kien nay */
   const BAD = /\s[,.?!]|[()]/u;
   let hintedItems = 0;
-  for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^[lp][\d-]+\.js$/.test(f)).sort()) {
+  for (const f of fs.readdirSync(path.join(ROOT, "data")).filter((f) => /^[clp][\d-]+\.js$/.test(f)).sort()) {
     const w = {}; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data", f), "utf8"), w);
     for (const u of Object.values(w.BS_UNITS || {})) {
       const fills = clone((u.exercises || []).filter((x) => x.type === "fill"));

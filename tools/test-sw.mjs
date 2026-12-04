@@ -103,20 +103,13 @@ const okFetch = (url) => {
       if (existsSync(join(ROOT, "assets/img/" + u.id))) walkImg("assets/img/" + u.id);
     }
     check("PRECACHE gồm mọi file của unit available theo catalog (" + need.length + " file)", need.length > 0 && need.every((f) => t.PRECACHE.includes(f)));
-    check("PRECACHE có engine/rig/cast hoạt hình, mascot.js, mascot.css, không có file anim lạ", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/mascot.js", "assets/css/mascot.css", "data/l01-anim.js", "data/l02-anim.js", "data/l03-anim.js", "data/l04-anim.js"].every((f) => t.PRECACHE.includes(f)) && t.PRECACHE.filter((f) => /anim/.test(f)).length === 8);
-    check("PRECACHE có 7 ảnh cảnh 800w, không có ảnh HD (assets/img-hd)", t.PRECACHE.filter((f) => /^assets\/img\/l01\/scene\/[a-z-]+-800\.webp$/.test(f)).length === 7 && !t.PRECACHE.some((f) => /img-hd/.test(f)));
-    check("PRECACHE có 7 ảnh cảnh 800w của l02", t.PRECACHE.filter((f) => /^assets\/img\/l02\/scene\/[a-z-]+-800\.webp$/.test(f)).length === 7);
-    check("PRECACHE có 7 ảnh cảnh 800w của l03, không có ảnh HD", t.PRECACHE.filter((f) => /^assets\/img\/l03\/scene\/[a-z-]+-800\.webp$/.test(f)).length === 7 && !t.PRECACHE.some((f) => /img-hd/.test(f)));
-    check("PRECACHE có 7 ảnh cảnh 800w của l04, không có ảnh HD", t.PRECACHE.filter((f) => /^assets\/img\/l04\/scene\/[a-z-]+-800\.webp$/.test(f)).length === 7 && !t.PRECACHE.some((f) => /img-hd/.test(f)));
-  {
-    /* suy tu catalog: moi data/*.js (tru catalog.js) va assets/img/<id>/ trong PRECACHE phai thuoc mot unit available (dung ca truoc va sau khi mo them unit) */
-    const sb = { window: {} };
-    vm.runInNewContext(readFileSync(join(ROOT, "data/catalog.js"), "utf8"), sb);
-    const open = new Set([].concat(...sb.window.BS_CATALOG.parts.map((p) => p.units)).filter((u) => u.available === true).map((u) => u.id));
-    const owner = (f) => (/^data\/([a-z0-9-]+?)(?:-(?:game|anim|lab))?\.js$/.exec(f) || /^assets\/img\/([a-z0-9-]+)\//.exec(f) || [])[1];
-    const bad = t.PRECACHE.filter((f) => f !== "data/catalog.js" && (/^data\//.test(f) || /^assets\/img\//.test(f)) && !open.has(owner(f)));
-    check("PRECACHE không chứa unit chưa available", open.size > 0 && bad.length === 0, bad.join());
-  }
+    check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
+    const scenes = { window: {} };
+    vm.runInNewContext(readFileSync(join(ROOT, "data/c01-anim.js"), "utf8"), scenes);
+    const def = scenes.window.BS_ANIMS.c01;
+    const images = [...new Set([...def.scenes, def.outro].map((scene) => def.img.base + scene.img + "-800.webp"))].sort();
+    check("PRECACHE chỉ có ba ảnh cảnh 800w dùng trong Bài 1", images.length === 3 && JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/") && !f.includes("/motion/")).sort()) === JSON.stringify(images) && !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
+    check("PRECACHE chỉ chứa dữ liệu catalog và Bài 1", t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === "data/c01-anim.js,data/c01.js,data/catalog.js");
   }
   await t.fire("install", {});
   const c = t.caches.stores.get(CN);
@@ -186,20 +179,20 @@ async function installed(fetchImpl) {
 }
 {
   const t = await installed();
-  const cases = [["/", "/index.html"], ["/unit", "/unit.html"], ["/unit.html?u=l01", "/unit.html"], ["/review", "/review.html"], ["/review.html", "/review.html"], ["/index.html", "/index.html"]];
+  const cases = [["/", "/index.html"], ["/unit", "/unit.html"], ["/unit.html?u=c01", "/unit.html"], ["/review", "/review.html"], ["/review.html", "/review.html"], ["/index.html", "/index.html"]];
   for (const [path, key] of cases) {
     t.caches.stores.get(CN).clear();
     const r = await t.fire("fetch", t.nav(path));
     const keys = [...t.caches.stores.get(CN).keys()];
     check(`navigation ${path} -> khóa ${key}`, r.responded && r.response.status === 200 && keys.length === 1 && keys[0] === ORIGIN + key, keys.join());
   }
-  check("navigation mạng dùng đúng URL có query", t.state.fetchCalls.some((c) => c.url === ORIGIN + "/unit.html?u=l01"));
+  check("navigation mạng dùng đúng URL có query", t.state.fetchCalls.some((c) => c.url === ORIGIN + "/unit.html?u=c01"));
 }
 {
   // ngoại tuyến: trang đã biết lấy từ cache, bỏ query
   let offline = false;
   const t = await installed((url) => { if (offline) throw new TypeError("offline"); return okFetch(url); });
-  await t.fire("fetch", t.nav("/unit.html?u=l01"));
+  await t.fire("fetch", t.nav("/unit.html?u=c01"));
   await t.fire("fetch", t.nav("/"));
   await t.fire("fetch", t.nav("/404.html"));
   offline = true;

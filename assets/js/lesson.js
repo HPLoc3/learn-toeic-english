@@ -12,7 +12,7 @@
 
   function exampleItem(ex) {
     var vi = BS.viLine(ex);
-    var q = typeof ex.q === "string" && ex.q ? ex.q : null; /* Part 2: q = cau hoi, en = cau tra loi */
+    var q = typeof ex.q === "string" && ex.q ? ex.q : null; /* q = cau hoi, en = cau tra loi */
     function play() {
       if (q && typeof BS.speakSeq === "function") BS.speakSeq([{ text: q, accent: "us" }, { text: ex.en || "", accent: "gb" }], { rate: 0.9 });
       else BS.speak(ex.en || "", 0.9);
@@ -131,7 +131,7 @@
 
   function showNotFound(main) {
     hideChrome();
-    document.title = "Chưa có bài này | TOEIC Mỗi Ngày";
+    document.title = "Chưa có bài này | Tiếng Anh Mỗi Ngày";
     document.getElementById("unit-title").textContent = "Chưa có bài này";
     main.appendChild(el("div", { class: "card nf-card", role: "status" }, [
       el("p", { text: "Không tìm thấy bài này. Bạn quay lại mục lục để chọn bài khác nhé." }),
@@ -144,8 +144,11 @@
     if (!main) return;
     document.addEventListener("bs:cam-open", pauseAnim);
     var params = new URLSearchParams(window.location.search);
-    var id = params.get("u") || "l01";
-    if (!/^[a-z0-9_-]+$/i.test(id)) id = "l01";
+    var id = params.get("u");
+    if (!id && typeof BS.availableUnits === "function") {
+      var first = BS.availableUnits()[0];
+      id = first && first.id;
+    }
     var holder = null;
     function clearHolder() { if (holder && holder.parentNode) holder.parentNode.removeChild(holder); holder = null; }
     function load() {
@@ -201,8 +204,8 @@
       if (t.id === "lab") return entry.lab === true;
       return true;
     });
-    document.title = "Unit " + u.unitNo + ": " + u.title_vi + " | TOEIC Mỗi Ngày";
-    document.getElementById("unit-title").textContent = "Unit " + u.unitNo + ": " + u.title_vi;
+    document.title = "Bài " + u.unitNo + ": " + u.title_vi + " | Tiếng Anh Mỗi Ngày";
+    document.getElementById("unit-title").textContent = "Bài " + u.unitNo + ": " + u.title_vi;
     document.getElementById("unit-part").textContent = u.part;
     var unv = BS.countUnverified(u);
     var unvEl = document.getElementById("unit-unv");
@@ -317,7 +320,7 @@
         var nu = nextUnitOf(id);
         if (nu) {
           nextHost.appendChild(el("a", { class: "btn btn-primary next-btn", href: "unit.html?u=" + encodeURIComponent(nu.id),
-            text: "Unit kế tiếp: Unit " + nu.no + " →" }));
+            text: "Bài kế tiếp: Bài " + nu.no + " →" }));
           nextHost.appendChild(document.createTextNode(" "));
           node = el("a", { class: "btn next-btn", href: "index.html", text: "Về mục lục" });
         } else {
