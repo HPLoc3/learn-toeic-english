@@ -2,50 +2,58 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c09 = {
   "id": "c09",
   "unitNo": 9,
-  "title_vi": "Ôn chặng 1",
+  "title_vi": "Hôm nay trời thế nào?",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Sau vài lần ghé quán, Mai đã quen mặt Nam và gặp bà Hạnh ở đó. Qua những tình huống mới trong và ngoài quán, hãy ôn cách chào hỏi, nói về quê quán, công việc, gia đình, thói quen và sở thích. Bạn cũng sẽ ôn cách nói số, hẹn giờ, mượn đồ và gọi món.",
+    "intro_vi": "Mai xem dự báo trên điện thoại trước khi ra ngoài. Đến trước quán cà phê, Mai thấy trời khác hẳn. Cùng tập hỏi về nắng, mưa, gió và nhiệt độ để tìm ra Mai đang xem dự báo cho thành phố nào.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Khi trò chuyện lúc mới gặp, bạn có thể chào rồi hỏi về quê quán hoặc công việc. Dùng from với quê quán và work as để nói mình làm nghề gì.",
+        "text_vi": "Để hỏi trời có lạnh, ấm, nhiều gió hay có nắng không, dùng Is it + tính từ? It ở đây dùng để nói về thời tiết. Đáp ngắn bằng Yes, it is hoặc No, it isn’t. Giữ dạng đầy đủ it is trong câu đáp khẳng định.",
         "examples": [
           {
-            "en": "Hi, I'm on the design team. Are you from this city?",
-            "vi": "Chào bạn, mình ở nhóm thiết kế. Bạn quê ở thành phố này à?"
+            "en": "Is it sunny today? Yes, it is.",
+            "vi": "Hôm nay trời có nắng không? Có."
           },
           {
-            "en": "My cousin is from Hue. She works as a cook.",
-            "vi": "Chị họ mình quê ở Huế. Chị ấy làm đầu bếp."
+            "en": "Is it windy by the river? No, it isn't.",
+            "vi": "Bên bờ sông có nhiều gió không? Không."
+          },
+          {
+            "en": "Is it warm this morning? Yes, it is.",
+            "vi": "Sáng nay trời có ấm không? Có."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Nghe xem người kia đang hỏi mượn đồ hay muốn gọi món. Borrow nghĩa là mượn để dùng rồi trả. Khi gọi món ở quầy, nói I'll have ... và thêm tên món. Khi hẹn giờ, dùng at trước giờ cụ thể.",
+        "text_vi": "Hỏi nhiệt độ hôm nay bằng What’s today’s temperature? Khi trả lời, dùng It’s + số + degrees Celsius. Với đúng một độ, dùng one degree Celsius. Với nhiệt độ dưới 0, đọc minus trước số.",
         "examples": [
           {
-            "en": "Could I borrow your umbrella until six?",
-            "vi": "Mình mượn ô của bạn đến sáu giờ được không?"
+            "en": "What's today's temperature?",
+            "vi": "Nhiệt độ hôm nay là bao nhiêu?"
           },
           {
-            "en": "I'll have the soup. Can we meet here at noon tomorrow?",
-            "vi": "Mình lấy món súp nhé. Trưa mai tụi mình gặp nhau ở đây được không?"
+            "en": "It's twenty-one degrees Celsius.",
+            "vi": "Trời 21 độ C."
+          },
+          {
+            "en": "It's minus two degrees Celsius.",
+            "vi": "Trời âm 2 độ C."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Khi nói số three hoặc thirteen, để đầu lưỡi nhô nhẹ giữa hai hàm răng và thổi hơi qua khe hẹp để tạo âm /θ/. Giữ hàm thả lỏng và dây thanh không rung. Tập để hơi thoát đều, tránh chặn hẳn luồng hơi như khi nói âm t. Với số thirteen, đọc chậm để nghe rõ phần teen ở cuối.",
+        "text_vi": "Khi nói weather và wet, bắt đầu bằng âm /w/. Chu nhẹ và làm tròn môi, nâng phần sau lưỡi về phía vòm mềm. Hai môi không khép và răng trên không chạm môi dưới. Mở môi nhanh sang nguyên âm tiếp theo, giữ giọng liền mạch.",
         "examples": [
           {
-            "en": "There are three people in my photo.",
-            "vi": "Có ba người trong ảnh của mình."
+            "en": "The weather looks good for a walk.",
+            "vi": "Thời tiết có vẻ đẹp để đi dạo."
           },
           {
-            "en": "I have thirteen books on my desk.",
-            "vi": "Mình có mười ba cuốn sách trên bàn."
+            "en": "My shoes are wet.",
+            "vi": "Giày mình bị ướt."
           }
         ]
       }
@@ -54,304 +62,304 @@ window.BS_UNITS.c09 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "visitor",
-      "vi": "khách ghé thăm",
+      "en": "weather",
+      "vi": "thời tiết",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "first",
-      "vi": "đầu tiên, thứ nhất",
+      "en": "forecast",
+      "vi": "dự báo thời tiết",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "hometown",
-      "vi": "quê quán",
+      "en": "temperature",
+      "vi": "nhiệt độ",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "designer",
-      "vi": "nhà thiết kế",
+      "en": "degree",
+      "vi": "độ, đơn vị đo nhiệt độ",
       "group": "focus"
     },
     {
       "id": "v5",
-      "en": "office",
-      "vi": "văn phòng",
+      "en": "Celsius",
+      "vi": "thang độ C",
       "group": "focus"
     },
     {
       "id": "v6",
-      "en": "neighbor",
-      "vi": "hàng xóm",
+      "en": "sun",
+      "vi": "mặt trời",
       "group": "focus"
     },
     {
       "id": "v7",
-      "en": "thirteen",
-      "vi": "mười ba",
+      "en": "cloud",
+      "vi": "mây",
       "group": "focus"
     },
     {
       "id": "v8",
-      "en": "thirty",
-      "vi": "ba mươi",
+      "en": "rain",
+      "vi": "mưa",
       "group": "focus"
     },
     {
       "id": "v9",
-      "en": "noon",
-      "vi": "buổi trưa",
+      "en": "wind",
+      "vi": "gió",
       "group": "focus"
     },
     {
       "id": "v10",
-      "en": "appointment",
-      "vi": "cuộc hẹn",
+      "en": "snow",
+      "vi": "tuyết",
       "group": "focus"
     },
     {
       "id": "v11",
-      "en": "borrow",
-      "vi": "mượn",
+      "en": "sky",
+      "vi": "bầu trời",
       "group": "focus"
     },
     {
       "id": "v12",
-      "en": "return",
-      "vi": "trả lại",
+      "en": "cold",
+      "vi": "lạnh",
       "group": "focus"
     },
     {
       "id": "v13",
-      "en": "notebook",
-      "vi": "sổ tay",
+      "en": "cool",
+      "vi": "mát",
       "group": "focus"
     },
     {
       "id": "v14",
+      "en": "warm",
+      "vi": "ấm",
+      "group": "focus"
+    },
+    {
+      "id": "v15",
+      "en": "hot",
+      "vi": "nóng",
+      "group": "focus"
+    },
+    {
+      "id": "v16",
+      "en": "sunny",
+      "vi": "có nắng",
+      "group": "focus"
+    },
+    {
+      "id": "v17",
+      "en": "cloudy",
+      "vi": "nhiều mây",
+      "group": "focus"
+    },
+    {
+      "id": "v18",
+      "en": "windy",
+      "vi": "nhiều gió",
+      "group": "focus"
+    },
+    {
+      "id": "v19",
+      "en": "rainy",
+      "vi": "có mưa",
+      "group": "focus"
+    },
+    {
+      "id": "v20",
+      "en": "dry",
+      "vi": "khô",
+      "group": "focus"
+    },
+    {
+      "id": "v21",
+      "en": "wet",
+      "vi": "ướt",
+      "group": "focus"
+    },
+    {
+      "id": "v22",
+      "en": "outside",
+      "vi": "bên ngoài",
+      "group": "focus"
+    },
+    {
+      "id": "v23",
+      "en": "inside",
+      "vi": "bên trong",
+      "group": "focus"
+    },
+    {
+      "id": "v24",
       "en": "umbrella",
       "vi": "ô, dù",
       "group": "focus"
     },
     {
-      "id": "v15",
-      "en": "parents",
-      "vi": "bố mẹ",
-      "group": "focus"
-    },
-    {
-      "id": "v16",
-      "en": "cousin",
-      "vi": "anh, chị hoặc em họ",
-      "group": "focus"
-    },
-    {
-      "id": "v17",
-      "en": "daughter",
-      "vi": "con gái",
-      "group": "focus"
-    },
-    {
-      "id": "v18",
-      "en": "son",
-      "vi": "con trai",
-      "group": "focus"
-    },
-    {
-      "id": "v19",
-      "en": "breakfast",
-      "vi": "bữa sáng",
-      "group": "focus"
-    },
-    {
-      "id": "v20",
-      "en": "usually",
-      "vi": "thường",
-      "group": "focus"
-    },
-    {
-      "id": "v21",
-      "en": "walk",
-      "vi": "đi bộ",
-      "group": "focus"
-    },
-    {
-      "id": "v22",
-      "en": "early",
-      "vi": "sớm",
-      "group": "focus"
-    },
-    {
-      "id": "v23",
-      "en": "garden",
-      "vi": "vườn",
-      "group": "focus"
-    },
-    {
-      "id": "v24",
-      "en": "paint",
-      "vi": "vẽ bằng màu",
-      "group": "focus"
-    },
-    {
       "id": "v25",
-      "en": "sing",
-      "vi": "hát",
+      "en": "jacket",
+      "vi": "áo khoác",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "flower",
-      "vi": "hoa",
+      "en": "hat",
+      "vi": "mũ",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "snack",
-      "vi": "món ăn nhẹ",
+      "en": "city",
+      "vi": "thành phố",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "bottle",
-      "vi": "chai",
+      "en": "app",
+      "vi": "ứng dụng",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "sweet",
-      "vi": "ngọt",
+      "en": "location",
+      "vi": "vị trí",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "bill",
-      "vi": "hóa đơn tính tiền",
+      "en": "check",
+      "vi": "kiểm tra, xem",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "Hello, everyone!",
-      "vi": "Chào mọi người!",
-      "group_vi": "Chào hỏi, quê quán và công việc"
+      "en": "a cool breeze",
+      "vi": "một làn gió mát",
+      "group_vi": "Miêu tả thời tiết"
     },
     {
       "id": "p2",
-      "en": "my first week here",
-      "vi": "tuần đầu tiên mình ở đây",
-      "group_vi": "Chào hỏi, quê quán và công việc"
+      "en": "a bright sky",
+      "vi": "bầu trời sáng",
+      "group_vi": "Miêu tả thời tiết"
     },
     {
       "id": "p3",
-      "en": "a designer from Hue",
-      "vi": "một nhà thiết kế quê ở Huế",
-      "group_vi": "Chào hỏi, quê quán và công việc"
+      "en": "dark clouds",
+      "vi": "mây đen",
+      "group_vi": "Miêu tả thời tiết"
     },
     {
       "id": "p4",
-      "en": "work near the station",
-      "vi": "làm việc gần nhà ga",
-      "group_vi": "Chào hỏi, quê quán và công việc"
+      "en": "a rainy day",
+      "vi": "một ngày mưa",
+      "group_vi": "Miêu tả thời tiết"
     },
     {
       "id": "p5",
-      "en": "table number twelve",
-      "vi": "bàn số mười hai",
-      "group_vi": "Số, giờ và mượn đồ"
+      "en": "strong winds",
+      "vi": "gió mạnh",
+      "group_vi": "Miêu tả thời tiết"
     },
     {
       "id": "p6",
-      "en": "right at noon",
-      "vi": "đúng giữa trưa",
-      "group_vi": "Số, giờ và mượn đồ"
+      "en": "check the forecast",
+      "vi": "xem dự báo thời tiết",
+      "group_vi": "Xem dự báo"
     },
     {
       "id": "p7",
-      "en": "borrow a blue pen",
-      "vi": "mượn một cây bút mực xanh",
-      "group_vi": "Số, giờ và mượn đồ"
+      "en": "the weather app",
+      "vi": "ứng dụng thời tiết",
+      "group_vi": "Xem dự báo"
     },
     {
       "id": "p8",
-      "en": "give it back after lunch",
-      "vi": "trả lại sau bữa trưa",
-      "group_vi": "Số, giờ và mượn đồ"
+      "en": "tomorrow's weather",
+      "vi": "thời tiết ngày mai",
+      "group_vi": "Xem dự báo"
     },
     {
       "id": "p9",
-      "en": "my cousin's son",
-      "vi": "con trai của anh chị em họ mình",
-      "group_vi": "Gia đình, thói quen và sở thích"
+      "en": "the wrong city",
+      "vi": "nhầm thành phố",
+      "group_vi": "Xem dự báo"
     },
     {
       "id": "p10",
-      "en": "make breakfast at home",
-      "vi": "làm bữa sáng ở nhà",
-      "group_vi": "Gia đình, thói quen và sở thích"
+      "en": "change the location",
+      "vi": "đổi vị trí",
+      "group_vi": "Xem dự báo"
     },
     {
       "id": "p11",
-      "en": "read before bed",
-      "vi": "đọc sách trước khi đi ngủ",
-      "group_vi": "Gia đình, thói quen và sở thích"
+      "en": "above zero",
+      "vi": "trên 0 độ",
+      "group_vi": "Nhiệt độ và đồ mang theo"
     },
     {
       "id": "p12",
-      "en": "plant roses along the path",
-      "vi": "trồng hoa hồng dọc theo lối đi",
-      "group_vi": "Gia đình, thói quen và sở thích"
+      "en": "below ten degrees",
+      "vi": "dưới mười độ",
+      "group_vi": "Nhiệt độ và đồ mang theo"
     },
     {
       "id": "p13",
-      "en": "a bottle of cold water",
-      "vi": "một chai nước lạnh",
-      "group_vi": "Gọi món và thanh toán"
+      "en": "take an umbrella",
+      "vi": "mang theo ô",
+      "group_vi": "Nhiệt độ và đồ mang theo"
     },
     {
       "id": "p14",
-      "en": "pay for my own lunch",
-      "vi": "tự trả tiền bữa trưa của mình",
-      "group_vi": "Gọi món và thanh toán"
+      "en": "put on a jacket",
+      "vi": "mặc áo khoác vào",
+      "group_vi": "Nhiệt độ và đồ mang theo"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "Hi, Linh. This is my neighbor, Ben.",
-      "vi": "Chào Linh. Đây là Ben, hàng xóm của mình."
+      "en": "It's cooler in the shade.",
+      "vi": "Trong bóng râm mát hơn."
     },
     {
       "id": "s2",
-      "en": "My parents live in Hue, and I work in this city.",
-      "vi": "Bố mẹ mình sống ở Huế, còn mình làm việc ở thành phố này."
+      "en": "The street is dry now.",
+      "vi": "Bây giờ đường đã khô."
     },
     {
       "id": "s3",
-      "en": "Our bus comes at a quarter past four.",
-      "vi": "Xe buýt của tụi mình đến lúc bốn giờ mười lăm."
+      "en": "Is it cold up in the hills?",
+      "vi": "Trên vùng đồi trời có lạnh không?"
     },
     {
       "id": "s4",
-      "en": "I can lend you my notebook for the day.",
-      "vi": "Mình có thể cho bạn mượn sổ tay đến hết hôm nay."
+      "en": "The rain starts at six this evening.",
+      "vi": "Mưa bắt đầu lúc sáu giờ tối nay."
     },
     {
       "id": "s5",
-      "en": "My aunt walks to the market every Saturday.",
-      "vi": "Dì mình đi bộ ra chợ vào mỗi thứ Bảy."
+      "en": "My phone says it's thirty degrees.",
+      "vi": "Điện thoại mình báo trời 30 độ."
     },
     {
       "id": "s6",
-      "en": "I like drawing birds while I drink my tea.",
-      "vi": "Mình thích vẽ chim trong lúc uống trà."
+      "en": "It isn't very hot near the water.",
+      "vi": "Ở gần mặt nước trời không nóng lắm."
     }
   ],
-  "sentences_title_vi": "Câu luyện nghe ôn chặng 1",
+  "sentences_title_vi": "Luyện nghe · Hôm nay trời thế nào?",
   "exercises": [
     {
       "id": "qr",
@@ -360,280 +368,280 @@ window.BS_UNITS.c09 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "statement",
+          "kind": "yesno",
           "q": {
-            "en": "Hi, I'm Lan. I just moved in next door.",
-            "vi": "Chào bạn, mình là Lan. Mình vừa chuyển đến nhà bên cạnh."
+            "en": "Is it cloudy over the market?",
+            "vi": "Trên khu chợ trời có nhiều mây không?"
           },
-          "answer": "C",
-          "explain_vi": "Lan vừa tự giới thiệu. Người nghe chào lại và giới thiệu tên mình.",
+          "answer": "A",
+          "explain_vi": "Yes xác nhận có mây, rồi người nghe nói không nhìn thấy mặt trời.",
           "options": [
             {
               "label": "A",
-              "en": "It's on page five.",
-              "vi": "Nó ở trang năm.",
-              "trap": "related-word",
-              "why_vi": "Số trang không liên quan đến lời chào làm quen."
+              "en": "Yes, I can't see the sun.",
+              "vi": "Có, mình không thấy mặt trời."
             },
             {
               "label": "B",
-              "en": "I washed it this morning.",
-              "vi": "Mình đã rửa nó sáng nay.",
+              "en": "In the city center.",
+              "vi": "Ở trung tâm thành phố.",
               "trap": "related-word",
-              "why_vi": "Việc rửa đồ không đáp lại lời làm quen."
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "C",
-              "en": "Hey there! I'm An.",
-              "vi": "Chào bạn! Mình là An."
+              "en": "The market opens at seven.",
+              "vi": "Chợ mở cửa lúc bảy giờ.",
+              "trap": "related-word",
+              "why_vi": "Câu này nêu giờ mở cửa chợ."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "where",
+          "kind": "what",
           "q": {
-            "en": "Where's your family from?",
-            "vi": "Gia đình bạn quê ở đâu?"
+            "en": "What does the forecast say for Saturday?",
+            "vi": "Dự báo cho thứ Bảy thế nào?"
           },
-          "answer": "A",
-          "explain_vi": "Câu hỏi hỏi quê quán của gia đình nên cần tên một địa phương.",
+          "answer": "C",
+          "explain_vi": "Snow in the morning nêu thời tiết được dự báo cho sáng thứ Bảy.",
           "options": [
             {
               "label": "A",
-              "en": "Da Nang.",
-              "vi": "Đà Nẵng."
+              "en": "On my sister's phone.",
+              "vi": "Trên điện thoại của chị mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ thiết bị xem dự báo."
             },
             {
               "label": "B",
-              "en": "In twenty minutes.",
-              "vi": "Hai mươi phút nữa.",
+              "en": "Yes, Saturday is fine.",
+              "vi": "Ừ, thứ Bảy được đấy.",
               "trap": "related-word",
-              "why_vi": "Đây là thời gian, không phải quê quán."
+              "why_vi": "Câu này đồng ý chọn thứ Bảy."
             },
             {
               "label": "C",
-              "en": "I take the stairs.",
-              "vi": "Mình đi cầu thang bộ.",
-              "trap": "related-word",
-              "why_vi": "Cách lên xuống tầng không cho biết quê quán."
+              "en": "Snow in the morning.",
+              "vi": "Sáng có tuyết."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "what",
+          "kind": "where",
           "q": {
-            "en": "What do you do for a living?",
-            "vi": "Bạn làm nghề gì?"
+            "en": "Where can I see the latest temperatures?",
+            "vi": "Mình xem thông tin nhiệt độ mới nhất ở đâu?"
           },
           "answer": "B",
-          "explain_vi": "For a living ở đây hỏi công việc để kiếm sống. Câu đáp nêu nghề lái xe buýt.",
+          "explain_vi": "Bản đồ trên điện thoại là nơi có thể xem nhiệt độ mới nhất.",
           "options": [
             {
               "label": "A",
-              "en": "At the end of the street.",
-              "vi": "Ở cuối phố.",
+              "en": "Just before midnight.",
+              "vi": "Ngay trước nửa đêm.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí, không nói người nghe làm nghề gì."
+              "why_vi": "Câu này chỉ thời điểm."
             },
             {
               "label": "B",
-              "en": "I drive a bus.",
-              "vi": "Mình lái xe buýt."
+              "en": "On my phone's map.",
+              "vi": "Trên bản đồ trong điện thoại mình."
             },
             {
               "label": "C",
-              "en": "It's the small one.",
-              "vi": "Là cái nhỏ.",
+              "en": "Ten degrees this morning.",
+              "vi": "Sáng nay 10 độ.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ kích cỡ của một vật, không nói về nghề."
+              "why_vi": "Câu này cho một số đo, chưa chỉ nguồn xem số liệu."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "when",
+          "kind": "why",
           "q": {
-            "en": "When does the library close today?",
-            "vi": "Hôm nay thư viện đóng cửa lúc nào?"
+            "en": "Why are you wearing a raincoat?",
+            "vi": "Sao bạn mặc áo mưa vậy?"
           },
           "answer": "A",
-          "explain_vi": "Câu hỏi cần giờ đóng cửa. Câu đáp cho biết sáu giờ tối.",
+          "explain_vi": "Người nghe mặc áo mưa vì đang có mưa nhẹ.",
           "options": [
             {
               "label": "A",
-              "en": "At six this evening.",
-              "vi": "Lúc sáu giờ tối nay."
+              "en": "It's raining a little.",
+              "vi": "Trời đang mưa nhẹ."
             },
             {
               "label": "B",
-              "en": "My gloves are dirty.",
-              "vi": "Găng tay của mình bị bẩn.",
+              "en": "Under the café table.",
+              "vi": "Dưới bàn ở quán cà phê.",
               "trap": "related-word",
-              "why_vi": "Tình trạng của đôi găng tay không cho biết giờ đóng cửa."
+              "why_vi": "Câu này chỉ nơi chốn."
             },
             {
               "label": "C",
-              "en": "I came by bike.",
-              "vi": "Mình đến bằng xe đạp.",
+              "en": "Yes, my coat is blue.",
+              "vi": "Ừ, áo khoác mình màu xanh dương.",
               "trap": "related-word",
-              "why_vi": "Phương tiện đi lại không trả lời câu hỏi về giờ đóng cửa."
+              "why_vi": "Câu này nói về màu áo."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "request",
+          "kind": "when",
           "q": {
-            "en": "Can I use your ruler for a minute?",
-            "vi": "Mình dùng thước của bạn một lát được không?"
+            "en": "When does the wind usually get stronger?",
+            "vi": "Gió thường mạnh lên lúc nào?"
           },
           "answer": "C",
-          "explain_vi": "Câu đáp đồng ý cho dùng và nhờ trả lại sau.",
+          "explain_vi": "Around sunset cho biết gió thường mạnh lên vào khoảng lúc mặt trời lặn.",
           "options": [
             {
               "label": "A",
-              "en": "Her phone is off.",
-              "vi": "Điện thoại của bạn ấy đang tắt.",
+              "en": "From the north.",
+              "vi": "Từ hướng bắc.",
               "trap": "related-word",
-              "why_vi": "Điện thoại của người khác không liên quan đến việc mượn thước."
+              "why_vi": "Câu này chỉ hướng gió."
             },
             {
               "label": "B",
-              "en": "I had rice for lunch.",
-              "vi": "Mình ăn cơm vào bữa trưa.",
+              "en": "Yes, it's quite windy.",
+              "vi": "Ừ, trời khá nhiều gió.",
               "trap": "related-word",
-              "why_vi": "Bữa trưa không đáp lại lời hỏi mượn thước."
+              "why_vi": "Câu này nhận xét về gió hiện tại."
             },
             {
               "label": "C",
-              "en": "Sure. Just give it back when you're done.",
-              "vi": "Được. Dùng xong thì trả lại mình nhé."
+              "en": "Around sunset.",
+              "vi": "Khoảng lúc mặt trời lặn."
             }
           ]
         },
         {
           "id": "qr6",
-          "kind": "who",
+          "kind": "yesno",
           "q": {
-            "en": "Who's the boy in this picture?",
-            "vi": "Cậu bé trong bức ảnh này là ai?"
+            "en": "Is it hot in the garden today?",
+            "vi": "Hôm nay trong vườn trời có nóng không?"
           },
           "answer": "B",
-          "explain_vi": "Người nghe xác định cậu bé bằng quan hệ gia đình. Little brother là em trai.",
+          "explain_vi": "Người nghe đáp No và cho biết trong vườn khá mát.",
           "options": [
             {
               "label": "A",
-              "en": "Two days ago.",
-              "vi": "Hai ngày trước.",
+              "en": "On the roof.",
+              "vi": "Trên mái nhà.",
               "trap": "related-word",
-              "why_vi": "Đây là thời điểm, không cho biết cậu bé là ai."
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "B",
-              "en": "That's my little brother.",
-              "vi": "Đó là em trai mình."
+              "en": "No, it's quite cool.",
+              "vi": "Không, khá mát."
             },
             {
               "label": "C",
-              "en": "It's cold in here.",
-              "vi": "Trong này lạnh quá.",
+              "en": "Yes, the garden is open.",
+              "vi": "Ừ, vườn mở cửa.",
               "trap": "related-word",
-              "why_vi": "Nhiệt độ không cho biết cậu bé là ai."
+              "why_vi": "Câu này xác nhận vườn mở cửa."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "what",
+          "kind": "how",
           "q": {
-            "en": "What do you do before work each day?",
-            "vi": "Bạn làm gì trước giờ đi làm mỗi ngày?"
+            "en": "How cold is it at the airport?",
+            "vi": "Ở sân bay trời lạnh đến mức nào?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp nêu một thói quen trước giờ làm là dắt chó đi dạo.",
+          "answer": "C",
+          "explain_vi": "Câu đáp cho biết nhiệt độ chỉ nhỉnh hơn 0 độ.",
           "options": [
             {
               "label": "A",
-              "en": "I take my dog out.",
-              "vi": "Mình dắt chó đi dạo."
+              "en": "Just before lunch.",
+              "vi": "Ngay trước bữa trưa.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ thời điểm."
             },
             {
               "label": "B",
-              "en": "It's the fourth floor.",
-              "vi": "Là tầng bốn.",
+              "en": "Yes, the airport is open.",
+              "vi": "Ừ, sân bay mở cửa.",
               "trap": "related-word",
-              "why_vi": "Số tầng không nói về hoạt động hằng ngày."
+              "why_vi": "Câu này cho biết sân bay đang mở cửa."
             },
             {
               "label": "C",
-              "en": "They're on sale.",
-              "vi": "Mấy món đó đang giảm giá.",
-              "trap": "related-word",
-              "why_vi": "Việc giảm giá không trả lời câu hỏi về thói quen."
+              "en": "Just above freezing.",
+              "vi": "Chỉ nhỉnh hơn 0 độ."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "yesno",
+          "kind": "which",
           "q": {
-            "en": "Do you like to swim?",
-            "vi": "Bạn có thích bơi không?"
+            "en": "Which city has rain this afternoon?",
+            "vi": "Chiều nay thành phố nào có mưa?"
           },
           "answer": "B",
-          "explain_vi": "Câu đáp xác nhận thích bơi và nói rõ khi nào người đó đi bơi.",
+          "explain_vi": "Da Nang là tên thành phố có mưa theo bản đồ.",
           "options": [
             {
               "label": "A",
-              "en": "My keys are on the shelf.",
-              "vi": "Chìa khóa của mình ở trên kệ.",
+              "en": "At four p.m.",
+              "vi": "Lúc bốn giờ chiều.",
               "trap": "related-word",
-              "why_vi": "Vị trí chìa khóa không trả lời câu hỏi về sở thích."
+              "why_vi": "Câu này chỉ thời điểm."
             },
             {
               "label": "B",
-              "en": "Yes. I go to the pool on Fridays.",
-              "vi": "Có. Mình đến hồ bơi vào thứ Sáu."
+              "en": "Đà Nẵng, on this map.",
+              "vi": "Theo bản đồ này thì là Đà Nẵng."
             },
             {
               "label": "C",
-              "en": "She's my new teacher.",
-              "vi": "Bạn ấy là giáo viên mới của mình.",
+              "en": "Yes, there's a big storm.",
+              "vi": "Ừ, có bão lớn.",
               "trap": "related-word",
-              "why_vi": "Giới thiệu giáo viên không trả lời câu hỏi về sở thích."
+              "why_vi": "Câu này nói về hiện tượng thời tiết, chưa nêu tên thành phố."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "choice",
+          "kind": "why",
           "q": {
-            "en": "Would you like your coffee hot or cold?",
-            "vi": "Bạn muốn uống cà phê nóng hay lạnh?"
+            "en": "Why are we having our picnic indoors?",
+            "vi": "Sao tụi mình tổ chức buổi dã ngoại trong nhà vậy?"
           },
-          "answer": "C",
-          "explain_vi": "Over ice cho biết khách chọn đồ uống lạnh, dùng với đá.",
+          "answer": "A",
+          "explain_vi": "Gió mạnh làm đĩa bay đi, nên cả nhóm chuyển vào trong nhà.",
           "options": [
             {
               "label": "A",
-              "en": "They're from the same town.",
-              "vi": "Họ quê cùng một thị trấn.",
-              "trap": "related-word",
-              "why_vi": "Quê quán không cho biết khách thích đồ uống nóng hay lạnh."
+              "en": "The wind is blowing our plates away.",
+              "vi": "Gió đang thổi bay đĩa của tụi mình."
             },
             {
               "label": "B",
-              "en": "You need to turn left.",
-              "vi": "Bạn cần rẽ trái.",
+              "en": "By the big window in the café.",
+              "vi": "Cạnh cửa sổ lớn trong quán cà phê.",
               "trap": "related-word",
-              "why_vi": "Chỉ đường không trả lời câu hỏi chọn đồ uống."
+              "why_vi": "Câu này chỉ nơi đặt bàn."
             },
             {
               "label": "C",
-              "en": "Over ice, please.",
-              "vi": "Cho mình uống với đá nhé."
+              "en": "It starts at noon, as usual.",
+              "vi": "Buổi ăn vẫn bắt đầu lúc mười hai giờ trưa như thường lệ.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ giờ bắt đầu."
             }
           ]
         },
@@ -641,92 +649,92 @@ window.BS_UNITS.c09 = {
           "id": "qr10",
           "kind": "how",
           "q": {
-            "en": "How many chairs do we need?",
-            "vi": "Tụi mình cần bao nhiêu cái ghế?"
+            "en": "How's the weather at the beach?",
+            "vi": "Thời tiết ở bãi biển thế nào?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp nêu số ghế và cho biết mỗi người cần một cái.",
+          "answer": "C",
+          "explain_vi": "Câu đáp cho biết có sương mù sát mép nước.",
           "options": [
             {
               "label": "A",
-              "en": "There's a bank nearby.",
-              "vi": "Có một ngân hàng gần đây.",
+              "en": "Across from the café.",
+              "vi": "Đối diện quán cà phê.",
               "trap": "related-word",
-              "why_vi": "Vị trí ngân hàng không cho biết cần bao nhiêu ghế."
+              "why_vi": "Câu này chỉ địa điểm."
             },
             {
               "label": "B",
-              "en": "Four, one for each person.",
-              "vi": "Bốn cái, mỗi người một cái."
+              "en": "At nine a.m. sharp.",
+              "vi": "Đúng chín giờ sáng.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ giờ."
             },
             {
               "label": "C",
-              "en": "I bought mine yesterday.",
-              "vi": "Mình mua cái của mình hôm qua.",
-              "trap": "related-word",
-              "why_vi": "Ngày mua món đồ không cho biết số ghế cần dùng."
+              "en": "It's foggy by the water.",
+              "vi": "Có sương mù ở sát mép nước."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "suggestion",
+          "kind": "when",
           "q": {
-            "en": "Let's meet outside the bookstore at three.",
-            "vi": "Tụi mình gặp nhau trước hiệu sách lúc ba giờ nhé."
+            "en": "When will it stop snowing?",
+            "vi": "Khi nào tuyết sẽ ngừng rơi?"
           },
           "answer": "A",
-          "explain_vi": "Câu đáp xác nhận người nghe sẽ đến chỗ hẹn.",
+          "explain_vi": "By tomorrow morning cho biết tuyết sẽ ngừng chậm nhất vào sáng mai.",
           "options": [
             {
               "label": "A",
-              "en": "Okay. I'll be there.",
-              "vi": "Được. Mình sẽ đến đó."
+              "en": "By tomorrow morning.",
+              "vi": "Chậm nhất là sáng mai."
             },
             {
               "label": "B",
-              "en": "He's my uncle.",
-              "vi": "Đó là chú mình.",
+              "en": "Up in the mountains.",
+              "vi": "Trên vùng núi.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về quan hệ gia đình, không phản hồi lời hẹn."
+              "why_vi": "Câu này chỉ nơi chốn."
             },
             {
               "label": "C",
-              "en": "I lost my keys.",
-              "vi": "Mình làm mất chìa khóa rồi.",
+              "en": "Yes, the roofs are white.",
+              "vi": "Ừ, các mái nhà trắng xóa.",
               "trap": "related-word",
-              "why_vi": "Chuyện mất chìa khóa không trả lời lời hẹn."
+              "why_vi": "Câu này miêu tả mái nhà có tuyết."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "what",
+          "kind": "who",
           "q": {
-            "en": "It's raining. What do you do for fun at home?",
-            "vi": "Trời đang mưa. Ở nhà bạn làm gì để giải trí?"
+            "en": "Who's bringing an umbrella for the walk?",
+            "vi": "Ai sẽ mang ô cho buổi đi dạo?"
           },
-          "answer": "C",
-          "explain_vi": "For fun nghĩa là để giải trí. Câu đáp nêu một hoạt động ở nhà là chơi bài với chị em.",
+          "answer": "B",
+          "explain_vi": "My neighbor chỉ người sẽ mang ô.",
           "options": [
             {
               "label": "A",
-              "en": "By the front gate.",
-              "vi": "Cạnh cổng chính.",
+              "en": "Yes, it might rain.",
+              "vi": "Ừ, trời có thể mưa.",
               "trap": "related-word",
-              "why_vi": "Đây là vị trí, không phải hoạt động."
+              "why_vi": "Câu này nêu khả năng trời mưa."
             },
             {
               "label": "B",
-              "en": "She's from Hue.",
-              "vi": "Bạn ấy quê ở Huế.",
-              "trap": "related-word",
-              "why_vi": "Quê quán của người khác không trả lời câu hỏi về sở thích."
+              "en": "My neighbor is.",
+              "vi": "Hàng xóm của mình sẽ mang."
             },
             {
               "label": "C",
-              "en": "I play cards with my sisters.",
-              "vi": "Mình chơi bài với các chị em gái."
+              "en": "The large yellow one.",
+              "vi": "Cái màu vàng cỡ lớn.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ cái ô nào."
             }
           ]
         }
@@ -739,6 +747,184 @@ window.BS_UNITS.c09 = {
       "sets": [
         {
           "id": "dialog1",
+          "kind": "conversation",
+          "speakers": [
+            {
+              "id": "M",
+              "gender": "f",
+              "accent": "us"
+            },
+            {
+              "id": "N",
+              "gender": "m",
+              "accent": "us"
+            }
+          ],
+          "lines": [
+            {
+              "s": "M",
+              "en": "I'm at my desk. I want to walk to the café at noon.",
+              "vi": "Mình đang ở bàn làm việc. Mình muốn đi bộ đến quán lúc mười hai giờ trưa."
+            },
+            {
+              "s": "N",
+              "en": "Great! What does your phone say about noon?",
+              "vi": "Hay quá! Điện thoại của Mai báo thời tiết buổi trưa thế nào?"
+            },
+            {
+              "s": "M",
+              "en": "It says there's heavy rain then.",
+              "vi": "Điện thoại báo lúc đó có mưa to."
+            },
+            {
+              "s": "N",
+              "en": "Oh! Is it cold too?",
+              "vi": "Ồ! Trời có lạnh nữa không?"
+            },
+            {
+              "s": "M",
+              "en": "Yes, it is. It's sixteen degrees Celsius.",
+              "vi": "Có, trời lạnh. Nhiệt độ là mười sáu độ C."
+            },
+            {
+              "s": "N",
+              "en": "Do you have something for the rain?",
+              "vi": "Mai có đồ che mưa không?"
+            },
+            {
+              "s": "M",
+              "en": "Yes, I have a red umbrella in my bag.",
+              "vi": "Có, mình có một cái ô màu đỏ trong túi."
+            }
+          ],
+          "questions": [
+            {
+              "id": "dialog1q1",
+              "kind": "detail",
+              "q": {
+                "en": "Where does Mai want to go at noon?",
+                "vi": "Mai muốn đi đâu lúc mười hai giờ trưa?"
+              },
+              "answer": "B",
+              "evidence": [
+                0
+              ],
+              "explain_vi": "Mai nói muốn đi bộ đến quán cà phê.",
+              "options": [
+                {
+                  "label": "A",
+                  "en": "To the park",
+                  "vi": "Đến công viên",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói muốn đi bộ đến quán cà phê."
+                },
+                {
+                  "label": "B",
+                  "en": "To the café",
+                  "vi": "Đến quán cà phê"
+                },
+                {
+                  "label": "C",
+                  "en": "To the store",
+                  "vi": "Đến cửa hàng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói muốn đi bộ đến quán cà phê."
+                },
+                {
+                  "label": "D",
+                  "en": "To the beach",
+                  "vi": "Đến bãi biển",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói muốn đi bộ đến quán cà phê."
+                }
+              ]
+            },
+            {
+              "id": "dialog1q2",
+              "kind": "detail",
+              "q": {
+                "en": "What does the phone show for noon?",
+                "vi": "Điện thoại dự báo thời tiết thế nào vào buổi trưa?"
+              },
+              "answer": "D",
+              "evidence": [
+                2
+              ],
+              "explain_vi": "Điện thoại dự báo mưa to vào buổi trưa.",
+              "options": [
+                {
+                  "label": "A",
+                  "en": "Bright sun",
+                  "vi": "Nắng sáng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Điện thoại dự báo mưa to vào buổi trưa."
+                },
+                {
+                  "label": "B",
+                  "en": "Light snow",
+                  "vi": "Tuyết rơi nhẹ",
+                  "trap": "wrong-detail",
+                  "why_vi": "Điện thoại dự báo mưa to vào buổi trưa."
+                },
+                {
+                  "label": "C",
+                  "en": "Strong wind",
+                  "vi": "Gió mạnh",
+                  "trap": "wrong-detail",
+                  "why_vi": "Điện thoại dự báo mưa to vào buổi trưa."
+                },
+                {
+                  "label": "D",
+                  "en": "Heavy rain",
+                  "vi": "Mưa to"
+                }
+              ]
+            },
+            {
+              "id": "dialog1q3",
+              "kind": "detail",
+              "q": {
+                "en": "What color is Mai's umbrella?",
+                "vi": "Ô của Mai màu gì?"
+              },
+              "answer": "A",
+              "evidence": [
+                6
+              ],
+              "explain_vi": "Mai nói có một cái ô màu đỏ trong túi.",
+              "options": [
+                {
+                  "label": "A",
+                  "en": "It's red",
+                  "vi": "Màu đỏ"
+                },
+                {
+                  "label": "B",
+                  "en": "It's blue",
+                  "vi": "Màu xanh dương",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói có một cái ô màu đỏ trong túi."
+                },
+                {
+                  "label": "C",
+                  "en": "It's green",
+                  "vi": "Màu xanh lá",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói có một cái ô màu đỏ trong túi."
+                },
+                {
+                  "label": "D",
+                  "en": "It's white",
+                  "vi": "Màu trắng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói có một cái ô màu đỏ trong túi."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dialog2",
           "kind": "conversation",
           "speakers": [
             {
@@ -755,226 +941,43 @@ window.BS_UNITS.c09 = {
           "lines": [
             {
               "s": "N",
-              "en": "Hey, Mai. Are you on your way to work?",
-              "vi": "Chào Mai. Mai đang trên đường đi làm à?"
+              "en": "Hi, Mai! Why is your umbrella open?",
+              "vi": "Chào Mai! Sao Mai lại mở ô vậy?"
             },
             {
               "s": "M",
-              "en": "Yes. My office is just down the street.",
-              "vi": "Ừ. Văn phòng mình ở gần đây, trên cùng con phố."
+              "en": "I thought it was going to rain. But look at that sunshine!",
+              "vi": "Mình tưởng trời sắp mưa. Nhưng nhìn nắng kìa!"
             },
             {
               "s": "N",
-              "en": "That's close. Do you walk there every day?",
-              "vi": "Gần nhỉ. Mai đi bộ đến đó mỗi ngày à?"
+              "en": "It's warm, too. The sign on the bank says twenty-eight degrees.",
+              "vi": "Trời cũng ấm nữa. Bảng điện tử ở ngân hàng báo hai mươi tám độ."
             },
             {
               "s": "M",
-              "en": "Yes, and I'm early today. I start work at nine.",
-              "vi": "Ừ, hôm nay mình còn đi sớm nữa. Mình bắt đầu làm lúc chín giờ."
+              "en": "Wait, there's a city name at the top of my screen.",
+              "vi": "Khoan, ở đầu màn hình có tên một thành phố."
             },
             {
               "s": "N",
-              "en": "Oh, is that a photo of your family?",
-              "vi": "Ồ, đó là ảnh gia đình Mai à?"
+              "en": "What does it say?",
+              "vi": "Trên đó ghi gì vậy?"
             },
             {
               "s": "M",
-              "en": "Yes. That's my dad with my two brothers.",
-              "vi": "Ừ. Đó là bố mình và hai anh em trai của mình."
+              "en": "It says Huế! I still get the forecast for my hometown.",
+              "vi": "Trên đó ghi Huế! Điện thoại mình vẫn hiện dự báo ở quê mình."
             },
             {
               "s": "N",
-              "en": "Do they live here too?",
-              "vi": "Mọi người cũng sống ở đây à?"
+              "en": "Try putting this city in the app. We can sit out here.",
+              "vi": "Mai thử nhập tên thành phố mình đang ở vào ứng dụng nhé. Tụi mình có thể ngồi ngoài này."
             },
             {
               "s": "M",
-              "en": "No, they're still in Hue. That's my hometown.",
-              "vi": "Không, mọi người vẫn ở Huế. Đó là quê mình."
-            }
-          ],
-          "questions": [
-            {
-              "id": "dialog1q1",
-              "kind": "detail",
-              "q": {
-                "en": "What time does Mai start work?",
-                "vi": "Mai bắt đầu làm việc lúc mấy giờ?"
-              },
-              "answer": "B",
-              "evidence": [
-                3
-              ],
-              "explain_vi": "Mai nói bắt đầu làm lúc chín giờ.",
-              "options": [
-                {
-                  "label": "A",
-                  "en": "At seven",
-                  "vi": "Lúc bảy giờ",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói bảy giờ."
-                },
-                {
-                  "label": "B",
-                  "en": "At nine",
-                  "vi": "Lúc chín giờ"
-                },
-                {
-                  "label": "C",
-                  "en": "At eight",
-                  "vi": "Lúc tám giờ",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói tám giờ."
-                },
-                {
-                  "label": "D",
-                  "en": "At ten",
-                  "vi": "Lúc mười giờ",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói mười giờ."
-                }
-              ]
-            },
-            {
-              "id": "dialog1q2",
-              "kind": "detail",
-              "q": {
-                "en": "Who is with Mai's dad in the photo?",
-                "vi": "Ai ở cùng bố Mai trong ảnh?"
-              },
-              "answer": "D",
-              "evidence": [
-                5
-              ],
-              "explain_vi": "Mai nói trong ảnh có bố và hai anh em trai của mình.",
-              "options": [
-                {
-                  "label": "A",
-                  "en": "Mai's two cousins",
-                  "vi": "Hai anh chị em họ của Mai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói đến anh chị em họ."
-                },
-                {
-                  "label": "B",
-                  "en": "Mai's two uncles",
-                  "vi": "Hai người chú của Mai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói đến hai người chú."
-                },
-                {
-                  "label": "C",
-                  "en": "Mai's two sisters",
-                  "vi": "Hai chị em gái của Mai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói hai anh em trai."
-                },
-                {
-                  "label": "D",
-                  "en": "Mai's two brothers",
-                  "vi": "Hai anh em trai của Mai"
-                }
-              ]
-            },
-            {
-              "id": "dialog1q3",
-              "kind": "detail",
-              "q": {
-                "en": "Where is Mai from originally?",
-                "vi": "Mai quê ở đâu?"
-              },
-              "answer": "A",
-              "evidence": [
-                7
-              ],
-              "explain_vi": "Mai nói mọi người vẫn ở Huế và xác nhận đó là quê mình.",
-              "options": [
-                {
-                  "label": "A",
-                  "en": "From Hue",
-                  "vi": "Quê ở Huế"
-                },
-                {
-                  "label": "B",
-                  "en": "From Vinh",
-                  "vi": "Quê ở Vinh",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói quê mình ở Huế."
-                },
-                {
-                  "label": "C",
-                  "en": "From Sa Pa",
-                  "vi": "Quê ở Sa Pa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói quê ở Sa Pa."
-                },
-                {
-                  "label": "D",
-                  "en": "From Phu Yen",
-                  "vi": "Quê ở Phú Yên",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không nói quê ở Phú Yên."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "dialog2",
-          "kind": "conversation",
-          "speakers": [
-            {
-              "id": "H",
-              "gender": "f",
-              "accent": "us"
-            },
-            {
-              "id": "N",
-              "gender": "m",
-              "accent": "us"
-            }
-          ],
-          "lines": [
-            {
-              "s": "H",
-              "en": "Hello, Nam. Could I get some hot tea?",
-              "vi": "Chào Nam. Cho bà trà nóng nhé?"
-            },
-            {
-              "s": "N",
-              "en": "Of course. Anything to eat today?",
-              "vi": "Dạ được. Hôm nay bà có dùng gì ăn không ạ?"
-            },
-            {
-              "s": "H",
-              "en": "No, just the tea. Can I use your pencil?",
-              "vi": "Không, bà chỉ uống trà. Bà dùng bút chì của cháu được không?"
-            },
-            {
-              "s": "N",
-              "en": "Sure, take this one. What are you drawing?",
-              "vi": "Dạ, bà dùng cây này nhé. Bà đang vẽ gì thế?"
-            },
-            {
-              "s": "H",
-              "en": "A rose. I like to draw flowers.",
-              "vi": "Một bông hồng. Bà thích vẽ hoa."
-            },
-            {
-              "s": "N",
-              "en": "Do you draw in the park too?",
-              "vi": "Bà cũng vẽ ở công viên à?"
-            },
-            {
-              "s": "H",
-              "en": "Yes, I go there on Sundays.",
-              "vi": "Có, bà đến đó vào Chủ nhật."
-            },
-            {
-              "s": "N",
-              "en": "Your tea is ready. It's still very hot.",
-              "vi": "Trà của bà xong rồi ạ. Vẫn còn nóng lắm ạ."
+              "en": "Good idea. I'll close my umbrella.",
+              "vi": "Hay đấy. Mình sẽ cụp ô lại."
             }
           ],
           "questions": [
@@ -982,42 +985,41 @@ window.BS_UNITS.c09 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "What does Ms. Hanh order?",
-                "vi": "Bà Hạnh gọi món gì?"
+                "en": "What city is on Mai's screen?",
+                "vi": "Màn hình của Mai hiện tên thành phố nào?"
               },
               "answer": "C",
               "evidence": [
-                0,
-                1,
-                2
+                3,
+                5
               ],
-              "explain_vi": "Bà Hạnh gọi trà nóng và nói bà chỉ uống trà.",
+              "explain_vi": "Mai nhìn tên thành phố trên màn hình và thấy chữ Huế.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Iced tea",
-                  "vi": "Trà đá",
+                  "en": "The city is Đà Nẵng",
+                  "vi": "Thành phố Đà Nẵng",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh gọi trà nóng."
+                  "why_vi": "Mai nhìn tên thành phố trên màn hình và thấy chữ Huế."
                 },
                 {
                   "label": "B",
-                  "en": "Hot milk",
-                  "vi": "Sữa nóng",
+                  "en": "The city is Can Tho",
+                  "vi": "Thành phố Cần Thơ",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh gọi trà."
+                  "why_vi": "Mai nhìn tên thành phố trên màn hình và thấy chữ Huế."
                 },
                 {
                   "label": "C",
-                  "en": "Hot tea",
-                  "vi": "Trà nóng"
+                  "en": "The city is Huế",
+                  "vi": "Thành phố Huế"
                 },
                 {
                   "label": "D",
-                  "en": "Black coffee",
-                  "vi": "Cà phê đen",
+                  "en": "The city is Ha Noi",
+                  "vi": "Thành phố Hà Nội",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không gọi cà phê."
+                  "why_vi": "Mai nhìn tên thành phố trên màn hình và thấy chữ Huế."
                 }
               ]
             },
@@ -1025,83 +1027,81 @@ window.BS_UNITS.c09 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "What does Nam lend Ms. Hanh?",
-                "vi": "Nam cho bà Hạnh mượn gì?"
+                "en": "What temperature does the sign show?",
+                "vi": "Bảng điện tử hiển thị nhiệt độ bao nhiêu?"
               },
               "answer": "A",
               "evidence": [
-                2,
-                3
+                2
               ],
-              "explain_vi": "Bà Hạnh hỏi mượn bút chì và Nam đưa cho bà.",
+              "explain_vi": "Nam đọc trên bảng điện tử là hai mươi tám độ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "A pencil",
-                  "vi": "Một cây bút chì"
+                  "en": "28 degrees",
+                  "vi": "28 độ"
                 },
                 {
                   "label": "B",
-                  "en": "A ruler",
-                  "vi": "Một cái thước",
+                  "en": "18 degrees",
+                  "vi": "18 độ",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không mượn thước."
+                  "why_vi": "Nam đọc trên bảng điện tử là hai mươi tám độ."
                 },
                 {
                   "label": "C",
-                  "en": "A notebook",
-                  "vi": "Một cuốn sổ",
+                  "en": "26 degrees",
+                  "vi": "26 độ",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam đưa bút chì, không đưa sổ."
+                  "why_vi": "Nam đọc trên bảng điện tử là hai mươi tám độ."
                 },
                 {
                   "label": "D",
-                  "en": "An eraser",
-                  "vi": "Một cục tẩy",
+                  "en": "16 degrees",
+                  "vi": "16 độ",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh hỏi mượn bút chì, không hỏi mượn tẩy."
+                  "why_vi": "Nam đọc trên bảng điện tử là hai mươi tám độ."
                 }
               ]
             },
             {
               "id": "dialog2q3",
-              "kind": "detail",
+              "kind": "next",
               "q": {
-                "en": "When does Ms. Hanh go to the park?",
-                "vi": "Bà Hạnh đến công viên vào ngày nào?"
+                "en": "What will Mai do with her umbrella?",
+                "vi": "Mai sẽ làm gì với cái ô?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
-                5,
-                6
+                7
               ],
-              "explain_vi": "Bà Hạnh nói bà đến công viên vào Chủ nhật.",
+              "explain_vi": "Mai nói bạn ấy sẽ cụp ô lại.",
               "options": [
                 {
                   "label": "A",
-                  "en": "On Mondays",
-                  "vi": "Vào thứ Hai",
+                  "en": "Open it",
+                  "vi": "Mở ô ra",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh nói Chủ nhật."
+                  "why_vi": "Mai nói bạn ấy sẽ cụp ô lại."
                 },
                 {
                   "label": "B",
-                  "en": "On Sundays",
-                  "vi": "Vào Chủ nhật"
+                  "en": "Dry it",
+                  "vi": "Hong khô ô",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói bạn ấy sẽ cụp ô lại."
                 },
                 {
                   "label": "C",
-                  "en": "On Tuesdays",
-                  "vi": "Vào thứ Ba",
+                  "en": "Hold it up",
+                  "vi": "Giơ ô lên",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không nói thứ Ba."
+                  "why_vi": "Mai nói bạn ấy sẽ cụp ô lại."
                 },
                 {
                   "label": "D",
-                  "en": "On Fridays",
-                  "vi": "Vào thứ Sáu",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không nói thứ Sáu."
+                  "en": "Close it",
+                  "vi": "Cụp ô lại"
                 }
               ]
             }
@@ -1116,93 +1116,93 @@ window.BS_UNITS.c09 = {
       "items": [
         {
           "id": "fill1",
-          "before": "I haven't seen you since you moved. It's good to see you",
-          "after": "after all this time.",
+          "before": "The wind feels strong.",
+          "after": "it always this windy here?",
           "answers": [
-            "again"
+            "Is"
           ],
-          "explain_vi": "Again nghĩa là lại. Người nói vui vì được gặp lại sau một thời gian xa cách."
+          "explain_vi": "Đưa is lên trước it để hỏi câu có hoặc không về thời tiết."
         },
         {
           "id": "fill2",
-          "before": "My hometown is Da Nang. I'm",
-          "after": "there, but I live in Hue now.",
+          "before": "Is it warm in your room? Yes, it",
+          "after": "now.",
           "answers": [
-            "from"
+            "is"
           ],
-          "explain_vi": "From there nghĩa là quê ở đó. Đó là Đà Nẵng, còn hiện tại người nói sống ở Huế."
+          "explain_vi": "Dùng it is trong câu đáp khẳng định. Now nghĩa là bây giờ."
         },
         {
           "id": "fill3",
-          "before": "My sister teaches math. She works",
-          "after": "a teacher at my old school.",
+          "before": "Is it raining here? No, it",
+          "after": "raining here.",
           "answers": [
-            "as"
+            "isn't"
           ],
-          "explain_vi": "Work as đi với tên nghề. Chị của người nói làm giáo viên ở trường cũ của người nói."
+          "explain_vi": "Dùng it isn't trước raining để phủ định."
         },
         {
           "id": "fill4",
-          "before": "The shop opens at noon every day, even",
-          "after": "Sundays.",
+          "before": "Look at the sun. It",
+          "after": "so bright today.",
           "answers": [
-            "on"
+            "is"
           ],
-          "explain_vi": "On đứng trước tên ngày trong tuần. Cửa hàng mở cửa lúc giữa trưa hằng ngày, kể cả Chủ nhật."
+          "explain_vi": "It đi với is trước tính từ bright."
         },
         {
           "id": "fill5",
-          "before": "Can I borrow your bike",
-          "after": "two days and bring it back on Friday?",
+          "before": "The sky is full of clouds. It's very",
+          "after": "this morning.",
           "answers": [
-            "for"
+            "cloudy"
           ],
-          "explain_vi": "For two days nghĩa là trong hai ngày. Người nói muốn mượn xe đạp hai ngày rồi trả lại vào thứ Sáu."
+          "explain_vi": "Cloudy nghĩa là nhiều mây. Câu đầu cho biết mây phủ kín bầu trời."
         },
         {
           "id": "fill6",
-          "before": "My mother's sister is my",
-          "after": "and she lives next door.",
+          "before": "My hands are freezing. It's very",
+          "after": "on this bus.",
           "answers": [
-            "aunt"
+            "cold"
           ],
-          "explain_vi": "Aunt ở đây là dì, tức chị hoặc em gái của mẹ."
+          "explain_vi": "Cold nghĩa là lạnh. Người nói cho biết tay lạnh cóng."
         },
         {
           "id": "fill7",
-          "before": "I never miss a day. I feed the cat",
-          "after": "morning before breakfast.",
+          "before": "The app shows 19°C. It's nineteen",
+          "after": "Celsius right now.",
           "answers": [
-            "every"
+            "degrees"
           ],
-          "explain_vi": "Every morning là mỗi buổi sáng. Câu đầu cho biết người nói không bỏ ngày nào."
+          "explain_vi": "Dùng degrees ở số nhiều sau nineteen. Đọc °C là degrees Celsius."
         },
         {
           "id": "fill8",
-          "before": "My hobby is reading. I like to read a book before I go",
-          "after": "bed.",
+          "before": "It says 1°C. It's one",
+          "after": "above zero.",
           "answers": [
-            "to"
+            "degree"
           ],
-          "explain_vi": "Go to bed nghĩa là đi ngủ. Người nói thích đọc sách trước giờ đi ngủ."
+          "explain_vi": "Dùng degree ở số ít sau one. Above zero nghĩa là trên 0 độ."
         },
         {
           "id": "fill9",
-          "before": "We're ready to pay. Could you bring the bill",
-          "after": "our table?",
+          "before": "Can you tell me",
+          "after": "the temperature is right now?",
           "answers": [
-            "to"
+            "what"
           ],
-          "explain_vi": "To chỉ nơi cần mang hóa đơn đến. Trong câu này, khách muốn nhận hóa đơn tại bàn của mình."
+          "explain_vi": "Trong câu hỏi gián tiếp, dùng what the temperature is để hỏi nhiệt độ là bao nhiêu."
         },
         {
           "id": "fill10",
-          "before": "It's 7:30 now. That's half",
-          "after": "seven, so we still have time.",
+          "before": "The app says it will rain tomorrow. That's the",
+          "after": "for Sunday.",
           "answers": [
-            "past"
+            "forecast"
           ],
-          "explain_vi": "Half past seven là bảy giờ rưỡi, tức 7:30."
+          "explain_vi": "Forecast nghĩa là dự báo. Ứng dụng đang báo trước thời tiết ngày Chủ nhật."
         }
       ]
     }

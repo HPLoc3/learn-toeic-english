@@ -94,6 +94,20 @@ const key = (node, k, extra) => node.dispatch(Object.assign({ type: "keydown", k
 
 /* ================= BS.speakSeq ================= */
 {
+  const E = makeEnv({ auto: false });
+  const events = [];
+  const handle = E.BS.speakSeq([{ text: "Hello there." }], {
+    onstart: () => events.push("start"),
+    onboundary: (event) => events.push(event.charIndex)
+  });
+  const utterance = E.synth.spoken[0];
+  utterance.onstart({});
+  utterance.onboundary({ name: "word", charIndex: 6 });
+  handle.cancel();
+  utterance.onboundary({ name: "word", charIndex: 8 });
+  check("speakSeq forwards speech timing only for the active utterance", events.join() === "start,6");
+}
+{
   const E = makeEnv({ voices: [V("en-US"), V("en-GB"), V("fr-FR")] });
   const parts = [{ text: "Who is it?", accent: "us", pause: 900 }, { text: "Mr. Lee.", accent: "gb" }, { text: "Yes.", accent: "gb" }];
   let ended = 0;

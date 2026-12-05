@@ -103,13 +103,17 @@ const okFetch = (url) => {
       if (existsSync(join(ROOT, "assets/img/" + u.id))) walkImg("assets/img/" + u.id);
     }
     check("PRECACHE gồm mọi file của unit available theo catalog (" + need.length + " file)", need.length > 0 && need.every((f) => t.PRECACHE.includes(f)));
-    check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
-    const scenes = { window: {} };
-    vm.runInNewContext(readFileSync(join(ROOT, "data/c01-anim.js"), "utf8"), scenes);
-    const def = scenes.window.BS_ANIMS.c01;
-    const images = [...new Set([...def.scenes, def.outro].map((scene) => def.img.base + scene.img + "-800.webp"))].sort();
-    check("PRECACHE chỉ có ba ảnh cảnh 800w dùng trong Bài 1", images.length === 3 && JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/") && !f.includes("/motion/")).sort()) === JSON.stringify(images) && !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
-    check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1", t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === "data/c01-anim.js,data/c01.js,data/c02.js,data/c03.js,data/c04.js,data/c05.js,data/c06.js,data/c07.js,data/c08.js,data/c09.js,data/catalog.js");
+    check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/anim-talk.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
+    const talkImages = ["bg-cafe.svg", "bg-kitchen.svg", "bg-livingroom.svg", "bg-lobby.svg", "bg-office.svg",
+      "bg-street.svg", ...["cafe", "kitchen", "livingroom", "lobby", "office", "street"].map((name) => "fx-" + name + ".svg"), ...["hanh", "mai", "nam"].flatMap((name) =>
+        ["-blink", "-m0", "-m1", "-m2", ""].map((suffix) => name + suffix + ".webp")
+      )].map((name) => "assets/img/talk/" + name).sort();
+    check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1",
+      JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/")).sort()) === JSON.stringify(talkImages) &&
+      !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
+    const stageData = Array.from({ length: 9 }, (_, i) => ["data/c0" + (i + 1) + "-anim.js", "data/c0" + (i + 1) + ".js"]).flat();
+    check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1",
+      t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === [...stageData, "data/catalog.js"].join());
   }
   await t.fire("install", {});
   const c = t.caches.stores.get(CN);

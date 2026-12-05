@@ -400,7 +400,8 @@
     return out;
   }
   /* Doc mot day cau lien tiep (vd cau hoi, A, B, C): parts = [{ text, accent: "us"|"gb"|"au", pause: ms sau phan nay }].
-   * opts: { rate, onend, onstop }. onend chi chay khi doc het (khong chay khi huy). onstop({ completed, started }) chay DUNG MOT LAN khi day ket thuc
+   * opts: { rate, onstart, onboundary, onend, onstop }. onstart/onboundary nhan su kien cua tung cau.
+   * onend chi chay khi doc het (khong chay khi huy). onstop({ completed, started }) chay DUNG MOT LAN khi day ket thuc
    * vi bat ky ly do nao (doc het, huy tu ben ngoai, loi); started = da thay phan nao bat dau doc. Tra ve { cancel() } hoac null (khong ho tro / khong co phan nao).
    * Khong nem loi. Dat dong ho canh chung vi onend khong dang tin tren mot so ban Android; Chrome Android hay bo qua `voice`
    * nen moi phan dat them utterance.lang theo accent. Khong co giong rieng cho accent: dung chung giong, nang cao do (pitch) de phan biet. */
@@ -418,6 +419,8 @@
       if (!list.length) return null;
       var rate = isObj(opts) && isFinite(Number(opts.rate)) && Number(opts.rate) > 0 ? Number(opts.rate) : 0.9;
       var onend = isObj(opts) && typeof opts.onend === "function" ? opts.onend : null;
+      var onstart = isObj(opts) && typeof opts.onstart === "function" ? opts.onstart : null;
+      var onboundary = isObj(opts) && typeof opts.onboundary === "function" ? opts.onboundary : null;
       var onstop = isObj(opts) && typeof opts.onstop === "function" ? opts.onstop : null;
       var started = false, stopped = false, completed = false, initial = true;
       var cast = isObj(opts) && Array.isArray(opts.cast) ? castVoices(opts.cast) : null;
@@ -460,7 +463,15 @@
           else if (pk.v) m.voice = pk.v;
           h.keep = m; /* giu tham chieu: Chrome co the nuot onend neu utterance bi don rac */
           if (pk && !pk.exact && accent !== "us") m.pitch = 1.2;
-          m.onstart = function () { started = true; };
+          m.onstart = function (ev) {
+            if (over || moved) return;
+            started = true;
+            if (onstart) { try { onstart(ev); } catch (e) { /* bo qua */ } }
+          };
+          if (onboundary) m.onboundary = function (ev) {
+            if (over || moved) return;
+            try { onboundary(ev); } catch (e) { /* bo qua */ }
+          };
           m.onend = function () { started = true; adv(false); };
           m.onerror = function (ev) { var er = ev && ev.error; adv(er === "canceled" || er === "interrupted"); };
           /* neu onend khong ve: sang phan sau (khi do cac phan xep hang trong hang doi cua trinh duyet) */

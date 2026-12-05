@@ -7,58 +7,74 @@ window.BS_CATALOG = {
         {
           "id": "c01",
           "no": 1,
-          "title_vi": "Chào hỏi và làm quen",
+          "title_vi": "Chào hỏi và đánh vần tên",
           "available": true,
           "anim": true,
-          "animKind": "scenes"
+          "animKind": "talk"
         },
         {
           "id": "c02",
           "no": 2,
-          "title_vi": "Quê quán và nghề nghiệp",
-          "available": true
+          "title_vi": "Giới thiệu bạn bè và quê quán",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c03",
           "no": 3,
-          "title_vi": "Con số, giờ và lịch hẹn",
-          "available": true
+          "title_vi": "Gọi điện và hỏi chỗ gần đây",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c04",
           "no": 4,
-          "title_vi": "Đồ vật quanh ta và mượn đồ",
-          "available": true
+          "title_vi": "Cái gì đây? Đồ vật trong túi",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c05",
           "no": 5,
-          "title_vi": "Gia đình",
-          "available": true
+          "title_vi": "Bạn đang ở phòng nào?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c06",
           "no": 6,
-          "title_vi": "Một ngày của bạn",
-          "available": true
+          "title_vi": "Phòng tập ở đâu? Chỉ đường trong toà nhà",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c07",
           "no": 7,
-          "title_vi": "Sở thích",
-          "available": true
+          "title_vi": "Bạn đang làm gì?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c08",
           "no": 8,
-          "title_vi": "Gọi món ở quán",
-          "available": true
+          "title_vi": "Bạn có bận không?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c09",
           "no": 9,
-          "title_vi": "Ôn chặng 1",
-          "available": true
+          "title_vi": "Hôm nay trời thế nào?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         }
       ]
     },

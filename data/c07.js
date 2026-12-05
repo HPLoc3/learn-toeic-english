@@ -2,54 +2,58 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c07 = {
   "id": "c07",
   "unitNo": 7,
-  "title_vi": "Sở thích",
+  "title_vi": "Bạn đang làm gì?",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Ở quán cà phê, Nam hỏi Mai về vẽ tranh và trò chuyện với bà Hạnh về hoa. Hãy tập hỏi về sở thích, kể mình thích làm gì và rủ người khác cùng làm.",
+    "intro_vi": "Nam mang cà phê đến văn phòng Mai. Trong lúc mọi người đang làm việc, Nam hỏi hết người này đến người khác rồi làm rơi giấy tờ. Bài này giúp bạn hỏi người khác đang làm gì và xin lỗi khi làm gián đoạn công việc.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Dùng Do you like…? để hỏi người kia có thích một thứ hay một hoạt động không. Bạn có thể đáp ngắn bằng Yes, I do hoặc No, I don't. Dùng từ để hỏi như what hoặc where khi muốn biết thêm chi tiết.",
+        "text_vi": "Hỏi về việc đang diễn ra bằng What + am/is/are + chủ ngữ + doing? Khi trả lời, dùng chủ ngữ + am/is/are + động từ đuôi -ing. Dùng am với I, is với he hoặc she, và are với you, we hoặc they.",
         "examples": [
           {
-            "en": "Do you like puzzles? Yes, I do.",
-            "vi": "Bạn có thích trò giải đố không? Có, mình thích."
+            "en": "What is she doing?",
+            "vi": "Bạn ấy đang làm gì?"
           },
           {
-            "en": "What do you like to do on rainy days?",
-            "vi": "Bạn thích làm gì vào những ngày mưa?"
+            "en": "She's drawing a map.",
+            "vi": "Bạn ấy đang vẽ bản đồ."
+          },
+          {
+            "en": "I'm writing a note.",
+            "vi": "Mình đang viết một lời nhắn."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Dùng love hoặc enjoy với động từ dạng V-ing để nói mình thích làm gì. Love thường thể hiện mức độ yêu thích mạnh hơn enjoy. Để rủ làm cùng, dùng Let's rồi thêm động từ nguyên mẫu.",
+        "text_vi": "Để hỏi ai đó có đang làm một việc không, đưa am, is hoặc are lên đầu câu. Nếu lỡ chen ngang, bạn có thể nói I’m sorry!",
         "examples": [
           {
-            "en": "I love making paper boats.",
-            "vi": "Mình rất thích gấp thuyền giấy."
+            "en": "Are you reading my email?",
+            "vi": "Bạn đang đọc email của mình à?"
           },
           {
-            "en": "I enjoy drawing faces.",
-            "vi": "Mình thích vẽ khuôn mặt."
+            "en": "No, I'm not.",
+            "vi": "Không, mình không đọc."
           },
           {
-            "en": "Let's play cards after lunch.",
-            "vi": "Sau bữa trưa mình chơi bài nhé."
+            "en": "I'm sorry! Please go on.",
+            "vi": "Mình xin lỗi! Bạn cứ tiếp tục đi."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Khi tập hỏi bằng tiếng Anh, người Việt có thể để giọng đi lên ở cuối câu hỏi Yes/No trung tính và hạ xuống ở cuối câu hỏi Wh thông thường. Thả lỏng hàm, giữ cách đặt môi và lưỡi của nguyên âm rồi đổi cao độ. Trong hai ví dụ dưới đây, nâng giọng ở từ jazz và hạ giọng ở từ sing.",
+        "text_vi": "Tập âm cuối /ŋ/ trong đuôi -ing. Mở hàm nhẹ, thả lỏng môi và để đầu lưỡi thấp. Nâng phần sau của lưỡi chạm vòm mềm để hơi thoát qua mũi. Dừng ở âm mũi, không bật thêm /g/.",
         "examples": [
           {
-            "en": "Do you like jazz?",
-            "vi": "Bạn có thích nhạc jazz không?"
+            "en": "They're packing the cups.",
+            "vi": "Họ đang xếp cốc vào hộp."
           },
           {
-            "en": "Where do you sing?",
-            "vi": "Bạn hát ở đâu?"
+            "en": "He's fixing a chair.",
+            "vi": "Bạn ấy đang sửa ghế."
           }
         ]
       }
@@ -58,304 +62,304 @@ window.BS_UNITS.c07 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "hobby",
-      "vi": "sở thích",
+      "en": "office",
+      "vi": "văn phòng",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "free time",
-      "vi": "thời gian rảnh",
+      "en": "studio",
+      "vi": "phòng thu, xưởng làm việc",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "like",
-      "vi": "thích",
+      "en": "boss",
+      "vi": "sếp",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "love",
-      "vi": "rất thích, yêu thích",
+      "en": "co-worker",
+      "vi": "đồng nghiệp",
       "group": "focus"
     },
     {
       "id": "v5",
-      "en": "enjoy",
-      "vi": "thích, thấy vui khi làm",
+      "en": "designer",
+      "vi": "nhân viên thiết kế",
       "group": "focus"
     },
     {
       "id": "v6",
-      "en": "favorite",
-      "vi": "yêu thích nhất",
+      "en": "visitor",
+      "vi": "khách đến thăm",
       "group": "focus"
     },
     {
       "id": "v7",
-      "en": "fun",
-      "vi": "vui",
+      "en": "desk",
+      "vi": "bàn làm việc",
       "group": "focus"
     },
     {
       "id": "v8",
-      "en": "relax",
-      "vi": "thư giãn",
+      "en": "folder",
+      "vi": "bìa đựng tài liệu",
       "group": "focus"
     },
     {
       "id": "v9",
-      "en": "join",
-      "vi": "tham gia",
+      "en": "paper",
+      "vi": "giấy",
       "group": "focus"
     },
     {
       "id": "v10",
-      "en": "together",
-      "vi": "cùng nhau",
+      "en": "printer",
+      "vi": "máy in",
       "group": "focus"
     },
     {
       "id": "v11",
+      "en": "microphone",
+      "vi": "micrô",
+      "group": "focus"
+    },
+    {
+      "id": "v12",
+      "en": "screen",
+      "vi": "màn hình",
+      "group": "focus"
+    },
+    {
+      "id": "v13",
+      "en": "keyboard",
+      "vi": "bàn phím",
+      "group": "focus"
+    },
+    {
+      "id": "v14",
+      "en": "report",
+      "vi": "báo cáo",
+      "group": "focus"
+    },
+    {
+      "id": "v15",
+      "en": "page",
+      "vi": "trang",
+      "group": "focus"
+    },
+    {
+      "id": "v16",
       "en": "read",
       "vi": "đọc",
       "group": "focus"
     },
     {
-      "id": "v12",
+      "id": "v17",
+      "en": "write",
+      "vi": "viết",
+      "group": "focus"
+    },
+    {
+      "id": "v18",
+      "en": "record",
+      "vi": "thu âm, ghi hình",
+      "group": "focus"
+    },
+    {
+      "id": "v19",
+      "en": "print",
+      "vi": "in",
+      "group": "focus"
+    },
+    {
+      "id": "v20",
+      "en": "type",
+      "vi": "gõ chữ",
+      "group": "focus"
+    },
+    {
+      "id": "v21",
       "en": "draw",
       "vi": "vẽ",
       "group": "focus"
     },
     {
-      "id": "v13",
-      "en": "paint",
-      "vi": "vẽ bằng màu, tô màu",
-      "group": "focus"
-    },
-    {
-      "id": "v14",
-      "en": "dance",
-      "vi": "nhảy, khiêu vũ",
-      "group": "focus"
-    },
-    {
-      "id": "v15",
-      "en": "sing",
-      "vi": "hát",
-      "group": "focus"
-    },
-    {
-      "id": "v16",
-      "en": "swim",
-      "vi": "bơi",
-      "group": "focus"
-    },
-    {
-      "id": "v17",
-      "en": "run",
-      "vi": "chạy",
-      "group": "focus"
-    },
-    {
-      "id": "v18",
-      "en": "skate",
-      "vi": "trượt patin, trượt băng",
-      "group": "focus"
-    },
-    {
-      "id": "v19",
-      "en": "knit",
-      "vi": "đan",
-      "group": "focus"
-    },
-    {
-      "id": "v20",
-      "en": "bake",
-      "vi": "nướng bánh",
-      "group": "focus"
-    },
-    {
-      "id": "v21",
-      "en": "collect",
-      "vi": "sưu tầm",
-      "group": "focus"
-    },
-    {
       "id": "v22",
-      "en": "music",
-      "vi": "âm nhạc",
+      "en": "carry",
+      "vi": "mang, bê",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "guitar",
-      "vi": "đàn ghi-ta",
+      "en": "drop",
+      "vi": "làm rơi",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "comics",
-      "vi": "truyện tranh",
+      "en": "pick up",
+      "vi": "nhặt lên",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "game",
-      "vi": "trò chơi",
+      "en": "interrupt",
+      "vi": "chen ngang, làm gián đoạn",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "photo",
-      "vi": "bức ảnh",
+      "en": "wait",
+      "vi": "đợi",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "camera",
-      "vi": "máy ảnh",
+      "en": "busy",
+      "vi": "bận",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "flower",
-      "vi": "hoa",
+      "en": "excited",
+      "vi": "háo hức",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "garden",
-      "vi": "khu vườn",
+      "en": "sorry",
+      "vi": "áy náy, lấy làm tiếc",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "weekend",
-      "vi": "cuối tuần",
+      "en": "quiet",
+      "vi": "yên lặng",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "take photos of birds",
-      "vi": "chụp ảnh chim",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "read a report",
+      "vi": "đọc báo cáo",
+      "group_vi": "Việc đang làm"
     },
     {
       "id": "p2",
-      "en": "listen to a podcast",
-      "vi": "nghe một chương trình podcast",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "write a list",
+      "vi": "viết danh sách",
+      "group_vi": "Việc đang làm"
     },
     {
       "id": "p3",
-      "en": "play the piano",
-      "vi": "chơi đàn piano",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "record a video",
+      "vi": "quay video",
+      "group_vi": "Việc đang làm"
     },
     {
       "id": "p4",
-      "en": "go for a bike ride",
-      "vi": "đi đạp xe dạo",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "print a photo",
+      "vi": "in ảnh",
+      "group_vi": "Việc đang làm"
     },
     {
       "id": "p5",
-      "en": "watch a cartoon",
-      "vi": "xem một bộ phim hoạt hình",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "type a message",
+      "vi": "gõ tin nhắn",
+      "group_vi": "Việc đang làm"
     },
     {
       "id": "p6",
-      "en": "grow flowers in pots",
-      "vi": "trồng hoa trong chậu",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "bring some coffee",
+      "vi": "mang cà phê đến",
+      "group_vi": "Gặp nhau ở chỗ làm"
     },
     {
       "id": "p7",
-      "en": "make things by hand",
-      "vi": "làm đồ bằng tay",
-      "group_vi": "Hoạt động lúc rảnh"
+      "en": "in my boss's office",
+      "vi": "trong văn phòng của sếp mình",
+      "group_vi": "Gặp nhau ở chỗ làm"
     },
     {
       "id": "p8",
-      "en": "in my spare time",
-      "vi": "lúc mình rảnh",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "at the front desk",
+      "vi": "tại quầy lễ tân",
+      "group_vi": "Gặp nhau ở chỗ làm"
     },
     {
       "id": "p9",
-      "en": "just for fun",
-      "vi": "chỉ để vui thôi",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "busy with a new design",
+      "vi": "bận làm một mẫu thiết kế mới",
+      "group_vi": "Gặp nhau ở chỗ làm"
     },
     {
       "id": "p10",
-      "en": "something we both like",
-      "vi": "một thứ cả hai cùng thích",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "excited about the project",
+      "vi": "háo hức về dự án",
+      "group_vi": "Gặp nhau ở chỗ làm"
     },
     {
       "id": "p11",
-      "en": "Are you free this weekend?",
-      "vi": "Cuối tuần này bạn có rảnh không?",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "Sorry to interrupt.",
+      "vi": "Xin lỗi vì đã chen ngang.",
+      "group_vi": "Khi làm phiền người khác"
     },
     {
       "id": "p12",
-      "en": "Want to come along?",
-      "vi": "Bạn muốn đi cùng không?",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "give me a minute",
+      "vi": "cho mình một phút",
+      "group_vi": "Khi làm phiền người khác"
     },
     {
       "id": "p13",
-      "en": "That sounds fun!",
-      "vi": "Nghe vui đấy!",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "papers on the floor",
+      "vi": "giấy tờ trên sàn",
+      "group_vi": "Khi làm phiền người khác"
     },
     {
       "id": "p14",
-      "en": "Maybe next time.",
-      "vi": "Để lần sau nhé.",
-      "group_vi": "Nói về sở thích và rủ nhau"
+      "en": "pick up the pages",
+      "vi": "nhặt các trang giấy lên",
+      "group_vi": "Khi làm phiền người khác"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "My cousin enjoys making videos.",
-      "vi": "Anh họ mình thích làm video."
+      "en": "I'm checking the coffee order.",
+      "vi": "Mình đang kiểm tra đơn cà phê."
     },
     {
       "id": "s2",
-      "en": "Mai loves taking pictures of old houses.",
-      "vi": "Mai rất thích chụp ảnh những ngôi nhà cũ."
+      "en": "Are they moving the table?",
+      "vi": "Họ đang di chuyển cái bàn à?"
     },
     {
       "id": "s3",
-      "en": "I don't like running in the rain.",
-      "vi": "Mình không thích chạy dưới mưa."
+      "en": "The printer is making a strange sound.",
+      "vi": "Máy in đang phát ra một tiếng lạ."
     },
     {
       "id": "s4",
-      "en": "Do your friends like camping?",
-      "vi": "Bạn bè của bạn có thích đi cắm trại không?"
+      "en": "We aren't using that computer.",
+      "vi": "Tụi mình không dùng máy tính đó."
     },
     {
       "id": "s5",
-      "en": "What kind of films do you like?",
-      "vi": "Bạn thích thể loại phim nào?"
+      "en": "Is your boss showing a new picture?",
+      "vi": "Sếp của bạn đang cho mọi người xem một bức ảnh mới à?"
     },
     {
       "id": "s6",
-      "en": "Let's try a new recipe tonight.",
-      "vi": "Tối nay tụi mình thử một công thức nấu ăn mới nhé."
+      "en": "My co-worker is drawing a flower for the menu.",
+      "vi": "Đồng nghiệp của mình đang vẽ một bông hoa cho thực đơn."
     }
   ],
-  "sentences_title_vi": "Nghe cách nói về sở thích",
+  "sentences_title_vi": "Luyện nghe · Bạn đang làm gì?",
   "exercises": [
     {
       "id": "qr",
@@ -364,249 +368,249 @@ window.BS_UNITS.c07 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "yesno",
-          "q": {
-            "en": "Do you like playing tennis?",
-            "vi": "Bạn có thích chơi quần vợt không?"
-          },
-          "answer": "C",
-          "explain_vi": "Câu đáp xác nhận có thích và nói thêm khi nào người nghe chơi.",
-          "options": [
-            {
-              "label": "A",
-              "en": "On the second floor.",
-              "vi": "Ở tầng hai.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ tầng của một địa điểm."
-            },
-            {
-              "label": "B",
-              "en": "Two cups, please.",
-              "vi": "Cho mình hai tách.",
-              "trap": "related-word",
-              "why_vi": "Câu này dùng để gọi hai tách đồ uống."
-            },
-            {
-              "label": "C",
-              "en": "Yes, I play on Sundays.",
-              "vi": "Có, mình chơi vào Chủ nhật."
-            }
-          ]
-        },
-        {
-          "id": "qr2",
           "kind": "what",
           "q": {
-            "en": "What do you like to read on the train?",
-            "vi": "Bạn thích đọc gì khi đi tàu?"
-          },
-          "answer": "A",
-          "explain_vi": "Short stories nêu loại truyện người nghe thích đọc.",
-          "options": [
-            {
-              "label": "A",
-              "en": "Short stories.",
-              "vi": "Truyện ngắn."
-            },
-            {
-              "label": "B",
-              "en": "For an hour.",
-              "vi": "Trong một giờ.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết đọc bao lâu."
-            },
-            {
-              "label": "C",
-              "en": "My sister does.",
-              "vi": "Chị mình có đọc.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết ai đọc."
-            }
-          ]
-        },
-        {
-          "id": "qr3",
-          "kind": "suggestion",
-          "q": {
-            "en": "Let's go bowling this evening.",
-            "vi": "Tối nay đi chơi bowling nhé."
+            "en": "What are you doing with those envelopes?",
+            "vi": "Bạn đang làm gì với những phong bì đó vậy?"
           },
           "answer": "B",
-          "explain_vi": "Câu đáp đồng ý và đề xuất giờ gặp.",
+          "explain_vi": "Người hỏi muốn biết bạn đang làm gì với phong bì.",
           "options": [
             {
               "label": "A",
-              "en": "I live on the third floor.",
-              "vi": "Mình sống ở tầng ba.",
+              "en": "Yes, they're for the boss.",
+              "vi": "Ừ, mấy phong bì đó là để gửi sếp.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về nơi ở."
+              "why_vi": "Câu này nói phong bì dành cho ai."
             },
             {
               "label": "B",
-              "en": "Great! Can we meet at seven?",
-              "vi": "Hay đấy! Tụi mình gặp nhau lúc bảy giờ nhé?"
+              "en": "I'm putting labels on them.",
+              "vi": "Mình đang dán nhãn lên phong bì."
             },
             {
               "label": "C",
-              "en": "Blue and white.",
-              "vi": "Màu xanh dương và trắng.",
-              "trap": "related-word",
-              "why_vi": "Câu này nêu hai màu."
-            }
-          ]
-        },
-        {
-          "id": "qr4",
-          "kind": "where",
-          "q": {
-            "en": "Where do you practice the drums?",
-            "vi": "Bạn tập đánh trống ở đâu?"
-          },
-          "answer": "A",
-          "explain_vi": "Câu đáp nêu nơi tập đánh trống.",
-          "options": [
-            {
-              "label": "A",
-              "en": "In my garage.",
-              "vi": "Trong ga-ra nhà mình."
-            },
-            {
-              "label": "B",
-              "en": "My neighbor does.",
-              "vi": "Hàng xóm của mình có tập.",
-              "trap": "related-word",
-              "why_vi": "Câu này nêu người tập."
-            },
-            {
-              "label": "C",
-              "en": "Two or three times a week.",
-              "vi": "Mỗi tuần hai hoặc ba lần.",
-              "trap": "related-word",
-              "why_vi": "Câu này nêu tần suất tập."
-            }
-          ]
-        },
-        {
-          "id": "qr5",
-          "kind": "who",
-          "q": {
-            "en": "Who do you go fishing with?",
-            "vi": "Bạn đi câu cá cùng ai?"
-          },
-          "answer": "C",
-          "explain_vi": "Who hỏi về người đi câu cùng.",
-          "options": [
-            {
-              "label": "A",
-              "en": "At the lake.",
-              "vi": "Ở hồ.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ nơi đi câu."
-            },
-            {
-              "label": "B",
-              "en": "Early in the morning.",
-              "vi": "Vào sáng sớm.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói giờ đi câu."
-            },
-            {
-              "label": "C",
-              "en": "With my uncle.",
-              "vi": "Cùng chú mình."
-            }
-          ]
-        },
-        {
-          "id": "qr6",
-          "kind": "what",
-          "q": {
-            "en": "What's your favorite board game?",
-            "vi": "Bạn thích trò chơi bàn cờ nào nhất?"
-          },
-          "answer": "B",
-          "explain_vi": "Chess nêu tên trò chơi yêu thích.",
-          "options": [
-            {
-              "label": "A",
-              "en": "It costs ten dollars.",
-              "vi": "Nó có giá mười đô la.",
-              "trap": "related-word",
-              "why_vi": "Câu này nêu giá tiền."
-            },
-            {
-              "label": "B",
-              "en": "I like chess best.",
-              "vi": "Mình thích cờ vua nhất."
-            },
-            {
-              "label": "C",
-              "en": "On the table by the door.",
-              "vi": "Trên cái bàn cạnh cửa ra vào.",
+              "en": "Beside the office door.",
+              "vi": "Cạnh cửa văn phòng.",
               "trap": "related-word",
               "why_vi": "Câu này chỉ vị trí."
             }
           ]
         },
         {
-          "id": "qr7",
-          "kind": "which",
+          "id": "qr2",
+          "kind": "who",
           "q": {
-            "en": "Which outdoor activity do you like most?",
-            "vi": "Bạn thích hoạt động ngoài trời nào nhất?"
+            "en": "Who's talking to the visitor?",
+            "vi": "Ai đang nói chuyện với vị khách?"
           },
           "answer": "A",
-          "explain_vi": "Hiking nêu hoạt động yêu thích. Người đáp nói thêm rằng mình rất thích núi non.",
+          "explain_vi": "The receptionist chỉ người đang nói chuyện với khách.",
           "options": [
             {
               "label": "A",
-              "en": "Hiking. I love the mountains.",
-              "vi": "Đi bộ đường dài. Mình rất thích núi non."
+              "en": "The receptionist is.",
+              "vi": "Bạn lễ tân đang nói chuyện với khách."
             },
             {
               "label": "B",
-              "en": "About three hours.",
-              "vi": "Khoảng ba tiếng.",
+              "en": "In the meeting room.",
+              "vi": "Trong phòng họp.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu thời lượng."
+              "why_vi": "Câu này chỉ nơi diễn ra cuộc nói chuyện."
             },
             {
               "label": "C",
-              "en": "My brother and his friend.",
-              "vi": "Anh trai mình và bạn của anh ấy.",
+              "en": "About a coffee order.",
+              "vi": "Về một đơn cà phê.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu hai người."
+              "why_vi": "Câu này nói về nội dung cuộc trò chuyện."
+            }
+          ]
+        },
+        {
+          "id": "qr3",
+          "kind": "where",
+          "q": {
+            "en": "Where are you taking those folders?",
+            "vi": "Bạn đang mang mấy bìa tài liệu đó đi đâu?"
+          },
+          "answer": "C",
+          "explain_vi": "To the studio cho biết nơi người nghe đang mang tài liệu đến.",
+          "options": [
+            {
+              "label": "A",
+              "en": "My co-worker is.",
+              "vi": "Đồng nghiệp của mình đang mang đi.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói ai đang mang tài liệu."
+            },
+            {
+              "label": "B",
+              "en": "Yes, they are heavy.",
+              "vi": "Ừ, mấy bìa đó nặng thật.",
+              "trap": "related-word",
+              "why_vi": "Câu này nhận xét về trọng lượng."
+            },
+            {
+              "label": "C",
+              "en": "To the studio.",
+              "vi": "Đến phòng thu."
+            }
+          ]
+        },
+        {
+          "id": "qr4",
+          "kind": "yesno",
+          "q": {
+            "en": "Are you using the microphone now?",
+            "vi": "Bạn đang dùng micrô à?"
+          },
+          "answer": "B",
+          "explain_vi": "No, I’m just testing the lights cho biết người nghe chỉ đang thử đèn và không dùng micrô.",
+          "options": [
+            {
+              "label": "A",
+              "en": "It's next to the speaker.",
+              "vi": "Micrô ở cạnh loa.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ vị trí của micrô."
+            },
+            {
+              "label": "B",
+              "en": "No, I'm just testing the lights.",
+              "vi": "Không, mình chỉ đang thử đèn thôi."
+            },
+            {
+              "label": "C",
+              "en": "The small black one.",
+              "vi": "Cái nhỏ màu đen ấy.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết đang nói đến cái micrô nào."
+            }
+          ]
+        },
+        {
+          "id": "qr5",
+          "kind": "why",
+          "q": {
+            "en": "Why are you whispering?",
+            "vi": "Sao bạn nói thì thầm vậy?"
+          },
+          "answer": "A",
+          "explain_vi": "Việc có người đang họp giải thích vì sao người nghe nói nhỏ.",
+          "options": [
+            {
+              "label": "A",
+              "en": "There's a meeting in here.",
+              "vi": "Trong phòng này đang có cuộc họp."
+            },
+            {
+              "label": "B",
+              "en": "Yes, I'm in the office.",
+              "vi": "Ừ, mình đang ở văn phòng.",
+              "trap": "related-word",
+              "why_vi": "Câu này xác nhận người nói đang ở văn phòng."
+            },
+            {
+              "label": "C",
+              "en": "In the big meeting room.",
+              "vi": "Trong phòng họp lớn.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết phòng họp."
+            }
+          ]
+        },
+        {
+          "id": "qr6",
+          "kind": "request",
+          "q": {
+            "en": "Could you wait outside for now?",
+            "vi": "Bạn đợi ở ngoài một lát được không?"
+          },
+          "answer": "C",
+          "explain_vi": "Người nghe đồng ý đợi và nói sẽ ở cạnh thang máy.",
+          "options": [
+            {
+              "label": "A",
+              "en": "It's the glass door.",
+              "vi": "Đó là cửa kính.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết đang nói về cửa nào."
+            },
+            {
+              "label": "B",
+              "en": "The visitor is next.",
+              "vi": "Đến lượt vị khách tiếp theo.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về lượt của vị khách."
+            },
+            {
+              "label": "C",
+              "en": "Sure, I'll be by the lift.",
+              "vi": "Được, mình sẽ đứng cạnh thang máy."
+            }
+          ]
+        },
+        {
+          "id": "qr7",
+          "kind": "what",
+          "q": {
+            "en": "What's the boss looking at?",
+            "vi": "Sếp đang nhìn gì vậy?"
+          },
+          "answer": "A",
+          "explain_vi": "A photo of the new office chỉ thứ sếp đang nhìn.",
+          "options": [
+            {
+              "label": "A",
+              "en": "A photo of the new office.",
+              "vi": "Một tấm ảnh chụp văn phòng mới."
+            },
+            {
+              "label": "B",
+              "en": "Yes, the boss is here.",
+              "vi": "Ừ, sếp có mặt ở đây.",
+              "trap": "related-word",
+              "why_vi": "Câu này xác nhận sếp có mặt."
+            },
+            {
+              "label": "C",
+              "en": "Near the big screen.",
+              "vi": "Gần màn hình lớn.",
+              "trap": "related-word",
+              "why_vi": "Câu này trả lời về vị trí."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "when",
+          "kind": "which",
           "q": {
-            "en": "When do you go to your dance class?",
-            "vi": "Bạn đi học nhảy khi nào?"
+            "en": "Which page are you copying?",
+            "vi": "Bạn đang sao chép trang nào?"
           },
           "answer": "C",
-          "explain_vi": "Câu đáp cho biết ngày và giờ học nhảy.",
+          "explain_vi": "The last one chỉ trang cuối.",
           "options": [
             {
               "label": "A",
-              "en": "My friend Rosa.",
-              "vi": "Bạn mình, Rosa.",
+              "en": "At the big printer.",
+              "vi": "Ở chỗ máy in lớn.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu tên một người."
+              "why_vi": "Câu này chỉ nơi sao chép."
             },
             {
               "label": "B",
-              "en": "In the room upstairs.",
-              "vi": "Trong phòng trên lầu.",
+              "en": "For my boss.",
+              "vi": "Cho sếp mình.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết nơi học."
+              "why_vi": "Câu này cho biết bản sao dành cho ai."
             },
             {
               "label": "C",
-              "en": "On Fridays at six.",
-              "vi": "Lúc sáu giờ thứ Sáu hằng tuần."
+              "en": "The last one.",
+              "vi": "Trang cuối."
             }
           ]
         },
@@ -614,123 +618,123 @@ window.BS_UNITS.c07 = {
           "id": "qr9",
           "kind": "yesno",
           "q": {
-            "en": "Does your dad enjoy fixing old bikes?",
-            "vi": "Bố bạn có thích sửa xe đạp cũ không?"
+            "en": "Is this desk free?",
+            "vi": "Bàn này còn trống không?"
           },
           "answer": "B",
-          "explain_vi": "Yes, he does xác nhận sở thích của bố.",
+          "explain_vi": "No cho biết bàn không trống vì đang có người dùng.",
           "options": [
             {
               "label": "A",
-              "en": "By the front door.",
-              "vi": "Cạnh cửa trước.",
+              "en": "My co-worker's coffee.",
+              "vi": "Cà phê của đồng nghiệp mình.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "why_vi": "Câu này nói về đồ uống của đồng nghiệp."
             },
             {
               "label": "B",
-              "en": "Yes, he does. He works on them every weekend.",
-              "vi": "Có. Cuối tuần nào bố mình cũng sửa xe."
+              "en": "No, someone is using it.",
+              "vi": "Không, đang có người dùng rồi."
             },
             {
               "label": "C",
-              "en": "No, they aren't.",
-              "vi": "Không, chúng không phải vậy.",
+              "en": "On the office chair.",
+              "vi": "Trên ghế văn phòng.",
               "trap": "related-word",
-              "why_vi": "They aren't không dùng để đáp câu hỏi Does your dad…?"
+              "why_vi": "Câu này chỉ chỗ ngồi."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "what",
+          "kind": "when",
           "q": {
-            "en": "What do you like to bake for your friends?",
-            "vi": "Bạn thích nướng món gì cho bạn bè?"
+            "en": "When can I talk to the designer?",
+            "vi": "Khi nào mình có thể nói chuyện với nhân viên thiết kế?"
           },
-          "answer": "C",
-          "explain_vi": "Câu đáp nêu món bánh người nghe thích làm.",
+          "answer": "A",
+          "explain_vi": "After this call cho biết khi nào có thể nói chuyện.",
           "options": [
             {
               "label": "A",
-              "en": "At five thirty.",
-              "vi": "Lúc năm giờ rưỡi.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết giờ."
+              "en": "After this call.",
+              "vi": "Sau cuộc gọi này."
             },
             {
               "label": "B",
-              "en": "In a big red bag.",
-              "vi": "Trong một chiếc túi to màu đỏ.",
+              "en": "About the new poster.",
+              "vi": "Về tấm áp phích mới.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vật chứa."
+              "why_vi": "Câu này nêu chủ đề cuộc nói chuyện."
             },
             {
               "label": "C",
-              "en": "Chocolate cookies.",
-              "vi": "Bánh quy sô-cô-la."
+              "en": "In the design room.",
+              "vi": "Trong phòng thiết kế.",
+              "trap": "related-word",
+              "why_vi": "Câu này nêu địa điểm."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "suggestion",
+          "kind": "what",
           "q": {
-            "en": "How about a walk in the park after work?",
-            "vi": "Tan làm rồi đi dạo trong công viên nhé?"
+            "en": "What's the visitor holding?",
+            "vi": "Vị khách đang cầm gì?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp cho biết hôm nay bận và đề nghị đi vào ngày mai.",
+          "answer": "C",
+          "explain_vi": "A box of markers là vật vị khách đang cầm.",
           "options": [
             {
               "label": "A",
-              "en": "I'm busy today. Can we go tomorrow?",
-              "vi": "Hôm nay mình bận. Ngày mai tụi mình đi được không?"
+              "en": "Yes, the box is open.",
+              "vi": "Ừ, hộp đang mở.",
+              "trap": "related-word",
+              "why_vi": "Câu này xác nhận tình trạng của hộp."
             },
             {
               "label": "B",
-              "en": "It's the last page.",
-              "vi": "Đó là trang cuối.",
+              "en": "With both hands.",
+              "vi": "Bằng cả hai tay.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về một trang sách hay tài liệu."
+              "why_vi": "Câu này cho biết vị khách cầm bằng cách nào."
             },
             {
               "label": "C",
-              "en": "It's made of glass.",
-              "vi": "Nó làm bằng thủy tinh.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về chất liệu."
+              "en": "A box of markers.",
+              "vi": "Một hộp bút dạ."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "how",
+          "kind": "why",
           "q": {
-            "en": "How often do you play volleyball?",
-            "vi": "Bạn chơi bóng chuyền bao lâu một lần?"
+            "en": "Why are you going to the printer again?",
+            "vi": "Sao bạn lại ra chỗ máy in vậy?"
           },
           "answer": "B",
-          "explain_vi": "Câu đáp nêu tần suất chơi bóng chuyền.",
+          "explain_vi": "Người nghe cần thêm một bản sao nên quay lại chỗ máy in.",
           "options": [
             {
               "label": "A",
-              "en": "Three players.",
-              "vi": "Ba người chơi.",
+              "en": "At the back of the office.",
+              "vi": "Ở phía sau văn phòng.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu số người chơi."
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "B",
-              "en": "Every Tuesday and Thursday.",
-              "vi": "Thứ Ba và thứ Năm hằng tuần."
+              "en": "I need one more copy.",
+              "vi": "Mình cần thêm một bản sao."
             },
             {
               "label": "C",
-              "en": "The ball is under the chair.",
-              "vi": "Quả bóng ở dưới ghế.",
+              "en": "Yes, the printer is on.",
+              "vi": "Ừ, máy in đang bật.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí của quả bóng."
+              "why_vi": "Câu này xác nhận máy in đang bật."
             }
           ]
         }
@@ -759,33 +763,38 @@ window.BS_UNITS.c07 = {
           "lines": [
             {
               "s": "N",
-              "en": "Is that a sketchbook, Mai?",
-              "vi": "Đó là sổ vẽ à, Mai?"
+              "en": "Hi, Mai! I have two lattes for your team.",
+              "vi": "Chào Mai! Mình mang hai ly latte cho nhóm của bạn."
             },
             {
               "s": "M",
-              "en": "Yes! I like drawing buildings in my free time.",
-              "vi": "Ừ! Lúc rảnh mình thích vẽ các tòa nhà."
+              "en": "Thanks, Nam. Put them by the window, please.",
+              "vi": "Cảm ơn Nam. Bạn đặt chúng cạnh cửa sổ nhé."
             },
             {
               "s": "N",
-              "en": "Where do you usually go to draw?",
-              "vi": "Mai thường đến đâu để vẽ?"
+              "en": "What are you doing with that big sheet?",
+              "vi": "Bạn đang làm gì với tờ giấy lớn đó vậy?"
             },
             {
               "s": "M",
-              "en": "I sit by the river. You can see the bridge from there.",
-              "vi": "Mình ngồi bên bờ sông. Từ đó có thể thấy cây cầu."
+              "en": "I'm making a sign for the door.",
+              "vi": "Mình đang làm một tấm biển để gắn lên cửa."
             },
             {
               "s": "N",
-              "en": "Can I come with you on Saturday? I can bring my pencils.",
-              "vi": "Thứ Bảy mình đi cùng được không? Mình có thể mang bút chì theo."
+              "en": "And your co-worker? Is she taking pictures?",
+              "vi": "Còn đồng nghiệp của Mai thì sao? Bạn ấy đang chụp ảnh à?"
             },
             {
               "s": "M",
-              "en": "Sure. Let's meet here at the café at three.",
-              "vi": "Được chứ. Tụi mình gặp nhau ngay tại quán lúc ba giờ nhé."
+              "en": "She's recording a short song. Shh, she's still recording!",
+              "vi": "Bạn ấy đang thu âm một bài hát ngắn. Suỵt, bạn ấy vẫn đang thu!"
+            },
+            {
+              "s": "N",
+              "en": "Oh! I'll speak more softly.",
+              "vi": "Ồ! Mình sẽ nói nhỏ hơn."
             }
           ],
           "questions": [
@@ -793,40 +802,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "What does Mai like to draw?",
-                "vi": "Mai thích vẽ gì?"
+                "en": "Where does Mai want the drinks?",
+                "vi": "Mai muốn đặt đồ uống ở đâu?"
               },
-              "answer": "D",
+              "answer": "C",
               "evidence": [
                 1
               ],
-              "explain_vi": "Mai nói lúc rảnh bạn ấy thích vẽ các tòa nhà.",
+              "explain_vi": "Mai nhờ Nam đặt hai ly cạnh cửa sổ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Wild animals",
-                  "vi": "Động vật hoang dã",
+                  "en": "On the desk",
+                  "vi": "Trên bàn làm việc",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói bạn ấy vẽ các tòa nhà."
+                  "why_vi": "Mai nhờ Nam đặt hai ly cạnh cửa sổ."
                 },
                 {
                   "label": "B",
-                  "en": "Family members",
-                  "vi": "Người trong gia đình",
+                  "en": "By the door",
+                  "vi": "Cạnh cửa ra vào",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói mình thích vẽ các tòa nhà."
+                  "why_vi": "Mai nhờ Nam đặt hai ly cạnh cửa sổ."
                 },
                 {
                   "label": "C",
-                  "en": "Fruit trees",
-                  "vi": "Cây ăn trái",
-                  "trap": "wrong-detail",
-                  "why_vi": "Sở thích Mai nhắc đến là vẽ các tòa nhà."
+                  "en": "By the window",
+                  "vi": "Cạnh cửa sổ"
                 },
                 {
                   "label": "D",
-                  "en": "Buildings",
-                  "vi": "Các tòa nhà"
+                  "en": "On the shelf",
+                  "vi": "Trên kệ",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nhờ Nam đặt hai ly cạnh cửa sổ."
                 }
               ]
             },
@@ -834,40 +843,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "Where does Mai usually draw?",
-                "vi": "Mai thường vẽ ở đâu?"
+                "en": "What is Mai making?",
+                "vi": "Mai đang làm gì?"
               },
-              "answer": "C",
+              "answer": "A",
               "evidence": [
                 3
               ],
-              "explain_vi": "Mai nói bạn ấy ngồi vẽ bên bờ sông.",
+              "explain_vi": "Mai nói bạn ấy đang làm biển để gắn lên cửa.",
               "options": [
                 {
                   "label": "A",
-                  "en": "At home",
-                  "vi": "Ở nhà",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói bạn ấy ngồi bên bờ sông."
+                  "en": "A door sign",
+                  "vi": "Một tấm biển gắn lên cửa"
                 },
                 {
                   "label": "B",
-                  "en": "At the library",
-                  "vi": "Ở thư viện",
+                  "en": "A coffee tray",
+                  "vi": "Một cái khay đựng cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói bạn ấy vẽ bên bờ sông."
+                  "why_vi": "Mai nói bạn ấy đang làm biển để gắn lên cửa."
                 },
                 {
                   "label": "C",
-                  "en": "By the river",
-                  "vi": "Bên bờ sông"
+                  "en": "A photo book",
+                  "vi": "Một cuốn album ảnh",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói bạn ấy đang làm biển để gắn lên cửa."
                 },
                 {
                   "label": "D",
-                  "en": "On the bridge",
-                  "vi": "Trên cầu",
+                  "en": "A paper bag",
+                  "vi": "Một cái túi giấy",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nhìn thấy cầu từ chỗ ngồi bên bờ sông."
+                  "why_vi": "Mai nói bạn ấy đang làm biển để gắn lên cửa."
                 }
               ]
             },
@@ -875,40 +884,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "What time does Mai want to meet?",
-                "vi": "Mai muốn gặp lúc mấy giờ?"
+                "en": "What is the co-worker recording?",
+                "vi": "Người đồng nghiệp đang thu âm gì?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
                 5
               ],
-              "explain_vi": "Mai hẹn gặp lúc ba giờ ở quán.",
+              "explain_vi": "Mai nói đồng nghiệp đang thu âm một bài hát ngắn.",
               "options": [
                 {
                   "label": "A",
-                  "en": "3:00",
-                  "vi": "3 giờ"
+                  "en": "A phone call",
+                  "vi": "Một cuộc gọi",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói đồng nghiệp đang thu âm một bài hát ngắn."
                 },
                 {
                   "label": "B",
-                  "en": "3:30",
-                  "vi": "3 giờ 30",
+                  "en": "An interview",
+                  "vi": "Một cuộc phỏng vấn",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói at three, tức đúng ba giờ."
+                  "why_vi": "Mai nói đồng nghiệp đang thu âm một bài hát ngắn."
                 },
                 {
                   "label": "C",
-                  "en": "4:00",
-                  "vi": "4 giờ",
+                  "en": "A short story",
+                  "vi": "Một truyện ngắn",
                   "trap": "wrong-detail",
-                  "why_vi": "Giờ Mai hẹn là ba giờ."
+                  "why_vi": "Mai nói đồng nghiệp đang thu âm một bài hát ngắn."
                 },
                 {
                   "label": "D",
-                  "en": "4:30",
-                  "vi": "4 giờ 30",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai hẹn lúc ba giờ."
+                  "en": "A short song",
+                  "vi": "Một bài hát ngắn"
                 }
               ]
             }
@@ -919,51 +928,51 @@ window.BS_UNITS.c07 = {
           "kind": "conversation",
           "speakers": [
             {
-              "id": "H",
-              "gender": "f",
+              "id": "N",
+              "gender": "m",
               "accent": "us"
             },
             {
-              "id": "N",
-              "gender": "m",
+              "id": "M",
+              "gender": "f",
               "accent": "us"
             }
           ],
           "lines": [
             {
-              "s": "H",
-              "en": "These flowers are for the café, Nam.",
-              "vi": "Nam ơi, chỗ hoa này bà tặng quán."
+              "s": "N",
+              "en": "Is your boss working in here? I can take a coffee in.",
+              "vi": "Sếp của Mai đang làm việc trong này à? Mình có thể mang một ly cà phê vào."
+            },
+            {
+              "s": "M",
+              "en": "Wait, Nam. She's on the phone.",
+              "vi": "Đợi đã, Nam. Sếp mình đang nghe điện thoại."
             },
             {
               "s": "N",
-              "en": "Thank you, Ms. Hạnh! Do you grow them yourself?",
-              "vi": "Cháu cảm ơn bà Hạnh! Bà tự trồng hoa ạ?"
+              "en": "Just a second. Oh no! I dropped your papers!",
+              "vi": "Chỉ một giây thôi. Ôi không! Mình làm rơi giấy tờ của Mai rồi!"
             },
             {
-              "s": "H",
-              "en": "Yes. I grow them on my balcony.",
-              "vi": "Ừ. Bà trồng hoa ngoài ban công."
-            },
-            {
-              "s": "N",
-              "en": "What are your favorite flowers?",
-              "vi": "Bà thích hoa gì nhất ạ?"
-            },
-            {
-              "s": "H",
-              "en": "I like roses best. I have yellow ones at home.",
-              "vi": "Bà thích hoa hồng nhất. Ở nhà bà có mấy cây hoa hồng vàng."
+              "s": "M",
+              "en": "It's OK. I'll get the sheet under the chair.",
+              "vi": "Không sao. Mình sẽ lấy tờ dưới ghế."
             },
             {
               "s": "N",
-              "en": "Can I come by on Sunday to see your roses?",
-              "vi": "Chủ nhật cháu ghé xem hoa hồng của bà được không ạ?"
+              "en": "I'm sorry! I'll get the rest. Are these for you?",
+              "vi": "Mình xin lỗi! Mình sẽ nhặt những tờ còn lại. Mấy tờ này là của Mai à?"
             },
             {
-              "s": "H",
-              "en": "Of course. Come in the morning.",
-              "vi": "Được chứ. Cháu ghé buổi sáng nhé."
+              "s": "M",
+              "en": "They go in the blue folder. Here it is.",
+              "vi": "Mấy tờ đó để trong bìa tài liệu màu xanh dương. Bìa đây."
+            },
+            {
+              "s": "N",
+              "en": "Here you go. I'll let you get back to work.",
+              "vi": "Của Mai đây. Mình để bạn quay lại làm việc nhé."
             }
           ],
           "questions": [
@@ -971,40 +980,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "Where does Ms. Hạnh grow her flowers?",
-                "vi": "Bà Hạnh trồng hoa ở đâu?"
+                "en": "What is the boss doing?",
+                "vi": "Sếp đang làm gì?"
               },
               "answer": "B",
               "evidence": [
-                2
+                1
               ],
-              "explain_vi": "Bà Hạnh nói trồng hoa ngoài ban công nhà mình.",
+              "explain_vi": "Mai nói sếp đang nghe điện thoại.",
               "options": [
                 {
                   "label": "A",
-                  "en": "In the park",
-                  "vi": "Trong công viên",
+                  "en": "Opening a folder",
+                  "vi": "Mở bìa tài liệu",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói hoa được trồng ngoài ban công nhà bà."
+                  "why_vi": "Mai nói sếp đang nghe điện thoại."
                 },
                 {
                   "label": "B",
-                  "en": "On her balcony",
-                  "vi": "Ngoài ban công nhà bà"
+                  "en": "Taking a call",
+                  "vi": "Nghe điện thoại"
                 },
                 {
                   "label": "C",
-                  "en": "At the café",
-                  "vi": "Ở quán cà phê",
+                  "en": "Drinking a coffee",
+                  "vi": "Uống cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà mang hoa đến tặng quán."
+                  "why_vi": "Mai nói sếp đang nghe điện thoại."
                 },
                 {
                   "label": "D",
-                  "en": "In the yard",
-                  "vi": "Trong sân",
+                  "en": "Reading a report",
+                  "vi": "Đọc báo cáo",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói trồng hoa ngoài ban công."
+                  "why_vi": "Mai nói sếp đang nghe điện thoại."
                 }
               ]
             },
@@ -1012,40 +1021,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "Which flowers does Ms. Hạnh like best?",
-                "vi": "Bà Hạnh thích hoa nào nhất?"
+                "en": "Where is the sheet Mai will get?",
+                "vi": "Tờ giấy Mai sẽ nhặt nằm ở đâu?"
               },
               "answer": "D",
               "evidence": [
-                4
+                3
               ],
-              "explain_vi": "Bà Hạnh nói thích hoa hồng nhất.",
+              "explain_vi": "Mai nói sẽ lấy tờ giấy nằm dưới ghế.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Tulips",
-                  "vi": "Hoa tulip",
+                  "en": "By the window",
+                  "vi": "Cạnh cửa sổ",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà chọn hoa hồng."
+                  "why_vi": "Mai nói sẽ lấy tờ giấy nằm dưới ghế."
                 },
                 {
                   "label": "B",
-                  "en": "Lilies",
-                  "vi": "Hoa ly",
+                  "en": "Behind the door",
+                  "vi": "Sau cửa",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà chọn hoa hồng."
+                  "why_vi": "Mai nói sẽ lấy tờ giấy nằm dưới ghế."
                 },
                 {
                   "label": "C",
-                  "en": "Daisies",
-                  "vi": "Hoa cúc",
+                  "en": "Under the desk",
+                  "vi": "Dưới bàn",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà chọn hoa hồng."
+                  "why_vi": "Mai nói sẽ lấy tờ giấy nằm dưới ghế."
                 },
                 {
                   "label": "D",
-                  "en": "Roses",
-                  "vi": "Hoa hồng"
+                  "en": "Under the chair",
+                  "vi": "Dưới ghế"
                 }
               ]
             },
@@ -1053,40 +1062,40 @@ window.BS_UNITS.c07 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "What time of day does Ms. Hạnh ask Nam to come?",
-                "vi": "Bà Hạnh mời Nam ghé vào buổi nào?"
+                "en": "Which folder do the papers go in?",
+                "vi": "Giấy tờ được để vào bìa nào?"
               },
               "answer": "A",
               "evidence": [
-                6
+                5
               ],
-              "explain_vi": "Bà Hạnh bảo Nam ghé vào buổi sáng.",
+              "explain_vi": "Mai chỉ bìa tài liệu màu xanh dương.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Morning",
-                  "vi": "Buổi sáng"
+                  "en": "The blue one",
+                  "vi": "Bìa xanh dương"
                 },
                 {
                   "label": "B",
-                  "en": "Noon",
-                  "vi": "Buổi trưa",
+                  "en": "The yellow one",
+                  "vi": "Bìa vàng",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói in the morning, tức vào buổi sáng."
+                  "why_vi": "Mai chỉ bìa tài liệu màu xanh dương."
                 },
                 {
                   "label": "C",
-                  "en": "Afternoon",
-                  "vi": "Buổi chiều",
+                  "en": "The white one",
+                  "vi": "Bìa trắng",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà hẹn buổi sáng."
+                  "why_vi": "Mai chỉ bìa tài liệu màu xanh dương."
                 },
                 {
                   "label": "D",
-                  "en": "Evening",
-                  "vi": "Buổi tối",
+                  "en": "The green one",
+                  "vi": "Bìa xanh lá",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà hẹn vào ban ngày, cụ thể là buổi sáng."
+                  "why_vi": "Mai chỉ bìa tài liệu màu xanh dương."
                 }
               ]
             }
@@ -1101,93 +1110,93 @@ window.BS_UNITS.c07 = {
       "items": [
         {
           "id": "fill1",
-          "before": "Mai enjoys",
-          "after": "collages from old magazines.",
+          "before": "I can hear the music. They",
+          "after": "recording in the next room.",
           "answers": [
-            "making"
+            "are"
           ],
-          "explain_vi": "Making là dạng V-ing của make. Mai thích làm tranh cắt dán từ tạp chí cũ."
+          "explain_vi": "Chủ ngữ they đi với are trước recording để nói họ đang thu âm."
         },
         {
           "id": "fill2",
-          "before": "I love",
-          "after": "with my friends. We sing together every week.",
+          "before": "It's my turn to talk. I",
+          "after": "speaking first.",
           "answers": [
-            "singing"
+            "am"
           ],
-          "explain_vi": "Singing là dạng V-ing của sing. Câu sau cho biết họ hát cùng nhau mỗi tuần."
+          "explain_vi": "Dùng am với I để nói mình là người nói trước."
         },
         {
           "id": "fill3",
-          "before": "Do you",
-          "after": "classical music?",
+          "before": "That pile is too high! A cup",
+          "after": "falling off the tray.",
           "answers": [
-            "like"
+            "is"
           ],
-          "explain_vi": "Like nghĩa là thích. Sau do you, dùng động từ nguyên mẫu like."
+          "explain_vi": "A cup là số ít nên dùng is trước falling."
         },
         {
           "id": "fill4",
-          "before": "What do you do in your",
-          "after": "time? Do you have a hobby?",
+          "before": "What",
+          "after": "the people at that desk doing?",
           "answers": [
-            "free"
+            "are"
           ],
-          "explain_vi": "Free time nghĩa là thời gian rảnh."
+          "explain_vi": "The people là số nhiều. Đặt are trước chủ ngữ khi hỏi họ đang làm gì."
         },
         {
           "id": "fill5",
-          "before": "Let's",
-          "after": "a game of checkers after dinner.",
+          "before": "Shh! Are you",
+          "after": "to me or to the caller?",
           "answers": [
-            "play"
+            "talking"
           ],
-          "explain_vi": "Play a game of checkers nghĩa là chơi một ván cờ đam. Sau Let's dùng play ở dạng nguyên mẫu."
+          "explain_vi": "Talking là dạng -ing của talk. Talk to someone nghĩa là nói chuyện với ai."
         },
         {
           "id": "fill6",
-          "before": "I'd love",
-          "after": "come with you to the museum.",
+          "before": "I have a pen in my hand. I'm",
+          "after": "my name on the bag.",
           "answers": [
-            "to"
+            "writing"
           ],
-          "explain_vi": "I'd love to come nghĩa là mình rất muốn đi cùng."
+          "explain_vi": "Writing là dạng -ing của write. Bỏ e cuối trước khi thêm -ing."
         },
         {
           "id": "fill7",
-          "before": "Thanks for the invitation, but I",
-          "after": "come tonight. I have to work.",
+          "before": "He types with two fingers. He's",
+          "after": "like that right now.",
           "answers": [
-            "can't"
+            "typing"
           ],
-          "explain_vi": "Can't come nghĩa là không thể đến. Người nói phải làm việc tối nay."
+          "explain_vi": "Typing là dạng -ing của type. Bỏ e cuối trước khi thêm -ing."
         },
         {
           "id": "fill8",
-          "before": "I enjoy reading",
-          "after": "well. We both like books.",
+          "before": "No, I",
+          "after": "not checking your phone.",
           "answers": [
-            "as"
+            "am"
           ],
-          "explain_vi": "As well nghĩa là cũng và thường đứng cuối câu. Cả hai đều thích sách."
+          "explain_vi": "Với I, dùng am not trước checking để nói mình không làm việc đó."
         },
         {
           "id": "fill9",
-          "before": "Are you interested",
-          "after": "learning the guitar?",
+          "before": "Who's carrying these boxes? We",
+          "after": "carrying them together.",
           "answers": [
-            "in"
+            "are"
           ],
-          "explain_vi": "Dùng in sau interested để giới thiệu hoạt động mình quan tâm."
+          "explain_vi": "Dùng are sau we trước động từ đuôi -ing để trả lời cả hai đang cùng bê các thùng."
         },
         {
           "id": "fill10",
-          "before": "I do it just",
-          "after": "fun.",
+          "before": "I spilled a little coffee. I'm",
+          "after": "about the mess.",
           "answers": [
-            "for"
+            "sorry"
           ],
-          "explain_vi": "Just for fun nghĩa là chỉ để vui thôi."
+          "explain_vi": "Dùng sorry about để xin lỗi về một việc, ở đây là làm đổ cà phê."
         }
       ]
     }

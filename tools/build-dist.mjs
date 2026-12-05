@@ -93,15 +93,18 @@ export function isUnreleasedData(rel, ids) {
 }
 
 /* ---------- chép ---------- */
-// File bài học và ảnh 800w phải nằm trong danh sách đã qua check-sw. Giữ bản HD
-// tương ứng ngoài precache để trình duyệt chỉ tải khi cần.
+// Dữ liệu và ảnh phát hành lấy theo precache đã qua check-sw, gồm cả ảnh ghép
+// lớp dùng chung. Giữ bản HD ngoài precache khi có ảnh 800w tương ứng.
 export function releaseFiles(files, precache) {
   const required = new Set(precache);
   return files.filter((file) => {
     if (/^(?:data|assets\/img)\//.test(file)) return required.has(file);
     if (!file.startsWith("assets/img-hd/")) return true;
     const hd = /^assets\/img-hd\/([^/]+)\/(.+)-1600\.webp$/.exec(file);
-    return !!hd && required.has("assets/img/" + hd[1] + "/scene/" + hd[2] + "-800.webp");
+    if (!hd) return false;
+    const base = "assets/img/" + hd[1] + "/";
+    const standard = hd[2] + "-800.webp";
+    return required.has(base + "scene/" + standard) || required.has(base + standard);
   });
 }
 

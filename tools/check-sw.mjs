@@ -44,6 +44,11 @@ const units = [];
 for (const p of (sandbox.window.BS_CATALOG && sandbox.window.BS_CATALOG.parts) || []) for (const u of p.units || []) units.push(u);
 const fxSandbox = { window: {} };
 vm.runInNewContext(read("assets/js/scene-fx.js").toString("utf8"), fxSandbox, { filename: "scene-fx.js", timeout: 5000 });
+const talkSandbox = { window: {} };
+if (units.some((u) => u.available === true && u.anim === true && u.animKind === "talk")) {
+  const engine = "assets/js/anim-talk.js";
+  vm.runInNewContext(read(engine).toString("utf8"), talkSandbox, { filename: engine, timeout: 5000 });
+}
 const unitFiles = [];
 for (const u of units) {
   if (u.available !== true) continue;
@@ -63,6 +68,17 @@ for (const u of units) {
           if (!/^[a-z0-9-]{1,32}$/.test(scene.img)) throw new Error("Tên ảnh cảnh không hợp lệ");
           unitFiles.push(base + scene.img + "-800.webp", ...fxSandbox.window.BSSceneFX.spriteFiles(scene.img));
         }
+      } catch (e) { fail(file + ": " + e.message); }
+    }
+    if (u.animKind === "talk" && existsSync(join(ROOT, file))) {
+      try {
+        const data = { window: {} };
+        vm.runInNewContext(read(file).toString("utf8"), data, { filename: file, timeout: 5000 });
+        const def = data.window.BS_ANIMS?.[u.id];
+        const errors = talkSandbox.window.BSTalk.validate(def);
+        if (errors.length) throw new Error(errors.join(" "));
+        if (def.id !== u.id) throw new Error("id không khớp catalog");
+        unitFiles.push(...talkSandbox.window.BSTalk.assetPaths(def));
       } catch (e) { fail(file + ": " + e.message); }
     }
   }

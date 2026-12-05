@@ -30,6 +30,7 @@ function env(opts) {
           if (m && !m[2]) { (win.BS_UNITS = win.BS_UNITS || {})[m[1]] = { id: m[1] }; }
           if (m && m[2] === "-anim" && !opts.skipDef) { (win.BS_ANIMS = win.BS_ANIMS || {})[m[1]] = { id: m[1] }; }
           if (s.src === "assets/js/anim-scenes.js" && !opts.noScenes) win.BSScenes = { mount() {} };
+          if (s.src === "assets/js/anim-talk.js") win.BSTalk = { mount() {} };
           if (s.src === "assets/js/anim-engine.js") win.BSAnim = { mount() {} };
           if (s.src === "assets/js/anim-rig.js") win.BSRig = {};
           s.onload && s.onload();
@@ -217,9 +218,9 @@ t("catalog thật mở chặng 1, nạp bài và hoạt hình theo yêu cầu", 
   assert.equal((await later(E.BS, "loadUnit", "c10")).v, null);
   assert.equal((await later(E.BS, "loadUnit", "c01")).v.id, "c01");
   assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js"]);
-  assert.equal(E.BS.catalogUnit("c01").animKind, "scenes");
+  assert.equal(E.BS.catalogUnit("c01").animKind, "talk");
   assert.equal((await later(E.BS, "loadAnim", "c01")).v.id, "c01");
-  assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js", SCENES, "data/c01-anim.js"]);
+  assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js", "assets/js/anim-talk.js", "data/c01-anim.js"]);
 });
 
 t("loadUnit chỉ nạp dữ liệu Thử mới khi catalog bật lab", async () => {

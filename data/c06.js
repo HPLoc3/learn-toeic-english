@@ -2,62 +2,62 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c06 = {
   "id": "c06",
   "unitNo": 6,
-  "title_vi": "Một ngày của bạn",
+  "title_vi": "Phòng tập ở đâu? Chỉ đường trong toà nhà",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Mai ghé quán trước giờ làm. Bạn ấy và Nam trò chuyện về những việc mình làm hằng ngày. Hãy tập kể về thói quen, hỏi giờ sinh hoạt và nghe âm cuối của động từ khi nói về người khác.",
+    "intro_vi": "Mai muốn tìm phòng tập trong toà chung cư mới. Nam chỉ đường, nhưng Mai lần lượt vào nhầm phòng thư và phòng sinh hoạt chung. Bạn sẽ tập hỏi một nơi ở đâu, chỉ vị trí của nơi đó và nhận ra mình đang ở đúng chỗ hay chưa.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Dùng hiện tại đơn để kể việc lặp lại. Với I, you, we, they, dùng động từ nguyên mẫu. Với he, she hoặc tên một người, thường thêm -s hoặc -es. Khi hỏi, dùng do hoặc does rồi giữ động từ chính ở dạng nguyên mẫu.",
+        "text_vi": "Dùng Where is the…? để hỏi vị trí của một nơi cụ thể. Khi trả lời, dùng It's với cụm chỉ vị trí. Across from nghĩa là đối diện, next to là ngay cạnh, còn behind là ở phía sau.",
         "examples": [
           {
-            "en": "I walk the dog at dawn.",
-            "vi": "Mình dắt chó đi dạo lúc rạng sáng."
+            "en": "Where is the gym?",
+            "vi": "Phòng tập ở đâu?"
           },
           {
-            "en": "My sister goes to bed early.",
-            "vi": "Chị mình đi ngủ sớm."
+            "en": "It's across from the lobby.",
+            "vi": "Nó ở đối diện sảnh."
           },
           {
-            "en": "Does your dad work on Fridays?",
-            "vi": "Bố bạn có đi làm vào thứ Sáu không?"
+            "en": "The elevator is next to the stairs.",
+            "vi": "Thang máy ở ngay cạnh cầu thang."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Always là luôn luôn, usually là thường, sometimes là đôi khi. Vị trí dễ nhớ là trước động từ chính và sau am, is hoặc are. Dùng at ngay trước giờ cụ thể.",
+        "text_vi": "Khi chỉ đường, bắt đầu bằng động từ như go hoặc turn. Go that way nghĩa là đi theo hướng đó. Dùng This is… để xác nhận nơi mình đang đứng và This is not… để nói mình đang ở nhầm chỗ.",
         "examples": [
           {
-            "en": "I always brush my teeth before bed.",
-            "vi": "Mình luôn đánh răng trước khi đi ngủ."
+            "en": "Go that way.",
+            "vi": "Đi theo hướng đó."
           },
           {
-            "en": "We usually have dinner at seven.",
-            "vi": "Chúng mình thường ăn tối lúc bảy giờ."
+            "en": "This is not the gym.",
+            "vi": "Đây không phải phòng tập."
           },
           {
-            "en": "I'm sometimes late for the bus.",
-            "vi": "Đôi khi mình đến trễ giờ xe buýt."
+            "en": "This is the lounge.",
+            "vi": "Đây là phòng sinh hoạt chung."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Người Việt dễ bỏ âm cuối khi đọc đuôi -s. Với /s/ và /z/, hé môi, đặt đầu lưỡi sát gờ sau răng trên mà không chạm, để hơi thoát qua khe hẹp. Sau âm vô thanh như /k/ trong cook, đọc /s/ và giữ thanh quản không rung. Sau âm hữu thanh như /d/ trong read, đọc /z/ và giữ thanh quản rung. Riêng sau /s/, /z/, /ʃ/, /ʒ/, /tʃ/ hoặc /dʒ/, thêm một âm tiết /ɪz/. Khi đọc /ɪ/, hé hàm, nâng phần trước lưỡi rồi chuyển sang /z/. Tránh thêm âm “ờ” sau đuôi -s. Nghe ba ví dụ dưới đây để phân biệt cooks /kʊks/, reads /riːdz/ và washes /ˈwɑʃɪz/.",
+        "text_vi": "Trong từ gym, âm đầu /dʒ/ có hai phần rất ngắn. Chạm phần trước của lưỡi vào vùng ngay sau gờ lợi trên để chặn hơi, rồi hạ lưỡi một chút để hơi đi qua khe hẹp và tạo tiếng xát. Dây thanh rung khi phát âm. Luyện bật và xát liền nhau thành một âm.",
         "examples": [
           {
-            "en": "He cooks.",
-            "vi": "Anh ấy nấu ăn."
+            "en": "gym",
+            "vi": "phòng tập"
           },
           {
-            "en": "She reads.",
-            "vi": "Cô ấy đọc sách."
+            "en": "job",
+            "vi": "công việc"
           },
           {
-            "en": "He washes the dishes.",
-            "vi": "Anh ấy rửa bát."
+            "en": "juice",
+            "vi": "nước ép"
           }
         ]
       }
@@ -66,304 +66,304 @@ window.BS_UNITS.c06 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "wake up",
-      "vi": "tỉnh giấc",
+      "en": "building",
+      "vi": "toà nhà",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "get up",
-      "vi": "ra khỏi giường",
+      "en": "entrance",
+      "vi": "lối vào",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "shower",
-      "vi": "tắm vòi sen",
+      "en": "exit",
+      "vi": "lối ra",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "brush",
-      "vi": "chải, đánh",
+      "en": "gym",
+      "vi": "phòng tập",
       "group": "focus"
     },
     {
       "id": "v5",
-      "en": "toothbrush",
-      "vi": "bàn chải đánh răng",
+      "en": "lounge",
+      "vi": "phòng sinh hoạt chung",
       "group": "focus"
     },
     {
       "id": "v6",
-      "en": "get dressed",
-      "vi": "mặc quần áo",
+      "en": "mailroom",
+      "vi": "phòng thư",
       "group": "focus"
     },
     {
       "id": "v7",
-      "en": "breakfast",
-      "vi": "bữa sáng",
+      "en": "lobby",
+      "vi": "sảnh",
       "group": "focus"
     },
     {
       "id": "v8",
-      "en": "lunch",
-      "vi": "bữa trưa",
+      "en": "parking garage",
+      "vi": "nhà để xe",
       "group": "focus"
     },
     {
       "id": "v9",
-      "en": "dinner",
-      "vi": "bữa tối",
+      "en": "rooftop",
+      "vi": "sân thượng",
       "group": "focus"
     },
     {
       "id": "v10",
-      "en": "work",
-      "vi": "làm việc",
+      "en": "hallway",
+      "vi": "hành lang",
       "group": "focus"
     },
     {
       "id": "v11",
-      "en": "start",
-      "vi": "bắt đầu",
+      "en": "elevator",
+      "vi": "thang máy",
       "group": "focus"
     },
     {
       "id": "v12",
-      "en": "finish",
-      "vi": "kết thúc",
+      "en": "stairs",
+      "vi": "cầu thang",
       "group": "focus"
     },
     {
       "id": "v13",
-      "en": "leave",
-      "vi": "rời đi",
+      "en": "ground floor",
+      "vi": "tầng trệt",
       "group": "focus"
     },
     {
       "id": "v14",
-      "en": "open",
-      "vi": "mở cửa",
+      "en": "door",
+      "vi": "cửa",
       "group": "focus"
     },
     {
       "id": "v15",
-      "en": "close",
-      "vi": "đóng cửa",
+      "en": "sign",
+      "vi": "biển chỉ dẫn",
       "group": "focus"
     },
     {
       "id": "v16",
-      "en": "walk",
-      "vi": "đi bộ",
+      "en": "map",
+      "vi": "sơ đồ",
       "group": "focus"
     },
     {
       "id": "v17",
-      "en": "bus",
-      "vi": "xe buýt",
+      "en": "mail",
+      "vi": "thư từ",
       "group": "focus"
     },
     {
       "id": "v18",
-      "en": "break",
-      "vi": "giờ nghỉ",
+      "en": "mailbox",
+      "vi": "hộp thư",
       "group": "focus"
     },
     {
       "id": "v19",
-      "en": "cook",
-      "vi": "nấu ăn",
+      "en": "package",
+      "vi": "bưu kiện",
       "group": "focus"
     },
     {
       "id": "v20",
-      "en": "wash",
-      "vi": "rửa, giặt",
+      "en": "treadmill",
+      "vi": "máy chạy bộ",
       "group": "focus"
     },
     {
       "id": "v21",
-      "en": "clean",
-      "vi": "lau dọn",
+      "en": "work out",
+      "vi": "tập thể dục",
       "group": "focus"
     },
     {
       "id": "v22",
-      "en": "rest",
-      "vi": "nghỉ ngơi",
+      "en": "park",
+      "vi": "đỗ xe",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "sleep",
-      "vi": "ngủ",
+      "en": "find",
+      "vi": "tìm thấy",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "early",
-      "vi": "sớm",
+      "en": "turn",
+      "vi": "rẽ",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "late",
-      "vi": "muộn",
+      "en": "follow",
+      "vi": "đi theo",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "noon",
-      "vi": "buổi trưa, 12 giờ trưa",
+      "en": "left",
+      "vi": "bên trái",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "midnight",
-      "vi": "nửa đêm",
+      "en": "right",
+      "vi": "bên phải",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "always",
-      "vi": "luôn luôn",
+      "en": "across from",
+      "vi": "đối diện",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "usually",
-      "vi": "thường",
+      "en": "next to",
+      "vi": "ngay cạnh",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "sometimes",
-      "vi": "đôi khi",
+      "en": "behind",
+      "vi": "phía sau",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "turn off the alarm",
-      "vi": "tắt chuông báo thức",
-      "group_vi": "Việc hằng ngày"
+      "en": "Which floor is it on?",
+      "vi": "Chỗ đó ở tầng mấy?",
+      "group_vi": "Hỏi vị trí"
     },
     {
       "id": "p2",
-      "en": "make the bed",
-      "vi": "dọn giường",
-      "group_vi": "Việc hằng ngày"
+      "en": "Is there a gym in this building?",
+      "vi": "Toà nhà này có phòng tập không?",
+      "group_vi": "Hỏi vị trí"
     },
     {
       "id": "p3",
-      "en": "get ready for work",
-      "vi": "chuẩn bị đi làm",
-      "group_vi": "Việc hằng ngày"
+      "en": "How do I get to the rooftop?",
+      "vi": "Mình lên sân thượng bằng cách nào?",
+      "group_vi": "Hỏi vị trí"
     },
     {
       "id": "p4",
-      "en": "make a quick breakfast",
-      "vi": "chuẩn bị bữa sáng nhanh gọn",
-      "group_vi": "Việc hằng ngày"
+      "en": "Where do I pick up my mail?",
+      "vi": "Mình nhận thư ở đâu?",
+      "group_vi": "Hỏi vị trí"
     },
     {
       "id": "p5",
-      "en": "tidy up the kitchen",
-      "vi": "dọn dẹp nhà bếp",
-      "group_vi": "Việc hằng ngày"
+      "en": "walk straight ahead",
+      "vi": "đi thẳng về phía trước",
+      "group_vi": "Chỉ đường"
     },
     {
       "id": "p6",
-      "en": "go straight home",
-      "vi": "về thẳng nhà",
-      "group_vi": "Việc hằng ngày"
+      "en": "turn left at the stairs",
+      "vi": "rẽ trái ở chỗ cầu thang",
+      "group_vi": "Chỉ đường"
     },
     {
       "id": "p7",
-      "en": "take a short nap",
-      "vi": "chợp mắt một lát",
-      "group_vi": "Việc hằng ngày"
+      "en": "take the elevator up",
+      "vi": "đi thang máy lên",
+      "group_vi": "Chỉ đường"
     },
     {
       "id": "p8",
-      "en": "at a quarter past six",
-      "vi": "lúc sáu giờ mười lăm",
-      "group_vi": "Giờ và tần suất"
+      "en": "go past the front desk",
+      "vi": "đi qua quầy lễ tân",
+      "group_vi": "Chỉ đường"
     },
     {
       "id": "p9",
-      "en": "at half past eight",
-      "vi": "lúc tám giờ rưỡi",
-      "group_vi": "Giờ và tần suất"
+      "en": "follow the arrows",
+      "vi": "đi theo các mũi tên",
+      "group_vi": "Chỉ đường"
     },
     {
       "id": "p10",
-      "en": "before noon",
-      "vi": "trước 12 giờ trưa",
-      "group_vi": "Giờ và tần suất"
+      "en": "at the end of the hall",
+      "vi": "ở cuối hành lang",
+      "group_vi": "Xác nhận vị trí"
     },
     {
       "id": "p11",
-      "en": "after dark",
-      "vi": "sau khi trời tối",
-      "group_vi": "Giờ và tần suất"
+      "en": "behind the glass door",
+      "vi": "phía sau cửa kính",
+      "group_vi": "Xác nhận vị trí"
     },
     {
       "id": "p12",
-      "en": "every other day",
-      "vi": "hai ngày một lần",
-      "group_vi": "Giờ và tần suất"
+      "en": "It's the door on your right.",
+      "vi": "Đó là cánh cửa bên tay phải của bạn.",
+      "group_vi": "Xác nhận vị trí"
     },
     {
       "id": "p13",
-      "en": "once a week",
-      "vi": "mỗi tuần một lần",
-      "group_vi": "Giờ và tần suất"
+      "en": "You're on the right floor.",
+      "vi": "Bạn đang ở đúng tầng rồi.",
+      "group_vi": "Xác nhận vị trí"
     },
     {
       "id": "p14",
-      "en": "on weekday mornings",
-      "vi": "vào các buổi sáng trong tuần làm việc",
-      "group_vi": "Giờ và tần suất"
+      "en": "work out before breakfast",
+      "vi": "tập thể dục trước bữa sáng",
+      "group_vi": "Xác nhận vị trí"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "My brother takes a shower at night.",
-      "vi": "Anh trai mình tắm vòi sen vào buổi tối."
+      "en": "The parking garage is under the building.",
+      "vi": "Nhà để xe nằm bên dưới toà nhà."
     },
     {
       "id": "s2",
-      "en": "I sometimes take a taxi to work.",
-      "vi": "Đôi khi mình đi taxi đến chỗ làm."
+      "en": "There's a blue sign above the exit.",
+      "vi": "Có một biển màu xanh dương phía trên lối ra."
     },
     {
       "id": "s3",
-      "en": "The lights go out at ten.",
-      "vi": "Đèn tắt lúc mười giờ."
+      "en": "The mailboxes are to the left of the entrance.",
+      "vi": "Các hộp thư nằm bên trái lối vào."
     },
     {
       "id": "s4",
-      "en": "Nam lives near the café.",
-      "vi": "Nam sống gần quán cà phê."
+      "en": "I take the stairs down to the lobby.",
+      "vi": "Mình đi cầu thang bộ xuống sảnh."
     },
     {
       "id": "s5",
-      "en": "I check my phone after breakfast.",
-      "vi": "Mình xem điện thoại sau bữa sáng."
+      "en": "The gym stays open until nine at night.",
+      "vi": "Phòng tập mở cửa đến chín giờ tối."
     },
     {
       "id": "s6",
-      "en": "Mai often calls her family in Huế.",
-      "vi": "Mai thường gọi điện cho gia đình ở Huế."
+      "en": "There's a small garden on the rooftop.",
+      "vi": "Có một khu vườn nhỏ trên sân thượng."
     }
   ],
-  "sentences_title_vi": "Nghe thói quen và giờ sinh hoạt",
+  "sentences_title_vi": "Nghe câu chỉ vị trí và đường đi trong toà nhà",
   "exercises": [
     {
       "id": "qr",
@@ -372,32 +372,32 @@ window.BS_UNITS.c06 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "when",
+          "kind": "where",
           "q": {
-            "en": "When do you feed your cat?",
-            "vi": "Bạn cho mèo ăn lúc nào?"
+            "en": "Where do I wait for the building manager?",
+            "vi": "Mình đợi người quản lý toà nhà ở đâu?"
           },
-          "answer": "A",
-          "explain_vi": "When hỏi lúc nào. At sunrise cho biết thời điểm cho mèo ăn.",
+          "answer": "C",
+          "explain_vi": "Câu đáp chỉ chỗ đợi là cạnh bàn trong sảnh.",
           "options": [
             {
               "label": "A",
-              "en": "At sunrise.",
-              "vi": "Lúc mặt trời mọc."
+              "en": "He's here until five.",
+              "vi": "Ông ấy ở đây đến năm giờ.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết giờ người quản lý rời đi."
             },
             {
               "label": "B",
-              "en": "With a key.",
-              "vi": "Bằng chìa khóa.",
+              "en": "He's the man in gray.",
+              "vi": "Ông ấy là người mặc đồ xám.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về dụng cụ dùng để làm một việc."
+              "why_vi": "Câu này giúp nhận ra người quản lý."
             },
             {
               "label": "C",
-              "en": "Under my desk.",
-              "vi": "Dưới bàn làm việc của mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "en": "By the table in the lobby.",
+              "vi": "Cạnh cái bàn trong sảnh."
             }
           ]
         },
@@ -405,61 +405,61 @@ window.BS_UNITS.c06 = {
           "id": "qr2",
           "kind": "what",
           "q": {
-            "en": "What do you drink with lunch?",
-            "vi": "Bạn uống gì trong bữa trưa?"
+            "en": "What's in the box by the mailroom door?",
+            "vi": "Trong cái hộp cạnh cửa phòng thư có gì?"
           },
-          "answer": "C",
-          "explain_vi": "Một ly nước là đồ uống phù hợp với câu hỏi.",
+          "answer": "A",
+          "explain_vi": "Câu đáp cho biết trong hộp có hai quyển sách.",
           "options": [
             {
               "label": "A",
-              "en": "Two bowls of rice.",
-              "vi": "Hai bát cơm.",
-              "trap": "related-word",
-              "why_vi": "Cơm là thức ăn."
+              "en": "Two books for my boss.",
+              "vi": "Hai quyển sách cho sếp mình."
             },
             {
               "label": "B",
-              "en": "At my cousin's house.",
-              "vi": "Ở nhà anh chị em họ của mình.",
+              "en": "It came this morning.",
+              "vi": "Hộp được giao sáng nay.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết địa điểm."
+              "why_vi": "Câu này nói hộp đến khi nào."
             },
             {
               "label": "C",
-              "en": "A glass of water.",
-              "vi": "Một ly nước."
+              "en": "The label has my name.",
+              "vi": "Trên nhãn có tên mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về nhãn bên ngoài hộp."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "yesno",
+          "kind": "when",
           "q": {
-            "en": "Do you drive to the store?",
-            "vi": "Bạn có lái xe đến cửa hàng không?"
+            "en": "When can I use the lounge?",
+            "vi": "Mình có thể sử dụng phòng sinh hoạt chung khi nào?"
           },
           "answer": "B",
-          "explain_vi": "No, I walk trả lời rằng bạn đi bộ đến cửa hàng.",
+          "explain_vi": "Câu đáp cho biết có thể dùng phòng bất cứ lúc nào sau bảy giờ tối.",
           "options": [
             {
               "label": "A",
-              "en": "Three kilos, please.",
-              "vi": "Cho mình ba ký.",
+              "en": "It's across from the elevator.",
+              "vi": "Phòng ở đối diện thang máy.",
               "trap": "related-word",
-              "why_vi": "Đây là lời yêu cầu số lượng khi mua hàng."
+              "why_vi": "Câu này cho biết vị trí phòng."
             },
             {
               "label": "B",
-              "en": "No, I walk.",
-              "vi": "Không, mình đi bộ."
+              "en": "Any time after seven tonight.",
+              "vi": "Lúc nào cũng được, miễn là sau bảy giờ tối nay."
             },
             {
               "label": "C",
-              "en": "They're on the top shelf.",
-              "vi": "Chúng ở trên kệ cao nhất.",
+              "en": "There are four chairs inside.",
+              "vi": "Bên trong có bốn cái ghế.",
               "trap": "related-word",
-              "why_vi": "Câu này nói các món đồ ở đâu."
+              "why_vi": "Câu này nói về đồ đạc trong phòng."
             }
           ]
         },
@@ -467,61 +467,61 @@ window.BS_UNITS.c06 = {
           "id": "qr4",
           "kind": "where",
           "q": {
-            "en": "Where do you keep your coat at work?",
-            "vi": "Bạn để áo khoác ở đâu khi đi làm?"
+            "en": "Where's the door to the parking garage?",
+            "vi": "Cửa vào nhà để xe ở đâu?"
           },
           "answer": "A",
-          "explain_vi": "Câu đáp chỉ nơi để áo khoác.",
+          "explain_vi": "Câu đáp chỉ vị trí của cánh cửa là ngay cạnh thang máy.",
           "options": [
             {
               "label": "A",
-              "en": "In a locker.",
-              "vi": "Trong tủ có khóa."
+              "en": "Beside the elevator.",
+              "vi": "Cạnh thang máy."
             },
             {
               "label": "B",
-              "en": "It's dark blue.",
-              "vi": "Nó màu xanh dương đậm.",
+              "en": "It opens at six.",
+              "vi": "Cửa mở lúc sáu giờ.",
               "trap": "related-word",
-              "why_vi": "Màu sắc không cho biết nơi để áo."
+              "why_vi": "Câu này cho biết giờ mở cửa."
             },
             {
               "label": "C",
-              "en": "Yes, it's warm.",
-              "vi": "Ừ, nó ấm.",
+              "en": "It's made of metal.",
+              "vi": "Cửa làm bằng kim loại.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về độ ấm của áo."
+              "why_vi": "Câu này nói về chất liệu của cửa."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "what",
+          "kind": "how",
           "q": {
-            "en": "What do you buy at the bakery on Sundays?",
-            "vi": "Bạn mua gì ở tiệm bánh vào Chủ nhật?"
+            "en": "How many treadmills are free right now?",
+            "vi": "Bây giờ có mấy máy chạy bộ đang trống?"
           },
           "answer": "B",
-          "explain_vi": "Câu đáp nêu món người nghe mua.",
+          "explain_vi": "Câu đáp cho biết hiện chỉ còn một máy trống.",
           "options": [
             {
               "label": "A",
-              "en": "The one next to the bank.",
-              "vi": "Chỗ cạnh ngân hàng.",
+              "en": "They're by the window.",
+              "vi": "Các máy ở cạnh cửa sổ.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ tiệm nào."
+              "why_vi": "Câu này chỉ vị trí của các máy."
             },
             {
               "label": "B",
-              "en": "A loaf of bread.",
-              "vi": "Một ổ bánh mì."
+              "en": "There's just one left.",
+              "vi": "Chỉ còn một máy thôi."
             },
             {
               "label": "C",
-              "en": "Yes, it's open.",
-              "vi": "Ừ, tiệm mở cửa.",
+              "en": "I run before work.",
+              "vi": "Mình chạy bộ trước giờ làm.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết tiệm có mở cửa."
+              "why_vi": "Câu này nói về thời điểm người nghe chạy."
             }
           ]
         },
@@ -529,92 +529,92 @@ window.BS_UNITS.c06 = {
           "id": "qr6",
           "kind": "who",
           "q": {
-            "en": "Who waters the plants at your house?",
-            "vi": "Ai tưới cây ở nhà bạn?"
+            "en": "Who's on the rooftop with you?",
+            "vi": "Ai đang ở trên sân thượng cùng bạn?"
           },
           "answer": "C",
-          "explain_vi": "Who hỏi về người. My aunt nêu người tưới cây.",
+          "explain_vi": "Just my neighbor cho biết người ở đó cùng người nghe là hàng xóm.",
           "options": [
             {
               "label": "A",
-              "en": "Next to the sink.",
-              "vi": "Cạnh bồn rửa.",
+              "en": "It's windy up here.",
+              "vi": "Trên này có gió.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "why_vi": "Câu này nói về thời tiết."
             },
             {
               "label": "B",
-              "en": "With cold water.",
-              "vi": "Bằng nước lạnh.",
+              "en": "We came up at noon.",
+              "vi": "Tụi mình lên lúc giữa trưa.",
               "trap": "related-word",
-              "why_vi": "Câu này nói dùng loại nước nào."
+              "why_vi": "Câu này cho biết giờ lên sân thượng."
             },
             {
               "label": "C",
-              "en": "My aunt does.",
-              "vi": "Dì mình tưới."
+              "en": "Just my neighbor.",
+              "vi": "Chỉ có hàng xóm của mình thôi."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "how",
+          "kind": "why",
           "q": {
-            "en": "How often do you do the laundry?",
-            "vi": "Bạn giặt quần áo bao lâu một lần?"
+            "en": "Why are you taking the stairs today?",
+            "vi": "Hôm nay sao bạn đi cầu thang bộ?"
           },
-          "answer": "A",
-          "explain_vi": "Twice a week cho biết tần suất giặt.",
+          "answer": "B",
+          "explain_vi": "Người nghe đi thang bộ vì thang máy bị hỏng.",
           "options": [
             {
               "label": "A",
-              "en": "Twice a week.",
-              "vi": "Mỗi tuần hai lần."
+              "en": "They're made of wood.",
+              "vi": "Cầu thang làm bằng gỗ.",
+              "trap": "related-word",
+              "why_vi": "Chất liệu không giải thích vì sao hôm nay người nghe đi thang bộ."
             },
             {
               "label": "B",
-              "en": "These are my socks.",
-              "vi": "Đây là tất của mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói đôi tất của ai."
+              "en": "The elevator isn't working.",
+              "vi": "Thang máy đang bị hỏng."
             },
             {
               "label": "C",
-              "en": "For my mother.",
-              "vi": "Cho mẹ mình.",
+              "en": "There are ten steps.",
+              "vi": "Có mười bậc thang.",
               "trap": "related-word",
-              "why_vi": "Câu này nói người được nhận hoặc được giúp."
+              "why_vi": "Số bậc thang không nêu lý do người nghe chọn đi thang bộ."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "why",
+          "kind": "which",
           "q": {
-            "en": "Why do you set two alarms?",
-            "vi": "Sao bạn đặt hai báo thức?"
+            "en": "Which sign shows the way out?",
+            "vi": "Biển nào chỉ lối ra?"
           },
           "answer": "C",
-          "explain_vi": "Câu đáp giải thích lý do đặt thêm báo thức.",
+          "explain_vi": "Câu đáp xác định biển cần tìm bằng màu và vị trí.",
           "options": [
             {
               "label": "A",
-              "en": "Yes, it's my phone.",
-              "vi": "Ừ, đó là điện thoại của mình.",
+              "en": "The door is locked.",
+              "vi": "Cửa đang khoá.",
               "trap": "related-word",
-              "why_vi": "Câu này xác nhận chiếc điện thoại là của mình."
+              "why_vi": "Câu này nói về tình trạng cửa."
             },
             {
               "label": "B",
-              "en": "On the bedside table.",
-              "vi": "Trên bàn cạnh giường.",
+              "en": "I left at noon.",
+              "vi": "Mình rời đi lúc giữa trưa.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "why_vi": "Câu này nói về giờ rời đi."
             },
             {
               "label": "C",
-              "en": "I don't always hear the first one.",
-              "vi": "Mình không phải lúc nào cũng nghe thấy báo thức đầu tiên."
+              "en": "The green one above us.",
+              "vi": "Cái biển xanh lá ở phía trên mình."
             }
           ]
         },
@@ -622,123 +622,123 @@ window.BS_UNITS.c06 = {
           "id": "qr9",
           "kind": "what",
           "q": {
-            "en": "What time does the library close today?",
-            "vi": "Hôm nay thư viện đóng cửa lúc mấy giờ?"
+            "en": "What do you do here after you check your mail?",
+            "vi": "Sau khi kiểm tra thư, bạn làm gì ở đây?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp nêu giờ đóng cửa hôm nay.",
+          "answer": "A",
+          "explain_vi": "Người nghe nói mình đi tập ở tầng hai sau khi kiểm tra thư.",
           "options": [
             {
               "label": "A",
-              "en": "Two books, please.",
-              "vi": "Cho mình hai cuốn sách.",
-              "trap": "related-word",
-              "why_vi": "Câu này yêu cầu số lượng sách."
+              "en": "I work out on the second floor.",
+              "vi": "Mình tập thể dục ở tầng hai."
             },
             {
               "label": "B",
-              "en": "At four thirty.",
-              "vi": "Lúc bốn giờ rưỡi."
+              "en": "It has a red door.",
+              "vi": "Chỗ đó có một cánh cửa đỏ.",
+              "trap": "related-word",
+              "why_vi": "Câu này tả cánh cửa của một nơi."
             },
             {
               "label": "C",
-              "en": "Next to the school.",
-              "vi": "Cạnh trường học.",
+              "en": "Two letters for the manager.",
+              "vi": "Hai lá thư cho người quản lý.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí của thư viện."
+              "why_vi": "Câu này kể tên thư, không nêu hoạt động."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "yesno",
+          "kind": "when",
           "q": {
-            "en": "Does your little brother study at night?",
-            "vi": "Em trai bạn có học vào buổi tối không?"
+            "en": "When do you usually pick up your packages?",
+            "vi": "Bạn thường đi lấy bưu kiện khi nào?"
           },
           "answer": "C",
-          "explain_vi": "Câu đáp dùng No rồi nói em trai học vào buổi sáng.",
+          "explain_vi": "After dinner cho biết người nghe thường đi lấy bưu kiện sau bữa tối.",
           "options": [
             {
               "label": "A",
-              "en": "Yes, they are.",
-              "vi": "Vâng, đúng vậy.",
+              "en": "At the front desk.",
+              "vi": "Ở quầy lễ tân.",
               "trap": "related-word",
-              "why_vi": "They are nói về nhiều người hoặc nhiều vật. Câu hỏi dùng does và hỏi về em trai."
+              "why_vi": "Câu này nói về nơi nhận đồ."
             },
             {
               "label": "B",
-              "en": "Under the bed.",
-              "vi": "Dưới gầm giường.",
+              "en": "They're for my boss.",
+              "vi": "Chúng là đồ gửi cho sếp mình.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "why_vi": "Câu này cho biết bưu kiện gửi cho ai."
             },
             {
               "label": "C",
-              "en": "No, he studies in the morning.",
-              "vi": "Không, em ấy học vào buổi sáng."
+              "en": "After dinner, around eight.",
+              "vi": "Sau bữa tối, khoảng tám giờ."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "what",
+          "kind": "who",
           "q": {
-            "en": "What do you do first when you get to the office?",
-            "vi": "Khi đến văn phòng, bạn làm việc gì đầu tiên?"
+            "en": "Who can show me around the building?",
+            "vi": "Ai có thể dẫn mình đi xem toà nhà?"
           },
           "answer": "A",
-          "explain_vi": "Câu đáp nêu việc làm đầu tiên là bật máy tính.",
+          "explain_vi": "Người nghe nói chính mình có thể dẫn đi.",
           "options": [
             {
               "label": "A",
-              "en": "I turn on my computer.",
-              "vi": "Mình bật máy tính."
+              "en": "I'll give you a tour.",
+              "vi": "Mình sẽ dẫn bạn đi xem."
             },
             {
               "label": "B",
-              "en": "It's forty dollars.",
-              "vi": "Nó có giá bốn mươi đô la.",
+              "en": "It has six floors.",
+              "vi": "Toà nhà có sáu tầng.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu giá tiền."
+              "why_vi": "Số tầng không cho biết ai có thể dẫn đi xem."
             },
             {
               "label": "C",
-              "en": "My neighbor's son.",
-              "vi": "Con trai nhà hàng xóm của mình.",
+              "en": "My map is old.",
+              "vi": "Sơ đồ của mình cũ rồi.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu một người."
+              "why_vi": "Câu này nói về sơ đồ."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "where",
+          "kind": "how",
           "q": {
-            "en": "Where do you go for a run on Saturdays?",
-            "vi": "Bạn đi chạy ở đâu vào thứ Bảy?"
+            "en": "How do I open this door without a key?",
+            "vi": "Mình mở cửa này bằng cách nào nếu không có chìa khoá?"
           },
           "answer": "B",
-          "explain_vi": "Câu đáp nêu nơi người nghe đi chạy.",
+          "explain_vi": "Câu đáp chỉ cách mở cửa bằng nút bấm.",
           "options": [
             {
               "label": "A",
-              "en": "Two kilometers.",
-              "vi": "Hai ki-lô-mét.",
+              "en": "The key is small.",
+              "vi": "Chìa khoá nhỏ.",
               "trap": "related-word",
-              "why_vi": "Đây là quãng đường."
+              "why_vi": "Kích thước chìa khoá không cho biết cách mở cửa khi thiếu chìa."
             },
             {
               "label": "B",
-              "en": "Along the river.",
-              "vi": "Dọc bờ sông."
+              "en": "Press that yellow button.",
+              "vi": "Bấm cái nút màu vàng kia."
             },
             {
               "label": "C",
-              "en": "My running shoes.",
-              "vi": "Giày chạy bộ của mình.",
+              "en": "It's a heavy door.",
+              "vi": "Cửa nặng lắm.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu đồ dùng để chạy."
+              "why_vi": "Trọng lượng cửa không cho biết cách mở cửa."
             }
           ]
         }
@@ -767,33 +767,33 @@ window.BS_UNITS.c06 = {
           "lines": [
             {
               "s": "M",
-              "en": "You're here early, Nam. Do you open the café every day?",
-              "vi": "Nam đến sớm thế. Bạn có mở cửa quán mỗi ngày không?"
+              "en": "Nam, I want to work out. Is the gym on this floor?",
+              "vi": "Nam ơi, mình muốn tập thể dục. Phòng tập ở tầng này à?"
             },
             {
               "s": "N",
-              "en": "Only on weekdays. I unlock the door at six forty-five.",
-              "vi": "Chỉ vào các ngày trong tuần thôi. Mình mở khóa cửa lúc sáu giờ bốn mươi lăm."
+              "en": "Yes. See that hall behind the elevators? Head down there.",
+              "vi": "Đúng rồi. Bạn thấy hành lang phía sau thang máy không? Đi về phía đó nhé."
             },
             {
               "s": "M",
-              "en": "Do you come by bus?",
-              "vi": "Bạn đi xe buýt đến đây à?"
+              "en": "I'm at a door with a number on it. Do I go in here?",
+              "vi": "Mình đang đứng trước một cánh cửa có ghi số. Mình vào đây à?"
             },
             {
               "s": "N",
-              "en": "No, I ride my bike. It takes five minutes.",
-              "vi": "Không, mình đi xe đạp. Mất năm phút thôi."
+              "en": "What can you see inside?",
+              "vi": "Bạn nhìn thấy gì bên trong?"
             },
             {
               "s": "M",
-              "en": "What's the first thing you do inside?",
-              "vi": "Bạn làm gì đầu tiên khi vào trong quán?"
+              "en": "Lots of little boxes with names on them.",
+              "vi": "Nhiều hộp nhỏ có ghi tên."
             },
             {
               "s": "N",
-              "en": "First, I put the chairs out. Then I turn on the coffee machine.",
-              "vi": "Đầu tiên mình mang ghế ra. Sau đó mình bật máy pha cà phê."
+              "en": "That's the mailroom. Keep going until you see a green door.",
+              "vi": "Đó là phòng thư. Đi tiếp đến khi thấy một cánh cửa màu xanh lá."
             }
           ],
           "questions": [
@@ -801,40 +801,40 @@ window.BS_UNITS.c06 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "What time does Nam unlock the door?",
-                "vi": "Nam mở khóa cửa lúc mấy giờ?"
+                "en": "Where does Nam tell Mai to go first?",
+                "vi": "Đầu tiên Nam chỉ Mai đi về đâu?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
                 1
               ],
-              "explain_vi": "Nam nói mở khóa lúc six forty-five, tức sáu giờ bốn mươi lăm.",
+              "explain_vi": "Nam chỉ hành lang nằm sau các thang máy.",
               "options": [
                 {
                   "label": "A",
-                  "en": "6:15",
-                  "vi": "6 giờ 15",
+                  "en": "Into the garage",
+                  "vi": "Vào nhà để xe",
                   "trap": "wrong-detail",
-                  "why_vi": "Số phút Nam nói là forty-five."
+                  "why_vi": "Nam chỉ Mai đi về phía hành lang phía sau thang máy."
                 },
                 {
                   "label": "B",
-                  "en": "6:45",
-                  "vi": "6 giờ 45"
+                  "en": "Through the lobby",
+                  "vi": "Qua sảnh",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam lấy thang máy làm mốc để chỉ hành lang cần đi tới."
                 },
                 {
                   "label": "C",
-                  "en": "7:15",
-                  "vi": "7 giờ 15",
+                  "en": "Up the stairs",
+                  "vi": "Lên cầu thang",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam mở khóa trước bảy giờ."
+                  "why_vi": "Nam nói phòng tập ở cùng tầng và chỉ về phía hành lang."
                 },
                 {
                   "label": "D",
-                  "en": "7:45",
-                  "vi": "7 giờ 45",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam nói six, tức sáu giờ."
+                  "en": "Toward the hall",
+                  "vi": "Về phía hành lang"
                 }
               ]
             },
@@ -842,40 +842,41 @@ window.BS_UNITS.c06 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "How does Nam get to the café?",
-                "vi": "Nam đến quán bằng cách nào?"
+                "en": "Which room does Mai find first?",
+                "vi": "Mai tìm thấy phòng nào trước tiên?"
               },
-              "answer": "D",
+              "answer": "A",
               "evidence": [
-                3
+                4,
+                5
               ],
-              "explain_vi": "Nam nói đi xe đạp.",
+              "explain_vi": "Mai thấy nhiều hộp ghi tên. Nam cho biết đó là phòng thư.",
               "options": [
                 {
                   "label": "A",
-                  "en": "By bus",
-                  "vi": "Bằng xe buýt",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai hỏi về xe buýt và Nam trả lời No."
+                  "en": "The mailroom",
+                  "vi": "Phòng thư"
                 },
                 {
                   "label": "B",
-                  "en": "By car",
-                  "vi": "Bằng ô tô",
+                  "en": "The TV lounge",
+                  "vi": "Phòng sinh hoạt chung có ti vi",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói mình đi xe đạp."
+                  "why_vi": "Nam gọi nơi có các hộp ghi tên là mailroom."
                 },
                 {
                   "label": "C",
-                  "en": "On foot",
-                  "vi": "Đi bộ",
+                  "en": "The fitness room",
+                  "vi": "Phòng tập",
                   "trap": "wrong-detail",
-                  "why_vi": "Năm phút là thời gian Nam đi xe đạp."
+                  "why_vi": "Nam bảo Mai đi tiếp sau khi nhận ra đó là phòng thư."
                 },
                 {
                   "label": "D",
-                  "en": "By bike",
-                  "vi": "Bằng xe đạp"
+                  "en": "The main office",
+                  "vi": "Văn phòng chính",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam nói rõ căn phòng Mai vừa thấy là phòng thư."
                 }
               ]
             },
@@ -883,40 +884,40 @@ window.BS_UNITS.c06 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "What does Nam do first inside the café?",
-                "vi": "Nam làm gì đầu tiên khi vào trong quán?"
+                "en": "What color door should Mai look for next?",
+                "vi": "Tiếp theo Mai cần tìm cánh cửa màu gì?"
               },
-              "answer": "A",
+              "answer": "C",
               "evidence": [
                 5
               ],
-              "explain_vi": "Nam mang ghế ra trước, sau đó mới bật máy pha cà phê.",
+              "explain_vi": "Nam bảo Mai đi tiếp đến khi thấy cửa màu xanh lá.",
               "options": [
                 {
                   "label": "A",
-                  "en": "He sets out chairs.",
-                  "vi": "Nam mang ghế ra."
+                  "en": "A blue door",
+                  "vi": "Cửa xanh dương",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam dùng từ green khi tả cánh cửa."
                 },
                 {
                   "label": "B",
-                  "en": "He makes coffee.",
-                  "vi": "Nam pha cà phê.",
+                  "en": "A red door",
+                  "vi": "Cửa đỏ",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam xếp ghế trước cả khi bật máy pha cà phê."
+                  "why_vi": "Nam bảo Mai tìm cánh cửa xanh lá."
                 },
                 {
                   "label": "C",
-                  "en": "He washes cups.",
-                  "vi": "Nam rửa tách.",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam nói đến việc mang ghế ra."
+                  "en": "A green door",
+                  "vi": "Cửa xanh lá"
                 },
                 {
                   "label": "D",
-                  "en": "He sweeps the floor.",
-                  "vi": "Nam quét sàn.",
+                  "en": "A white door",
+                  "vi": "Cửa trắng",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói đến việc mang ghế ra trước."
+                  "why_vi": "Màu Nam nói là xanh lá."
                 }
               ]
             }
@@ -940,33 +941,33 @@ window.BS_UNITS.c06 = {
           "lines": [
             {
               "s": "N",
-              "en": "Do you get a break at work, Mai?",
-              "vi": "Mai có giờ nghỉ ở chỗ làm không?"
+              "en": "Do you see the green door now, Mai?",
+              "vi": "Mai thấy cánh cửa xanh lá chưa?"
             },
             {
               "s": "M",
-              "en": "Yes. I take my lunch break at twelve thirty.",
-              "vi": "Có. Mình nghỉ ăn trưa lúc mười hai giờ rưỡi."
+              "en": "Yes. I opened it, but I only see sofas and a TV.",
+              "vi": "Thấy rồi. Mình mở cửa rồi, nhưng chỉ thấy mấy ghế sô pha và một cái ti vi."
             },
             {
               "s": "N",
-              "en": "Do you eat at your desk?",
-              "vi": "Mai ăn ở bàn làm việc à?"
+              "en": "You're in the lounge. Step back into the hall. The gym is across from you.",
+              "vi": "Bạn đang ở phòng sinh hoạt chung. Bước ra hành lang nhé. Phòng tập ở ngay đối diện bạn."
             },
             {
               "s": "M",
-              "en": "I usually eat outside with my team. We sit in front of our office.",
-              "vi": "Mình thường ăn bên ngoài với nhóm. Tụi mình ngồi trước văn phòng."
+              "en": "Next to the water machine?",
+              "vi": "Cạnh máy lấy nước à?"
             },
             {
               "s": "N",
-              "en": "And after work? Do you go home right away?",
-              "vi": "Còn sau giờ làm? Mai về nhà ngay à?"
+              "en": "Yes. The gym has a glass door. Can you see the treadmills now?",
+              "vi": "Đúng rồi. Phòng tập có cửa kính. Giờ bạn thấy mấy cái máy chạy bộ chưa?"
             },
             {
               "s": "M",
-              "en": "On Thursdays I stop at the market to buy fruit for the week.",
-              "vi": "Thứ Năm mình ghé chợ mua trái cây ăn trong tuần."
+              "en": "I can! I'm in the right place now. Thanks, Nam!",
+              "vi": "Thấy rồi! Mình đến đúng chỗ rồi. Cảm ơn Nam nhé!"
             }
           ],
           "questions": [
@@ -974,40 +975,41 @@ window.BS_UNITS.c06 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "When does Mai take her lunch break?",
-                "vi": "Mai nghỉ ăn trưa lúc mấy giờ?"
+                "en": "What's behind the green door?",
+                "vi": "Phía sau cánh cửa xanh lá là gì?"
               },
-              "answer": "C",
+              "answer": "B",
               "evidence": [
-                1
+                1,
+                2
               ],
-              "explain_vi": "Mai nói twelve thirty, tức mười hai giờ rưỡi.",
+              "explain_vi": "Mai thấy ghế sô pha và ti vi. Nam cho biết đó là phòng sinh hoạt chung.",
               "options": [
                 {
                   "label": "A",
-                  "en": "11:30",
-                  "vi": "11 giờ 30",
+                  "en": "The lobby",
+                  "vi": "Sảnh",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói twelve, tức mười hai giờ."
+                  "why_vi": "Nam nói Mai đang ở trong lounge."
                 },
                 {
                   "label": "B",
-                  "en": "12:00",
-                  "vi": "12 giờ",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói twelve thirty, có thêm ba mươi phút."
+                  "en": "The lounge",
+                  "vi": "Phòng sinh hoạt chung"
                 },
                 {
                   "label": "C",
-                  "en": "12:30",
-                  "vi": "12 giờ 30"
+                  "en": "The rooftop",
+                  "vi": "Sân thượng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam nhận ra căn phòng đó là phòng sinh hoạt chung."
                 },
                 {
                   "label": "D",
-                  "en": "1:30",
-                  "vi": "1 giờ 30",
+                  "en": "The mailroom",
+                  "vi": "Phòng thư",
                   "trap": "wrong-detail",
-                  "why_vi": "Giờ Mai nói là mười hai giờ rưỡi."
+                  "why_vi": "Chỗ có ghế sô pha và ti vi là phòng sinh hoạt chung."
                 }
               ]
             },
@@ -1015,40 +1017,41 @@ window.BS_UNITS.c06 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "Where does Mai usually eat with her team?",
-                "vi": "Mai thường ăn với nhóm ở đâu?"
+                "en": "What is next to the gym?",
+                "vi": "Cạnh phòng tập có gì?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
-                3
+                3,
+                4
               ],
-              "explain_vi": "Mai nói cả nhóm ngồi bên ngoài, phía trước văn phòng.",
+              "explain_vi": "Mai hỏi có phải phòng tập ở cạnh máy lấy nước không. Nam xác nhận.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Outside the office",
-                  "vi": "Bên ngoài văn phòng"
+                  "en": "A row of boxes",
+                  "vi": "Một dãy hộp",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam xác nhận phòng tập ở cạnh máy lấy nước."
                 },
                 {
                   "label": "B",
-                  "en": "At her own desk",
-                  "vi": "Ở bàn làm việc của Mai",
+                  "en": "A long front desk",
+                  "vi": "Một quầy lễ tân dài",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam hỏi về bàn làm việc, còn Mai nói thường ăn bên ngoài."
+                  "why_vi": "Mai nhắc đến water machine và Nam đáp Yes."
                 },
                 {
                   "label": "C",
-                  "en": "Inside the café",
-                  "vi": "Trong quán cà phê",
+                  "en": "A television set",
+                  "vi": "Một cái ti vi",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói chỗ ngồi ở trước văn phòng."
+                  "why_vi": "Ti vi ở trong phòng sinh hoạt chung."
                 },
                 {
                   "label": "D",
-                  "en": "In her kitchen",
-                  "vi": "Trong bếp nhà Mai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai ăn cùng nhóm ngay trước văn phòng."
+                  "en": "A water machine",
+                  "vi": "Một máy lấy nước"
                 }
               ]
             },
@@ -1056,40 +1059,41 @@ window.BS_UNITS.c06 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "What does Mai buy on Thursdays?",
-                "vi": "Thứ Năm Mai mua gì?"
+                "en": "What does Mai see when she finds the gym?",
+                "vi": "Khi tìm được phòng tập, Mai thấy gì?"
               },
-              "answer": "B",
+              "answer": "A",
               "evidence": [
+                4,
                 5
               ],
-              "explain_vi": "Mai nói ghé chợ mua trái cây.",
+              "explain_vi": "Nam hỏi Mai đã nhìn thấy máy chạy bộ chưa. Mai đáp là đã thấy.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Bread",
-                  "vi": "Bánh mì",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói mua trái cây."
+                  "en": "Treadmills",
+                  "vi": "Máy chạy bộ"
                 },
                 {
                   "label": "B",
-                  "en": "Fruit",
-                  "vi": "Trái cây"
+                  "en": "Exercise bikes",
+                  "vi": "Xe đạp tập",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam hỏi về treadmills và Mai đáp là thấy rồi."
                 },
                 {
                   "label": "C",
-                  "en": "Milk",
-                  "vi": "Sữa",
+                  "en": "Electric fans",
+                  "vi": "Quạt điện",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói mua trái cây ở chợ."
+                  "why_vi": "Thiết bị Nam nhắc đến ở cuối là máy chạy bộ."
                 },
                 {
                   "label": "D",
-                  "en": "Coffee",
-                  "vi": "Cà phê",
+                  "en": "Weight machines",
+                  "vi": "Máy tập tạ",
                   "trap": "wrong-detail",
-                  "why_vi": "Món Mai mua ở chợ là trái cây."
+                  "why_vi": "Mai nhìn thấy máy chạy bộ qua cửa kính."
                 }
               ]
             }
@@ -1104,93 +1108,93 @@ window.BS_UNITS.c06 = {
       "items": [
         {
           "id": "fill1",
-          "before": "My class starts",
-          "after": "eight o'clock.",
+          "before": "Excuse me,",
+          "after": "can I find the mailroom? Can you show me on this map?",
           "answers": [
-            "at"
+            "where"
           ],
-          "explain_vi": "Dùng at trước giờ cụ thể."
+          "explain_vi": "Where hỏi vị trí. Người nói nhờ chỉ phòng thư trên sơ đồ."
         },
         {
           "id": "fill2",
-          "before": "I go to work",
-          "after": "foot.",
+          "before": "The elevator is right next",
+          "after": "the front desk.",
           "answers": [
-            "on"
+            "to"
           ],
-          "explain_vi": "On foot nghĩa là đi bộ."
+          "explain_vi": "Next to nghĩa là ngay cạnh."
         },
         {
           "id": "fill3",
-          "before": "I get up at six, and my brother",
-          "after": "up at seven.",
-          "answers": [
-            "gets"
-          ],
-          "explain_vi": "Với my brother, get đổi thành gets."
-        },
-        {
-          "id": "fill4",
-          "before": "She has breakfast before she",
-          "after": "for work.",
-          "answers": [
-            "leaves"
-          ],
-          "explain_vi": "Leaves for work nghĩa là rời nhà để đi làm."
-        },
-        {
-          "id": "fill5",
-          "before": "I",
-          "after": "lock the door when I leave. I do it every time.",
-          "answers": [
-            "always"
-          ],
-          "explain_vi": "Always nghĩa là luôn luôn. Every time cho biết lần nào người nói cũng khóa cửa."
-        },
-        {
-          "id": "fill6",
-          "before": "I",
-          "after": "take the train. I only drive once or twice a month.",
-          "answers": [
-            "usually"
-          ],
-          "explain_vi": "Usually nghĩa là thường. Người nói đi tàu là chính và chỉ lái xe một hoặc hai lần mỗi tháng."
-        },
-        {
-          "id": "fill7",
-          "before": "We",
-          "after": "eat in the garden. Most days we eat inside.",
-          "answers": [
-            "sometimes"
-          ],
-          "explain_vi": "Sometimes nghĩa là đôi khi. Phần lớn các ngày họ ăn trong nhà."
-        },
-        {
-          "id": "fill8",
-          "before": "What time",
-          "after": "your sister finish work?",
-          "answers": [
-            "does"
-          ],
-          "explain_vi": "Dùng does khi hỏi về your sister. Động từ finish giữ nguyên."
-        },
-        {
-          "id": "fill9",
-          "before": "We go shopping",
-          "after": "dinner. We eat first, then go to the store.",
-          "answers": [
-            "after"
-          ],
-          "explain_vi": "After dinner nghĩa là sau bữa tối. Câu sau cho biết họ ăn trước."
-        },
-        {
-          "id": "fill10",
-          "before": "The shop is open on weekdays",
-          "after": "nine to five.",
+          "before": "The two doors face each other. The lounge is directly across",
+          "after": "the gym.",
           "answers": [
             "from"
           ],
-          "explain_vi": "Dùng from trước giờ bắt đầu và to trước giờ kết thúc."
+          "explain_vi": "Across from nghĩa là đối diện. Hai cửa quay mặt vào nhau."
+        },
+        {
+          "id": "fill4",
+          "before": "The lobby is on the ground",
+          "after": "of the building at street level.",
+          "answers": [
+            "floor"
+          ],
+          "explain_vi": "Ground floor là tầng trệt, ngang mặt đường."
+        },
+        {
+          "id": "fill5",
+          "before": "There's no place for our car outside, so let's use the parking",
+          "after": "downstairs. It's a big room for cars.",
+          "answers": [
+            "garage"
+          ],
+          "explain_vi": "Parking garage nghĩa là nhà để xe. Câu sau cho biết đây là một phòng lớn để đỗ xe."
+        },
+        {
+          "id": "fill6",
+          "before": "Do you work",
+          "after": "every day, or do you just exercise on weekends?",
+          "answers": [
+            "out"
+          ],
+          "explain_vi": "Work out nghĩa là tập thể dục. Vế sau dùng exercise với nghĩa tương tự."
+        },
+        {
+          "id": "fill7",
+          "before": "Don't turn left at the sign. Turn",
+          "after": "instead.",
+          "answers": [
+            "right"
+          ],
+          "explain_vi": "Turn right nghĩa là rẽ phải. Người chỉ đường đã bảo đừng rẽ trái."
+        },
+        {
+          "id": "fill8",
+          "before": "There's a rooftop garden here. It's on the",
+          "after": "of the building, outside in the open air.",
+          "answers": [
+            "rooftop"
+          ],
+          "explain_vi": "Rooftop là sân thượng. Câu đầu nhắc đến khu vườn trên sân thượng."
+        },
+        {
+          "id": "fill9",
+          "before": "Is this the gym? No, this",
+          "after": "the gym. This is the lobby.",
+          "answers": [
+            "isn't"
+          ],
+          "explain_vi": "Dùng isn't, dạng rút gọn của is not, để nói đây không phải phòng tập. Họ đang ở sảnh."
+        },
+        {
+          "id": "fill10",
+          "before": "The exit is behind us, and the lobby is in",
+          "after": "of us.",
+          "answers": [
+            "front"
+          ],
+          "explain_vi": "In front of nghĩa là ở phía trước, đối lập với behind."
         }
       ]
     }

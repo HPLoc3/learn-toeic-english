@@ -1,6 +1,6 @@
 # Tiếng Anh Mỗi Ngày
 
-Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Hiện mở chặng 1 gồm 9 bài, bắt đầu từ **Chào hỏi và làm quen** (A1). Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Toàn bộ nội dung học do dự án tự soạn.
+Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Hiện mở chặng 1 gồm 9 bài, bắt đầu từ **Chào hỏi và đánh vần tên** (A1). Khung bài chặng 1 tham khảo khoá Let's Learn English - Level 1 của VOA Learning English (learningenglish.voanews.com); trang không liên kết với VOA, hội thoại và bài tập do trang tự soạn. Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Toàn bộ nội dung học do dự án tự soạn.
 
 ## Chạy thử
 
@@ -14,9 +14,9 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 
 - `index.html`: trang chủ (nút bắt đầu, lộ trình, giới thiệu). `404.html`: trang báo lỗi cho máy chủ hỗ trợ trang 404 tùy chỉnh. Lưu ý: `404.html` dùng đường dẫn gốc (`/assets/...`, `/`), giả định trang được phục vụ ở gốc tên miền; nếu đặt ở thư mục con thì phải đổi các đường dẫn đó.
 - `review.html`: ôn tập. `sw.js`, `manifest.webmanifest`, `assets/icons/`, `_headers`: PWA và cấu hình Cloudflare Pages.
-- `unit.html?u=c01` mở Bài 1. Các tab gồm Bài học, Hoạt hình, Từ vựng, Luyện nghe và Bài tập.
+- `unit.html?u=c01` mở Bài 1. Cả 9 bài chặng 1 đều có các tab Bài học, Hoạt hình, Từ vựng, Luyện nghe và Bài tập.
 - `data/catalog.js` khai báo các chặng và bài học. Bài có `available: true` xuất hiện dưới dạng liên kết. Các bài còn lại có nhãn **Sắp có**.
-- `data/c01.js` đến `data/c09.js` chứa nội dung 9 bài. `data/c01-anim.js` chứa dữ liệu ba cảnh ở quán cà phê. Hai tệp được nạp theo yêu cầu qua `assets/js/loader.js`.
+- `data/c01.js` đến `data/c09.js` chứa nội dung 9 bài. Các tệp `data/c01-anim.js` đến `data/c09-anim.js` chứa hội thoại hoạt hình tương ứng. Trình nạp `assets/js/loader.js` lấy dữ liệu theo bài đang mở.
 - `assets/css/`: `site.css` (token màu, giao diện chung, có chế độ tối), `nav.css`, `home-extra.css` (trang chủ và 404), `hud.css`, `learn.css`, `game.css`, `review.css`, `backup.css`, `pwa.css`, `mascot.css`. `assets/img/<id>/`: hình minh họa.
 
 ## Tiến độ học lưu ở đâu
@@ -78,7 +78,7 @@ Dùng `data/c01.js` làm mẫu. Mỗi bài có phần trọng tâm và ví dụ,
 - `conv` phát một đoạn hội thoại và chấm theo nhóm ba câu hỏi. Mỗi câu chỉ rõ dòng có căn cứ và có giải thích tiếng Việt cho các lựa chọn sai.
 - `fill` phát câu đầy đủ để người học điền từ còn thiếu. Khi chấm sai, bài hiện đáp án và giải thích.
 
-Dữ liệu hoạt hình ảnh tĩnh dùng `anim: true` và `animKind: "scenes"` trong mục lục. Engine dùng `img.base` cho ảnh 800w và `img.hd` cho ảnh 1600w. Ảnh 800w được lưu sẵn để học ngoại tuyến. Cấu trúc dữ liệu nằm trong `tools/SCENES-CONTRACT.md`. Bài 1 dùng ba ảnh quán cà phê có sẵn. Tab Trò chơi và Thử mới hiện theo cờ `game` và `lab` khi bài có dữ liệu tương ứng.
+Hoạt hình hội thoại dùng `anim: true` và `animKind: "talk"` trong mục lục. Tệp hội thoại chọn bối cảnh trong `stage.backgrounds`, chọn nhân vật và vị trí trong `cast`, rồi khai báo lượt nói song ngữ trong `lines`. Hai bối cảnh tạo màn hình chia đôi cho cuộc gọi, theo thứ tự trái sang phải. Service worker lưu sẵn ảnh dùng chung trong `assets/img/talk/` để học ngoại tuyến. Dữ liệu cho engine `scenes` có cấu trúc riêng trong `tools/SCENES-CONTRACT.md`. Tab Trò chơi và Thử mới hiện theo cờ `game` và `lab` khi bài có dữ liệu tương ứng.
 
 Để kiểm một bài, chạy `node tools/check-units.mjs --unit <id>`. Khi mở bài, thêm dữ liệu và ảnh dùng trong bài vào `PRECACHE`, cập nhật phiên bản và hash, rồi chạy `node tools/build-dist.mjs`.
 

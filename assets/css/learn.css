@@ -374,3 +374,206 @@
   .playground :is(.node, .btn, .next-btn, .btn-start):active { transform: none !important; }
 }
 
+/* Hội thoại hoạt hình */
+#panel-anim:has(.talk) > h2 { display: none; }
+.talk { display: grid; gap: 6px; max-width: 560px; min-width: 0; margin: 10px auto; }
+.talk [hidden] { display: none; }
+.talk-video {
+  position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
+  border-radius: var(--radius); background: #172031; color: #fff;
+}
+.talk-screen { position: relative; }
+.talk-stage {
+  position: relative; display: grid; aspect-ratio: 16 / 9; overflow: hidden;
+  isolation: isolate; background: var(--card-2);
+}
+.talk-stage[data-layout="split"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.talk-panel { position: relative; overflow: hidden; }
+.talk-panel + .talk-panel { border-inline-start: 2px solid var(--card); }
+.talk-scenery, .talk-camera, .talk-drift { position: absolute; inset: 0; }
+.talk-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.talk-panel[data-shot="left"] { --shot-scale: 1.42; --shot-x: 16%; --scenery-x: 3%; --scenery-scale: 1.14; }
+.talk-panel[data-shot="right"] { --shot-scale: 1.42; --shot-x: -16%; --scenery-x: -3%; --scenery-scale: 1.14; }
+.talk-panel[data-shot="center"] { --shot-scale: 1.34; --scenery-scale: 1.12; }
+.talk-stage[data-layout="split"] .talk-panel[data-shot="center"] { --shot-scale: 1.26; }
+.talk[data-motion="true"] .talk-camera {
+  transform-origin: 50% 22%;
+  transform: translateX(var(--shot-x, 0%)) scale(var(--shot-scale, 1));
+}
+/* Cận cảnh làm nhân vật rời khỏi nhãn tên; phụ đề đã ghi tên người nói. */
+.talk[data-motion="true"] .talk-stage:not([data-layout="split"]) .talk-panel:not([data-shot="wide"])[data-shot] .talk-label { opacity: 0; }
+.talk[data-motion="true"] .talk-scenery {
+  transform-origin: 50% 30%;
+  transform: translateX(var(--scenery-x, 0%)) scale(var(--scenery-scale, 1.055));
+}
+.talk[data-motion="true"] .talk-stage[data-running="true"] .talk-camera {
+  transition: transform .9s cubic-bezier(.25, .65, .25, 1);
+}
+.talk[data-motion="true"] .talk-stage[data-running="true"] .talk-scenery {
+  transition: transform 1.1s ease;
+}
+.talk[data-motion="true"] .talk-stage[data-running="true"] .talk-drift {
+  animation: talk-drift 8s ease-in-out infinite alternate;
+}
+@keyframes talk-drift {
+  from { transform: translate(-.55%, .15%) scale(1.005); }
+  to { transform: translate(.55%, -.5%) scale(1.025); }
+}
+.talk-stage [data-side="left"] { --talk-position: 29%; --entry-x: -230%; }
+.talk-stage [data-side="right"] { --talk-position: 71%; --entry-x: 230%; }
+.talk-stage[data-layout="trio"] [data-side="left"] { --talk-position: 21%; }
+.talk-stage[data-layout="trio"] [data-side="right"] { --talk-position: 79%; }
+.talk-stage[data-layout="split"] [data-side] { --talk-position: 50%; }
+.talk-actor {
+  position: absolute; left: var(--talk-position, 50%); bottom: 0;
+  height: var(--talk-height); aspect-ratio: var(--talk-ratio); transform: translateX(-50%);
+}
+.talk-entry, .talk-body, .talk-gesture, .talk-rig { position: absolute; inset: 0; }
+.talk-body, .talk-gesture { transform-origin: center 86%; }
+.talk-sprite { display: block; width: 100%; height: 100%; }
+.talk-patch { position: absolute; opacity: 0; }
+.talk-rig[data-mouth="m0"] [data-patch="m0"],
+.talk-rig[data-mouth="m1"] [data-patch="m1"],
+.talk-rig[data-mouth="m2"] [data-patch="m2"],
+.talk-rig[data-blink] [data-patch="blink"] { opacity: 1; }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-entry { animation: talk-enter .64s ease-out; }
+.talk[data-motion="true"] .talk-actor[data-side="center"] .talk-entry { animation-duration: .76s; --entry-x: -135%; }
+@keyframes talk-enter {
+  0% { transform: translate(var(--entry-x), 5%) rotate(-4deg); opacity: 0; }
+  65% { transform: translate(0, -2%) rotate(1.5deg); opacity: 1; }
+  85% { transform: translateY(1%); }
+  100% { transform: translate(0); }
+}
+.talk[data-motion="true"] .talk-body { animation: talk-breathe 4.5s ease-in-out infinite; }
+.talk[data-motion="true"] .talk-actor[data-side="right"] .talk-body { animation-delay: -1.8s; }
+@keyframes talk-breathe { 50% { transform: scale(1.006, 1.012); } }
+.talk[data-motion="true"] .talk-actor[data-state="speaking"] .talk-body {
+  animation: talk-speak .72s ease-in-out infinite;
+}
+@keyframes talk-speak {
+  25% { transform: translateY(-1.4%) rotate(-1.1deg); }
+  65% { transform: translateY(-.65%) rotate(.9deg); }
+}
+.talk[data-motion="true"] .talk-actor[data-state="listening"] .talk-body {
+  --lean: 2deg; animation: talk-listen 3.5s ease-in-out infinite;
+}
+.talk[data-motion="true"] .talk-actor[data-lean="left"][data-state="listening"] .talk-body { --lean: -2deg; }
+@keyframes talk-listen {
+  14%, 55%, 70%, 92% { transform: rotate(var(--lean)); }
+  63% { transform: translateY(1.7%) rotate(var(--lean)) scaleY(.98); }
+}
+.talk-fx {
+  position: absolute; top: 10%; left: 78%; width: clamp(21px, 5vw, 30px); aspect-ratio: 1;
+  display: grid; place-items: center; border-radius: 50%; background: #fff3cf; color: #66420d;
+  box-shadow: 0 2px 6px #19150a45; opacity: 0;
+}
+.talk-actor[data-side="right"] .talk-fx { left: auto; right: 78%; }
+.talk-fx svg {
+  width: 64%; height: 64%; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.talk[data-motion="true"] .talk-actor[data-fx] .talk-fx {
+  animation: talk-fx-in 1.4s ease-out both;
+}
+@keyframes talk-fx-in {
+  0% { opacity: 0; transform: translateY(25%) scale(.55); }
+  18%, 76% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20%) scale(.85); }
+}
+.talk[data-motion="true"] .talk-actor[data-fx] .talk-gesture { animation: var(--gesture) .8s ease-in-out; }
+.talk-actor[data-fx="wave"] { --gesture: talk-wave; }
+.talk-actor[data-fx="question"] { --gesture: talk-question; }
+.talk-actor[data-fx="happy"] { --gesture: talk-happy; }
+.talk-actor[data-fx="idea"] { --gesture: talk-idea; }
+.talk-actor[data-fx="thanks"] { --gesture: talk-thanks; }
+@keyframes talk-wave { 30%, 72% { transform: rotate(-3deg); } 53% { transform: rotate(2deg); } }
+@keyframes talk-question { 45%, 70% { transform: rotate(4deg) translateY(-1%); } }
+@keyframes talk-happy { 25%, 70% { transform: translateY(-3.5%); } 47% { transform: translateY(1%); } }
+@keyframes talk-idea { 42% { transform: translateY(-2%) scale(1.035); } }
+@keyframes talk-thanks { 50% { transform: translateY(1.5%) scaleY(.965) rotate(-1.5deg); } }
+.talk-label, .talk-call {
+  position: absolute; left: var(--talk-position, 50%); top: 5px; transform: translateX(-50%); white-space: nowrap;
+  display: flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--line-strong);
+  border-radius: 1em; background: var(--card); color: var(--ink); font-size: .72rem; font-weight: 800;
+  line-height: 1.2;
+}
+.talk-label::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--muted); }
+.talk-label[data-state="speaking"],
+.talk-label[data-state="waiting"],
+.talk-call[data-connected="true"] { background: var(--pri); color: var(--pri-ink); }
+.talk-label[data-state="speaking"]::before, .talk-label[data-state="waiting"]::before { background: currentColor; }
+.talk-overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; width: 100%;
+  padding: 0; border: 0; color: #fff; background: #0c152845; cursor: pointer;
+}
+.talk-overlay > span {
+  display: grid; place-items: center; width: 62px; aspect-ratio: 1; border-radius: 50%;
+  background: #172031; border: 2px solid currentColor; box-shadow: 0 4px 18px #0007;
+}
+.talk-overlay > span::before {
+  content: ""; margin-inline-start: 4px; border: 11px solid transparent;
+  border-inline-start: 17px solid currentColor; border-inline-end: 0;
+}
+.talk .talk-overlay:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.talk-captions { padding: 4px 9px; text-align: center; font-size: .875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.talk-caption-name { color: #ffd982; font-size: .75rem; margin-inline-end: .45em; }
+.talk-caption-word { opacity: .77; }
+.talk-caption-word[data-lit] { opacity: 1; color: #ffe7a6; }
+.talk-caption-vi { display: block; font-size: .73rem; color: #e0e8f4; }
+.talk-progress { height: 4px; background: #39465b; }
+.talk-progress > span { display: block; height: 100%; background: #ffd982; transform-origin: left; }
+@container (min-width: 455px) {
+  .talk-captions {
+    position: absolute; inset: auto 0 4px; padding: 6px 12px;
+    background: #111a2ce8; pointer-events: none;
+  }
+}
+.talk-chat {
+  position: relative; height: clamp(130px, 23vh, 200px); margin: 0; padding: 6px;
+  display: flex; flex-direction: column; gap: 5px; list-style: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: auto; overscroll-behavior-y: contain; overflow-anchor: none;
+}
+.talk-bubble {
+  display: grid; grid-template-columns: minmax(0, auto) 44px; align-items: start; gap: 4px;
+  flex: none; max-width: 93%; padding: 5px 6px 5px 9px; overflow-wrap: anywhere;
+  border: 2px solid var(--line); border-radius: 14px; background: var(--card-2);
+}
+.talk-bubble[data-side="left"] { align-self: flex-start; border-start-start-radius: 4px; }
+.talk-bubble[data-side="right"] { align-self: flex-end; border-start-end-radius: 4px; }
+.talk-bubble[data-side="center"] { align-self: center; }
+.talk-bubble[aria-current="true"] { border-color: var(--pri); }
+.talk-words > * { display: block; }
+.talk-words strong, .talk-vi, .talk-status { color: var(--muted); font-size: .86rem; }
+.talk-en { font-weight: 700; }
+.talk .talk-reveal {
+  width: 100%; min-width: 44px; min-height: 44px; padding: 0;
+  background: transparent; border: 0; text-align: start; font: inherit; font-weight: 700; color: var(--ink);
+  overflow-wrap: anywhere; cursor: pointer;
+}
+.talk-reveal[aria-expanded="false"] { text-decoration: underline; }
+.talk .talk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.talk .btn { padding: 4px 9px; font-size: .875rem; transition: transform .15s; }
+.talk .talk-replay { padding: 0; display: grid; place-items: center; }
+.talk-replay svg { width: 20px; height: 20px; }
+.talk .talk-play { min-width: 90px; }
+.talk-credit { margin: 2px 0 0; color: var(--muted); font-size: .75rem; }
+.talk-mode, .talk-option {
+  min-height: 44px; max-width: 100%; padding: 3px 8px; border-radius: var(--radius-sm);
+  background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); font: inherit; font-size: .875rem;
+}
+.talk-option { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.talk-option input { margin: 0; accent-color: var(--pri); }
+.talk :focus-visible, .talk-option:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (max-width: 480px) {
+  .play-unit:has(#panel-anim:not([hidden]) .talk) #unit-title {
+    max-width: none; font-size: clamp(1.45rem, 5vw, 1.7rem);
+  }
+  .talk { margin-block: 6px; }
+  .talk-stage { aspect-ratio: 2 / 1; }
+  .talk-chat { height: clamp(126px, 17vh, 148px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk .btn { transition: none; }
+  .talk .btn:active { transform: none; }
+}

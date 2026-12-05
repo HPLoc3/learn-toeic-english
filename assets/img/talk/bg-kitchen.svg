@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="kWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5eff9"/>
+      <stop offset="100%" stop-color="#efe8f4"/>
+    </linearGradient>
+    <linearGradient id="kFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5c5a1"/>
+      <stop offset="100%" stop-color="#d5ab80"/>
+    </linearGradient>
+    <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde8b4"/>
+      <stop offset="55%" stop-color="#fad09c"/>
+      <stop offset="100%" stop-color="#f5b895"/>
+    </linearGradient>
+    <linearGradient id="kBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffe79e" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#ffe79e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffe79e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="kLampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6c945" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f6c945" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Wall and ceiling -->
+  <rect x="0" y="0" width="1600" height="642" fill="url(#kWall)"/>
+  <rect x="0" y="0" width="1600" height="36" fill="#f9f5fc"/>
+  <line x1="0" y1="36" x2="1600" y2="36" stroke="#ded3e6" stroke-width="3"/>
+
+  <!-- Backsplash tiles behind counter -->
+  <rect x="275" y="382" width="1025" height="106" fill="#faf5ee"/>
+  <g stroke="#e6dce8" stroke-width="2">
+    <line x1="275" y1="417" x2="1300" y2="417"/>
+    <line x1="275" y1="452" x2="1300" y2="452"/>
+    <line x1="340" y1="382" x2="340" y2="488"/>
+    <line x1="420" y1="382" x2="420" y2="488"/>
+    <line x1="500" y1="382" x2="500" y2="488"/>
+    <line x1="580" y1="382" x2="580" y2="488"/>
+    <line x1="660" y1="382" x2="660" y2="488"/>
+    <line x1="740" y1="382" x2="740" y2="488"/>
+    <line x1="820" y1="382" x2="820" y2="488"/>
+    <line x1="900" y1="382" x2="900" y2="488"/>
+    <line x1="980" y1="382" x2="980" y2="488"/>
+    <line x1="1060" y1="382" x2="1060" y2="488"/>
+    <line x1="1140" y1="382" x2="1140" y2="488"/>
+    <line x1="1220" y1="382" x2="1220" y2="488"/>
+  </g>
+
+  <!-- Baseboard and floor -->
+  <rect x="0" y="624" width="1600" height="16" fill="#f7f0e6"/>
+  <line x1="0" y1="624" x2="1600" y2="624" stroke="#dfd3c4" stroke-width="2"/>
+  <rect x="0" y="640" width="1600" height="260" fill="url(#kFloor)"/>
+  <g stroke="#c9996b" stroke-width="2" opacity="0.38">
+    <line x1="0" y1="640" x2="1600" y2="640"/>
+    <line x1="0" y1="688" x2="1600" y2="688"/>
+    <line x1="0" y1="742" x2="1600" y2="742"/>
+    <line x1="0" y1="804" x2="1600" y2="804"/>
+    <line x1="0" y1="870" x2="1600" y2="870"/>
+    <line x1="210" y1="640" x2="210" y2="688"/>
+    <line x1="640" y1="640" x2="640" y2="688"/>
+    <line x1="1080" y1="640" x2="1080" y2="688"/>
+    <line x1="1420" y1="640" x2="1420" y2="688"/>
+    <line x1="420" y1="688" x2="420" y2="742"/>
+    <line x1="910" y1="688" x2="910" y2="742"/>
+    <line x1="1290" y1="688" x2="1290" y2="742"/>
+    <line x1="160" y1="742" x2="160" y2="804"/>
+    <line x1="760" y1="742" x2="760" y2="804"/>
+    <line x1="1180" y1="742" x2="1180" y2="804"/>
+    <line x1="510" y1="804" x2="510" y2="870"/>
+    <line x1="990" y1="804" x2="990" y2="870"/>
+  </g>
+
+  <!-- Soft kitchen runner rug -->
+  <rect x="350" y="704" width="900" height="132" rx="28" fill="#d7e4d6" stroke="#b9ceba" stroke-width="3" opacity="0.9"/>
+  <rect x="372" y="720" width="856" height="100" rx="20" fill="none" stroke="#f5eee3" stroke-width="4" opacity="0.8"/>
+
+  <!-- Afternoon window (center back) -->
+  <rect x="574" y="96" width="452" height="264" rx="14" fill="#f7efe5" stroke="#c9996b" stroke-width="4"/>
+  <rect x="594" y="116" width="412" height="224" rx="6" fill="url(#kSky)"/>
+  <circle cx="888" cy="182" r="44" fill="#fff2be" opacity="0.88"/>
+  <circle cx="888" cy="182" r="64" fill="#fff2be" opacity="0.28"/>
+  <!-- Soft distant silhouettes outside window -->
+  <path d="M594 295 L645 268 L698 286 L748 256 L810 278 L868 260 L942 282 L1006 266 L1006 340 L594 340 Z" fill="#e5cedb" opacity="0.72"/>
+  <circle cx="645" cy="312" r="32" fill="#bdd2c0" opacity="0.78"/>
+  <circle cx="688" cy="320" r="26" fill="#c7dac9" opacity="0.78"/>
+  <circle cx="942" cy="314" r="34" fill="#bdd2c0" opacity="0.78"/>
+  <circle cx="980" cy="322" r="24" fill="#c7dac9" opacity="0.78"/>
+  <!-- Window mullions -->
+  <rect x="795" y="116" width="10" height="224" fill="#f7efe5"/>
+  <rect x="594" y="222" width="412" height="10" fill="#f7efe5"/>
+  <!-- Sheer pastel curtains -->
+  <path d="M558 88 L636 88 Q620 220 644 352 L558 352 Z" fill="#fcf8f2" opacity="0.88" stroke="#e4d8cb" stroke-width="2"/>
+  <path d="M964 88 L1042 88 L1042 352 L956 352 Q980 220 964 88 Z" fill="#fcf8f2" opacity="0.88" stroke="#e4d8cb" stroke-width="2"/>
+  <rect x="542" y="80" width="516" height="10" rx="5" fill="#c9996b"/>
+  <circle cx="542" cy="85" r="8" fill="#b48355"/>
+  <circle cx="1058" cy="85" r="8" fill="#b48355"/>
+  <!-- Window sill and small herb pot -->
+  <rect x="556" y="348" width="488" height="16" rx="6" fill="#c9996b"/>
+  <path d="M628 326 L654 326 L650 348 L632 348 Z" fill="#df9173"/>
+  <ellipse cx="641" cy="320" rx="14" ry="10" fill="#8fb996"/>
+  <ellipse cx="634" cy="315" rx="8" ry="12" fill="#9dc4a3"/>
+
+  <!-- Soft afternoon sunbeam -->
+  <polygon points="602,116 998,116 1210,900 410,900" fill="url(#kBeam)"/>
+
+  <!-- High pendant lamps flanking the window -->
+  <g>
+    <circle cx="615" cy="108" r="78" fill="url(#kLampGlow)"/>
+    <line x1="615" y1="0" x2="615" y2="54" stroke="#9e8268" stroke-width="3"/>
+    <path d="M585 84 Q585 52 615 52 Q645 52 645 84 Z" fill="#f6c945" stroke="#d9aa2b" stroke-width="2"/>
+    <ellipse cx="615" cy="85" rx="22" ry="6" fill="#ffeaa0"/>
+  </g>
+  <g>
+    <circle cx="985" cy="108" r="78" fill="url(#kLampGlow)"/>
+    <line x1="985" y1="0" x2="985" y2="54" stroke="#9e8268" stroke-width="3"/>
+    <path d="M955 84 Q955 52 985 52 Q1015 52 1015 84 Z" fill="#f6c945" stroke="#d9aa2b" stroke-width="2"/>
+    <ellipse cx="985" cy="85" rx="22" ry="6" fill="#ffeaa0"/>
+  </g>
+
+  <!-- Left floating wooden shelf with bowls and plant -->
+  <g>
+    <rect x="312" y="250" width="6" height="20" rx="3" fill="#b48355"/>
+    <rect x="492" y="250" width="6" height="20" rx="3" fill="#b48355"/>
+    <rect x="296" y="240" width="218" height="14" rx="5" fill="#c9996b"/>
+    <!-- Jars -->
+    <rect x="318" y="196" width="32" height="44" rx="8" fill="#e8f0eb" stroke="#b6cab9" stroke-width="2"/>
+    <rect x="322" y="188" width="24" height="10" rx="4" fill="#c9996b"/>
+    <rect x="360" y="204" width="28" height="36" rx="7" fill="#faf2e6" stroke="#d9c6b0" stroke-width="2"/>
+    <rect x="364" y="197" width="20" height="8" rx="3" fill="#c9996b"/>
+    <!-- Stacked bowls -->
+    <path d="M404 226 Q426 242 448 226 Z" fill="#f6c945"/>
+    <path d="M408 214 Q426 228 444 214 Z" fill="#f7efe5" stroke="#d8cabe" stroke-width="2"/>
+    <!-- Trailing plant -->
+    <path d="M466 212 L496 212 L492 240 L470 240 Z" fill="#df9173"/>
+    <circle cx="481" cy="202" r="14" fill="#8fb996"/>
+    <circle cx="470" cy="208" r="10" fill="#9ec6a5"/>
+    <path d="M492 214 Q508 238 498 272" fill="none" stroke="#8fb996" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="502" cy="248" r="6" fill="#8fb996"/>
+    <circle cx="498" cy="272" r="6" fill="#9ec6a5"/>
+  </g>
+
+  <!-- Main lower kitchen cabinets and counter -->
+  <g>
+    <rect x="275" y="488" width="1025" height="152" fill="#d9e6db"/>
+    <!-- Cabinet doors & drawers -->
+    <g fill="#e8f0e9" stroke="#bfd1c2" stroke-width="2">
+      <rect x="292" y="502" width="216" height="34" rx="5"/>
+      <rect x="292" y="544" width="216" height="86" rx="6"/>
+      <rect x="524" y="502" width="246" height="34" rx="5"/>
+      <rect x="524" y="544" width="120" height="86" rx="6"/>
+      <rect x="650" y="544" width="120" height="86" rx="6"/>
+      <rect x="786" y="502" width="240" height="34" rx="5"/>
+      <rect x="786" y="544" width="240" height="86" rx="6"/>
+    </g>
+    <!-- Knobs -->
+    <g fill="#c9996b">
+      <circle cx="400" cy="519" r="5"/>
+      <circle cx="486" cy="566" r="5"/>
+      <circle cx="647" cy="519" r="5"/>
+      <circle cx="624" cy="566" r="5"/>
+      <circle cx="670" cy="566" r="5"/>
+      <circle cx="906" cy="519" r="5"/>
+      <circle cx="808" cy="566" r="5"/>
+    </g>
+    <!-- Oven / stove front -->
+    <rect x="1044" y="498" width="236" height="134" rx="10" fill="#f4ede4" stroke="#d5c6b6" stroke-width="2"/>
+    <rect x="1066" y="534" width="192" height="78" rx="8" fill="#b7c2cb" stroke="#9ea9b3" stroke-width="2"/>
+    <rect x="1082" y="514" width="160" height="8" rx="4" fill="#c9996b"/>
+    <circle cx="1076" cy="518" r="6" fill="#c9996b"/>
+    <circle cx="1100" cy="518" r="6" fill="#c9996b"/>
+    <circle cx="1224" cy="518" r="6" fill="#c9996b"/>
+    <circle cx="1248" cy="518" r="6" fill="#c9996b"/>
+    <!-- Wood countertop -->
+    <rect x="268" y="472" width="1038" height="20" rx="6" fill="#c9996b" stroke="#b38254" stroke-width="2"/>
+  </g>
+
+  <!-- Cutting board & wooden utensils (left counter) -->
+  <g>
+    <rect x="318" y="410" width="54" height="64" rx="10" fill="#d8ab7e" stroke="#b68658" stroke-width="2"/>
+    <circle cx="345" cy="422" r="4" fill="#faf5ee"/>
+    <rect x="392" y="424" width="42" height="48" rx="6" fill="#f7efe4" stroke="#d9cbb9" stroke-width="2"/>
+    <line x1="406" y1="424" x2="400" y2="394" stroke="#b98758" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="399" cy="390" rx="6" ry="9" fill="#c9996b"/>
+    <line x1="420" y1="424" x2="426" y2="396" stroke="#b98758" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sink and curved faucet -->
+  <g>
+    <rect x="664" y="468" width="176" height="9" rx="4" fill="#cfd6dc" stroke="#aeb7bf" stroke-width="2"/>
+    <path d="M752 468 L752 426 Q752 402 774 402 Q794 402 794 422" fill="none" stroke="#aeb7bf" stroke-width="8" stroke-linecap="round"/>
+    <rect x="742" y="460" width="20" height="9" rx="3" fill="#9da7b0"/>
+    <rect x="720" y="462" width="12" height="7" rx="3" fill="#aeb7bf"/>
+    <!-- Dish soap and sponge -->
+    <rect x="858" y="432" width="24" height="40" rx="7" fill="#f6c945" stroke="#dcae2d" stroke-width="2"/>
+    <path d="M870 432 L870 422 L879 422" fill="none" stroke="#b48355" stroke-width="3" stroke-linecap="round"/>
+    <rect x="892" y="458" width="28" height="14" rx="4" fill="#8fb996"/>
+  </g>
+
+  <!-- Cooktop, simmering pot and yellow kettle -->
+  <g>
+    <rect x="1058" y="466" width="206" height="8" rx="3" fill="#706977"/>
+    <!-- Pot (nồi) -->
+    <rect x="1078" y="424" width="76" height="42" rx="10" fill="#e08d6b" stroke="#c87452" stroke-width="2"/>
+    <path d="M1070 434 L1078 434 M1154 434 L1162 434" stroke="#b68358" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1076 424 Q1116 408 1156 424 Z" fill="#f1b094" stroke="#c87452" stroke-width="2"/>
+    <circle cx="1116" cy="412" r="5" fill="#c9996b"/>
+    <!-- Soft steam wisps -->
+    <path d="M1100 400 Q1092 388 1102 376" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M1126 398 Q1134 384 1124 370" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <!-- Yellow kettle -->
+    <path d="M1182 466 L1190 430 Q1210 424 1230 430 L1238 466 Z" fill="#f6c945" stroke="#d9aa2b" stroke-width="2"/>
+    <path d="M1194 428 Q1210 404 1226 428" fill="none" stroke="#b48355" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1233 446 L1248 434" stroke="#e2b432" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left edge: Retro pastel refrigerator -->
+  <g>
+    <rect x="52" y="630" width="22" height="14" rx="4" fill="#9fb6a4"/>
+    <rect x="226" y="630" width="22" height="14" rx="4" fill="#9fb6a4"/>
+    <rect x="34" y="142" width="236" height="494" rx="26" fill="#b9d4be" stroke="#99b9a0" stroke-width="3"/>
+    <!-- Freezer door -->
+    <rect x="44" y="152" width="216" height="146" rx="18" fill="#c6decb"/>
+    <!-- Fridge door -->
+    <rect x="44" y="308" width="216" height="318" rx="18" fill="#c6decb"/>
+    <!-- Soft highlight -->
+    <rect x="58" y="168" width="14" height="114" rx="7" fill="#dcece0" opacity="0.75"/>
+    <rect x="58" y="326" width="14" height="280" rx="7" fill="#dcece0" opacity="0.75"/>
+    <!-- Handles -->
+    <rect x="232" y="210" width="10" height="58" rx="5" fill="#f6efe5" stroke="#c9996b" stroke-width="2"/>
+    <rect x="232" y="346" width="10" height="84" rx="5" fill="#f6efe5" stroke="#c9996b" stroke-width="2"/>
+    <!-- Blank pastel magnets and blank note -->
+    <rect x="148" y="206" width="44" height="52" rx="4" fill="#fdf5df" stroke="#e4d6b8" stroke-width="2"/>
+    <circle cx="170" cy="206" r="7" fill="#e59277"/>
+    <circle cx="118" cy="240" r="8" fill="#f6c945"/>
+    <!-- Plant on top of fridge -->
+    <path d="M108 112 L156 112 L149 142 L115 142 Z" fill="#df9173" stroke="#c7785a" stroke-width="2"/>
+    <ellipse cx="132" cy="96" rx="26" ry="18" fill="#8fb996"/>
+    <ellipse cx="114" cy="100" rx="16" ry="12" fill="#9ec6a5"/>
+    <ellipse cx="152" cy="102" rx="16" ry="11" fill="#7ea986"/>
+    <path d="M150 116 Q178 136 168 176" fill="none" stroke="#8fb996" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="170" cy="148" r="6" fill="#8fb996"/>
+    <circle cx="168" cy="176" r="6" fill="#9ec6a5"/>
+  </g>
+
+  <!-- Right edge: Tall wooden pantry & dish rack -->
+  <g>
+    <rect x="1312" y="96" width="256" height="544" rx="12" fill="#c9996b" stroke="#b38254" stroke-width="3"/>
+    <!-- Upper open shelves -->
+    <rect x="1328" y="114" width="224" height="278" rx="6" fill="#f7f0e6"/>
+    <rect x="1328" y="204" width="224" height="12" fill="#c9996b"/>
+    <rect x="1328" y="298" width="224" height="12" fill="#c9996b"/>
+    <!-- Top shelf plates and jars -->
+    <ellipse cx="1386" cy="196" rx="34" ry="7" fill="#d7e4d6"/>
+    <ellipse cx="1386" cy="188" rx="34" ry="7" fill="#f9f5ef" stroke="#dfd5c8" stroke-width="2"/>
+    <ellipse cx="1386" cy="180" rx="34" ry="7" fill="#f9f5ef" stroke="#dfd5c8" stroke-width="2"/>
+    <rect x="1450" y="152" width="34" height="52" rx="8" fill="#e8f0eb" stroke="#bfd1c2" stroke-width="2"/>
+    <rect x="1496" y="160" width="32" height="44" rx="7" fill="#faeec8" stroke="#e2c97a" stroke-width="2"/>
+    <!-- Middle shelf teapot & bowls -->
+    <circle cx="1384" cy="272" r="24" fill="#df9173"/>
+    <path d="M1364 256 Q1384 236 1404 256" fill="none" stroke="#c9996b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1406 270 L1420 260" stroke="#df9173" stroke-width="6" stroke-linecap="round"/>
+    <rect x="1454" y="264" width="44" height="34" rx="8" fill="#f6c945"/>
+    <!-- Bottom open shelf herb pot & mugs -->
+    <path d="M1354 364 L1388 364 L1384 392 L1358 392 Z" fill="#8fb996"/>
+    <circle cx="1371" cy="350" r="16" fill="#9ec6a5"/>
+    <rect x="1426" y="362" width="28" height="30" rx="5" fill="#e6dce9"/>
+    <rect x="1466" y="362" width="28" height="30" rx="5" fill="#f6c945"/>
+    <!-- Lower closed pantry doors -->
+    <rect x="1328" y="408" width="106" height="218" rx="6" fill="#d9e6db" stroke="#bfd1c2" stroke-width="2"/>
+    <rect x="1446" y="408" width="106" height="218" rx="6" fill="#d9e6db" stroke="#bfd1c2" stroke-width="2"/>
+    <circle cx="1420" cy="456" r="5" fill="#b48355"/>
+    <circle cx="1460" cy="456" r="5" fill="#b48355"/>
+    <!-- Kitchen towel hanging on side of pantry -->
+    <rect x="1296" y="504" width="18" height="6" rx="3" fill="#b48355"/>
+    <rect x="1292" y="508" width="22" height="58" rx="4" fill="#f7efe4" stroke="#dcd0c2" stroke-width="2"/>
+    <line x1="1292" y1="548" x2="1314" y2="548" stroke="#8fb996" stroke-width="4"/>
+    <line x1="1292" y1="556" x2="1314" y2="556" stroke="#df9173" stroke-width="3"/>
+  </g>
+</svg>

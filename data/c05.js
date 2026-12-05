@@ -2,58 +2,58 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c05 = {
   "id": "c05",
   "unitNo": 5,
-  "title_vi": "Gia đình",
+  "title_vi": "Bạn đang ở phòng nào?",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Mai và Nam trò chuyện về người thân, còn bà Hạnh có hoa tặng con gái. Bạn sẽ tập giới thiệu các thành viên trong gia đình, nói tuổi và cho biết một người hay một vật có liên hệ với ai.",
+    "intro_vi": "Mai và Nam đến thăm bà Hạnh. Cả hai đi qua các phòng rồi gọi nhau để biết mỗi người đang ở đâu. Bạn sẽ tập hỏi vị trí trong nhà và nói mình thường làm gì ở từng phòng.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Dùng This is my... để giới thiệu một người thân. Hỏi How old is...? khi muốn biết tuổi của một người. Nói tuổi với am, is hoặc are, rồi đến số tuổi. Có thể thêm years old sau con số.",
+        "text_vi": "Dùng hiện tại đơn để nói về việc thường làm trong một phòng. Sau I hoặc we, dùng động từ nguyên mẫu, rồi thêm in the và tên phòng để nói việc đó diễn ra ở đâu.",
         "examples": [
           {
-            "en": "This is my little brother, Bao.",
-            "vi": "Đây là em trai mình, Bảo."
+            "en": "I read in the bedroom.",
+            "vi": "Mình đọc sách trong phòng ngủ."
           },
           {
-            "en": "Bao is nine years old.",
-            "vi": "Bảo chín tuổi."
+            "en": "We cook in the kitchen.",
+            "vi": "Tụi mình nấu ăn trong bếp."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Dùng have với I, you, we, they và chủ ngữ số nhiều. Dùng has với he, she, it hoặc chủ ngữ số ít ngôi thứ ba. Khi hỏi bằng Do hoặc Does, dùng have.",
+        "text_vi": "Khi muốn biết người đang nói chuyện với mình ở đâu, hỏi Where are you? Dùng I'm để nói mình đang ở đâu và we're để nói mình cùng những người khác đang ở đâu. Dùng in the trước tên phòng. Upstairs tự chỉ vị trí trên tầng, nên có thể đặt ngay sau am hoặc are.",
         "examples": [
           {
-            "en": "I have two sons.",
-            "vi": "Mình có hai con trai."
+            "en": "Where are you?",
+            "vi": "Bạn đang ở đâu?"
           },
           {
-            "en": "My uncle has a daughter.",
-            "vi": "Chú mình có một con gái."
+            "en": "I'm in the kitchen.",
+            "vi": "Mình đang ở trong bếp."
           },
           {
-            "en": "Does he have children?",
-            "vi": "Anh ấy có con không?"
+            "en": "We're upstairs.",
+            "vi": "Tụi mình đang ở trên tầng."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Thêm 's vào sau tên hoặc danh từ chỉ một người để nói về người thân hay đồ vật của người đó. Người Việt dễ bỏ đuôi này khi nói. Với /s/ và /z/, để đầu lưỡi sát gờ ngay sau răng trên, chừa khe cho hơi đi qua. Cổ họng không rung ở /s/ trong Kate's, còn /z/ trong Nam's có rung. Sau âm /z/ như trong Rose, đọc đuôi /ɪz/ thành thêm một âm tiết.",
+        "text_vi": "Khi đọc âm /tʃ/ ở giữa từ kitchen, chạm nhẹ phần trước của lưỡi vào vùng ngay sau gờ lợi trên để chặn hơi. Nhấc lưỡi ra vừa đủ để hơi thoát qua khe hẹp thành tiếng xát ngắn. Môi có thể hơi tròn và dây thanh không rung trong lúc phát âm /tʃ/. Giữ cả phần bật và phần xát liền nhau thành một âm.",
         "examples": [
           {
-            "en": "Kate's aunt",
-            "vi": "cô của Kate"
+            "en": "kitchen",
+            "vi": "nhà bếp"
           },
           {
-            "en": "Nam's parents",
-            "vi": "bố mẹ của Nam"
+            "en": "chair",
+            "vi": "ghế"
           },
           {
-            "en": "Rose's grandson",
-            "vi": "cháu trai của Rose"
+            "en": "watch",
+            "vi": "xem"
           }
         ]
       }
@@ -62,304 +62,304 @@ window.BS_UNITS.c05 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "family",
-      "vi": "gia đình",
+      "en": "room",
+      "vi": "phòng",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "parent",
-      "vi": "bố hoặc mẹ",
+      "en": "kitchen",
+      "vi": "nhà bếp",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "parents",
-      "vi": "bố mẹ",
+      "en": "living room",
+      "vi": "phòng khách",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "mother",
-      "vi": "mẹ",
+      "en": "bathroom",
+      "vi": "phòng tắm",
       "group": "focus"
     },
     {
       "id": "v5",
-      "en": "father",
-      "vi": "bố",
+      "en": "bedroom",
+      "vi": "phòng ngủ",
       "group": "focus"
     },
     {
       "id": "v6",
-      "en": "mom",
-      "vi": "mẹ (cách gọi thân mật)",
+      "en": "dining room",
+      "vi": "phòng ăn",
       "group": "focus"
     },
     {
       "id": "v7",
-      "en": "dad",
-      "vi": "bố (cách gọi thân mật)",
+      "en": "upstairs",
+      "vi": "ở trên tầng",
       "group": "focus"
     },
     {
       "id": "v8",
-      "en": "sister",
-      "vi": "chị hoặc em gái",
+      "en": "downstairs",
+      "vi": "ở dưới tầng",
       "group": "focus"
     },
     {
       "id": "v9",
-      "en": "brother",
-      "vi": "anh hoặc em trai",
+      "en": "stairs",
+      "vi": "cầu thang",
       "group": "focus"
     },
     {
       "id": "v10",
-      "en": "husband",
-      "vi": "chồng",
+      "en": "hall",
+      "vi": "hành lang",
       "group": "focus"
     },
     {
       "id": "v11",
-      "en": "wife",
-      "vi": "vợ",
+      "en": "home",
+      "vi": "nhà",
       "group": "focus"
     },
     {
       "id": "v12",
-      "en": "son",
-      "vi": "con trai",
+      "en": "door",
+      "vi": "cửa",
       "group": "focus"
     },
     {
       "id": "v13",
-      "en": "daughter",
-      "vi": "con gái",
+      "en": "window",
+      "vi": "cửa sổ",
       "group": "focus"
     },
     {
       "id": "v14",
-      "en": "child",
-      "vi": "con, trẻ em",
+      "en": "sofa",
+      "vi": "ghế sô pha",
       "group": "focus"
     },
     {
       "id": "v15",
-      "en": "children",
-      "vi": "các con, trẻ em (số nhiều)",
+      "en": "chair",
+      "vi": "ghế",
       "group": "focus"
     },
     {
       "id": "v16",
-      "en": "grandmother",
-      "vi": "bà",
+      "en": "bed",
+      "vi": "giường",
       "group": "focus"
     },
     {
       "id": "v17",
-      "en": "grandfather",
-      "vi": "ông",
+      "en": "sink",
+      "vi": "bồn rửa",
       "group": "focus"
     },
     {
       "id": "v18",
-      "en": "grandparents",
-      "vi": "ông bà",
+      "en": "towel",
+      "vi": "khăn lau",
       "group": "focus"
     },
     {
       "id": "v19",
-      "en": "grandson",
-      "vi": "cháu trai (của ông bà)",
+      "en": "plate",
+      "vi": "đĩa",
       "group": "focus"
     },
     {
       "id": "v20",
-      "en": "granddaughter",
-      "vi": "cháu gái (của ông bà)",
+      "en": "cook",
+      "vi": "nấu ăn",
       "group": "focus"
     },
     {
       "id": "v21",
-      "en": "aunt",
-      "vi": "cô, dì, bác gái, thím hoặc mợ",
+      "en": "eat",
+      "vi": "ăn",
       "group": "focus"
     },
     {
       "id": "v22",
-      "en": "uncle",
-      "vi": "chú, cậu, bác trai hoặc dượng",
+      "en": "relax",
+      "vi": "thư giãn",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "cousin",
-      "vi": "anh, chị hoặc em họ",
+      "en": "wash",
+      "vi": "rửa",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "only child",
-      "vi": "con một",
+      "en": "sleep",
+      "vi": "ngủ",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "older",
-      "vi": "lớn tuổi hơn",
+      "en": "rest",
+      "vi": "nghỉ ngơi",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "younger",
-      "vi": "nhỏ tuổi hơn",
+      "en": "sit",
+      "vi": "ngồi",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "age",
-      "vi": "tuổi",
+      "en": "look for",
+      "vi": "tìm",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "birthday",
-      "vi": "sinh nhật",
+      "en": "call",
+      "vi": "gọi",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "photo",
-      "vi": "bức ảnh",
+      "en": "visit",
+      "vi": "đến thăm",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "together",
-      "vi": "cùng nhau",
+      "en": "inside",
+      "vi": "ở bên trong",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "Meet my husband.",
-      "vi": "Đây là chồng mình.",
-      "group_vi": "Giới thiệu người thân"
+      "en": "Which room are you in?",
+      "vi": "Bạn đang ở phòng nào?",
+      "group_vi": "Hỏi và nói vị trí"
     },
     {
       "id": "p2",
-      "en": "These are my grandparents.",
-      "vi": "Đây là ông bà mình.",
-      "group_vi": "Giới thiệu người thân"
+      "en": "Is anyone downstairs?",
+      "vi": "Có ai ở dưới tầng không?",
+      "group_vi": "Hỏi và nói vị trí"
     },
     {
       "id": "p3",
-      "en": "That's Dad in the middle.",
-      "vi": "Bố mình ở giữa đấy.",
-      "group_vi": "Giới thiệu người thân"
+      "en": "I'm by the window.",
+      "vi": "Mình đang ở cạnh cửa sổ.",
+      "group_vi": "Hỏi và nói vị trí"
     },
     {
       "id": "p4",
-      "en": "My sister works nearby.",
-      "vi": "Chị mình làm việc gần đây.",
-      "group_vi": "Giới thiệu người thân"
+      "en": "in the dining room",
+      "vi": "trong phòng ăn",
+      "group_vi": "Hỏi và nói vị trí"
     },
     {
       "id": "p5",
-      "en": "I'm an only child.",
-      "vi": "Mình là con một.",
-      "group_vi": "Giới thiệu người thân"
+      "en": "at the top of the stairs",
+      "vi": "ở đầu cầu thang trên tầng",
+      "group_vi": "Hỏi và nói vị trí"
     },
     {
       "id": "p6",
-      "en": "How old are your children?",
-      "vi": "Các con của bạn bao nhiêu tuổi?",
-      "group_vi": "Hỏi và nói tuổi"
+      "en": "make breakfast",
+      "vi": "làm bữa sáng",
+      "group_vi": "Sinh hoạt trong nhà"
     },
     {
       "id": "p7",
-      "en": "He turns ten next month.",
-      "vi": "Tháng sau em ấy tròn mười tuổi.",
-      "group_vi": "Hỏi và nói tuổi"
+      "en": "wash the dishes",
+      "vi": "rửa bát đĩa",
+      "group_vi": "Sinh hoạt trong nhà"
     },
     {
       "id": "p8",
-      "en": "I'm the youngest.",
-      "vi": "Mình là người nhỏ tuổi nhất.",
-      "group_vi": "Hỏi và nói tuổi"
+      "en": "sleep late",
+      "vi": "ngủ dậy muộn",
+      "group_vi": "Sinh hoạt trong nhà"
     },
     {
       "id": "p9",
-      "en": "She's older than me.",
-      "vi": "Chị ấy lớn tuổi hơn mình.",
-      "group_vi": "Hỏi và nói tuổi"
+      "en": "relax after lunch",
+      "vi": "thư giãn sau bữa trưa",
+      "group_vi": "Sinh hoạt trong nhà"
     },
     {
       "id": "p10",
-      "en": "We have a big family.",
-      "vi": "Nhà mình đông người.",
-      "group_vi": "Nói về gia đình"
+      "en": "sit on the sofa",
+      "vi": "ngồi trên ghế sô pha",
+      "group_vi": "Sinh hoạt trong nhà"
     },
     {
       "id": "p11",
-      "en": "I live with my parents.",
-      "vi": "Mình sống cùng bố mẹ.",
-      "group_vi": "Nói về gia đình"
+      "en": "Can you hear me?",
+      "vi": "Bạn có nghe thấy mình không?",
+      "group_vi": "Gọi nhau trong nhà"
     },
     {
       "id": "p12",
-      "en": "My brother's room.",
-      "vi": "Phòng của anh trai mình.",
-      "group_vi": "Nói về gia đình"
+      "en": "Wait for me here.",
+      "vi": "Bạn chờ mình ở đây nhé.",
+      "group_vi": "Gọi nhau trong nhà"
     },
     {
       "id": "p13",
-      "en": "Our daughter's birthday.",
-      "vi": "Sinh nhật con gái chúng tôi.",
-      "group_vi": "Nói về gia đình"
+      "en": "I'll be right down.",
+      "vi": "Mình xuống ngay đây.",
+      "group_vi": "Gọi nhau trong nhà"
     },
     {
       "id": "p14",
-      "en": "A picture of my family.",
-      "vi": "Một bức ảnh chụp gia đình mình.",
-      "group_vi": "Nói về gia đình"
+      "en": "Come inside.",
+      "vi": "Vào nhà đi.",
+      "group_vi": "Gọi nhau trong nhà"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "My aunt and uncle live near the sea.",
-      "vi": "Cô chú mình sống gần biển."
+      "en": "In the morning, I open the bedroom window.",
+      "vi": "Buổi sáng, mình mở cửa sổ phòng ngủ."
     },
     {
       "id": "s2",
-      "en": "These are my sister's books.",
-      "vi": "Đây là sách của chị mình."
+      "en": "We eat soup in the dining room on cold days.",
+      "vi": "Vào những ngày trời lạnh, tụi mình ăn súp trong phòng ăn."
     },
     {
       "id": "s3",
-      "en": "Our son is five, and our daughter is seven.",
-      "vi": "Con trai chúng tôi năm tuổi, còn con gái bảy tuổi."
+      "en": "I wash my face in the bathroom every morning.",
+      "vi": "Sáng nào mình cũng rửa mặt trong phòng tắm."
     },
     {
       "id": "s4",
-      "en": "They have three girls and one boy.",
-      "vi": "Họ có ba con gái và một con trai."
+      "en": "Our living room gets a lot of sun in the afternoon.",
+      "vi": "Phòng khách nhà mình đón nhiều nắng vào buổi chiều."
     },
     {
       "id": "s5",
-      "en": "My grandfather's birthday is in June.",
-      "vi": "Sinh nhật ông mình vào tháng Sáu."
+      "en": "The stairs are just past the front door.",
+      "vi": "Cầu thang ở ngay sau cửa chính."
     },
     {
       "id": "s6",
-      "en": "This is a photo of my dad at work.",
-      "vi": "Đây là ảnh bố mình ở chỗ làm."
+      "en": "There are two small rooms downstairs.",
+      "vi": "Có hai phòng nhỏ ở dưới tầng."
     }
   ],
-  "sentences_title_vi": "Câu mẫu để kể về gia đình",
+  "sentences_title_vi": "Nghe câu nói về các phòng trong nhà",
   "exercises": [
     {
       "id": "qr",
@@ -368,125 +368,125 @@ window.BS_UNITS.c05 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "who",
+          "kind": "where",
           "q": {
-            "en": "Who's the woman next to your dad?",
-            "vi": "Người phụ nữ cạnh bố bạn là ai?"
+            "en": "Where do you put your wet towel?",
+            "vi": "Bạn để khăn ướt ở đâu?"
           },
-          "answer": "C",
-          "explain_vi": "Câu đáp cho biết người phụ nữ là dì của người nghe.",
+          "answer": "B",
+          "explain_vi": "Câu đáp chỉ chỗ đặt khăn ở cạnh bồn rửa.",
           "options": [
             {
               "label": "A",
-              "en": "At half past two.",
-              "vi": "Lúc hai giờ rưỡi.",
+              "en": "I wash it on Fridays.",
+              "vi": "Mình giặt khăn vào thứ Sáu.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết giờ."
+              "why_vi": "Câu này cho biết lịch giặt khăn."
             },
             {
               "label": "B",
-              "en": "The door is open.",
-              "vi": "Cửa đang mở.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về cái cửa."
+              "en": "Right by the sink.",
+              "vi": "Ngay cạnh bồn rửa."
             },
             {
               "label": "C",
-              "en": "That's my aunt.",
-              "vi": "Đó là dì mình."
+              "en": "It's blue and white.",
+              "vi": "Khăn màu xanh dương và trắng.",
+              "trap": "related-word",
+              "why_vi": "Màu khăn không cho biết chỗ đặt khăn."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "yesno",
+          "kind": "what",
           "q": {
-            "en": "Is your baby a year old yet?",
-            "vi": "Em bé nhà bạn được một tuổi chưa?"
+            "en": "What do you like to do before bed?",
+            "vi": "Bạn thích làm gì trước khi đi ngủ?"
           },
           "answer": "A",
-          "explain_vi": "Người nghe trả lời là chưa và cho biết em bé mới được sáu tháng.",
+          "explain_vi": "Người nghe kể hoạt động mình thích làm trước khi ngủ.",
           "options": [
             {
               "label": "A",
-              "en": "No, just six months.",
-              "vi": "Chưa, bé mới được sáu tháng."
+              "en": "I draw for fun.",
+              "vi": "Mình vẽ cho vui."
             },
             {
               "label": "B",
-              "en": "It's on the floor.",
-              "vi": "Nó ở trên sàn.",
+              "en": "It's a single bed.",
+              "vi": "Đó là giường đơn.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí của một vật."
+              "why_vi": "Câu này nói về loại giường."
             },
             {
               "label": "C",
-              "en": "My tea is cold.",
-              "vi": "Trà của mình nguội rồi.",
+              "en": "Around ten at night.",
+              "vi": "Khoảng mười giờ tối.",
               "trap": "related-word",
-              "why_vi": "Câu này nói trà đã nguội."
+              "why_vi": "Câu này cho biết giờ."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "yesno",
+          "kind": "who",
           "q": {
-            "en": "Are you and Ben cousins?",
-            "vi": "Bạn và Ben là anh em họ à?"
+            "en": "Who's behind the bathroom door?",
+            "vi": "Ai đang ở sau cửa phòng tắm?"
           },
-          "answer": "B",
-          "explain_vi": "Người nghe xác nhận rồi nói rõ mẹ của hai người là chị em.",
+          "answer": "C",
+          "explain_vi": "It's me cho biết người đang trả lời cũng là người ở sau cánh cửa.",
           "options": [
             {
               "label": "A",
-              "en": "By the front door.",
-              "vi": "Ngay cạnh cửa chính.",
+              "en": "It opens this way.",
+              "vi": "Cửa mở về phía này.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí."
+              "why_vi": "Hướng mở cửa không cho biết ai đang ở đó."
             },
             {
               "label": "B",
-              "en": "Yes. Our moms are sisters.",
-              "vi": "Đúng. Mẹ mình và mẹ Ben là chị em."
+              "en": "It's a wooden door.",
+              "vi": "Đó là cửa gỗ.",
+              "trap": "related-word",
+              "why_vi": "Chất liệu của cửa không cho biết ai đang ở sau cửa."
             },
             {
               "label": "C",
-              "en": "It's a cup of coffee.",
-              "vi": "Đó là một tách cà phê.",
-              "trap": "related-word",
-              "why_vi": "Câu này gọi tên đồ uống."
+              "en": "It's me, your brother.",
+              "vi": "Anh đây."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "what",
+          "kind": "when",
           "q": {
-            "en": "What's your grandma's first name?",
-            "vi": "Bà của bạn tên gì?"
+            "en": "When do you clean the living room?",
+            "vi": "Bạn dọn phòng khách khi nào?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp cho biết tên riêng của bà.",
+          "answer": "A",
+          "explain_vi": "On Saturday mornings cho biết thời điểm dọn phòng.",
           "options": [
             {
               "label": "A",
-              "en": "It's very hot today.",
-              "vi": "Hôm nay trời nóng quá.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về thời tiết."
+              "en": "On Saturday mornings.",
+              "vi": "Vào các sáng thứ Bảy."
             },
             {
               "label": "B",
-              "en": "It's Anna.",
-              "vi": "Bà tên Anna."
+              "en": "Next to the sofa.",
+              "vi": "Cạnh ghế sô pha.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "C",
-              "en": "There are two chairs.",
-              "vi": "Có hai cái ghế.",
+              "en": "With soap and water.",
+              "vi": "Bằng xà phòng và nước.",
               "trap": "related-word",
-              "why_vi": "Câu này nói có bao nhiêu ghế."
+              "why_vi": "Câu này nói về cách dọn."
             }
           ]
         },
@@ -494,247 +494,247 @@ window.BS_UNITS.c05 = {
           "id": "qr5",
           "kind": "where",
           "q": {
-            "en": "Where's your brother's school?",
-            "vi": "Trường của em trai bạn ở đâu?"
+            "en": "Where can I sit while I wait?",
+            "vi": "Mình có thể ngồi chờ ở đâu?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp chỉ vị trí của trường ở ngay đối diện công viên.",
+          "answer": "C",
+          "explain_vi": "Câu đáp chỉ chỗ có thể ngồi chờ là ghế cạnh cửa.",
           "options": [
             {
               "label": "A",
-              "en": "It's right across from the park.",
-              "vi": "Trường ở ngay đối diện công viên."
+              "en": "Until half past three.",
+              "vi": "Đến ba giờ rưỡi.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết chờ đến lúc nào."
             },
             {
               "label": "B",
-              "en": "That shirt is blue.",
-              "vi": "Cái áo sơ mi đó màu xanh dương.",
+              "en": "Your aunt is home.",
+              "vi": "Dì bạn có ở nhà.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về màu áo."
+              "why_vi": "Câu này cho biết ai có mặt ở nhà."
             },
             {
               "label": "C",
-              "en": "I need a spoon.",
-              "vi": "Mình cần một cái thìa.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về một món đồ người nghe cần."
+              "en": "On the chair by the door.",
+              "vi": "Trên ghế cạnh cửa."
             }
           ]
         },
         {
           "id": "qr6",
-          "kind": "how",
+          "kind": "what",
           "q": {
-            "en": "How many people are in your family?",
-            "vi": "Gia đình bạn có bao nhiêu người?"
+            "en": "What do you use to dry your hands?",
+            "vi": "Bạn dùng gì để lau khô tay?"
           },
-          "answer": "C",
-          "explain_vi": "Four là số người. Câu sau kể đủ bốn thành viên.",
+          "answer": "B",
+          "explain_vi": "Câu đáp nêu vật dùng để lau khô tay.",
           "options": [
             {
               "label": "A",
-              "en": "My coffee has milk in it.",
-              "vi": "Cà phê của mình có sữa.",
+              "en": "Just after lunch.",
+              "vi": "Ngay sau bữa trưa.",
               "trap": "related-word",
-              "why_vi": "Câu này nói trong cà phê có gì."
+              "why_vi": "Câu này cho biết thời điểm."
             },
             {
               "label": "B",
-              "en": "It's under the desk.",
-              "vi": "Nó ở dưới bàn làm việc.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí của một vật."
+              "en": "A small towel.",
+              "vi": "Một chiếc khăn nhỏ."
             },
             {
               "label": "C",
-              "en": "Four. My mom, my dad, my sister, and me.",
-              "vi": "Bốn người. Mẹ, bố, chị gái và mình."
+              "en": "These hands are clean.",
+              "vi": "Tay mình sạch rồi.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về tình trạng của tay."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "when",
+          "kind": "how",
           "q": {
-            "en": "When do you usually call your mother?",
-            "vi": "Bạn thường gọi điện cho mẹ khi nào?"
+            "en": "How many windows does your bedroom have?",
+            "vi": "Phòng ngủ của bạn có mấy cửa sổ?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp nêu thời điểm gọi điện.",
+          "answer": "B",
+          "explain_vi": "Just one cho biết phòng có đúng một cửa sổ.",
           "options": [
             {
               "label": "A",
-              "en": "On Sunday evenings.",
-              "vi": "Vào các tối Chủ nhật."
+              "en": "They face the garden.",
+              "vi": "Cửa sổ nhìn ra vườn.",
+              "trap": "related-word",
+              "why_vi": "Hướng cửa sổ không cho biết số lượng."
             },
             {
               "label": "B",
-              "en": "It's made of wood.",
-              "vi": "Nó làm bằng gỗ.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về chất liệu."
+              "en": "Just one, near my bed.",
+              "vi": "Chỉ một cái, cạnh giường của mình."
             },
             {
               "label": "C",
-              "en": "That glass is empty.",
-              "vi": "Cái ly đó rỗng.",
+              "en": "I sleep very well.",
+              "vi": "Mình ngủ rất ngon.",
               "trap": "related-word",
-              "why_vi": "Câu này nói trong ly không còn gì."
+              "why_vi": "Câu này nói về giấc ngủ."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "what",
+          "kind": "why",
           "q": {
-            "en": "What does your dad do for work?",
-            "vi": "Bố bạn làm nghề gì?"
+            "en": "Why is the kitchen window open?",
+            "vi": "Sao cửa sổ bếp lại mở?"
           },
           "answer": "C",
-          "explain_vi": "Bus driver là nghề lái xe buýt.",
+          "explain_vi": "Câu đáp đưa ra lý do mở cửa sổ là trong bếp nóng.",
           "options": [
             {
               "label": "A",
-              "en": "The light is off.",
-              "vi": "Đèn đang tắt.",
+              "en": "It's a big window.",
+              "vi": "Đó là một cửa sổ lớn.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về đèn."
+              "why_vi": "Kích thước cửa sổ không giải thích vì sao nó đang mở."
             },
             {
               "label": "B",
-              "en": "My hands are clean.",
-              "vi": "Tay mình sạch rồi.",
+              "en": "It has white curtains.",
+              "vi": "Cửa sổ có rèm trắng.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về bàn tay người nghe."
+              "why_vi": "Màu rèm không giải thích lý do mở cửa sổ."
             },
             {
               "label": "C",
-              "en": "He's a bus driver.",
-              "vi": "Bố mình là tài xế xe buýt."
+              "en": "Because it's hot in here.",
+              "vi": "Vì trong này nóng."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "which",
+          "kind": "where",
           "q": {
-            "en": "Which of the two bikes is your sister's?",
-            "vi": "Trong hai chiếc xe đạp, chiếc nào là của chị bạn?"
+            "en": "Which part of the house is your room in?",
+            "vi": "Phòng bạn nằm ở chỗ nào trong nhà?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp dùng đặc điểm của chiếc xe để chỉ xe của chị.",
+          "answer": "A",
+          "explain_vi": "Câu đáp chọn vị trí ở dưới tầng.",
           "options": [
             {
               "label": "A",
-              "en": "Tomorrow is Friday.",
-              "vi": "Ngày mai là thứ Sáu.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết ngày mai là thứ mấy."
+              "en": "Downstairs, near the entrance.",
+              "vi": "Ở dưới tầng, gần lối vào."
             },
             {
               "label": "B",
-              "en": "The one with the pink seat.",
-              "vi": "Chiếc có yên màu hồng."
+              "en": "The bed is soft.",
+              "vi": "Giường êm lắm.",
+              "trap": "related-word",
+              "why_vi": "Độ êm của giường không cho biết phòng ở tầng nào."
             },
             {
               "label": "C",
-              "en": "I'm tired today.",
-              "vi": "Hôm nay mình mệt.",
+              "en": "The walls are white.",
+              "vi": "Tường màu trắng.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về cảm giác của người nghe."
+              "why_vi": "Màu tường không cho biết phòng ở trên hay dưới."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "who",
+          "kind": "what",
           "q": {
-            "en": "Who takes care of the kids after lunch?",
-            "vi": "Ai trông các bé sau bữa trưa?"
+            "en": "What's on the table in the hall?",
+            "vi": "Có gì trên bàn ngoài hành lang?"
           },
           "answer": "C",
-          "explain_vi": "Người nghe nói chồng mình trông các bé.",
+          "explain_vi": "Câu đáp cho biết trên bàn có một cái bát xanh.",
           "options": [
             {
               "label": "A",
-              "en": "I have a new phone.",
-              "vi": "Mình có điện thoại mới.",
+              "en": "I eat at noon.",
+              "vi": "Mình ăn lúc giữa trưa.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về chiếc điện thoại mới."
+              "why_vi": "Câu này cho biết giờ ăn."
             },
             {
               "label": "B",
-              "en": "This box is too heavy.",
-              "vi": "Cái hộp này nặng quá.",
+              "en": "It has four legs.",
+              "vi": "Bàn có bốn chân.",
               "trap": "related-word",
-              "why_vi": "Câu này nhận xét về cái hộp."
+              "why_vi": "Số chân bàn không cho biết trên bàn có gì."
             },
             {
               "label": "C",
-              "en": "My husband does.",
-              "vi": "Chồng mình trông các bé."
+              "en": "A blue bowl.",
+              "vi": "Một cái bát màu xanh dương."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "request",
+          "kind": "when",
           "q": {
-            "en": "Can I see a picture of your new baby?",
-            "vi": "Mình xem ảnh em bé nhà bạn được không?"
+            "en": "When is it quiet upstairs?",
+            "vi": "Trên tầng yên tĩnh vào lúc nào?"
           },
           "answer": "B",
-          "explain_vi": "Người nghe đồng ý và cho xem ảnh trên điện thoại.",
+          "explain_vi": "Câu đáp cho biết trên tầng yên tĩnh về khuya.",
           "options": [
             {
               "label": "A",
-              "en": "It's warm outside.",
-              "vi": "Ngoài trời ấm.",
+              "en": "The bedroom is big.",
+              "vi": "Phòng ngủ rộng.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về thời tiết."
+              "why_vi": "Kích thước phòng không cho biết lúc nào yên tĩnh."
             },
             {
               "label": "B",
-              "en": "Sure. Here's one on my phone.",
-              "vi": "Được chứ. Đây, mình có một tấm trên điện thoại."
+              "en": "Late at night.",
+              "vi": "Vào lúc đêm muộn."
             },
             {
               "label": "C",
-              "en": "I take the bus to work.",
-              "vi": "Mình đi làm bằng xe buýt.",
+              "en": "The stairs are narrow.",
+              "vi": "Cầu thang hẹp.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về phương tiện đi làm."
+              "why_vi": "Chiều rộng cầu thang không cho biết lúc nào yên tĩnh."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "yesno",
+          "kind": "who",
           "q": {
-            "en": "Do you have any older brothers?",
-            "vi": "Bạn có anh trai nào không?"
+            "en": "Who can help me move this bed?",
+            "vi": "Ai có thể giúp mình chuyển cái giường này?"
           },
           "answer": "A",
-          "explain_vi": "Câu đáp cho biết người nghe chỉ có một em gái.",
+          "explain_vi": "I can là cách nói chính người nghe có thể giúp.",
           "options": [
             {
               "label": "A",
-              "en": "No, just a little sister.",
-              "vi": "Không, mình chỉ có một em gái."
+              "en": "I can do it with you.",
+              "vi": "Mình có thể làm cùng bạn."
             },
             {
               "label": "B",
-              "en": "That plate is dirty.",
-              "vi": "Cái đĩa đó bẩn.",
+              "en": "That bedroom is very small.",
+              "vi": "Phòng ngủ đó nhỏ lắm.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về cái đĩa."
+              "why_vi": "Kích thước phòng không cho biết ai có thể giúp."
             },
             {
               "label": "C",
-              "en": "The key is in the bag.",
-              "vi": "Chìa khóa ở trong túi.",
+              "en": "The bed is quite heavy.",
+              "vi": "Cái giường khá nặng.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ chỗ để chìa khóa."
+              "why_vi": "Trọng lượng giường không cho biết ai có thể giúp."
             }
           ]
         }
@@ -743,7 +743,7 @@ window.BS_UNITS.c05 = {
     {
       "id": "conv",
       "type": "conv",
-      "instruction_vi": "Đọc ba câu hỏi của mỗi đoạn, nghe mọi người kể về gia đình rồi chọn đáp án.",
+      "instruction_vi": "Đọc ba câu hỏi, nghe từng cuộc trò chuyện rồi chọn đáp án.",
       "sets": [
         {
           "id": "dialog1",
@@ -762,34 +762,34 @@ window.BS_UNITS.c05 = {
           ],
           "lines": [
             {
-              "s": "N",
-              "en": "Oh, is that you in the blue shirt?",
-              "vi": "Ồ, người mặc áo xanh dương kia là Mai à?"
-            },
-            {
               "s": "M",
-              "en": "No, that's Vy, my younger sister.",
-              "vi": "Không, đó là Vy, em gái mình."
+              "en": "Nam, I'm in the hall. Are you still by the front door?",
+              "vi": "Nam ơi, mình đang ở hành lang. Bạn vẫn ở cạnh cửa chính à?"
             },
             {
               "s": "N",
-              "en": "You two look alike. How old is she?",
-              "vi": "Hai chị em trông giống nhau quá. Vy bao nhiêu tuổi?"
+              "en": "No, I'm over in the living room with Mrs. Hạnh. She has some flowers for the table.",
+              "vi": "Không, mình đang ở phòng khách với bà Hạnh. Bà có ít hoa để bày lên bàn."
             },
             {
               "s": "M",
-              "en": "She's eighteen. She still lives in Hue.",
-              "vi": "Vy mười tám tuổi. Em ấy vẫn sống ở Huế."
+              "en": "I'll get a vase. Is there one in the kitchen?",
+              "vi": "Mình đi lấy bình cắm hoa nhé. Trong bếp có bình nào không?"
             },
             {
               "s": "N",
-              "en": "Do you see her often?",
-              "vi": "Bạn có hay gặp Vy không?"
+              "en": "Yes, there's a white vase on the shelf.",
+              "vi": "Có, trên kệ có một cái bình trắng."
             },
             {
               "s": "M",
-              "en": "Yes. She comes here once a month.",
-              "vi": "Có. Mỗi tháng em ấy đến đây một lần."
+              "en": "I found it! Come to the kitchen. Can we eat in here?",
+              "vi": "Mình tìm thấy rồi! Bạn vào bếp đi. Mình ăn trong này được không?"
+            },
+            {
+              "s": "N",
+              "en": "Sure. Mrs. Hạnh says we can have lunch in here.",
+              "vi": "Được chứ. Bà Hạnh nói mình có thể ăn trưa trong này."
             }
           ],
           "questions": [
@@ -797,41 +797,41 @@ window.BS_UNITS.c05 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "Who is in the blue shirt?",
-                "vi": "Ai mặc áo xanh dương?"
+                "en": "Where is Nam when Mai calls to him?",
+                "vi": "Khi Mai gọi, Nam đang ở đâu?"
               },
-              "answer": "D",
+              "answer": "B",
               "evidence": [
                 0,
                 1
               ],
-              "explain_vi": "Nam tưởng người mặc áo xanh là Mai, nhưng Mai nói đó là Vy, em gái mình.",
+              "explain_vi": "Nam nói mình đang ở phòng khách.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Mai's mother",
-                  "vi": "Mẹ của Mai",
+                  "en": "The entrance hall",
+                  "vi": "Hành lang ở lối vào",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói người trong ảnh là em gái mình."
+                  "why_vi": "Mai đang ở hành lang khi gọi Nam."
                 },
                 {
                   "label": "B",
-                  "en": "Mai's cousin",
-                  "vi": "Chị họ của Mai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Vy là em gái Mai."
+                  "en": "The living room",
+                  "vi": "Phòng khách"
                 },
                 {
                   "label": "C",
-                  "en": "Mai's aunt",
-                  "vi": "Dì của Mai",
+                  "en": "The upstairs bathroom",
+                  "vi": "Phòng tắm trên tầng",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai giới thiệu Vy là em gái."
+                  "why_vi": "Nam trả lời mình đang ở phòng khách."
                 },
                 {
                   "label": "D",
-                  "en": "Mai's sister",
-                  "vi": "Em gái của Mai"
+                  "en": "The kitchen doorway",
+                  "vi": "Cửa vào bếp",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai hỏi về bếp vì muốn đi lấy bình hoa."
                 }
               ]
             },
@@ -839,40 +839,40 @@ window.BS_UNITS.c05 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "How old is Vy?",
-                "vi": "Vy bao nhiêu tuổi?"
+                "en": "What color is the vase on the shelf?",
+                "vi": "Cái bình trên kệ màu gì?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
                 3
               ],
-              "explain_vi": "Mai nói Vy mười tám tuổi.",
+              "explain_vi": "Nam dùng white để tả màu của bình.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Sixteen",
-                  "vi": "Mười sáu",
+                  "en": "Green",
+                  "vi": "Xanh lá",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói eighteen, tức mười tám."
+                  "why_vi": "Nam nói cái bình có màu trắng."
                 },
                 {
                   "label": "B",
-                  "en": "Eighteen",
-                  "vi": "Mười tám"
+                  "en": "Blue",
+                  "vi": "Xanh dương",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam dùng từ white để tả cái bình."
                 },
                 {
                   "label": "C",
-                  "en": "Seventeen",
-                  "vi": "Mười bảy",
+                  "en": "Yellow",
+                  "vi": "Vàng",
                   "trap": "wrong-detail",
-                  "why_vi": "Vy mười tám tuổi."
+                  "why_vi": "Màu của cái bình là trắng."
                 },
                 {
                   "label": "D",
-                  "en": "Nineteen",
-                  "vi": "Mười chín",
-                  "trap": "wrong-detail",
-                  "why_vi": "Tuổi Mai nhắc đến là mười tám."
+                  "en": "White",
+                  "vi": "Trắng"
                 }
               ]
             },
@@ -880,40 +880,41 @@ window.BS_UNITS.c05 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "How often does Vy come here?",
-                "vi": "Vy đến đây bao lâu một lần?"
+                "en": "Where can they have lunch?",
+                "vi": "Họ có thể ăn trưa ở đâu?"
               },
               "answer": "A",
               "evidence": [
+                4,
                 5
               ],
-              "explain_vi": "Mai nói em gái đến đây mỗi tháng một lần.",
+              "explain_vi": "Mai gọi Nam vào bếp rồi hỏi có thể ăn ở đó không. Nam đồng ý.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Every month",
-                  "vi": "Mỗi tháng"
+                  "en": "The kitchen",
+                  "vi": "Nhà bếp"
                 },
                 {
                   "label": "B",
-                  "en": "Every week",
-                  "vi": "Mỗi tuần",
+                  "en": "The front porch",
+                  "vi": "Hiên trước",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói mỗi tháng một lần."
+                  "why_vi": "Nam đồng ý ăn trưa ngay trong phòng Mai vừa lấy bình."
                 },
                 {
                   "label": "C",
-                  "en": "Every day",
-                  "vi": "Mỗi ngày",
+                  "en": "The garden",
+                  "vi": "Khu vườn",
                   "trap": "wrong-detail",
-                  "why_vi": "Vy đến mỗi tháng."
+                  "why_vi": "Nam nói họ có thể ăn ngay trong bếp."
                 },
                 {
                   "label": "D",
-                  "en": "Every year",
-                  "vi": "Mỗi năm",
+                  "en": "The upstairs hall",
+                  "vi": "Hành lang trên tầng",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói once a month, tức mỗi tháng một lần."
+                  "why_vi": "Mai gọi Nam vào bếp và hỏi có thể ăn ngay trong đó không."
                 }
               ]
             }
@@ -936,34 +937,34 @@ window.BS_UNITS.c05 = {
           ],
           "lines": [
             {
-              "s": "N",
-              "en": "Those are lovely flowers. Are they for you?",
-              "vi": "Hoa đẹp quá. Hoa này dành cho bà ạ?"
-            },
-            {
               "s": "H",
-              "en": "They're for my daughter, Linh. She has a new home.",
-              "vi": "Hoa dành cho Linh, con gái bà. Linh vừa có nhà mới."
+              "en": "Nam! Can you come up here? I'm in the bedroom.",
+              "vi": "Nam ơi! Cháu lên đây được không? Bà đang ở phòng ngủ."
             },
             {
               "s": "N",
-              "en": "Oh, nice! Did she buy a house?",
-              "vi": "Ồ, hay quá! Cô ấy mua nhà ạ?"
+              "en": "I'm on the stairs now. Do you need something?",
+              "vi": "Cháu đang ở cầu thang đây. Bà cần gì ạ?"
             },
             {
               "s": "H",
-              "en": "Yes, it's in Da Nang. I'm going there this weekend.",
-              "vi": "Ừ, nhà ở Đà Nẵng. Cuối tuần này bà đến đó."
+              "en": "I need a hand with this chair. Where's Mai?",
+              "vi": "Bà cần người giúp chuyển cái ghế này. Mai đâu rồi cháu?"
             },
             {
               "s": "N",
-              "en": "Are you going by train?",
-              "vi": "Bà đi tàu ạ?"
+              "en": "Mai! Are you in the bathroom? Oh, you're right behind me!",
+              "vi": "Mai ơi! Bạn ở trong phòng tắm à? Ồ, bạn đang ở ngay sau mình!"
             },
             {
               "s": "H",
-              "en": "No, my son is taking me in his car.",
-              "vi": "Không, con trai bà sẽ chở bà bằng ô tô của nó."
+              "en": "Good! Let's take this chair down to the kitchen.",
+              "vi": "Tốt quá! Mình mang cái ghế này xuống bếp nhé."
+            },
+            {
+              "s": "N",
+              "en": "Of course. We can all sit together for lunch.",
+              "vi": "Dạ được ạ. Mình có thể ngồi ăn trưa cùng nhau."
             }
           ],
           "questions": [
@@ -971,41 +972,40 @@ window.BS_UNITS.c05 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "Who are the flowers for?",
-                "vi": "Hoa dành cho ai?"
+                "en": "Which room is Mrs. Hạnh in at first?",
+                "vi": "Lúc đầu bà Hạnh đang ở phòng nào?"
               },
               "answer": "C",
               "evidence": [
-                0,
-                1
+                0
               ],
-              "explain_vi": "Bà Hạnh nói hoa dành cho Linh, con gái bà.",
+              "explain_vi": "Bà Hạnh gọi Nam lên và nói mình đang ở phòng ngủ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Hanh's friend",
-                  "vi": "Bạn của bà Hạnh",
+                  "en": "The living room",
+                  "vi": "Phòng khách",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói hoa dành cho con gái."
+                  "why_vi": "Bà Hạnh nói bedroom khi gọi Nam."
                 },
                 {
                   "label": "B",
-                  "en": "Hanh's cousin",
-                  "vi": "Em họ của bà Hạnh",
+                  "en": "The kitchen",
+                  "vi": "Nhà bếp",
                   "trap": "wrong-detail",
-                  "why_vi": "Linh là con gái bà."
+                  "why_vi": "Căn bếp là nơi bà muốn mang ghế xuống."
                 },
                 {
                   "label": "C",
-                  "en": "Hanh's daughter",
-                  "vi": "Con gái bà Hạnh"
+                  "en": "The bedroom",
+                  "vi": "Phòng ngủ"
                 },
                 {
                   "label": "D",
-                  "en": "Hanh's sister",
-                  "vi": "Em gái của bà Hạnh",
+                  "en": "The bathroom",
+                  "vi": "Phòng tắm",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà giới thiệu Linh là con gái."
+                  "why_vi": "Nam nhắc đến phòng tắm khi gọi tìm Mai."
                 }
               ]
             },
@@ -1013,41 +1013,40 @@ window.BS_UNITS.c05 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "Where is the new house?",
-                "vi": "Nhà mới ở đâu?"
+                "en": "Where does Nam find Mai?",
+                "vi": "Nam tìm thấy Mai ở đâu?"
               },
               "answer": "A",
               "evidence": [
-                2,
                 3
               ],
-              "explain_vi": "Bà Hạnh nói căn nhà ở Đà Nẵng.",
+              "explain_vi": "Nam bất ngờ nhận ra Mai đang đứng ngay sau mình.",
               "options": [
                 {
                   "label": "A",
-                  "en": "In Da Nang",
-                  "vi": "Ở Đà Nẵng"
+                  "en": "Right behind him",
+                  "vi": "Ngay sau lưng Nam"
                 },
                 {
                   "label": "B",
-                  "en": "In Da Lat",
-                  "vi": "Ở Đà Lạt",
+                  "en": "By the sink",
+                  "vi": "Cạnh bồn rửa",
                   "trap": "wrong-detail",
-                  "why_vi": "Thành phố bà nhắc đến là Đà Nẵng."
+                  "why_vi": "Nam nhận ra Mai ở ngay sau lưng mình."
                 },
                 {
                   "label": "C",
-                  "en": "In Can Tho",
-                  "vi": "Ở Cần Thơ",
+                  "en": "Outside the house",
+                  "vi": "Bên ngoài nhà",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói nhà ở Đà Nẵng."
+                  "why_vi": "Mai ở ngay sau lưng Nam khi Nam đang ở cầu thang."
                 },
                 {
                   "label": "D",
-                  "en": "In Ha Noi",
-                  "vi": "Ở Hà Nội",
+                  "en": "In the bathroom",
+                  "vi": "Trong phòng tắm",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói nhà ở Đà Nẵng."
+                  "why_vi": "Nam hỏi về phòng tắm trước khi nhận ra Mai đang ở ngay sau mình."
                 }
               ]
             },
@@ -1055,41 +1054,40 @@ window.BS_UNITS.c05 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "How will Hanh get there?",
-                "vi": "Bà Hạnh sẽ đến đó bằng phương tiện gì?"
+                "en": "What does Mrs. Hạnh want to take downstairs?",
+                "vi": "Bà Hạnh muốn mang gì xuống dưới?"
               },
               "answer": "B",
               "evidence": [
-                4,
-                5
+                4
               ],
-              "explain_vi": "Bà Hạnh nói con trai sẽ lái xe chở bà.",
+              "explain_vi": "Bà Hạnh nói take this chair down khi nhờ chuyển ghế.",
               "options": [
                 {
                   "label": "A",
-                  "en": "By train",
-                  "vi": "Bằng tàu hỏa",
+                  "en": "A vase",
+                  "vi": "Một cái bình",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam hỏi về tàu hỏa và bà trả lời là không."
+                  "why_vi": "Bà Hạnh nhờ chuyển ghế xuống dưới."
                 },
                 {
                   "label": "B",
-                  "en": "By car",
-                  "vi": "Bằng ô tô"
+                  "en": "A chair",
+                  "vi": "Một cái ghế"
                 },
                 {
                   "label": "C",
-                  "en": "By bus",
-                  "vi": "Bằng xe buýt",
+                  "en": "A plate",
+                  "vi": "Một cái đĩa",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói con trai sẽ lái xe đưa bà đi."
+                  "why_vi": "Vật bà muốn mang xuống là cái ghế."
                 },
                 {
                   "label": "D",
-                  "en": "By plane",
-                  "vi": "Bằng máy bay",
+                  "en": "A towel",
+                  "vi": "Một chiếc khăn",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói con trai sẽ lái xe chở bà."
+                  "why_vi": "Bà Hạnh nói this chair."
                 }
               ]
             }
@@ -1104,93 +1102,93 @@ window.BS_UNITS.c05 = {
       "items": [
         {
           "id": "fill1",
-          "before": "How",
-          "after": "is your nephew now?",
+          "before": "Where",
+          "after": "you? I can hear you, but I can't see you.",
           "answers": [
-            "old"
+            "are"
           ],
-          "explain_vi": "How old dùng để hỏi tuổi. Nephew chỉ cháu trai là con của anh, chị hoặc em mình."
+          "explain_vi": "Dùng are với you khi hỏi người nghe đang ở đâu."
         },
         {
           "id": "fill2",
-          "before": "My niece is eight",
-          "after": "old.",
+          "before": "You can hear me, but where",
+          "after": "I now? I'm right behind you!",
           "answers": [
-            "years"
+            "am"
           ],
-          "explain_vi": "Nói eight years old để chỉ tám tuổi. Sau eight dùng years ở số nhiều."
+          "explain_vi": "Khi hỏi vị trí của chính mình, dùng am với I."
         },
         {
           "id": "fill3",
-          "before": "Do you",
-          "after": "a brother or a sister?",
+          "before": "On a normal day, what",
+          "after": "you and your family eat for dinner? Is it usually rice?",
           "answers": [
-            "have"
+            "do"
           ],
-          "explain_vi": "Dùng have sau Do you để hỏi người nghe có anh, chị hay em không."
+          "explain_vi": "Dùng do với you and your family để hỏi về thói quen ăn tối."
         },
         {
           "id": "fill4",
-          "before": "My cousin",
-          "after": "two pets at home.",
+          "before": "The living",
+          "after": "has a sofa and two lamps.",
           "answers": [
-            "has"
+            "room"
           ],
-          "explain_vi": "My cousin chỉ một người, nên dùng has trong câu khẳng định này."
+          "explain_vi": "Living room là phòng khách."
         },
         {
           "id": "fill5",
-          "before": "I have a brother. His name",
-          "after": "Tom.",
+          "before": "The kitchen is on the first floor. My room is on the second",
+          "after": "of the house, one level up.",
           "answers": [
-            "is"
+            "floor"
           ],
-          "explain_vi": "Dùng is vì His name là chủ ngữ số ít. Câu sau cho biết anh ấy tên Tom."
+          "explain_vi": "Sau first floor (tầng một), one level up chỉ tầng ngay phía trên, tức second floor."
         },
         {
           "id": "fill6",
-          "before": "We don't",
-          "after": "any children yet.",
+          "before": "There's only one plate here, but there are four",
+          "after": "us at the table.",
           "answers": [
-            "have"
+            "of"
           ],
-          "explain_vi": "Sau don't dùng động từ nguyên mẫu have. Người nói cho biết họ chưa có con."
+          "explain_vi": "Four of us nghĩa là có bốn người trong nhóm mình."
         },
         {
           "id": "fill7",
-          "before": "Anna and I are sisters. We have the",
-          "after": "parents.",
+          "before": "I share a bedroom, but Nam has a room of his",
+          "after": "at home.",
           "answers": [
-            "same"
+            "own"
           ],
-          "explain_vi": "The same parents nghĩa là có chung bố mẹ."
+          "explain_vi": "A bedroom of his own nghĩa là một phòng ngủ riêng của Nam."
         },
         {
           "id": "fill8",
-          "before": "I call my dad's mother Grandma. She's my",
-          "after": "on his side of the family.",
+          "before": "I do the",
+          "after": "after dinner. The dirty plates and cups go in the sink.",
           "answers": [
-            "grandmother"
+            "dishes"
           ],
-          "explain_vi": "Mẹ của bố là bà nội. Grandmother dùng để gọi cả bà nội lẫn bà ngoại."
+          "explain_vi": "Do the dishes nghĩa là rửa bát đĩa. Câu sau nhắc đến đĩa và cốc bẩn."
         },
         {
           "id": "fill9",
-          "before": "My sister is five and I'm ten. She's",
-          "after": "than me.",
+          "before": "It's dark in the hall. I can't see anything. Please turn",
+          "after": "the light.",
           "answers": [
-            "younger"
+            "on"
           ],
-          "explain_vi": "Dùng younger than để nói người nhỏ tuổi hơn. Em gái năm tuổi, còn người nói mười tuổi."
+          "explain_vi": "Turn on the light nghĩa là bật đèn. Hành lang đang tối."
         },
         {
           "id": "fill10",
-          "before": "My brother Ben walks to school. I ride my",
-          "after": "bike, and I give it back to Ben after school.",
+          "before": "All the bedrooms are upstairs. Let's go",
+          "after": "the stairs to see them.",
           "answers": [
-            "brother's"
+            "up"
           ],
-          "explain_vi": "Đuôi 's sau brother cho biết đó là xe đạp của anh trai người nói."
+          "explain_vi": "Go up the stairs nghĩa là đi lên cầu thang. Các phòng ngủ đều ở trên tầng."
         }
       ]
     }

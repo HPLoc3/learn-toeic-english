@@ -1,9 +1,9 @@
 TIẾNG ANH MỖI NGÀY
 
 1. Trong thư mục dự án, chạy python -m http.server 8000 rồi mở http://localhost:8000/.
-2. Chọn Bắt đầu Bài 1 để học chào hỏi và làm quen cùng Mai và Nam. Mục lục có 36 bài trong bốn chặng. Các bài còn lại mang nhãn Sắp có.
-3. Xem mẫu câu ở tab Bài học, xem ba cảnh ở quán cà phê, ôn từ vựng và luyện nghe. Tab Bài tập có nghe hỏi đáp, nghe hội thoại và điền từ.
+2. Chọn Bắt đầu Bài 1 để học chào hỏi và làm quen cùng Mai và Nam. Mục lục có 36 bài trong bốn chặng. Bài 1 đến Bài 9 đã mở. Các bài ở chặng sau mang nhãn Sắp có.
+3. Xem mẫu câu ở tab Bài học. Mở tab Hoạt hình ở mỗi bài đã mở để nghe hoặc đóng vai hội thoại. Tab Bài tập có nghe hỏi đáp, nghe hội thoại và điền từ.
 4. Vào Ôn tập để luyện lại các thẻ đến hạn. Tiến độ, XP và chuỗi ngày lưu trên trình duyệt. Bạn có thể xuất hoặc nhập tệp sao lưu ở trang chủ.
 5. Khi Hỏi Cam được bật, bạn có thể nhờ Cam giải thích, sửa câu hoặc đóng vai hội thoại ngắn. Hỏi Cam cần mạng. Gợi ý học vẫn dùng được ngoại tuyến.
-6. Dùng nút Cài ứng dụng hoặc menu trình duyệt để cài PWA. Trên localhost, mở ?pwa=1 để thử lưu trang và Bài 1 cho lần học ngoại tuyến.
+6. Dùng nút Cài ứng dụng hoặc menu trình duyệt để cài PWA. Trên localhost, mở ?pwa=1 để thử lưu trang và các bài đã mở cho lần học ngoại tuyến.
 7. Trước khi phát hành, chạy node tools/check-units.mjs --release và node tools/check-sw.mjs. Lệnh node tools/build-dist.mjs kiểm lại hai bước này và đóng gói website. Xem README.md để biết cách cập nhật phiên bản bộ nhớ đệm.

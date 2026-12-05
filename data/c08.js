@@ -2,50 +2,58 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c08 = {
   "id": "c08",
   "unitNo": 8,
-  "title_vi": "Gọi món ở quán",
+  "title_vi": "Bạn có bận không?",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Mai ghé quán của Nam để mua đồ ăn và đồ uống trước khi về văn phòng. Hãy tập gọi món, chọn cỡ, nói rõ lượng đá và đường, rồi chọn dùng tại quán hay mang đi và thanh toán.",
+    "intro_vi": "Sau lần làm rơi giấy tờ ở văn phòng, Nam muốn xin lỗi Mai. Mai kể lịch làm việc hằng ngày để hai bạn tìm giờ gặp. Khi Nam quay lại, Mai có một bất ngờ nhỏ dành cho Nam.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Dùng Can I have ...? để hỏi xin một món và I'd like ... để nói mình muốn gọi món gì. Đặt cỡ ly trước tên đồ uống. Dùng with hoặc without để nói muốn có hay bỏ một thứ.",
+        "text_vi": "Dùng hiện tại đơn để kể việc lặp lại, thường có every day hoặc giờ quen thuộc. Dùng am, is hoặc are + V-ing để nói việc đang diễn ra. Cùng một việc có thể dùng hai thì tùy bạn nói về lịch thường ngày hay việc đang làm ngay lúc này. Hiện tại tiếp diễn cũng dùng được cho kế hoạch đã sắp xếp vào một giờ cụ thể.",
         "examples": [
           {
-            "en": "Can I have a small hot chocolate, please?",
-            "vi": "Cho mình một ly sô-cô-la nóng cỡ nhỏ nhé?"
+            "en": "I open the café at seven every day.",
+            "vi": "Ngày nào mình cũng mở quán lúc bảy giờ."
           },
           {
-            "en": "I'd like a large black coffee with a little sugar.",
-            "vi": "Mình muốn một ly cà phê đen cỡ lớn với một ít đường."
+            "en": "It's seven now. I'm opening the café.",
+            "vi": "Bây giờ là bảy giờ. Mình đang mở cửa quán."
+          },
+          {
+            "en": "She checks her email every morning.",
+            "vi": "Sáng nào bạn ấy cũng kiểm tra email."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Khi gọi món ở quầy, nói for here nếu dùng tại quán và to go nếu mang đi. Nếu quán phục vụ tại bàn, bạn có thể xin tính tiền bằng Can we get the bill, please? Người Mỹ cũng hay dùng check thay cho bill.",
+        "text_vi": "Are you busy? là cách hỏi xem người kia có bận không. Dùng Yes, I am hoặc No, I’m not để đáp ngắn. Nếu chưa gặp được, bạn có thể đề nghị dịp khác bằng Maybe another time?",
         "examples": [
           {
-            "en": "Two orange juices to go, please.",
-            "vi": "Cho mình hai ly nước cam mang đi nhé."
+            "en": "Are you busy? Yes, I am.",
+            "vi": "Bạn có bận không? Có, mình đang bận."
           },
           {
-            "en": "Can we get the bill, please?",
-            "vi": "Cho tụi mình xin hóa đơn nhé?"
+            "en": "I'm a little busy right now.",
+            "vi": "Lúc này mình hơi bận."
+          },
+          {
+            "en": "Maybe another time?",
+            "vi": "Hay để dịp khác nhé?"
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Khi nói liền Could you, /d/ cuối could và /j/ đầu you có thể nhập thành /dʒ/. Với âm này, nâng mặt trước của lưỡi áp vào ngay sau gờ lợi trên để chặn luồng hơi, rồi hạ nhẹ lưỡi cho hơi thoát qua khe hẹp có tiếng xát. Dây thanh rung. Để môi hơi tròn khi chuyển sang âm /u/ trong you. Tập liền mạch, đừng chèn âm “ờ” giữa hai từ.",
+        "text_vi": "Âm /z/ trong busy và surprise là âm có rung dây thanh. Hé hàm nhẹ, để môi tự nhiên và đưa đầu lưỡi sát gờ ngay sau răng trên, chừa khe hẹp cho hơi đi qua. Đặt tay lên cổ để cảm nhận độ rung, kể cả khi /z/ đứng cuối từ surprise.",
         "examples": [
           {
-            "en": "Could you add a little more milk?",
-            "vi": "Bạn thêm một chút sữa nữa được không?"
+            "en": "It's a busy morning.",
+            "vi": "Sáng nay bận thật."
           },
           {
-            "en": "Could you put the sauce on the side?",
-            "vi": "Bạn để riêng phần nước sốt được không?"
+            "en": "Is the card a surprise?",
+            "vi": "Tấm thiệp là một bất ngờ à?"
           }
         ]
       }
@@ -54,304 +62,304 @@ window.BS_UNITS.c08 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "menu",
-      "vi": "thực đơn",
+      "en": "busy",
+      "vi": "bận",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "order",
-      "vi": "gọi món, món đã gọi",
+      "en": "free",
+      "vi": "rảnh",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "size",
-      "vi": "cỡ",
+      "en": "morning",
+      "vi": "buổi sáng",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "small",
-      "vi": "nhỏ",
+      "en": "afternoon",
+      "vi": "buổi chiều",
       "group": "focus"
     },
     {
       "id": "v5",
-      "en": "medium",
-      "vi": "vừa",
+      "en": "evening",
+      "vi": "buổi tối",
       "group": "focus"
     },
     {
       "id": "v6",
-      "en": "large",
-      "vi": "lớn",
+      "en": "noon",
+      "vi": "buổi trưa, 12 giờ trưa",
       "group": "focus"
     },
     {
       "id": "v7",
-      "en": "hot",
-      "vi": "nóng",
+      "en": "midnight",
+      "vi": "nửa đêm, 12 giờ đêm",
       "group": "focus"
     },
     {
       "id": "v8",
-      "en": "iced",
-      "vi": "dùng lạnh, thường có đá",
+      "en": "a.m.",
+      "vi": "từ nửa đêm đến trước 12 giờ trưa",
       "group": "focus"
     },
     {
       "id": "v9",
-      "en": "ice",
-      "vi": "đá",
+      "en": "p.m.",
+      "vi": "từ 12 giờ trưa đến trước nửa đêm",
       "group": "focus"
     },
     {
       "id": "v10",
-      "en": "sugar",
-      "vi": "đường",
+      "en": "yesterday",
+      "vi": "hôm qua",
       "group": "focus"
     },
     {
       "id": "v11",
-      "en": "milk",
-      "vi": "sữa",
+      "en": "today",
+      "vi": "hôm nay",
       "group": "focus"
     },
     {
       "id": "v12",
-      "en": "tea",
-      "vi": "trà",
+      "en": "later",
+      "vi": "lát nữa, sau đó",
       "group": "focus"
     },
     {
       "id": "v13",
-      "en": "coffee",
-      "vi": "cà phê",
+      "en": "early",
+      "vi": "sớm",
       "group": "focus"
     },
     {
       "id": "v14",
-      "en": "lemonade",
-      "vi": "nước chanh pha",
+      "en": "late",
+      "vi": "muộn",
       "group": "focus"
     },
     {
       "id": "v15",
-      "en": "juice",
-      "vi": "nước ép",
+      "en": "now",
+      "vi": "bây giờ",
       "group": "focus"
     },
     {
       "id": "v16",
-      "en": "sandwich",
-      "vi": "bánh mì kẹp",
+      "en": "usually",
+      "vi": "thường",
       "group": "focus"
     },
     {
       "id": "v17",
-      "en": "cake",
-      "vi": "bánh ngọt",
+      "en": "every",
+      "vi": "mỗi",
       "group": "focus"
     },
     {
       "id": "v18",
-      "en": "slice",
-      "vi": "lát, miếng cắt",
+      "en": "schedule",
+      "vi": "lịch làm việc, lịch trình",
       "group": "focus"
     },
     {
       "id": "v19",
-      "en": "cup",
-      "vi": "ly, tách",
+      "en": "break",
+      "vi": "giờ nghỉ",
       "group": "focus"
     },
     {
       "id": "v20",
-      "en": "lid",
-      "vi": "nắp ly",
+      "en": "meeting",
+      "vi": "cuộc họp",
       "group": "focus"
     },
     {
       "id": "v21",
-      "en": "straw",
-      "vi": "ống hút",
+      "en": "call",
+      "vi": "cuộc gọi",
       "group": "focus"
     },
     {
       "id": "v22",
-      "en": "bag",
-      "vi": "túi",
+      "en": "start",
+      "vi": "bắt đầu",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "bill",
-      "vi": "hóa đơn tính tiền",
+      "en": "finish",
+      "vi": "kết thúc, làm xong",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "receipt",
-      "vi": "biên lai",
+      "en": "visit",
+      "vi": "đến thăm, ghé thăm",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "cash",
-      "vi": "tiền mặt",
+      "en": "come by",
+      "vi": "ghé qua",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "card",
-      "vi": "thẻ thanh toán",
+      "en": "open",
+      "vi": "mở cửa",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "change",
-      "vi": "tiền thừa",
+      "en": "close",
+      "vi": "đóng cửa",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "total",
-      "vi": "tổng cộng",
+      "en": "apologize",
+      "vi": "xin lỗi",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "extra",
-      "vi": "thêm",
+      "en": "surprise",
+      "vi": "điều bất ngờ",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "separate",
-      "vi": "riêng",
+      "en": "gift",
+      "vi": "món quà",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "a regular coffee",
-      "vi": "một ly cà phê cỡ thường",
-      "group_vi": "Chọn món và cỡ"
+      "en": "have a minute",
+      "vi": "có rảnh một chút",
+      "group_vi": "Hỏi xem có rảnh không"
     },
     {
       "id": "p2",
-      "en": "a medium iced latte",
-      "vi": "một ly latte đá cỡ vừa",
-      "group_vi": "Chọn món và cỡ"
+      "en": "be free after lunch",
+      "vi": "rảnh sau bữa trưa",
+      "group_vi": "Hỏi xem có rảnh không"
     },
     {
       "id": "p3",
-      "en": "a cup of green tea",
-      "vi": "một tách trà xanh",
-      "group_vi": "Chọn món và cỡ"
+      "en": "be busy until noon",
+      "vi": "bận tới trưa",
+      "group_vi": "Hỏi xem có rảnh không"
     },
     {
       "id": "p4",
-      "en": "two slices of cake",
-      "vi": "hai lát bánh ngọt",
-      "group_vi": "Chọn món và cỡ"
+      "en": "have a short break",
+      "vi": "có một giờ nghỉ ngắn",
+      "group_vi": "Hỏi xem có rảnh không"
     },
     {
       "id": "p5",
-      "en": "with extra ice",
-      "vi": "thêm đá",
-      "group_vi": "Chỉnh đá và đường"
+      "en": "work late tonight",
+      "vi": "làm việc muộn tối nay",
+      "group_vi": "Hỏi xem có rảnh không"
     },
     {
       "id": "p6",
-      "en": "with half the sugar",
-      "vi": "với một nửa lượng đường",
-      "group_vi": "Chỉnh đá và đường"
+      "en": "Come by this afternoon.",
+      "vi": "Chiều nay ghé qua nhé.",
+      "group_vi": "Hẹn giờ gặp"
     },
     {
       "id": "p7",
-      "en": "without any ice",
-      "vi": "không có đá",
-      "group_vi": "Chỉnh đá và đường"
+      "en": "at ten a.m.",
+      "vi": "lúc mười giờ sáng",
+      "group_vi": "Hẹn giờ gặp"
     },
     {
       "id": "p8",
-      "en": "just a little milk",
-      "vi": "chỉ một ít sữa",
-      "group_vi": "Chỉnh đá và đường"
+      "en": "in the evening",
+      "vi": "vào buổi tối",
+      "group_vi": "Hẹn giờ gặp"
     },
     {
       "id": "p9",
-      "en": "For here, please.",
-      "vi": "Mình dùng tại quán nhé.",
-      "group_vi": "Dùng tại quán hoặc mang đi"
+      "en": "see you later",
+      "vi": "hẹn gặp lại lát nữa",
+      "group_vi": "Hẹn giờ gặp"
     },
     {
       "id": "p10",
-      "en": "in a paper bag",
-      "vi": "trong túi giấy",
-      "group_vi": "Dùng tại quán hoặc mang đi"
+      "en": "pick a time",
+      "vi": "chọn giờ hẹn",
+      "group_vi": "Hẹn giờ gặp"
     },
     {
       "id": "p11",
-      "en": "a lid for my cup",
-      "vi": "một cái nắp cho ly của mình",
-      "group_vi": "Dùng tại quán hoặc mang đi"
+      "en": "I want to say I'm sorry.",
+      "vi": "Mình muốn nói lời xin lỗi.",
+      "group_vi": "Xin lỗi và làm hòa"
     },
     {
       "id": "p12",
-      "en": "pay in cash",
-      "vi": "trả bằng tiền mặt",
-      "group_vi": "Thanh toán"
+      "en": "sorry about yesterday",
+      "vi": "xin lỗi về chuyện hôm qua",
+      "group_vi": "Xin lỗi và làm hòa"
     },
     {
       "id": "p13",
-      "en": "the total for both",
-      "vi": "tổng tiền cho cả hai món",
-      "group_vi": "Thanh toán"
+      "en": "bring a small gift",
+      "vi": "mang một món quà nhỏ đến",
+      "group_vi": "Xin lỗi và làm hòa"
     },
     {
       "id": "p14",
-      "en": "keep the change",
-      "vi": "giữ lại tiền thừa",
-      "group_vi": "Thanh toán"
+      "en": "have a surprise for you",
+      "vi": "có một bất ngờ dành cho bạn",
+      "group_vi": "Xin lỗi và làm hòa"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "The small cup is fine for me.",
-      "vi": "Ly nhỏ là được rồi."
+      "en": "I eat lunch at my desk on Mondays.",
+      "vi": "Thứ Hai nào mình cũng ăn trưa tại bàn làm việc."
     },
     {
       "id": "s2",
-      "en": "This drink is sweet enough as it is.",
-      "vi": "Ly này vốn đã đủ ngọt rồi."
+      "en": "It's ten now. I'm meeting a new client.",
+      "vi": "Bây giờ là mười giờ. Mình đang gặp một khách hàng mới."
     },
     {
       "id": "s3",
-      "en": "I want my milk on the side.",
-      "vi": "Mình muốn sữa để riêng."
+      "en": "We usually go home at five p.m.",
+      "vi": "Tụi mình thường về nhà lúc năm giờ chiều."
     },
     {
       "id": "s4",
-      "en": "Can I have a fork for this cake?",
-      "vi": "Cho mình xin một cái nĩa để ăn bánh này nhé?"
+      "en": "The café closes early on Sundays.",
+      "vi": "Quán đóng cửa sớm vào Chủ nhật."
     },
     {
       "id": "s5",
-      "en": "We're eating here, but the cookies are to go.",
-      "vi": "Tụi mình ăn tại quán, còn bánh quy thì mang đi."
+      "en": "I can't talk now. I'm on the bus.",
+      "vi": "Bây giờ mình không nói chuyện được. Mình đang trên xe buýt."
     },
     {
       "id": "s6",
-      "en": "Just one bill for our table, please.",
-      "vi": "Cho bàn mình một hóa đơn chung nhé."
+      "en": "At ten I'm showing a client my work.",
+      "vi": "Lúc mười giờ mình sẽ cho một khách hàng xem sản phẩm mình làm."
     }
   ],
-  "sentences_title_vi": "Câu luyện nghe khi gọi món",
+  "sentences_title_vi": "Luyện nghe · Bạn có bận không?",
   "exercises": [
     {
       "id": "qr",
@@ -360,373 +368,373 @@ window.BS_UNITS.c08 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "what",
+          "kind": "when",
           "q": {
-            "en": "What kind of tea do you want?",
-            "vi": "Bạn muốn dùng loại trà nào?"
+            "en": "When does your afternoon meeting end?",
+            "vi": "Cuộc họp chiều của bạn kết thúc khi nào?"
           },
-          "answer": "B",
-          "explain_vi": "Trả lời bằng tên một loại trà. Mint là bạc hà.",
+          "answer": "C",
+          "explain_vi": "At two thirty cho biết cuộc họp kết thúc lúc hai giờ rưỡi.",
           "options": [
             {
               "label": "A",
-              "en": "At half past ten.",
-              "vi": "Lúc mười giờ rưỡi.",
+              "en": "In the little meeting room.",
+              "vi": "Trong phòng họp nhỏ.",
               "trap": "related-word",
-              "why_vi": "Đây là giờ, còn người kia hỏi về loại trà."
+              "why_vi": "Câu này chỉ phòng họp."
             },
             {
               "label": "B",
-              "en": "Mint, please.",
-              "vi": "Cho mình trà bạc hà nhé."
+              "en": "With two designers.",
+              "vi": "Với hai nhân viên thiết kế.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết ai cùng dự họp."
             },
             {
               "label": "C",
-              "en": "Under the stairs.",
-              "vi": "Ở dưới cầu thang.",
-              "trap": "related-word",
-              "why_vi": "Đây là vị trí, không phải tên một loại trà."
+              "en": "At two thirty.",
+              "vi": "Lúc hai giờ rưỡi."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "how",
+          "kind": "yesno",
           "q": {
-            "en": "How many muffins would you like?",
-            "vi": "Bạn muốn mấy cái bánh muffin?"
+            "en": "Are you free to talk before work?",
+            "vi": "Bạn có rảnh nói chuyện trước giờ làm không?"
           },
-          "answer": "C",
-          "explain_vi": "How many hỏi số lượng. Khách trả lời muốn hai cái.",
+          "answer": "A",
+          "explain_vi": "Câu đáp từ chối và nêu việc phải làm trước giờ làm.",
           "options": [
             {
               "label": "A",
-              "en": "By bus.",
-              "vi": "Bằng xe buýt.",
-              "trap": "related-word",
-              "why_vi": "Đây là phương tiện đi lại, không phải số bánh."
+              "en": "No, I have to make a call.",
+              "vi": "Không, mình phải gọi điện."
             },
             {
               "label": "B",
-              "en": "It's my sister's name.",
-              "vi": "Đó là tên chị mình.",
+              "en": "Near the office entrance.",
+              "vi": "Gần lối vào văn phòng.",
               "trap": "related-word",
-              "why_vi": "Tên người không trả lời được câu hỏi về số bánh."
+              "why_vi": "Câu này chỉ địa điểm."
             },
             {
               "label": "C",
-              "en": "Two, please.",
-              "vi": "Cho mình hai cái nhé."
+              "en": "Just the morning shift.",
+              "vi": "Chỉ ca sáng thôi.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết ca làm."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "offer",
+          "kind": "where",
           "q": {
-            "en": "Would you like a glass of water?",
-            "vi": "Bạn có muốn một ly nước lọc không?"
+            "en": "Where can we meet at lunchtime?",
+            "vi": "Tụi mình có thể gặp nhau ở đâu vào giờ ăn trưa?"
           },
-          "answer": "A",
-          "explain_vi": "Người nghe từ chối lịch sự và cho biết mình đã có nước.",
+          "answer": "B",
+          "explain_vi": "The bench near the café cho biết địa điểm gặp.",
           "options": [
             {
               "label": "A",
-              "en": "No, thanks. I've got some.",
-              "vi": "Thôi, cảm ơn. Mình có rồi."
+              "en": "At twelve fifteen sharp.",
+              "vi": "Đúng mười hai giờ mười lăm.",
+              "trap": "related-word",
+              "why_vi": "Câu này nêu giờ gặp."
             },
             {
               "label": "B",
-              "en": "My bike is blue.",
-              "vi": "Xe đạp của mình màu xanh dương.",
-              "trap": "related-word",
-              "why_vi": "Màu của chiếc xe không đáp lại lời mời uống nước."
+              "en": "On the bench near the café.",
+              "vi": "Trên ghế dài gần quán cà phê."
             },
             {
               "label": "C",
-              "en": "That train goes north.",
-              "vi": "Tàu đó đi về hướng bắc.",
+              "en": "Yes, lunch is at noon.",
+              "vi": "Ừ, bữa trưa là lúc mười hai giờ.",
               "trap": "related-word",
-              "why_vi": "Hướng đi của tàu không liên quan đến lời mời."
+              "why_vi": "Câu này xác nhận giờ ăn trưa."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "where",
+          "kind": "what",
           "q": {
-            "en": "Where can I pick up my drink?",
-            "vi": "Mình lấy đồ uống ở đâu?"
+            "en": "What do you do first at work each day?",
+            "vi": "Ngày nào đi làm bạn cũng làm việc gì đầu tiên?"
           },
-          "answer": "B",
-          "explain_vi": "Câu hỏi cần vị trí nhận đồ uống. Over by the door chỉ chỗ gần cửa.",
+          "answer": "A",
+          "explain_vi": "Câu đáp nói việc đầu tiên là tưới cây.",
           "options": [
             {
               "label": "A",
-              "en": "She's a nurse.",
-              "vi": "Bạn ấy là y tá.",
-              "trap": "related-word",
-              "why_vi": "Nghề nghiệp không cho khách biết nơi nhận đồ uống."
+              "en": "I water the plants.",
+              "vi": "Mình tưới cây."
             },
             {
               "label": "B",
-              "en": "Over by the door.",
-              "vi": "Ở đằng kia, gần cửa."
+              "en": "Around eight thirty.",
+              "vi": "Khoảng tám giờ rưỡi.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ giờ."
             },
             {
               "label": "C",
-              "en": "I have three brothers.",
-              "vi": "Mình có ba anh em trai.",
+              "en": "At the front desk.",
+              "vi": "Tại quầy lễ tân.",
               "trap": "related-word",
-              "why_vi": "Số anh em không cho biết vị trí."
+              "why_vi": "Câu này chỉ nơi chốn."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "how",
+          "kind": "who",
           "q": {
-            "en": "How much is that brownie?",
-            "vi": "Cái bánh brownie đó giá bao nhiêu?"
+            "en": "Who is working the evening shift?",
+            "vi": "Ai làm ca tối vậy?"
           },
           "answer": "C",
-          "explain_vi": "How much is hỏi giá. Câu đáp nêu số tiền.",
+          "explain_vi": "The new barista là người làm ca tối.",
           "options": [
             {
               "label": "A",
-              "en": "In the glass case.",
-              "vi": "Trong tủ kính.",
+              "en": "Until nine p.m.",
+              "vi": "Đến chín giờ tối.",
               "trap": "related-word",
-              "why_vi": "Vị trí trong tủ kính không cho biết giá bánh."
+              "why_vi": "Câu này chỉ giờ kết thúc ca."
             },
             {
               "label": "B",
-              "en": "My shoes are by the bed.",
-              "vi": "Giày của mình ở cạnh giường.",
+              "en": "Yes, the café is busy.",
+              "vi": "Ừ, quán cà phê đang đông khách.",
               "trap": "related-word",
-              "why_vi": "Vị trí của đôi giày không cho biết giá bánh."
+              "why_vi": "Câu này cho biết quán đang đông khách."
             },
             {
               "label": "C",
-              "en": "It's thirty thousand dong.",
-              "vi": "Bánh giá ba mươi nghìn đồng."
+              "en": "The new barista is.",
+              "vi": "Bạn pha chế mới làm ca tối."
             }
           ]
         },
         {
           "id": "qr6",
-          "kind": "request",
+          "kind": "choice",
           "q": {
-            "en": "Can you cut this roll in two?",
-            "vi": "Bạn cắt đôi cái bánh mì này được không?"
+            "en": "Can I drop by at one or at two?",
+            "vi": "Mình ghé qua lúc một giờ hay hai giờ được?"
           },
-          "answer": "A",
-          "explain_vi": "Người nghe đồng ý làm ngay. Right away nghĩa là ngay lập tức.",
+          "answer": "B",
+          "explain_vi": "The later time chỉ giờ muộn hơn trong hai lựa chọn, tức hai giờ.",
           "options": [
             {
               "label": "A",
-              "en": "Sure, right away.",
-              "vi": "Được, mình làm ngay."
+              "en": "By the side door.",
+              "vi": "Ở cửa bên.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ cửa ra vào."
             },
             {
               "label": "B",
-              "en": "My dad is a doctor.",
-              "vi": "Bố mình là bác sĩ.",
-              "trap": "related-word",
-              "why_vi": "Nghề của bố không đáp lại lời nhờ cắt bánh."
+              "en": "The later time is better.",
+              "vi": "Giờ muộn hơn thì tiện hơn."
             },
             {
               "label": "C",
-              "en": "That's the number nine bus.",
-              "vi": "Đó là xe buýt số chín.",
+              "en": "For the office manager.",
+              "vi": "Để gặp quản lý văn phòng.",
               "trap": "related-word",
-              "why_vi": "Số hiệu xe buýt không liên quan đến lời nhờ."
+              "why_vi": "Câu này chỉ người cần gặp."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "what",
+          "kind": "why",
           "q": {
-            "en": "What do you need for your yogurt?",
-            "vi": "Bạn cần gì để ăn sữa chua?"
+            "en": "Why can't we talk this morning?",
+            "vi": "Sao sáng nay tụi mình không nói chuyện được?"
           },
-          "answer": "C",
-          "explain_vi": "Người nghe xin một cái thìa để ăn sữa chua.",
+          "answer": "B",
+          "explain_vi": "Người nghe bận hướng dẫn một đồng nghiệp mới.",
           "options": [
             {
               "label": "A",
-              "en": "They open at noon.",
-              "vi": "Họ mở cửa lúc trưa.",
+              "en": "Yes, this morning is fine.",
+              "vi": "Ừ, sáng nay được đấy.",
               "trap": "related-word",
-              "why_vi": "Giờ mở cửa không cho biết khách cần gì để ăn sữa chua."
+              "why_vi": "Câu này đồng ý với thời điểm đã nêu."
             },
             {
               "label": "B",
-              "en": "She's twenty years old.",
-              "vi": "Bạn ấy hai mươi tuổi.",
-              "trap": "related-word",
-              "why_vi": "Tuổi của một người không trả lời câu hỏi này."
+              "en": "I'm training a new co-worker.",
+              "vi": "Mình đang hướng dẫn một đồng nghiệp mới."
             },
             {
               "label": "C",
-              "en": "A spoon, please.",
-              "vi": "Cho mình một cái thìa nhé."
+              "en": "Only until eleven a.m.",
+              "vi": "Chỉ đến mười một giờ sáng.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ mốc kết thúc, chưa nêu lý do không nói chuyện được."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "yesno",
+          "kind": "what",
           "q": {
-            "en": "Is this soup hot?",
-            "vi": "Món súp này có nóng không?"
+            "en": "What are you doing during your break today?",
+            "vi": "Hôm nay bạn làm gì trong giờ nghỉ?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp xác nhận súp nóng và nhắc khách đợi một chút.",
+          "answer": "C",
+          "explain_vi": "Người nghe cho biết sẽ đi mua thiệp sinh nhật.",
           "options": [
             {
               "label": "A",
-              "en": "Yes. Give it a minute.",
-              "vi": "Có. Đợi một lát cho nguội nhé."
+              "en": "Just fifteen minutes.",
+              "vi": "Chỉ mười lăm phút.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết giờ nghỉ kéo dài bao lâu."
             },
             {
               "label": "B",
-              "en": "He's from Hanoi.",
-              "vi": "Anh ấy quê ở Hà Nội.",
+              "en": "After the team meeting.",
+              "vi": "Sau cuộc họp nhóm.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về quê quán, không phải nhiệt độ món súp."
+              "why_vi": "Câu này chỉ thời điểm."
             },
             {
               "label": "C",
-              "en": "I work in an office.",
-              "vi": "Mình làm việc ở văn phòng.",
-              "trap": "related-word",
-              "why_vi": "Nơi làm việc không trả lời câu hỏi súp có nóng không."
+              "en": "I'm buying a birthday card.",
+              "vi": "Mình đi mua thiệp sinh nhật."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "statement",
+          "kind": "yesno",
           "q": {
-            "en": "Sorry, we're out of apple pie.",
-            "vi": "Xin lỗi, quán hết bánh táo rồi."
+            "en": "Is the office open this evening?",
+            "vi": "Tối nay văn phòng có mở cửa không?"
           },
-          "answer": "B",
-          "explain_vi": "Khi món đã hết, khách có thể chuyển sang gọi một món khác. Then ở đây nghĩa là “vậy thì”.",
+          "answer": "A",
+          "explain_vi": "Câu đáp xác nhận văn phòng mở cửa đến tám giờ tối.",
           "options": [
             {
               "label": "A",
-              "en": "I live upstairs.",
-              "vi": "Mình sống trên tầng trên.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về chỗ ở, không phản hồi việc quán hết món."
+              "en": "Yes, until eight p.m.",
+              "vi": "Có, đến tám giờ tối."
             },
             {
               "label": "B",
-              "en": "I'll have a cookie, then.",
-              "vi": "Vậy mình lấy một cái bánh quy nhé."
+              "en": "On the third floor.",
+              "vi": "Ở tầng ba.",
+              "trap": "related-word",
+              "why_vi": "Câu này trả lời văn phòng ở đâu."
             },
             {
               "label": "C",
-              "en": "Turn right at the lights.",
-              "vi": "Rẽ phải ở chỗ đèn giao thông.",
+              "en": "The design team is upstairs.",
+              "vi": "Nhóm thiết kế ở trên lầu.",
               "trap": "related-word",
-              "why_vi": "Chỉ đường không đáp lại thông báo hết bánh."
+              "why_vi": "Câu này chỉ nơi nhóm thiết kế làm việc."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "which",
+          "kind": "when",
           "q": {
-            "en": "Which table are you at?",
-            "vi": "Bạn ngồi bàn nào?"
+            "en": "When is a good time to call you back?",
+            "vi": "Khi nào mình gọi lại cho bạn thì tiện?"
           },
           "answer": "C",
-          "explain_vi": "Người nghe trả lời bằng số bàn.",
+          "explain_vi": "After dinner cho biết khi nào tiện nghe điện thoại.",
           "options": [
             {
               "label": "A",
-              "en": "Last Monday.",
-              "vi": "Thứ Hai tuần trước.",
+              "en": "I have your number.",
+              "vi": "Mình có số của bạn rồi.",
               "trap": "related-word",
-              "why_vi": "Đây là một ngày, không phải thông tin để tìm bàn."
+              "why_vi": "Câu này xác nhận có số điện thoại."
             },
             {
               "label": "B",
-              "en": "She teaches music.",
-              "vi": "Bạn ấy dạy nhạc.",
+              "en": "From the café phone.",
+              "vi": "Từ điện thoại của quán.",
               "trap": "related-word",
-              "why_vi": "Công việc của người khác không giúp xác định bàn."
+              "why_vi": "Câu này chỉ điện thoại dùng để gọi."
             },
             {
               "label": "C",
-              "en": "Number seven.",
-              "vi": "Bàn số bảy."
+              "en": "After dinner, please.",
+              "vi": "Sau bữa tối nhé."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "request",
+          "kind": "who",
           "q": {
-            "en": "Could you bring me the check?",
-            "vi": "Bạn mang hóa đơn ra giúp mình được không?"
+            "en": "Who do you want to give the gift to?",
+            "vi": "Bạn muốn tặng quà cho ai?"
           },
-          "answer": "B",
-          "explain_vi": "Nhân viên đồng ý và nói sẽ mang ra sau một chút.",
+          "answer": "A",
+          "explain_vi": "My co-worker chỉ người nhận quà.",
           "options": [
             {
               "label": "A",
-              "en": "Her name is Linh.",
-              "vi": "Bạn ấy tên Linh.",
-              "trap": "related-word",
-              "why_vi": "Tên người không đáp lại yêu cầu mang hóa đơn."
+              "en": "My co-worker.",
+              "vi": "Đồng nghiệp của mình."
             },
             {
               "label": "B",
-              "en": "Of course. Just a moment.",
-              "vi": "Được chứ. Chờ mình một chút nhé."
+              "en": "During our lunch break.",
+              "vi": "Trong giờ nghỉ trưa của tụi mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ thời điểm tặng."
             },
             {
               "label": "C",
-              "en": "The park is across the street.",
-              "vi": "Công viên ở bên kia đường.",
+              "en": "In a paper bag.",
+              "vi": "Trong túi giấy.",
               "trap": "related-word",
-              "why_vi": "Vị trí của công viên không liên quan đến việc tính tiền."
+              "why_vi": "Câu này nói về cách đựng quà."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "yesno",
+          "kind": "what",
           "q": {
-            "en": "Do you need a receipt?",
-            "vi": "Bạn có cần biên lai không?"
+            "en": "What time is your first call on Fridays?",
+            "vi": "Cuộc gọi đầu tiên của bạn vào thứ Sáu hằng tuần là lúc mấy giờ?"
           },
-          "answer": "A",
-          "explain_vi": "Câu đáp từ chối biên lai một cách lịch sự.",
+          "answer": "B",
+          "explain_vi": "Người nghe nêu giờ gọi là chín giờ mười lăm.",
           "options": [
             {
               "label": "A",
-              "en": "No, thank you. I'm all set.",
-              "vi": "Không, cảm ơn. Mình xong rồi."
+              "en": "About the work schedule.",
+              "vi": "Về lịch làm việc.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết nội dung cuộc gọi."
             },
             {
               "label": "B",
-              "en": "We play on Sundays.",
-              "vi": "Tụi mình chơi vào Chủ nhật.",
-              "trap": "related-word",
-              "why_vi": "Lịch chơi không cho biết khách có cần biên lai hay không."
+              "en": "At nine fifteen.",
+              "vi": "Lúc chín giờ mười lăm."
             },
             {
               "label": "C",
-              "en": "It's two blocks away.",
-              "vi": "Nó ở cách đây hai dãy nhà.",
+              "en": "With the office manager.",
+              "vi": "Với quản lý văn phòng.",
               "trap": "related-word",
-              "why_vi": "Khoảng cách không liên quan đến việc lấy biên lai."
+              "why_vi": "Câu này cho biết người ở đầu dây bên kia."
             }
           ]
         }
@@ -755,38 +763,38 @@ window.BS_UNITS.c08 = {
           "lines": [
             {
               "s": "N",
-              "en": "Hi, Mai. What can I get you?",
-              "vi": "Chào Mai. Mai dùng gì?"
+              "en": "Hi, Mai. Is now a bad time? Can we talk about yesterday?",
+              "vi": "Chào Mai. Bây giờ nói chuyện có tiện không? Tụi mình nói về chuyện hôm qua được không?"
             },
             {
               "s": "M",
-              "en": "I'll have a cheese sandwich and a lemonade.",
-              "vi": "Mình lấy một cái bánh mì kẹp phô mai và một ly nước chanh nhé."
+              "en": "Hi, Nam. I'm getting ready for a call.",
+              "vi": "Chào Nam. Mình đang chuẩn bị cho một cuộc gọi."
             },
             {
               "s": "N",
-              "en": "What size for the lemonade?",
-              "vi": "Nước chanh cỡ nào nhỉ?"
+              "en": "Oh, I can call again. When do you have time?",
+              "vi": "Ồ, mình có thể gọi lại. Khi nào bạn rảnh vậy?"
             },
             {
               "s": "M",
-              "en": "Medium, please. Can you leave out the ice?",
-              "vi": "Cỡ vừa nhé. Nam đừng cho đá được không?"
+              "en": "Well, every day I answer emails at nine. I talk to my boss at ten.",
+              "vi": "À, ngày nào mình cũng trả lời email lúc chín giờ. Mình nói chuyện với sếp lúc mười giờ."
             },
             {
               "s": "N",
-              "en": "Sure. Will you eat here?",
-              "vi": "Được. Mai ăn ở đây à?"
+              "en": "How about one p.m.?",
+              "vi": "Một giờ chiều được không?"
             },
             {
               "s": "M",
-              "en": "No, I'm taking it all back to the office.",
-              "vi": "Không, mình mang cả hai món về văn phòng."
+              "en": "One is my lunch break. Can you visit me at three fifteen?",
+              "vi": "Một giờ là giờ nghỉ trưa của mình. Nam ghé gặp mình lúc ba giờ mười lăm được không?"
             },
             {
               "s": "N",
-              "en": "Okay. I'll put the sandwich in a bag.",
-              "vi": "Được. Mình sẽ cho bánh mì vào túi."
+              "en": "Sure. I'll see you then.",
+              "vi": "Được chứ. Hẹn gặp Mai lúc đó nhé."
             }
           ],
           "questions": [
@@ -794,40 +802,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "What size does Mai choose?",
-                "vi": "Mai chọn cỡ nào?"
+                "en": "What is Mai doing when Nam calls?",
+                "vi": "Mai đang làm gì khi Nam gọi?"
               },
-              "answer": "C",
+              "answer": "B",
               "evidence": [
-                3
+                1
               ],
-              "explain_vi": "Khi Nam hỏi cỡ ly, Mai chọn cỡ vừa.",
+              "explain_vi": "Mai nói đang chuẩn bị cho một cuộc gọi.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Small",
-                  "vi": "Cỡ nhỏ",
+                  "en": "Eating lunch",
+                  "vi": "Ăn trưa",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai chọn cỡ vừa."
+                  "why_vi": "Mai nói đang chuẩn bị cho một cuộc gọi."
                 },
                 {
                   "label": "B",
-                  "en": "Large",
-                  "vi": "Cỡ lớn",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai không gọi cỡ lớn."
+                  "en": "Preparing to call",
+                  "vi": "Chuẩn bị gọi điện"
                 },
                 {
                   "label": "C",
-                  "en": "Medium",
-                  "vi": "Cỡ vừa"
+                  "en": "Writing an email",
+                  "vi": "Viết email",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói đang chuẩn bị cho một cuộc gọi."
                 },
                 {
                   "label": "D",
-                  "en": "Extra large",
-                  "vi": "Cỡ rất lớn",
+                  "en": "Talking to her boss",
+                  "vi": "Nói chuyện với sếp",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai không gọi cỡ rất lớn."
+                  "why_vi": "Mai nói đang chuẩn bị cho một cuộc gọi."
                 }
               ]
             },
@@ -835,40 +843,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "What does Mai ask Nam to leave out?",
-                "vi": "Mai nhờ Nam bỏ thứ gì?"
+                "en": "What does Mai do every day at nine?",
+                "vi": "Ngày nào Mai cũng làm gì lúc chín giờ?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
                 3
               ],
-              "explain_vi": "Mai nhờ Nam đừng cho đá vào nước chanh.",
+              "explain_vi": "Mai nói ngày nào cũng trả lời email lúc chín giờ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "The ice",
-                  "vi": "Đá"
+                  "en": "Opens the office",
+                  "vi": "Mở cửa văn phòng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói ngày nào cũng trả lời email lúc chín giờ."
                 },
                 {
                   "label": "B",
-                  "en": "The sugar",
-                  "vi": "Đường",
+                  "en": "Has a short break",
+                  "vi": "Nghỉ một lát",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai không nhờ bỏ đường."
+                  "why_vi": "Mai nói ngày nào cũng trả lời email lúc chín giờ."
                 },
                 {
                   "label": "C",
-                  "en": "The cheese",
-                  "vi": "Phô mai",
+                  "en": "Meets a client",
+                  "vi": "Gặp khách hàng",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai gọi bánh mì kẹp phô mai."
+                  "why_vi": "Mai nói ngày nào cũng trả lời email lúc chín giờ."
                 },
                 {
                   "label": "D",
-                  "en": "The lemon",
-                  "vi": "Chanh",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai gọi nước chanh và chỉ nhờ bỏ đá."
+                  "en": "Answers emails",
+                  "vi": "Trả lời email"
                 }
               ]
             },
@@ -876,40 +884,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "Where will Mai take her food and drink?",
-                "vi": "Mai sẽ mang đồ ăn và đồ uống đi đâu?"
+                "en": "What time does Mai ask Nam to visit?",
+                "vi": "Mai nhờ Nam ghé lúc mấy giờ?"
               },
-              "answer": "D",
+              "answer": "A",
               "evidence": [
                 5
               ],
-              "explain_vi": "Mai nói sẽ mang cả hai món về văn phòng.",
+              "explain_vi": "Mai hẹn Nam ghé lúc ba giờ mười lăm.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Home",
-                  "vi": "Về nhà",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói sẽ mang đồ về văn phòng."
+                  "en": "3:15 p.m.",
+                  "vi": "3 giờ 15 chiều"
                 },
                 {
                   "label": "B",
-                  "en": "To a park",
-                  "vi": "Đến công viên",
+                  "en": "3:30 p.m.",
+                  "vi": "3 giờ 30 chiều",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai không nói đến công viên."
+                  "why_vi": "Mai hẹn Nam ghé lúc ba giờ mười lăm."
                 },
                 {
                   "label": "C",
-                  "en": "To a friend's house",
-                  "vi": "Đến nhà bạn",
+                  "en": "2:15 p.m.",
+                  "vi": "2 giờ 15 chiều",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai không nói đến nhà bạn."
+                  "why_vi": "Mai hẹn Nam ghé lúc ba giờ mười lăm."
                 },
                 {
                   "label": "D",
-                  "en": "To her office",
-                  "vi": "Về văn phòng của Mai"
+                  "en": "2:30 p.m.",
+                  "vi": "2 giờ 30 chiều",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai hẹn Nam ghé lúc ba giờ mười lăm."
                 }
               ]
             }
@@ -920,51 +928,51 @@ window.BS_UNITS.c08 = {
           "kind": "conversation",
           "speakers": [
             {
-              "id": "H",
-              "gender": "f",
+              "id": "N",
+              "gender": "m",
               "accent": "us"
             },
             {
-              "id": "N",
-              "gender": "m",
+              "id": "M",
+              "gender": "f",
               "accent": "us"
             }
           ],
           "lines": [
             {
-              "s": "H",
-              "en": "Morning, Nam. Do you have banana bread today?",
-              "vi": "Chào buổi sáng, Nam. Hôm nay cháu có bánh chuối không?"
+              "s": "N",
+              "en": "Hi, Mai. I'm sorry I dropped those papers.",
+              "vi": "Chào Mai. Mình xin lỗi vì đã làm rơi giấy tờ."
+            },
+            {
+              "s": "M",
+              "en": "It's OK, Nam. I'm done with work for now. Sit here with me.",
+              "vi": "Không sao đâu Nam. Giờ mình làm xong việc rồi. Ngồi đây với mình nhé."
             },
             {
               "s": "N",
-              "en": "Yes, we do. How many pieces would you like?",
-              "vi": "Dạ có. Bà muốn mấy miếng ạ?"
+              "en": "Thanks. What's in that little box?",
+              "vi": "Cảm ơn Mai. Trong cái hộp nhỏ kia có gì vậy?"
             },
             {
-              "s": "H",
-              "en": "Just one, with a pot of tea, please.",
-              "vi": "Cho bà một miếng thôi, với một ấm trà nhé."
-            },
-            {
-              "s": "N",
-              "en": "All right. That's sixty thousand dong.",
-              "vi": "Dạ. Của bà hết sáu mươi nghìn đồng ạ."
-            },
-            {
-              "s": "H",
-              "en": "Is it okay to use my card?",
-              "vi": "Bà trả bằng thẻ được không?"
+              "s": "M",
+              "en": "Open it. It's for you!",
+              "vi": "Mở ra đi. Hộp này dành cho Nam đấy!"
             },
             {
               "s": "N",
-              "en": "Yes. I'll bring the tea to your table.",
-              "vi": "Dạ được. Cháu sẽ mang trà ra bàn cho bà."
+              "en": "A cookie! Wow, it's shaped like a coffee cup.",
+              "vi": "Một cái bánh quy! Ồ, bánh có hình cái tách cà phê."
             },
             {
-              "s": "H",
-              "en": "Thank you. I'll sit by the flowers.",
-              "vi": "Cảm ơn cháu. Bà sẽ ngồi cạnh chỗ có hoa."
+              "s": "M",
+              "en": "I made it last night. I wanted to thank you for the lattes.",
+              "vi": "Mình làm nó tối qua. Mình muốn cảm ơn Nam vì hai ly latte."
+            },
+            {
+              "s": "N",
+              "en": "Thanks, Mai. Let's share it.",
+              "vi": "Cảm ơn Mai. Mình chia nhau cái bánh nhé."
             }
           ],
           "questions": [
@@ -972,41 +980,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "How many pieces of banana bread does Ms. Hanh order?",
-                "vi": "Bà Hạnh gọi mấy miếng bánh chuối?"
+                "en": "What is Nam sorry about?",
+                "vi": "Nam xin lỗi về chuyện gì?"
               },
-              "answer": "B",
+              "answer": "C",
               "evidence": [
-                1,
-                2
+                0
               ],
-              "explain_vi": "Bà Hạnh nói Just one khi Nam hỏi bà muốn mấy miếng.",
+              "explain_vi": "Nam xin lỗi vì đã làm rơi giấy tờ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Two",
-                  "vi": "Hai miếng",
+                  "en": "Missing a call",
+                  "vi": "Bỏ lỡ một cuộc gọi",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh chỉ gọi một miếng."
+                  "why_vi": "Nam xin lỗi vì đã làm rơi giấy tờ."
                 },
                 {
                   "label": "B",
-                  "en": "One",
-                  "vi": "Một miếng"
+                  "en": "Coming too late",
+                  "vi": "Đến quá muộn",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam xin lỗi vì đã làm rơi giấy tờ."
                 },
                 {
                   "label": "C",
-                  "en": "Three",
-                  "vi": "Ba miếng",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không gọi ba miếng."
+                  "en": "Dropping the papers",
+                  "vi": "Làm rơi giấy tờ"
                 },
                 {
                   "label": "D",
-                  "en": "Four",
-                  "vi": "Bốn miếng",
+                  "en": "Forgetting the drinks",
+                  "vi": "Quên mang đồ uống",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không gọi bốn miếng."
+                  "why_vi": "Nam xin lỗi vì đã làm rơi giấy tờ."
                 }
               ]
             },
@@ -1014,41 +1021,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "How does Ms. Hanh want to pay?",
-                "vi": "Bà Hạnh muốn trả bằng cách nào?"
+                "en": "What is inside the box?",
+                "vi": "Trong hộp có gì?"
               },
-              "answer": "D",
+              "answer": "A",
               "evidence": [
-                4,
-                5
+                4
               ],
-              "explain_vi": "Bà Hạnh hỏi có thể dùng thẻ không và Nam đồng ý.",
+              "explain_vi": "Nam mở hộp và thấy một cái bánh quy.",
               "options": [
                 {
                   "label": "A",
-                  "en": "In cash",
-                  "vi": "Bằng tiền mặt",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh hỏi trả bằng thẻ."
+                  "en": "A cookie",
+                  "vi": "Một cái bánh quy"
                 },
                 {
                   "label": "B",
-                  "en": "By phone",
-                  "vi": "Bằng điện thoại",
+                  "en": "A cupcake",
+                  "vi": "Một cái bánh cupcake",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không hỏi trả qua điện thoại."
+                  "why_vi": "Nam mở hộp và thấy một cái bánh quy."
                 },
                 {
                   "label": "C",
-                  "en": "Online",
-                  "vi": "Trực tuyến",
+                  "en": "A mug",
+                  "vi": "Một cái cốc có quai",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh hỏi dùng thẻ tại quán."
+                  "why_vi": "Nam mở hộp và thấy một cái bánh quy."
                 },
                 {
                   "label": "D",
-                  "en": "By card",
-                  "vi": "Bằng thẻ thanh toán"
+                  "en": "A card",
+                  "vi": "Một tấm thiệp",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam mở hộp và thấy một cái bánh quy."
                 }
               ]
             },
@@ -1056,40 +1062,40 @@ window.BS_UNITS.c08 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "Where will Ms. Hanh sit?",
-                "vi": "Bà Hạnh sẽ ngồi ở đâu?"
+                "en": "When did Mai make the gift?",
+                "vi": "Mai làm món quà khi nào?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
-                6
+                5
               ],
-              "explain_vi": "Bà Hạnh nói sẽ ngồi cạnh chỗ có hoa.",
+              "explain_vi": "Mai nói bạn ấy làm cái bánh tối qua.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Near the flowers",
-                  "vi": "Gần chỗ có hoa"
+                  "en": "This morning",
+                  "vi": "Sáng nay",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói bạn ấy làm cái bánh tối qua."
                 },
                 {
                   "label": "B",
-                  "en": "By the stairs",
-                  "vi": "Cạnh cầu thang",
+                  "en": "At noon",
+                  "vi": "Lúc mười hai giờ trưa",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không chọn chỗ cạnh cầu thang."
+                  "why_vi": "Mai nói bạn ấy làm cái bánh tối qua."
                 },
                 {
                   "label": "C",
-                  "en": "On the sidewalk",
-                  "vi": "Trên vỉa hè",
+                  "en": "Yesterday at noon",
+                  "vi": "Trưa hôm qua",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh không nói sẽ ra vỉa hè ngồi."
+                  "why_vi": "Mai nói bạn ấy làm cái bánh tối qua."
                 },
                 {
                   "label": "D",
-                  "en": "Near the kitchen",
-                  "vi": "Gần bếp",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh chọn chỗ cạnh hoa."
+                  "en": "Last night",
+                  "vi": "Tối qua"
                 }
               ]
             }
@@ -1104,93 +1110,93 @@ window.BS_UNITS.c08 = {
       "items": [
         {
           "id": "fill1",
-          "before": "I want to take this with me. It's",
-          "after": "go, please.",
+          "before": "The bus is here right now. I'm",
+          "after": "on it.",
           "answers": [
-            "to"
+            "getting"
           ],
-          "explain_vi": "To go nghĩa là mang đi. Câu đầu cho biết khách muốn mang món theo."
+          "explain_vi": "Getting on nghĩa là đang lên xe. Here right now cho biết xe đang ở đây và việc lên xe đang diễn ra."
         },
         {
           "id": "fill2",
-          "before": "I'll eat this at the café. It's",
-          "after": "here, please.",
+          "before": "This is her daily routine. She",
+          "after": "work at eight every morning.",
           "answers": [
-            "for"
+            "starts"
           ],
-          "explain_vi": "For here nghĩa là dùng tại quán. Câu đầu cho biết khách sẽ ăn tại quán."
+          "explain_vi": "Thói quen dùng hiện tại đơn. Thêm -s vào start sau she."
         },
         {
           "id": "fill3",
-          "before": "A small cup is too small. A large cup is too big. I'd like a",
-          "after": "cup, please.",
+          "before": "I need the desk now. Are you",
+          "after": "it at the moment?",
           "answers": [
-            "medium"
+            "using"
           ],
-          "explain_vi": "Medium là cỡ vừa, giữa cỡ nhỏ và cỡ lớn mà khách vừa loại."
+          "explain_vi": "Using là dạng -ing của use. At the moment chỉ lúc này."
         },
         {
           "id": "fill4",
-          "before": "No syrup, please. I'd like my drink",
-          "after": "any syrup.",
+          "before": "It's a daily job. We",
+          "after": "the cups before we close each day.",
           "answers": [
-            "without"
+            "wash"
           ],
-          "explain_vi": "Without any syrup nghĩa là không cho chút si-rô nào, đúng với yêu cầu ở câu đầu."
+          "explain_vi": "Wash dùng ở dạng nguyên mẫu sau we khi nói về việc lặp lại hằng ngày."
         },
         {
           "id": "fill5",
-          "before": "You can eat here",
-          "after": "take your food with you. Which do you want?",
+          "before": "Listen. The phone",
+          "after": "ringing again.",
           "answers": [
-            "or"
+            "is"
           ],
-          "explain_vi": "Or nghĩa là hoặc. Nhân viên đưa ra hai lựa chọn rồi hỏi khách muốn chọn cách nào."
+          "explain_vi": "The phone là số ít, đi với is trước ringing."
         },
         {
           "id": "fill6",
-          "before": "I only have notes and coins with me. Can I pay in",
-          "after": "instead of by card?",
+          "before": "No, I",
+          "after": "not free this evening.",
           "answers": [
-            "cash"
+            "am"
           ],
-          "explain_vi": "Pay in cash nghĩa là trả bằng tiền mặt. Người nói chỉ có tiền giấy và tiền xu nên hỏi trả tiền mặt thay cho thẻ."
+          "explain_vi": "Với I, dạng phủ định của be là am not."
         },
         {
           "id": "fill7",
-          "before": "The drink costs forty thousand dong. I gave you fifty thousand, so my",
-          "after": "is ten thousand dong.",
+          "before": "Can I visit you",
+          "after": "Tuesday afternoon?",
           "answers": [
-            "change"
+            "on"
           ],
-          "explain_vi": "Change là tiền thừa trả lại, ở đây là mười nghìn đồng."
+          "explain_vi": "Dùng on trước một buổi có tên thứ cụ thể như Tuesday afternoon."
         },
         {
           "id": "fill8",
-          "before": "Could you cut this lemon",
-          "after": "four slices for my water?",
+          "before": "Will you be here",
+          "after": "half past four?",
           "answers": [
-            "into"
+            "at"
           ],
-          "explain_vi": "Cut into four slices nghĩa là cắt thành bốn lát. Người nói muốn dùng các lát chanh cho ly nước."
+          "explain_vi": "Dùng at trước giờ cụ thể. Half past four là bốn giờ rưỡi."
         },
         {
           "id": "fill9",
-          "before": "The tea is too sweet for me. Next time, please use",
-          "after": "sugar in it.",
+          "before": "Today's Tuesday. We met on Monday. We met",
+          "after": "after work.",
           "answers": [
-            "less"
+            "yesterday"
           ],
-          "explain_vi": "Less sugar nghĩa là ít đường hơn. Người nói muốn bớt đường vì trà quá ngọt."
+          "explain_vi": "Yesterday nghĩa là hôm qua. Nếu hôm nay là thứ Ba thì hôm qua là thứ Hai."
         },
         {
           "id": "fill10",
-          "before": "I'll wait before I take a bite. The bread is still",
-          "after": "hot to eat.",
+          "before": "It is two p.m., so we say good",
+          "after": "to the visitor.",
           "answers": [
-            "too"
+            "afternoon"
           ],
-          "explain_vi": "Too hot to eat nghĩa là nóng đến mức chưa ăn được. Người nói sẽ đợi một lúc."
+          "explain_vi": "Hai giờ chiều (2 p.m.) là buổi chiều, nên chào Good afternoon."
         }
       ]
     }

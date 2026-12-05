@@ -2,50 +2,50 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c01 = {
   "id": "c01",
   "unitNo": 1,
-  "title_vi": "Chào hỏi và làm quen",
+  "title_vi": "Chào hỏi và đánh vần tên",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Hãy tập chào, hỏi và giới thiệu tên, đánh vần tên khi người kia nghe chưa rõ, rồi nói lời tạm biệt.",
+    "intro_vi": "Mai vừa chuyển đến thành phố và ghé quán cà phê lần đầu. Hãy nghe Nam và Mai chào nhau, xác nhận tên và đọc từng chữ cái để ghi đúng tên.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Chọn lời chào theo tình huống. Khi gặp khách buổi sáng, Nam có thể nói Good morning. Hi nghe thân mật hơn. Khi ra về, dùng Bye hoặc Goodbye.",
+        "text_vi": "Dùng am với I, is với he, she hoặc một tên, và are với you. I am rút gọn thành I'm. Khi hỏi để xác nhận, đưa am, is hoặc are lên trước chủ ngữ.",
         "examples": [
           {
-            "en": "Good morning. Come in, please.",
-            "vi": "Chào buổi sáng. Mời bạn vào."
+            "en": "I am Mai. I'm new here.",
+            "vi": "Mình là Mai. Mình mới đến đây."
           },
           {
-            "en": "Hi, Nam! Bye, Nam!",
-            "vi": "Chào Nam! Tạm biệt Nam nhé!"
+            "en": "Are you at the café? Is it open?",
+            "vi": "Bạn đang ở quán à? Quán mở cửa chưa?"
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Giới thiệu tên bằng I'm hoặc My name is. Khi mới làm quen, nói Nice to meet you. Thêm too khi đáp lại lời ấy.",
+        "text_vi": "Khi đọc tên chữ A /eɪ/ và I /aɪ/, lướt liền trong một âm tiết. Với A, bắt đầu với miệng hơi mở, lưỡi ở phía trước, rồi nâng lưỡi lên gần vòm miệng và khép hàm nhẹ. Với I, hạ hàm rộng hơn lúc đầu, rồi cũng nâng lưỡi về phía trước và khép hàm nhẹ. Giữ môi thả lỏng, không chu tròn.",
         "examples": [
           {
-            "en": "I'm Nam. It's nice to meet you, Mai.",
-            "vi": "Mình là Nam. Rất vui được gặp Mai."
+            "en": "A is in both names.",
+            "vi": "Chữ A có trong cả hai tên."
           },
           {
-            "en": "Nice to meet you too, Nam.",
-            "vi": "Mình cũng rất vui được gặp Nam."
+            "en": "The letter I sounds like the word “eye”.",
+            "vi": "Tên chữ I nghe giống từ “eye” (mắt)."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Khi chưa rõ tên, nhờ người kia đánh vần. Lúc nói tiếng Anh, người Việt dễ bỏ âm cuối. Với âm /m/ trong name, khép hai môi. Với /t/ trong meet, chạm đầu lưỡi vào gờ ngay sau răng trên. Tập chậm và tránh thêm âm “ờ” sau âm cuối.",
+        "text_vi": "Khi đánh vần, đọc tên từng chữ theo thứ tự và ngắt nhẹ giữa các chữ. Bảng chữ cái tiếng Anh có 26 chữ theo thứ tự sau. A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.",
         "examples": [
           {
-            "en": "Can you spell your name, please?",
-            "vi": "Bạn đánh vần tên giúp mình nhé?"
+            "en": "Please read the letters one by one.",
+            "vi": "Bạn đọc từng chữ cái một nhé."
           },
           {
-            "en": "Sure. M, A, I.",
-            "vi": "Được chứ. M, A, I."
+            "en": "C, U, P. That's how you spell “cup”.",
+            "vi": "C, U, P. Đó là cách đánh vần từ “cup” (cái tách)."
           }
         ]
       }
@@ -54,14 +54,14 @@ window.BS_UNITS.c01 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "hello",
-      "vi": "xin chào",
+      "en": "hi",
+      "vi": "chào",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "hi",
-      "vi": "chào",
+      "en": "hello",
+      "vi": "xin chào",
       "group": "focus"
     },
     {
@@ -90,302 +90,302 @@ window.BS_UNITS.c01 = {
     },
     {
       "id": "v7",
-      "en": "bye",
-      "vi": "chào nhé",
-      "group": "focus"
-    },
-    {
-      "id": "v8",
-      "en": "name",
-      "vi": "tên",
-      "group": "focus"
-    },
-    {
-      "id": "v9",
-      "en": "first name",
-      "vi": "tên riêng",
-      "group": "focus"
-    },
-    {
-      "id": "v10",
-      "en": "last name",
-      "vi": "họ",
-      "group": "focus"
-    },
-    {
-      "id": "v11",
-      "en": "meet",
-      "vi": "gặp, làm quen",
-      "group": "focus"
-    },
-    {
-      "id": "v12",
-      "en": "nice",
-      "vi": "dễ mến, vui",
-      "group": "focus"
-    },
-    {
-      "id": "v13",
       "en": "welcome",
       "vi": "chào mừng",
       "group": "focus"
     },
     {
-      "id": "v14",
-      "en": "friend",
-      "vi": "bạn",
+      "id": "v8",
+      "en": "meet",
+      "vi": "gặp, làm quen",
       "group": "focus"
     },
     {
-      "id": "v15",
-      "en": "guest",
-      "vi": "khách",
+      "id": "v9",
+      "en": "glad",
+      "vi": "vui",
       "group": "focus"
     },
     {
-      "id": "v16",
-      "en": "barista",
-      "vi": "nhân viên pha chế cà phê",
-      "group": "focus"
-    },
-    {
-      "id": "v17",
-      "en": "café",
-      "vi": "quán cà phê",
-      "group": "focus"
-    },
-    {
-      "id": "v18",
-      "en": "counter",
-      "vi": "quầy",
-      "group": "focus"
-    },
-    {
-      "id": "v19",
-      "en": "coffee",
-      "vi": "cà phê",
-      "group": "focus"
-    },
-    {
-      "id": "v20",
-      "en": "cup",
-      "vi": "tách",
-      "group": "focus"
-    },
-    {
-      "id": "v21",
-      "en": "please",
-      "vi": "làm ơn, xin mời",
-      "group": "focus"
-    },
-    {
-      "id": "v22",
+      "id": "v10",
       "en": "thanks",
       "vi": "cảm ơn",
       "group": "focus"
     },
     {
-      "id": "v23",
-      "en": "sorry",
-      "vi": "xin lỗi",
+      "id": "v11",
+      "en": "please",
+      "vi": "làm ơn, xin mời",
       "group": "focus"
     },
     {
-      "id": "v24",
+      "id": "v12",
+      "en": "name",
+      "vi": "tên",
+      "group": "focus"
+    },
+    {
+      "id": "v13",
+      "en": "first name",
+      "vi": "tên riêng",
+      "group": "focus"
+    },
+    {
+      "id": "v14",
+      "en": "last name",
+      "vi": "họ",
+      "group": "focus"
+    },
+    {
+      "id": "v15",
       "en": "spell",
       "vi": "đánh vần",
       "group": "focus"
     },
     {
-      "id": "v25",
+      "id": "v16",
+      "en": "alphabet",
+      "vi": "bảng chữ cái",
+      "group": "focus"
+    },
+    {
+      "id": "v17",
       "en": "letter",
       "vi": "chữ cái",
       "group": "focus"
     },
     {
-      "id": "v26",
-      "en": "repeat",
-      "vi": "nhắc lại",
+      "id": "v18",
+      "en": "start",
+      "vi": "bắt đầu",
       "group": "focus"
     },
     {
-      "id": "v27",
+      "id": "v19",
+      "en": "end",
+      "vi": "kết thúc",
+      "group": "focus"
+    },
+    {
+      "id": "v20",
+      "en": "say",
+      "vi": "nói",
+      "group": "focus"
+    },
+    {
+      "id": "v21",
+      "en": "write",
+      "vi": "viết",
+      "group": "focus"
+    },
+    {
+      "id": "v22",
+      "en": "hear",
+      "vi": "nghe thấy",
+      "group": "focus"
+    },
+    {
+      "id": "v23",
       "en": "slowly",
       "vi": "chậm rãi",
       "group": "focus"
     },
     {
-      "id": "v28",
-      "en": "right",
-      "vi": "đúng",
-      "group": "focus"
-    },
-    {
-      "id": "v29",
+      "id": "v24",
       "en": "again",
       "vi": "lại, một lần nữa",
       "group": "focus"
     },
     {
+      "id": "v25",
+      "en": "right",
+      "vi": "đúng",
+      "group": "focus"
+    },
+    {
+      "id": "v26",
+      "en": "café",
+      "vi": "quán cà phê",
+      "group": "focus"
+    },
+    {
+      "id": "v27",
+      "en": "barista",
+      "vi": "nhân viên pha chế cà phê",
+      "group": "focus"
+    },
+    {
+      "id": "v28",
+      "en": "customer",
+      "vi": "khách hàng",
+      "group": "focus"
+    },
+    {
+      "id": "v29",
+      "en": "counter",
+      "vi": "quầy",
+      "group": "focus"
+    },
+    {
       "id": "v30",
-      "en": "later",
-      "vi": "lát nữa, sau này",
+      "en": "name tag",
+      "vi": "thẻ tên",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "Good afternoon!",
-      "vi": "Chào buổi chiều!",
-      "group_vi": "Chào và làm quen"
+      "en": "Good morning!",
+      "vi": "Chào buổi sáng!",
+      "group_vi": "Chào và đón khách"
     },
     {
       "id": "p2",
-      "en": "Hello there!",
-      "vi": "Chào bạn!",
-      "group_vi": "Chào và làm quen"
+      "en": "Welcome to our café!",
+      "vi": "Chào mừng bạn đến quán cà phê của chúng mình!",
+      "group_vi": "Chào và đón khách"
     },
     {
       "id": "p3",
-      "en": "Welcome in!",
-      "vi": "Chào mừng bạn vào quán!",
-      "group_vi": "Chào và làm quen"
+      "en": "Nice to meet you.",
+      "vi": "Rất vui được gặp bạn.",
+      "group_vi": "Chào và đón khách"
     },
     {
       "id": "p4",
-      "en": "What's your name?",
-      "vi": "Bạn tên gì?",
-      "group_vi": "Chào và làm quen"
+      "en": "Nice to meet you, too.",
+      "vi": "Mình cũng rất vui được gặp bạn.",
+      "group_vi": "Chào và đón khách"
     },
     {
       "id": "p5",
-      "en": "My name is Mai.",
-      "vi": "Mình tên Mai.",
-      "group_vi": "Chào và làm quen"
+      "en": "See you next time!",
+      "vi": "Hẹn gặp lại lần sau!",
+      "group_vi": "Chào và đón khách"
     },
     {
       "id": "p6",
-      "en": "Nice to meet you.",
-      "vi": "Rất vui được gặp bạn.",
-      "group_vi": "Chào và làm quen"
+      "en": "May I have your name?",
+      "vi": "Cho mình hỏi tên bạn nhé?",
+      "group_vi": "Hỏi và xác nhận tên"
     },
     {
       "id": "p7",
-      "en": "Nice to meet you, too.",
-      "vi": "Mình cũng rất vui được gặp bạn.",
-      "group_vi": "Chào và làm quen"
+      "en": "My name's Nam.",
+      "vi": "Mình tên Nam.",
+      "group_vi": "Hỏi và xác nhận tên"
     },
     {
       "id": "p8",
-      "en": "How do you spell that?",
-      "vi": "Bạn đánh vần từ đó thế nào?",
-      "group_vi": "Nghe và đánh vần"
+      "en": "Yes, I am.",
+      "vi": "Vâng, đúng rồi.",
+      "group_vi": "Hỏi và xác nhận tên"
     },
     {
       "id": "p9",
-      "en": "A as in apple.",
-      "vi": "Chữ A như trong từ apple.",
-      "group_vi": "Nghe và đánh vần"
+      "en": "No, I'm not.",
+      "vi": "Không, mình không phải.",
+      "group_vi": "Hỏi và xác nhận tên"
     },
     {
       "id": "p10",
-      "en": "One more time, please.",
-      "vi": "Làm ơn nói lại một lần nữa.",
-      "group_vi": "Nghe và đánh vần"
+      "en": "Could you spell that for me?",
+      "vi": "Bạn đánh vần giúp mình được không?",
+      "group_vi": "Đánh vần và nghe lại"
     },
     {
       "id": "p11",
-      "en": "Could you say that slowly?",
-      "vi": "Bạn nói chậm lại được không?",
-      "group_vi": "Nghe và đánh vần"
+      "en": "Sorry, I didn't catch that.",
+      "vi": "Xin lỗi, mình nghe chưa rõ.",
+      "group_vi": "Đánh vần và nghe lại"
     },
     {
       "id": "p12",
-      "en": "See you later.",
-      "vi": "Hẹn gặp lại sau nhé.",
-      "group_vi": "Tạm biệt"
+      "en": "A little slower, please.",
+      "vi": "Bạn nói chậm hơn một chút nhé.",
+      "group_vi": "Đánh vần và nghe lại"
     },
     {
       "id": "p13",
-      "en": "Have a good day!",
-      "vi": "Chúc bạn một ngày tốt lành!",
-      "group_vi": "Tạm biệt"
+      "en": "M as in “milk”.",
+      "vi": "Chữ M như trong từ “milk” (sữa).",
+      "group_vi": "Đánh vần và nghe lại"
     },
     {
       "id": "p14",
-      "en": "Bye for now!",
-      "vi": "Tạm biệt nhé!",
-      "group_vi": "Tạm biệt"
+      "en": "Is that the right spelling?",
+      "vi": "Đánh vần vậy đúng chưa?",
+      "group_vi": "Đánh vần và nghe lại"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "Good evening. Welcome to our café.",
-      "vi": "Chào buổi tối. Chào mừng bạn đến quán."
+      "en": "Good afternoon, and welcome to the city!",
+      "vi": "Chào buổi chiều và chào mừng bạn đến thành phố!"
     },
     {
       "id": "s2",
-      "en": "Hi, I'm Mai. And you?",
-      "vi": "Chào, mình là Mai. Còn bạn?"
+      "en": "I'm at the counter, ready to help.",
+      "vi": "Mình ở quầy, sẵn sàng giúp bạn."
     },
     {
       "id": "s3",
-      "en": "Your name is Nam, right?",
-      "vi": "Bạn tên Nam, đúng không?"
+      "en": "Nam is the barista today.",
+      "vi": "Hôm nay Nam là người pha chế."
     },
     {
       "id": "s4",
-      "en": "It's N, A, M. Three letters.",
-      "vi": "Tên mình đánh vần là N, A, M. Ba chữ cái."
+      "en": "Hello, I just moved to this city.",
+      "vi": "Xin chào, mình vừa chuyển đến thành phố này."
     },
     {
       "id": "s5",
-      "en": "I'm glad we met.",
-      "vi": "Mình vui vì đã làm quen với bạn."
+      "en": "My name has three letters.",
+      "vi": "Tên mình có ba chữ cái."
     },
     {
       "id": "s6",
-      "en": "Thanks for the coffee. Bye!",
-      "vi": "Cảm ơn vì ly cà phê nhé. Tạm biệt!"
+      "en": "Please say the middle letter again.",
+      "vi": "Bạn đọc lại chữ cái ở giữa nhé."
     }
   ],
-  "sentences_title_vi": "Câu mẫu ở quán cà phê",
+  "sentences_title_vi": "Nghe lời chào và cách hỏi tên",
   "exercises": [
     {
       "id": "qr",
       "type": "qr",
-      "instruction_vi": "Nghe câu nói và ba lựa chọn, rồi chọn lời đáp hợp nhất.",
+      "instruction_vi": "Nghe câu nói và ba lựa chọn, rồi chọn lời đáp phù hợp.",
       "items": [
         {
           "id": "qr1",
-          "kind": "statement",
+          "kind": "where",
           "q": {
-            "en": "Welcome to our little coffee shop!",
-            "vi": "Chào mừng bạn đến quán cà phê nhỏ của chúng mình!"
+            "en": "Where do I write my name?",
+            "vi": "Mình viết tên ở đâu?"
           },
-          "answer": "A",
-          "explain_vi": "Đáp lại lời chào đón bằng lời cảm ơn.",
+          "answer": "B",
+          "explain_vi": "On this card chỉ chỗ để viết tên.",
           "options": [
             {
               "label": "A",
-              "en": "Thanks. Glad to be here!",
-              "vi": "Cảm ơn. Mình rất vui được đến đây!"
+              "en": "In big letters.",
+              "vi": "Bằng chữ cái viết to.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói cách viết."
             },
             {
               "label": "B",
-              "en": "Good night!",
-              "vi": "Chúc ngủ ngon!",
-              "trap": "related-word",
-              "why_vi": "Câu này dùng khi chia tay buổi tối hoặc chúc ngủ ngon, còn Nam vừa chào đón khách."
+              "en": "On this card.",
+              "vi": "Trên tấm thẻ này."
             },
             {
               "label": "C",
-              "en": "I'm at work.",
-              "vi": "Mình đang ở chỗ làm.",
+              "en": "N, then A.",
+              "vi": "Chữ N, rồi tới chữ A.",
               "trap": "related-word",
-              "why_vi": "Câu này nói bạn đang ở đâu."
+              "why_vi": "Câu này đọc hai chữ cái."
             }
           ]
         },
@@ -397,119 +397,119 @@ window.BS_UNITS.c01 = {
             "vi": "Mình gọi bạn là gì?"
           },
           "answer": "C",
-          "explain_vi": "Người nghe cần cho biết tên muốn người kia gọi.",
+          "explain_vi": "Người nói muốn biết tên để xưng hô.",
           "options": [
             {
               "label": "A",
-              "en": "At eight.",
-              "vi": "Lúc tám giờ.",
+              "en": "That's my last name.",
+              "vi": "Đó là họ của mình.",
               "trap": "related-word",
-              "why_vi": "Đây là câu trả lời về thời gian."
+              "why_vi": "Câu này nói về một cái tên đã được nêu."
             },
             {
               "label": "B",
-              "en": "On my phone.",
-              "vi": "Trên điện thoại của mình.",
+              "en": "That's your name tag.",
+              "vi": "Đó là thẻ tên của bạn.",
               "trap": "related-word",
-              "why_vi": "Call ở đây là gọi bằng tên, và câu hỏi không nói đến điện thoại."
+              "why_vi": "Câu này chỉ thẻ tên của người hỏi."
             },
             {
               "label": "C",
-              "en": "I'm Mai.",
-              "vi": "Mình là Mai."
+              "en": "I go by Mai.",
+              "vi": "Mọi người gọi mình là Mai."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "statement",
+          "kind": "yesno",
           "q": {
-            "en": "It's good to see you again.",
-            "vi": "Rất vui được gặp lại bạn."
+            "en": "Are you here to pick up a name tag?",
+            "vi": "Bạn đến để lấy thẻ tên phải không?"
           },
-          "answer": "B",
-          "explain_vi": "Same here nghĩa là mình cũng vậy, đáp lại lời chào khi gặp lại Nam.",
+          "answer": "A",
+          "explain_vi": "Yes xác nhận mục đích người nói đến đây.",
           "options": [
             {
               "label": "A",
-              "en": "It's near the door.",
-              "vi": "Nó ở gần cửa.",
-              "trap": "related-word",
-              "why_vi": "Không ai hỏi vị trí."
+              "en": "Yes, I need one.",
+              "vi": "Vâng, mình cần một cái."
             },
             {
               "label": "B",
-              "en": "Same here, Nam.",
-              "vi": "Mình cũng vui được gặp lại bạn."
+              "en": "Near the front door.",
+              "vi": "Gần cửa ra vào.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "C",
-              "en": "Yes, it's hot.",
-              "vi": "Vâng, nó nóng.",
+              "en": "In big black letters.",
+              "vi": "Bằng chữ cái to màu đen.",
               "trap": "related-word",
-              "why_vi": "Không ai hỏi đồ uống nóng hay lạnh."
+              "why_vi": "Câu này mô tả cách viết chữ trên thẻ."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "how",
+          "kind": "which",
           "q": {
-            "en": "How do you spell Mai?",
-            "vi": "Bạn đánh vần Mai thế nào?"
+            "en": "What should I put at the end of this name?",
+            "vi": "Mình nên viết chữ gì ở cuối tên này?"
           },
-          "answer": "B",
-          "explain_vi": "Tên Mai gồm ba chữ theo thứ tự M, A, I.",
+          "answer": "C",
+          "explain_vi": "An N cho biết chữ cái đứng cuối tên.",
           "options": [
             {
               "label": "A",
-              "en": "M, I, A.",
-              "vi": "M, I, A.",
+              "en": "Four letters in all.",
+              "vi": "Tổng cộng bốn chữ cái.",
               "trap": "related-word",
-              "why_vi": "Hai chữ cuối bị đảo thứ tự."
+              "why_vi": "Câu này cho biết số chữ cái."
             },
             {
               "label": "B",
-              "en": "M, A, I.",
-              "vi": "M, A, I."
+              "en": "Yes, that's my name.",
+              "vi": "Đúng, đó là tên mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này xác nhận tên."
             },
             {
               "label": "C",
-              "en": "M, A, Y.",
-              "vi": "M, A, Y.",
-              "trap": "related-word",
-              "why_vi": "Chữ cuối là I."
+              "en": "An N.",
+              "vi": "Chữ N."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "statement",
+          "kind": "request",
           "q": {
-            "en": "Bye, Mai!",
-            "vi": "Tạm biệt Mai nhé!"
+            "en": "Can you speak up, please?",
+            "vi": "Bạn nói to hơn được không?"
           },
           "answer": "A",
-          "explain_vi": "Take care! là lời đáp tự nhiên khi người kia tạm biệt.",
+          "explain_vi": "Sure, I'll talk louder đồng ý nói to hơn.",
           "options": [
             {
               "label": "A",
-              "en": "Take care!",
-              "vi": "Giữ gìn sức khỏe nhé!"
+              "en": "Sure, I'll talk louder.",
+              "vi": "Được, mình sẽ nói to hơn."
             },
             {
               "label": "B",
-              "en": "You too!",
-              "vi": "Bạn cũng vậy nhé!",
+              "en": "Yes, I can hear you.",
+              "vi": "Ừ, mình nghe thấy bạn.",
               "trap": "related-word",
-              "why_vi": "Bye là lời tạm biệt. You too thường dùng để đáp lại lời chúc."
+              "why_vi": "Người hỏi muốn nghe người kia rõ hơn."
             },
             {
               "label": "C",
-              "en": "Yes, please.",
-              "vi": "Vâng, làm ơn.",
+              "en": "You can write it here.",
+              "vi": "Bạn có thể viết ở đây.",
               "trap": "related-word",
-              "why_vi": "Dùng khi nhận lời mời hoặc lời đề nghị."
+              "why_vi": "Câu này chỉ chỗ để viết."
             }
           ]
         },
@@ -517,185 +517,185 @@ window.BS_UNITS.c01 = {
           "id": "qr6",
           "kind": "who",
           "q": {
-            "en": "Who works here?",
-            "vi": "Ai làm việc ở đây?"
+            "en": "Who is the man behind the counter?",
+            "vi": "Người đàn ông sau quầy là ai?"
           },
-          "answer": "A",
-          "explain_vi": "Who hỏi về người. Nam là nhân viên của quán.",
+          "answer": "B",
+          "explain_vi": "That's Nam cho biết người đó là ai.",
           "options": [
             {
               "label": "A",
-              "en": "Nam does.",
-              "vi": "Nam làm ở đây."
+              "en": "It's on the table.",
+              "vi": "Nó ở trên bàn.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ vị trí của một vật."
             },
             {
               "label": "B",
-              "en": "By the window.",
-              "vi": "Cạnh cửa sổ.",
-              "trap": "related-word",
-              "why_vi": "Đây là câu trả lời về vị trí."
+              "en": "Oh, that's Nam.",
+              "vi": "Ồ, đó là Nam."
             },
             {
               "label": "C",
-              "en": "On Monday.",
-              "vi": "Vào thứ Hai.",
+              "en": "Yes, it is.",
+              "vi": "Vâng, đúng vậy.",
               "trap": "related-word",
-              "why_vi": "Đây là câu trả lời về ngày."
+              "why_vi": "Câu hỏi cần tên hoặc cách xác định người đó."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "yesno",
+          "kind": "statement",
           "q": {
-            "en": "Are you Mai?",
-            "vi": "Bạn là Mai phải không?"
+            "en": "We're happy you're here. Welcome!",
+            "vi": "Chúng mình vui vì bạn đến. Chào mừng bạn!"
           },
           "answer": "C",
-          "explain_vi": "Yes, I am xác nhận người nói tên Mai.",
+          "explain_vi": "Lời cảm ơn đáp lại sự đón tiếp.",
           "options": [
             {
               "label": "A",
-              "en": "Here it is.",
-              "vi": "Nó đây.",
+              "en": "Your cup is over there.",
+              "vi": "Tách của bạn ở đằng kia.",
               "trap": "related-word",
-              "why_vi": "Thường nói khi đưa hoặc chỉ một món đồ."
+              "why_vi": "Câu này chỉ vị trí chiếc tách."
             },
             {
               "label": "B",
-              "en": "It's for Nam.",
-              "vi": "Cái này dành cho Nam.",
+              "en": "The café opens at seven.",
+              "vi": "Quán mở cửa lúc bảy giờ.",
               "trap": "related-word",
-              "why_vi": "Đây là câu nói về người nhận đồ."
+              "why_vi": "Câu này thông báo giờ mở cửa."
             },
             {
               "label": "C",
-              "en": "Yes, I am.",
-              "vi": "Đúng, mình là Mai."
+              "en": "Thank you for having me.",
+              "vi": "Cảm ơn vì đã đón tiếp mình."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "request",
+          "kind": "how",
           "q": {
-            "en": "Can you say your name again?",
-            "vi": "Bạn nói lại tên được không?"
+            "en": "How many letters are in the alphabet?",
+            "vi": "Bảng chữ cái có bao nhiêu chữ?"
           },
-          "answer": "A",
-          "explain_vi": "Mai nhắc lại tên ngay sau khi đồng ý.",
+          "answer": "B",
+          "explain_vi": "Twenty-six cho biết số lượng chữ cái.",
           "options": [
             {
               "label": "A",
-              "en": "Sure, it's Mai.",
-              "vi": "Được, mình tên Mai."
+              "en": "From A to Z.",
+              "vi": "Từ A đến Z.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói chữ đầu và chữ cuối."
             },
             {
               "label": "B",
-              "en": "It's late.",
-              "vi": "Muộn rồi.",
-              "trap": "related-word",
-              "why_vi": "Không nhắc lại tên."
+              "en": "Twenty-six.",
+              "vi": "Hai mươi sáu."
             },
             {
               "label": "C",
-              "en": "That's my cup.",
-              "vi": "Đó là tách của mình.",
+              "en": "After the letter B.",
+              "vi": "Sau chữ B.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về chiếc tách."
+              "why_vi": "Câu này nói vị trí của một chữ cái."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "statement",
+          "kind": "what",
           "q": {
-            "en": "Have a lovely afternoon!",
-            "vi": "Chúc bạn một buổi chiều vui vẻ!"
+            "en": "What's the first letter on the card?",
+            "vi": "Chữ cái đầu tiên trên thẻ là chữ gì?"
           },
-          "answer": "B",
-          "explain_vi": "Khi nhận lời chúc, có thể cảm ơn và chúc lại người kia.",
+          "answer": "A",
+          "explain_vi": "An S cho biết chữ cái đứng đầu.",
           "options": [
             {
               "label": "A",
-              "en": "This is my first visit.",
-              "vi": "Đây là lần đầu mình đến.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về lần ghé quán."
+              "en": "An S.",
+              "vi": "Chữ S."
             },
             {
               "label": "B",
-              "en": "Thanks, you too!",
-              "vi": "Cảm ơn, bạn cũng vậy!"
+              "en": "Yes, it fits here.",
+              "vi": "Có, nó vừa chỗ này.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói tên có vừa chỗ viết hay không."
             },
             {
               "label": "C",
-              "en": "Three letters.",
-              "vi": "Ba chữ cái.",
+              "en": "On the second line.",
+              "vi": "Trên dòng thứ hai.",
               "trap": "related-word",
-              "why_vi": "Chỉ phù hợp khi nói về số chữ cái."
+              "why_vi": "Câu này nói vị trí viết tên."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "how",
+          "kind": "what",
           "q": {
-            "en": "How are you today?",
-            "vi": "Hôm nay bạn khỏe không?"
+            "en": "What does your name tag say?",
+            "vi": "Thẻ tên của bạn ghi gì?"
           },
-          "answer": "C",
-          "explain_vi": "Câu hỏi thăm sức khỏe. I'm good trả lời trực tiếp.",
+          "answer": "B",
+          "explain_vi": "It says “Mai” cho biết chữ ghi trên thẻ.",
           "options": [
             {
               "label": "A",
-              "en": "I start at nine.",
-              "vi": "Mình bắt đầu lúc chín giờ.",
+              "en": "It's next to the cup.",
+              "vi": "Nó ở cạnh cái tách.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về giờ bắt đầu."
+              "why_vi": "Câu này cho biết thẻ nằm ở đâu."
             },
             {
               "label": "B",
-              "en": "At the café.",
-              "vi": "Ở quán cà phê.",
-              "trap": "related-word",
-              "why_vi": "Đây là câu trả lời cho câu hỏi ở đâu."
+              "en": "It says “Mai”.",
+              "vi": "Thẻ ghi “Mai”."
             },
             {
               "label": "C",
-              "en": "I'm good, thanks.",
-              "vi": "Mình khỏe, cảm ơn."
+              "en": "It's made of paper.",
+              "vi": "Nó làm bằng giấy.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về chất liệu của thẻ."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "what",
+          "kind": "request",
           "q": {
-            "en": "What is the first letter of Nam?",
-            "vi": "Chữ đầu tiên trong tên Nam là gì?"
+            "en": "Can you spell the word “dog”?",
+            "vi": "Bạn đánh vần từ “dog” được không?"
           },
           "answer": "C",
-          "explain_vi": "Nam bắt đầu bằng chữ N.",
+          "explain_vi": "Sure cùng cách đọc từng chữ đáp lại lời nhờ.",
           "options": [
             {
               "label": "A",
-              "en": "A",
-              "vi": "Chữ A.",
+              "en": "It's a short word.",
+              "vi": "Đó là một từ ngắn.",
               "trap": "related-word",
-              "why_vi": "A là chữ thứ hai."
+              "why_vi": "Câu này mô tả độ dài của từ."
             },
             {
               "label": "B",
-              "en": "M",
-              "vi": "Chữ M.",
+              "en": "It sounds like “log”.",
+              "vi": "Nó nghe giống từ “log”.",
               "trap": "related-word",
-              "why_vi": "M là chữ cuối."
+              "why_vi": "Câu này so sánh âm của hai từ."
             },
             {
               "label": "C",
-              "en": "N",
-              "vi": "Chữ N."
+              "en": "Sure. D, O, G.",
+              "vi": "Được. D, O, G."
             }
           ]
         },
@@ -703,30 +703,30 @@ window.BS_UNITS.c01 = {
           "id": "qr12",
           "kind": "statement",
           "q": {
-            "en": "Sorry, I didn't hear you.",
-            "vi": "Xin lỗi, mình nghe không rõ."
+            "en": "I'm off now. Enjoy your coffee!",
+            "vi": "Mình đi đây. Bạn uống cà phê ngon miệng nhé!"
           },
-          "answer": "B",
-          "explain_vi": "Đáp lại bằng cách đề nghị nhắc lại điều vừa nói.",
+          "answer": "A",
+          "explain_vi": "Lời cảm ơn và tạm biệt hợp với lời chúc lúc ra về.",
           "options": [
             {
               "label": "A",
-              "en": "I'm early.",
-              "vi": "Mình đến sớm.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về giờ đến."
+              "en": "Thank you. Take care!",
+              "vi": "Cảm ơn bạn. Giữ gìn sức khỏe nhé!"
             },
             {
               "label": "B",
-              "en": "I'll say it once more.",
-              "vi": "Mình sẽ nói lại một lần nữa."
+              "en": "The cup is mine.",
+              "vi": "Cái tách là của mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói chiếc tách thuộc về ai."
             },
             {
               "label": "C",
-              "en": "It's mine.",
-              "vi": "Cái đó là của mình.",
+              "en": "The pen is over there.",
+              "vi": "Cây bút ở đằng kia.",
               "trap": "related-word",
-              "why_vi": "Câu này nói món đồ thuộc về ai."
+              "why_vi": "Câu này chỉ chỗ để bút."
             }
           ]
         }
@@ -735,7 +735,7 @@ window.BS_UNITS.c01 = {
     {
       "id": "conv",
       "type": "conv",
-      "instruction_vi": "Đọc ba câu hỏi, nghe cuộc trò chuyện của Mai và Nam rồi chọn đáp án.",
+      "instruction_vi": "Nghe từng đoạn hội thoại rồi trả lời ba câu hỏi.",
       "sets": [
         {
           "id": "dialog1",
@@ -755,33 +755,33 @@ window.BS_UNITS.c01 = {
           "lines": [
             {
               "s": "N",
-              "en": "Good morning. Is this your first time here?",
-              "vi": "Chào buổi sáng. Đây là lần đầu bạn đến đây à?"
+              "en": "Morning! What can I get you?",
+              "vi": "Chào buổi sáng! Bạn muốn dùng gì?"
             },
             {
               "s": "M",
-              "en": "Yes, it is. I'm Mai.",
-              "vi": "Vâng. Mình là Mai."
+              "en": "A coffee, please. It's my first time here.",
+              "vi": "Cho mình một ly cà phê nhé. Đây là lần đầu mình đến quán."
             },
             {
               "s": "N",
-              "en": "I'm Nam. I work here.",
-              "vi": "Mình là Nam. Mình làm việc ở đây."
+              "en": "Please wait a minute.",
+              "vi": "Bạn đợi mình một lát nhé."
             },
             {
               "s": "M",
-              "en": "Oh, hello there.",
-              "vi": "Ồ, chào bạn."
+              "en": "Sure. Are you Nam?",
+              "vi": "Được chứ. Bạn là Nam phải không?"
             },
             {
               "s": "N",
-              "en": "You too. Would you like a seat by the window?",
-              "vi": "Mình cũng vậy. Bạn muốn ngồi cạnh cửa sổ không?"
+              "en": "That's me. Here's your coffee.",
+              "vi": "Đúng rồi. Cà phê của bạn đây."
             },
             {
               "s": "M",
-              "en": "Yes, please. I can wait there.",
-              "vi": "Vâng, cảm ơn. Mình có thể đợi ở đó."
+              "en": "Thanks. This is a lovely café.",
+              "vi": "Cảm ơn. Quán dễ thương quá."
             }
           ],
           "questions": [
@@ -790,39 +790,39 @@ window.BS_UNITS.c01 = {
               "kind": "detail",
               "q": {
                 "en": "When do they meet?",
-                "vi": "Họ gặp nhau lúc nào?"
+                "vi": "Họ gặp nhau vào lúc nào?"
               },
-              "answer": "A",
+              "answer": "B",
               "evidence": [
                 0
               ],
-              "explain_vi": "Nam dùng lời chào buổi sáng.",
+              "explain_vi": "Lời chào ở đầu đoạn cho biết hai người gặp nhau vào buổi sáng.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Before noon",
-                  "vi": "Trước buổi trưa"
+                  "en": "At night",
+                  "vi": "Vào ban đêm",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam chào buổi sáng."
                 },
                 {
                   "label": "B",
-                  "en": "After lunch",
-                  "vi": "Sau bữa trưa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Họ gặp nhau buổi sáng."
+                  "en": "In the morning",
+                  "vi": "Vào buổi sáng"
                 },
                 {
                   "label": "C",
                   "en": "In the evening",
                   "vi": "Vào buổi tối",
                   "trap": "wrong-detail",
-                  "why_vi": "Good morning là lời chào ban sáng."
+                  "why_vi": "Nam chào buổi sáng."
                 },
                 {
                   "label": "D",
-                  "en": "At midnight",
-                  "vi": "Lúc nửa đêm",
+                  "en": "In the afternoon",
+                  "vi": "Vào buổi chiều",
                   "trap": "wrong-detail",
-                  "why_vi": "Lời chào cho biết đây là buổi sáng."
+                  "why_vi": "Nam chào buổi sáng."
                 }
               ]
             },
@@ -830,40 +830,40 @@ window.BS_UNITS.c01 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "What do we learn about Mai?",
-                "vi": "Ta biết gì về Mai?"
+                "en": "What does the man ask the customer to do?",
+                "vi": "Nam nhờ khách làm gì?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
-                1
+                2
               ],
-              "explain_vi": "Mai xác nhận đây là lần đầu bạn ấy đến quán.",
+              "explain_vi": "Nam nói sẽ ra phục vụ sau một lát.",
               "options": [
                 {
                   "label": "A",
-                  "en": "She owns the café.",
-                  "vi": "Bạn ấy là chủ quán.",
+                  "en": "Come back later",
+                  "vi": "Quay lại sau",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai là khách ghé quán."
+                  "why_vi": "Nam sẽ phục vụ khách ngay tại quán."
                 },
                 {
                   "label": "B",
-                  "en": "She is a new visitor.",
-                  "vi": "Bạn ấy là khách mới."
+                  "en": "Say that again",
+                  "vi": "Nói lại",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam không nhờ khách nhắc lại."
                 },
                 {
                   "label": "C",
-                  "en": "She works with Nam.",
-                  "vi": "Bạn ấy làm cùng Nam.",
+                  "en": "Write her name",
+                  "vi": "Viết tên mình",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói mình làm ở quán, còn Mai ghé quán lần đầu."
+                  "why_vi": "Nam chưa nhờ khách viết tên."
                 },
                 {
                   "label": "D",
-                  "en": "She comes every week.",
-                  "vi": "Bạn ấy đến mỗi tuần.",
-                  "trap": "wrong-detail",
-                  "why_vi": "Đây là lần đầu Mai đến."
+                  "en": "Wait a moment",
+                  "vi": "Đợi một lát"
                 }
               ]
             },
@@ -871,41 +871,40 @@ window.BS_UNITS.c01 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "Where will Mai wait?",
-                "vi": "Mai sẽ đợi ở đâu?"
+                "en": "What does the customer get?",
+                "vi": "Khách nhận được gì?"
               },
-              "answer": "C",
+              "answer": "A",
               "evidence": [
-                4,
-                5
+                4
               ],
-              "explain_vi": "Nam mời Mai ngồi cạnh cửa sổ và Mai đồng ý đợi ở đó.",
+              "explain_vi": "Nam đưa cà phê cho Mai.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Near the door",
-                  "vi": "Gần cửa ra vào",
-                  "trap": "wrong-detail",
-                  "why_vi": "Họ không nói đến chỗ cạnh cửa ra vào."
+                  "en": "Coffee",
+                  "vi": "Cà phê"
                 },
                 {
                   "label": "B",
-                  "en": "Behind the counter",
-                  "vi": "Sau quầy",
+                  "en": "Hot water",
+                  "vi": "Nước nóng",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam không mời Mai vào sau quầy."
+                  "why_vi": "Nam đưa cà phê."
                 },
                 {
                   "label": "C",
-                  "en": "Next to the window",
-                  "vi": "Cạnh cửa sổ"
+                  "en": "Juice",
+                  "vi": "Nước ép",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam đưa cà phê."
                 },
                 {
                   "label": "D",
-                  "en": "Outside the café",
-                  "vi": "Bên ngoài quán",
+                  "en": "Hot tea",
+                  "vi": "Trà nóng",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai chọn một chỗ ngồi trong quán."
+                  "why_vi": "Nam đưa cà phê."
                 }
               ]
             }
@@ -929,33 +928,33 @@ window.BS_UNITS.c01 = {
           "lines": [
             {
               "s": "N",
-              "en": "Your coffee is ready. Is that Mai with an I?",
-              "vi": "Cà phê của bạn xong rồi. Tên Mai có chữ I phải không?"
+              "en": "And are you Mai?",
+              "vi": "Còn bạn là Mai phải không?"
             },
             {
               "s": "M",
-              "en": "Yes. It's M, A, I.",
-              "vi": "Đúng rồi. Đánh vần là M, A, I."
+              "en": "Yes. M, A, I. The last letter is I.",
+              "vi": "Đúng rồi. M, A, I. Chữ cuối là I."
             },
             {
               "s": "N",
-              "en": "Got it. Here's your cup, Mai.",
-              "vi": "Mình hiểu rồi. Tách của bạn đây, Mai."
+              "en": "Got it. I'll put that on your receipt.",
+              "vi": "Mình hiểu rồi. Mình sẽ ghi tên lên hóa đơn cho bạn."
             },
             {
               "s": "M",
-              "en": "Thanks, Nam. I have to go now.",
-              "vi": "Cảm ơn Nam. Giờ mình phải đi rồi."
+              "en": "Thanks! And is your name N, A, M?",
+              "vi": "Cảm ơn bạn! Còn tên bạn đánh vần là N, A, M phải không?"
             },
             {
               "s": "N",
-              "en": "All right. See you next time!",
-              "vi": "Được rồi. Hẹn gặp lần sau!"
+              "en": "Yes, that's it. Here's a napkin, too.",
+              "vi": "Đúng rồi. Mình gửi bạn thêm một chiếc khăn giấy."
             },
             {
               "s": "M",
-              "en": "See you tomorrow!",
-              "vi": "Hẹn gặp bạn ngày mai!"
+              "en": "Thanks, Nam. I'll sit by the door.",
+              "vi": "Cảm ơn Nam. Mình sẽ ngồi cạnh cửa ra vào."
             }
           ],
           "questions": [
@@ -963,40 +962,40 @@ window.BS_UNITS.c01 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "Which letter does Nam check?",
-                "vi": "Nam xác nhận chữ cái nào?"
+                "en": "Where can the man write the customer's name?",
+                "vi": "Nam có thể ghi tên khách ở đâu?"
               },
-              "answer": "D",
+              "answer": "C",
               "evidence": [
-                0
+                2
               ],
-              "explain_vi": "Nam hỏi tên Mai có chữ I hay không.",
+              "explain_vi": "Nam nói sẽ ghi tên lên hóa đơn.",
               "options": [
                 {
                   "label": "A",
-                  "en": "M",
-                  "vi": "M",
+                  "en": "On a menu",
+                  "vi": "Trên thực đơn",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam không hỏi về chữ M."
+                  "why_vi": "Nam nói sẽ ghi lên hóa đơn."
                 },
                 {
                   "label": "B",
-                  "en": "A",
-                  "vi": "A",
+                  "en": "On a label",
+                  "vi": "Trên nhãn",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam không hỏi về chữ A."
+                  "why_vi": "Nam nói sẽ ghi lên hóa đơn."
                 },
                 {
                   "label": "C",
-                  "en": "Y",
-                  "vi": "Y",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam hỏi về chữ I."
+                  "en": "On a receipt",
+                  "vi": "Trên hóa đơn"
                 },
                 {
                   "label": "D",
-                  "en": "I",
-                  "vi": "I"
+                  "en": "On a napkin",
+                  "vi": "Trên khăn giấy",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam nói sẽ ghi lên hóa đơn."
                 }
               ]
             },
@@ -1004,40 +1003,41 @@ window.BS_UNITS.c01 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "Why does Mai say goodbye?",
-                "vi": "Vì sao Mai chào tạm biệt?"
+                "en": "What spelling does the man say is right?",
+                "vi": "Nam xác nhận cách đánh vần nào là đúng?"
               },
               "answer": "A",
               "evidence": [
-                3
+                3,
+                4
               ],
-              "explain_vi": "Mai nói mình phải đi ngay.",
+              "explain_vi": "Mai đọc N, A, M và Nam xác nhận.",
               "options": [
                 {
                   "label": "A",
-                  "en": "She needs to leave.",
-                  "vi": "Bạn ấy cần đi."
+                  "en": "N, A, M",
+                  "vi": "N, A, M"
                 },
                 {
                   "label": "B",
-                  "en": "The café is closing.",
-                  "vi": "Quán sắp đóng cửa.",
+                  "en": "M, A, N",
+                  "vi": "M, A, N",
                   "trap": "wrong-detail",
-                  "why_vi": "Không ai nói quán sắp đóng."
+                  "why_vi": "Tên Nam bắt đầu bằng N và kết thúc bằng M."
                 },
                 {
                   "label": "C",
-                  "en": "Nam is going home.",
-                  "vi": "Nam đang về nhà.",
+                  "en": "N, E, M",
+                  "vi": "N, E, M",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai là người nói phải đi."
+                  "why_vi": "Chữ giữa là A."
                 },
                 {
                   "label": "D",
-                  "en": "She wants another cup.",
-                  "vi": "Bạn ấy muốn thêm một tách.",
+                  "en": "N, A, N",
+                  "vi": "N, A, N",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai đã nhận đồ và chuẩn bị đi."
+                  "why_vi": "Chữ cuối là M."
                 }
               ]
             },
@@ -1045,40 +1045,40 @@ window.BS_UNITS.c01 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "When does Mai plan to come back?",
-                "vi": "Mai dự định trở lại khi nào?"
+                "en": "Where will the customer sit?",
+                "vi": "Khách sẽ ngồi ở đâu?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
                 5
               ],
-              "explain_vi": "Mai nói sẽ gặp lại Nam vào ngày mai.",
+              "explain_vi": "Mai nói bạn ấy sẽ ngồi cạnh cửa ra vào.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Later today",
-                  "vi": "Cuối ngày hôm nay",
+                  "en": "By the wall",
+                  "vi": "Cạnh tường",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai hẹn ngày mai."
+                  "why_vi": "Mai nói đến cửa ra vào."
                 },
                 {
                   "label": "B",
-                  "en": "The next day",
-                  "vi": "Ngày hôm sau"
+                  "en": "By the counter",
+                  "vi": "Cạnh quầy",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói đến cửa ra vào."
                 },
                 {
                   "label": "C",
-                  "en": "Next month",
-                  "vi": "Tháng sau",
+                  "en": "By the window",
+                  "vi": "Cạnh cửa sổ",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai không hẹn xa như vậy."
+                  "why_vi": "Mai nói đến cửa ra vào."
                 },
                 {
                   "label": "D",
-                  "en": "In a week",
-                  "vi": "Một tuần nữa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai nói tomorrow, tức là ngày mai."
+                  "en": "By the door",
+                  "vi": "Cạnh cửa ra vào"
                 }
               ]
             }
@@ -1089,97 +1089,97 @@ window.BS_UNITS.c01 = {
     {
       "id": "fill",
       "type": "fill",
-      "instruction_vi": "Nghe từng câu rồi gõ đúng từ còn thiếu.",
+      "instruction_vi": "Nghe và điền một từ vào mỗi chỗ trống.",
       "items": [
         {
           "id": "fill1",
-          "before": "Good",
-          "after": ".",
+          "before": "Are you at the counter? Yes, I",
+          "after": "and the barista can see me.",
           "answers": [
-            "morning"
+            "am"
           ],
-          "explain_vi": "Good morning là lời chào buổi sáng."
+          "explain_vi": "Đáp ngắn cho Are you at the counter? là Yes, I am."
         },
         {
           "id": "fill2",
-          "before": "What's",
-          "after": "name?",
+          "before": "Excuse me, are you",
+          "after": "only barista here?",
           "answers": [
-            "your"
+            "the"
           ],
-          "explain_vi": "Your đứng trước name để hỏi tên của người đối diện."
+          "explain_vi": "Dùng the trước only barista để hỏi có phải đây là nhân viên pha chế duy nhất không."
         },
         {
           "id": "fill3",
-          "before": "My",
-          "after": "is Nam.",
+          "before": "The name by the door",
+          "after": "yours, isn't it?",
           "answers": [
-            "name"
+            "is"
           ],
-          "explain_vi": "Name nghĩa là tên. My name is Nam dùng để giới thiệu tên."
+          "explain_vi": "The name là chủ ngữ số ít. Phần hỏi đuôi isn't it? đi với is ở vế trước."
         },
         {
           "id": "fill4",
-          "before": "Nice to",
-          "after": "you, Nam.",
+          "before": "This",
+          "after": "my first visit.",
           "answers": [
-            "meet"
+            "is"
           ],
-          "explain_vi": "Meet nghĩa là gặp. Nice to meet you dùng khi mới làm quen."
+          "explain_vi": "This đi với is khi nói đây là lần đầu mình đến."
         },
         {
           "id": "fill5",
-          "before": "Nice to meet you,",
-          "after": ".",
+          "before": "Good",
+          "after": "and welcome! It's seven at night.",
           "answers": [
-            "too"
+            "evening"
           ],
-          "explain_vi": "Too có nghĩa là cũng. Thêm từ này khi đáp lại lời làm quen."
+          "explain_vi": "Lúc bảy giờ tối, dùng Good evening để chào khi gặp."
         },
         {
           "id": "fill6",
-          "before": "Could you",
-          "after": "that for me?",
+          "before": "This word has two",
+          "after": "in it, H and I.",
           "answers": [
-            "spell"
+            "letters"
           ],
-          "explain_vi": "Spell nghĩa là đánh vần từng chữ cái."
+          "explain_vi": "H và I là hai chữ cái, nên dùng letters."
         },
         {
           "id": "fill7",
-          "before": "Say it",
-          "after": ", please.",
+          "before": "The",
+          "after": "goes from A to Z.",
           "answers": [
-            "slowly"
+            "alphabet"
           ],
-          "explain_vi": "Slowly nghĩa là chậm rãi, bổ nghĩa cho say."
+          "explain_vi": "Alphabet là bảng chữ cái, từ A đến Z."
         },
         {
           "id": "fill8",
-          "before": "Thank",
-          "after": "for your help.",
+          "before": "My turn to say who I am. Hi,",
+          "after": "the new barista here.",
           "answers": [
-            "you"
+            "I'm"
           ],
-          "explain_vi": "Thank you là lời cảm ơn người đang nghe."
+          "explain_vi": "I'm là dạng rút gọn của I am, dùng khi giới thiệu mình là nhân viên pha chế mới."
         },
         {
           "id": "fill9",
-          "before": "Take",
-          "after": ", Mai!",
+          "before": "Your name starts",
+          "after": "the letter R.",
           "answers": [
-            "care"
+            "with"
           ],
-          "explain_vi": "Take care nghĩa là giữ gìn nhé, một lời chào khi chia tay."
+          "explain_vi": "Starts with nghĩa là bắt đầu bằng."
         },
         {
           "id": "fill10",
-          "before": "See you",
-          "after": ", Nam!",
+          "before": "It's nice",
+          "after": "see a new face here.",
           "answers": [
-            "tomorrow"
+            "to"
           ],
-          "explain_vi": "Tomorrow nghĩa là ngày mai."
+          "explain_vi": "Sau It's nice, dùng to trước động từ see."
         }
       ]
     }

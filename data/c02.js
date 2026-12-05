@@ -2,62 +2,62 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c02 = {
   "id": "c02",
   "unitNo": 2,
-  "title_vi": "Quê quán và nghề nghiệp",
+  "title_vi": "Giới thiệu bạn bè và quê quán",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Mai mới chuyển đến thành phố và đã ghé quán cà phê vài lần. Khi trò chuyện với Nam, Mai tập phân biệt ba câu hỏi về quê quán, nghề nghiệp và nơi ở hiện tại.",
+    "intro_vi": "Nam giới thiệu Mai với bà Hạnh ở quán cà phê. Hãy tập giới thiệu một người bạn, hỏi quê quán và nói mình ở căn hộ số mấy.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Dùng Where are you from? để hỏi quê quán và I'm from để trả lời. Dùng Where do you live? để hỏi nơi ở hiện tại. Nói in trước tên thành phố và near trước một nơi ở gần nhà.",
+        "text_vi": "Dùng I am, you are, he is hoặc she is để giới thiệu người. Khi nói, có thể rút gọn thành I'm, you're, he's và she's. Who is cũng có thể rút gọn thành who's.",
+        "examples": [
+          {
+            "en": "I'm a designer.",
+            "vi": "Mình làm thiết kế."
+          },
+          {
+            "en": "Who's your friend?",
+            "vi": "Bạn của Nam là ai vậy?"
+          },
+          {
+            "en": "She's Mai. We met here.",
+            "vi": "Bạn ấy là Mai. Chúng cháu gặp nhau ở đây."
+          }
+        ]
+      },
+      {
+        "id": "tip2",
+        "text_vi": "Dùng from để nói mình quê ở đâu và in để nói mình đang ở đâu. Trước số căn hộ trong cách nói in apartment 5, không cần thêm the.",
         "examples": [
           {
             "en": "Where are you from?",
             "vi": "Bạn quê ở đâu?"
           },
           {
-            "en": "I'm from Huế.",
-            "vi": "Mình quê ở Huế."
+            "en": "I'm from a small town.",
+            "vi": "Mình đến từ một thị trấn nhỏ."
           },
           {
-            "en": "Where do you live?",
-            "vi": "Bạn sống ở đâu?"
-          }
-        ]
-      },
-      {
-        "id": "tip2",
-        "text_vi": "Dùng What do you do? để hỏi nghề nghiệp. Trả lời bằng I'm a hoặc I'm an rồi nói tên nghề. Dùng an nếu từ ngay sau nó bắt đầu bằng một âm nguyên âm.",
-        "examples": [
-          {
-            "en": "What do you do?",
-            "vi": "Bạn làm nghề gì?"
-          },
-          {
-            "en": "I'm a designer.",
-            "vi": "Mình làm thiết kế."
-          },
-          {
-            "en": "I'm an engineer.",
-            "vi": "Mình là kỹ sư."
+            "en": "I'm in apartment 5.",
+            "vi": "Mình ở căn hộ số 5."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Khi tập nói, đọc âm tiết in hoa rõ và dài hơn một chút. Trong CAN-a-da, mở hàm và giữ lưỡi thấp về phía trước ở âm /æ/ của CAN. Trong ja-PAN, dùng cùng âm /æ/ ở PAN. Trong ba-RIS-ta, nhấc thân lưỡi cao về phía trước, môi không tròn, để tạo nguyên âm /i/ ở RIS. Đọc lướt các âm tiết nhẹ hơn và tránh thêm âm sau phụ âm cuối.",
+        "text_vi": "Trong from và friend, âm /f/ ở đầu từ được tạo bằng cách để răng trên chạm nhẹ mặt trong môi dưới rồi thổi hơi qua khe hẹp. Dây thanh không rung khi phát /f/. Chuyển thẳng sang /r/ tiếng Anh, nhấc lưỡi lên nhưng không để đầu lưỡi chạm vòm miệng. Đọc liền hai âm, không chen thêm tiếng “ờ”.",
         "examples": [
           {
-            "en": "Canada (CAN-a-da)",
-            "vi": "Ca-na-đa (nhấn âm tiết đầu)"
+            "en": "This gift is from my neighbor.",
+            "vi": "Món quà này là của người hàng xóm tặng mình."
           },
           {
-            "en": "Japan (ja-PAN)",
-            "vi": "Nhật Bản (nhấn âm tiết cuối)"
+            "en": "We are good friends.",
+            "vi": "Chúng mình là bạn thân."
           },
           {
-            "en": "barista (ba-RIS-ta)",
-            "vi": "nhân viên pha chế cà phê (nhấn âm tiết giữa)"
+            "en": "My friend is at work.",
+            "vi": "Bạn mình đang ở chỗ làm."
           }
         ]
       }
@@ -66,400 +66,400 @@ window.BS_UNITS.c02 = {
   "vocab": [
     {
       "id": "v1",
-      "en": "Vietnam",
-      "vi": "Việt Nam",
+      "en": "friend",
+      "vi": "bạn",
       "group": "focus"
     },
     {
       "id": "v2",
-      "en": "Thailand",
-      "vi": "Thái Lan",
+      "en": "neighbor",
+      "vi": "hàng xóm",
       "group": "focus"
     },
     {
       "id": "v3",
-      "en": "South Korea",
-      "vi": "Hàn Quốc",
+      "en": "roommate",
+      "vi": "bạn cùng phòng",
       "group": "focus"
     },
     {
       "id": "v4",
-      "en": "Australia",
-      "vi": "Úc",
+      "en": "designer",
+      "vi": "người làm thiết kế",
       "group": "focus"
     },
     {
       "id": "v5",
+      "en": "barista",
+      "vi": "nhân viên pha chế cà phê",
+      "group": "focus"
+    },
+    {
+      "id": "v6",
+      "en": "guest",
+      "vi": "khách",
+      "group": "focus"
+    },
+    {
+      "id": "v7",
+      "en": "he",
+      "vi": "anh ấy, bạn ấy",
+      "group": "focus"
+    },
+    {
+      "id": "v8",
+      "en": "she",
+      "vi": "chị ấy, bạn ấy",
+      "group": "focus"
+    },
+    {
+      "id": "v9",
+      "en": "we",
+      "vi": "chúng mình",
+      "group": "focus"
+    },
+    {
+      "id": "v10",
+      "en": "they",
+      "vi": "họ",
+      "group": "focus"
+    },
+    {
+      "id": "v11",
+      "en": "from",
+      "vi": "từ, đến từ",
+      "group": "focus"
+    },
+    {
+      "id": "v12",
+      "en": "in",
+      "vi": "trong, ở",
+      "group": "focus"
+    },
+    {
+      "id": "v13",
       "en": "hometown",
       "vi": "quê nhà",
       "group": "focus"
     },
     {
-      "id": "v6",
-      "en": "country",
-      "vi": "đất nước",
-      "group": "focus"
-    },
-    {
-      "id": "v7",
+      "id": "v14",
       "en": "city",
       "vi": "thành phố",
       "group": "focus"
     },
     {
-      "id": "v8",
+      "id": "v15",
       "en": "town",
       "vi": "thị trấn",
       "group": "focus"
     },
     {
-      "id": "v9",
+      "id": "v16",
       "en": "village",
       "vi": "làng",
       "group": "focus"
     },
     {
-      "id": "v10",
-      "en": "neighborhood",
-      "vi": "khu dân cư",
+      "id": "v17",
+      "en": "country",
+      "vi": "quốc gia",
       "group": "focus"
     },
     {
-      "id": "v11",
-      "en": "street",
-      "vi": "đường phố",
+      "id": "v18",
+      "en": "big",
+      "vi": "lớn",
       "group": "focus"
     },
     {
-      "id": "v12",
-      "en": "address",
-      "vi": "địa chỉ",
+      "id": "v19",
+      "en": "small",
+      "vi": "nhỏ",
       "group": "focus"
     },
     {
-      "id": "v13",
+      "id": "v20",
+      "en": "home",
+      "vi": "nhà",
+      "group": "focus"
+    },
+    {
+      "id": "v21",
+      "en": "room",
+      "vi": "phòng",
+      "group": "focus"
+    },
+    {
+      "id": "v22",
       "en": "apartment",
       "vi": "căn hộ",
       "group": "focus"
     },
     {
-      "id": "v14",
-      "en": "office",
-      "vi": "văn phòng",
+      "id": "v23",
+      "en": "building",
+      "vi": "tòa nhà",
       "group": "focus"
     },
     {
-      "id": "v15",
-      "en": "studio",
-      "vi": "phòng làm việc sáng tạo",
+      "id": "v24",
+      "en": "floor",
+      "vi": "tầng",
       "group": "focus"
     },
     {
-      "id": "v16",
-      "en": "market",
-      "vi": "chợ",
+      "id": "v25",
+      "en": "upstairs",
+      "vi": "ở tầng trên",
       "group": "focus"
     },
     {
-      "id": "v17",
-      "en": "hospital",
-      "vi": "bệnh viện",
+      "id": "v26",
+      "en": "nearby",
+      "vi": "ở gần đây",
       "group": "focus"
     },
     {
-      "id": "v18",
-      "en": "bakery",
-      "vi": "tiệm bánh",
-      "group": "focus"
-    },
-    {
-      "id": "v19",
-      "en": "job",
-      "vi": "công việc",
-      "group": "focus"
-    },
-    {
-      "id": "v20",
-      "en": "work",
-      "vi": "làm việc",
-      "group": "focus"
-    },
-    {
-      "id": "v21",
+      "id": "v27",
       "en": "live",
       "vi": "sống, ở",
       "group": "focus"
     },
     {
-      "id": "v22",
-      "en": "move",
-      "vi": "chuyển nhà",
-      "group": "focus"
-    },
-    {
-      "id": "v23",
-      "en": "near",
-      "vi": "gần",
-      "group": "focus"
-    },
-    {
-      "id": "v24",
-      "en": "far",
-      "vi": "xa",
-      "group": "focus"
-    },
-    {
-      "id": "v25",
-      "en": "designer",
-      "vi": "nhân viên thiết kế",
-      "group": "focus"
-    },
-    {
-      "id": "v26",
-      "en": "teacher",
-      "vi": "giáo viên",
-      "group": "focus"
-    },
-    {
-      "id": "v27",
-      "en": "nurse",
-      "vi": "điều dưỡng",
-      "group": "focus"
-    },
-    {
       "id": "v28",
-      "en": "driver",
-      "vi": "tài xế",
+      "en": "office",
+      "vi": "văn phòng",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "engineer",
-      "vi": "kỹ sư",
+      "en": "together",
+      "vi": "cùng nhau",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "cook",
-      "vi": "đầu bếp",
+      "en": "leave",
+      "vi": "rời đi",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "my hometown",
-      "vi": "quê của mình",
-      "group_vi": "Quê quán"
+      "en": "This is my friend Mai.",
+      "vi": "Đây là Mai, bạn cháu.",
+      "group_vi": "Giới thiệu người khác"
     },
     {
       "id": "p2",
-      "en": "from Da Nang",
-      "vi": "đến từ Đà Nẵng",
-      "group_vi": "Quê quán"
+      "en": "Do you know my neighbor?",
+      "vi": "Bạn có quen hàng xóm của mình không?",
+      "group_vi": "Giới thiệu người khác"
     },
     {
       "id": "p3",
-      "en": "a small village",
-      "vi": "một ngôi làng nhỏ",
-      "group_vi": "Quê quán"
+      "en": "He's new in town.",
+      "vi": "Bạn ấy mới đến thành phố.",
+      "group_vi": "Giới thiệu người khác"
     },
     {
       "id": "p4",
-      "en": "I grew up there.",
-      "vi": "Mình lớn lên ở đó.",
-      "group_vi": "Quê quán"
+      "en": "You two are neighbors.",
+      "vi": "Hai người là hàng xóm đấy.",
+      "group_vi": "Giới thiệu người khác"
     },
     {
       "id": "p5",
-      "en": "an office job",
-      "vi": "công việc văn phòng",
-      "group_vi": "Nghề và nơi làm việc"
+      "en": "Meet my roommate.",
+      "vi": "Để mình giới thiệu bạn cùng phòng nhé.",
+      "group_vi": "Giới thiệu người khác"
     },
     {
       "id": "p6",
-      "en": "work at a café",
-      "vi": "làm việc ở quán cà phê",
-      "group_vi": "Nghề và nơi làm việc"
+      "en": "I'm from a big city.",
+      "vi": "Mình đến từ một thành phố lớn.",
+      "group_vi": "Quê quán"
     },
     {
       "id": "p7",
-      "en": "drive a bus",
-      "vi": "lái xe buýt",
-      "group_vi": "Nghề và nơi làm việc"
+      "en": "We're from the same town.",
+      "vi": "Chúng mình cùng quê ở một thị trấn.",
+      "group_vi": "Quê quán"
     },
     {
       "id": "p8",
-      "en": "teach English",
-      "vi": "dạy tiếng Anh",
-      "group_vi": "Nghề và nơi làm việc"
+      "en": "What city are you from?",
+      "vi": "Bạn quê ở thành phố nào?",
+      "group_vi": "Quê quán"
     },
     {
       "id": "p9",
-      "en": "make coffee",
-      "vi": "pha cà phê",
-      "group_vi": "Nghề và nơi làm việc"
+      "en": "It's a village by the river.",
+      "vi": "Đó là một ngôi làng ven sông.",
+      "group_vi": "Quê quán"
     },
     {
       "id": "p10",
-      "en": "live alone",
-      "vi": "sống một mình",
-      "group_vi": "Nơi ở hiện tại"
+      "en": "in the next building",
+      "vi": "ở tòa nhà bên cạnh",
+      "group_vi": "Chỗ ở và lời tạm biệt"
     },
     {
       "id": "p11",
-      "en": "on this street",
-      "vi": "trên con phố này",
-      "group_vi": "Nơi ở hiện tại"
+      "en": "on the ground floor",
+      "vi": "ở tầng trệt",
+      "group_vi": "Chỗ ở và lời tạm biệt"
     },
     {
       "id": "p12",
-      "en": "close to home",
-      "vi": "gần nhà",
-      "group_vi": "Nơi ở hiện tại"
+      "en": "live near work",
+      "vi": "sống gần chỗ làm",
+      "group_vi": "Chỗ ở và lời tạm biệt"
     },
     {
       "id": "p13",
-      "en": "in the city center",
-      "vi": "ở trung tâm thành phố",
-      "group_vi": "Nơi ở hiện tại"
+      "en": "I have to go now.",
+      "vi": "Bây giờ cháu phải đi rồi.",
+      "group_vi": "Chỗ ở và lời tạm biệt"
     },
     {
       "id": "p14",
-      "en": "far from here",
-      "vi": "xa chỗ này",
-      "group_vi": "Nơi ở hiện tại"
+      "en": "See you around.",
+      "vi": "Hẹn gặp lại nhé.",
+      "group_vi": "Chỗ ở và lời tạm biệt"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "My hometown is by the sea.",
-      "vi": "Quê mình ở bên bờ biển."
+      "en": "My roommate and I work in the same office.",
+      "vi": "Mình và bạn cùng phòng làm chung văn phòng."
     },
     {
       "id": "s2",
-      "en": "I work with two other designers.",
-      "vi": "Mình làm việc cùng hai nhân viên thiết kế khác."
+      "en": "She's a neighbor from my old building.",
+      "vi": "Bạn ấy là hàng xóm ở tòa nhà mình từng sống."
     },
     {
       "id": "s3",
-      "en": "The café is a short walk from my place.",
-      "vi": "Từ nhà mình đi bộ một đoạn ngắn là đến quán cà phê."
+      "en": "Is your hometown near the sea?",
+      "vi": "Quê bạn có gần biển không?"
     },
     {
       "id": "s4",
-      "en": "My sister is a nurse at a hospital.",
-      "vi": "Chị mình làm điều dưỡng ở bệnh viện."
+      "en": "We're from a town in the mountains.",
+      "vi": "Chúng mình đến từ một thị trấn miền núi."
     },
     {
       "id": "s5",
-      "en": "We moved here last month.",
-      "vi": "Chúng mình chuyển đến đây tháng trước."
+      "en": "My apartment is above a shop.",
+      "vi": "Căn hộ của mình nằm ngay phía trên một cửa hàng."
     },
     {
       "id": "s6",
-      "en": "Her office is above a bookshop.",
-      "vi": "Văn phòng của bạn ấy nằm phía trên một hiệu sách."
+      "en": "I need to get back to the office.",
+      "vi": "Mình cần quay lại văn phòng."
     }
   ],
-  "sentences_title_vi": "Câu mẫu về quê quán, công việc và nơi ở",
+  "sentences_title_vi": "Nghe giới thiệu bạn bè, quê quán và chỗ ở",
   "exercises": [
     {
       "id": "qr",
       "type": "qr",
-      "instruction_vi": "Nghe câu nói và ba lựa chọn, rồi chọn lời đáp hợp nhất.",
+      "instruction_vi": "Nghe câu nói và ba lựa chọn, rồi chọn lời đáp phù hợp.",
       "items": [
         {
           "id": "qr1",
-          "kind": "where",
+          "kind": "who",
           "q": {
-            "en": "What's your hometown?",
-            "vi": "Bạn quê ở đâu?"
+            "en": "Who's the woman with your roommate?",
+            "vi": "Người phụ nữ đi cùng bạn cùng phòng của bạn là ai?"
           },
-          "answer": "A",
-          "explain_vi": "Tên thị trấn trả lời câu hỏi về quê quán.",
+          "answer": "C",
+          "explain_vi": "That's my boss cho biết người phụ nữ đó là ai.",
           "options": [
             {
               "label": "A",
-              "en": "Hoi An.",
-              "vi": "Hội An."
+              "en": "In the other apartment.",
+              "vi": "Trong căn hộ kia.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ chỗ ở."
             },
             {
               "label": "B",
-              "en": "Two cups, please.",
-              "vi": "Cho mình hai tách nhé.",
+              "en": "Yes, they live together.",
+              "vi": "Vâng, họ sống cùng nhau.",
               "trap": "related-word",
-              "why_vi": "Đây là lời gọi đồ uống."
+              "why_vi": "Câu này cho biết hai người sống chung."
             },
             {
               "label": "C",
-              "en": "I'm a dentist.",
-              "vi": "Mình là nha sĩ.",
-              "trap": "related-word",
-              "why_vi": "Người nói đang giới thiệu nghề."
+              "en": "That's my boss.",
+              "vi": "Đó là sếp của mình."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "what",
+          "kind": "where",
           "q": {
-            "en": "What's your job these days?",
-            "vi": "Dạo này bạn làm nghề gì?"
+            "en": "Where do you live these days?",
+            "vi": "Dạo này bạn sống ở đâu?"
           },
-          "answer": "C",
-          "explain_vi": "Đáp án cho biết công việc của người nói.",
+          "answer": "A",
+          "explain_vi": "Across from the café cho biết vị trí nhà.",
           "options": [
             {
               "label": "A",
-              "en": "It's under the table.",
-              "vi": "Nó ở dưới gầm bàn.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ vị trí của một vật."
+              "en": "Across from the café.",
+              "vi": "Đối diện quán cà phê."
             },
             {
               "label": "B",
-              "en": "They're ten dollars each.",
-              "vi": "Mỗi cái giá mười đô la.",
+              "en": "With my roommate.",
+              "vi": "Cùng bạn ở chung phòng.",
               "trap": "related-word",
-              "why_vi": "Câu này báo giá."
+              "why_vi": "Câu này cho biết người ở cùng."
             },
             {
               "label": "C",
-              "en": "I'm a hairdresser.",
-              "vi": "Mình là thợ làm tóc."
+              "en": "Yes, I live alone.",
+              "vi": "Ừ, mình sống một mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói người đó ở một mình."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "where",
+          "kind": "what",
           "q": {
-            "en": "Which part of town do you live in?",
-            "vi": "Bạn sống ở khu nào trong thành phố?"
+            "en": "What's the number on your front door?",
+            "vi": "Số trên cửa ra vào nhà bạn là số mấy?"
           },
           "answer": "B",
-          "explain_vi": "Người nghe nêu vị trí nhà của mình.",
+          "explain_vi": "Twenty cho biết con số ghi trên cửa.",
           "options": [
             {
               "label": "A",
-              "en": "It's made of wood.",
-              "vi": "Nó làm bằng gỗ.",
+              "en": "It's green.",
+              "vi": "Nó màu xanh lá.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết chất liệu."
+              "why_vi": "Câu này nói màu cửa."
             },
             {
               "label": "B",
-              "en": "Over by the train station.",
-              "vi": "Ở phía gần ga tàu."
+              "en": "It's twenty.",
+              "vi": "Đó là số hai mươi."
             },
             {
               "label": "C",
-              "en": "Turn it off, please.",
-              "vi": "Làm ơn tắt nó đi.",
+              "en": "My neighbor's name.",
+              "vi": "Tên hàng xóm của mình.",
               "trap": "related-word",
-              "why_vi": "Đây là lời nhờ tắt một vật."
+              "why_vi": "Câu hỏi cần một con số."
             }
           ]
         },
@@ -467,61 +467,61 @@ window.BS_UNITS.c02 = {
           "id": "qr4",
           "kind": "yesno",
           "q": {
-            "en": "Are you from this area?",
-            "vi": "Bạn quê ở vùng này à?"
+            "en": "Are you and your neighbor from different cities?",
+            "vi": "Bạn và hàng xóm đến từ hai thành phố khác nhau à?"
           },
           "answer": "A",
-          "explain_vi": "Người nghe trả lời No và cho biết quê gia đình mình ở miền Bắc.",
+          "explain_vi": "No cùng Both of us grew up in Huế cho biết hai người lớn lên ở cùng một nơi.",
           "options": [
             {
               "label": "A",
-              "en": "No, my family is from up north.",
-              "vi": "Không, gia đình mình quê ở miền Bắc."
+              "en": "No. Both of us grew up in Huế.",
+              "vi": "Không. Cả hai chúng mình đều lớn lên ở Huế."
             },
             {
               "label": "B",
-              "en": "Milk, please.",
-              "vi": "Cho mình sữa nhé.",
+              "en": "On the first floor.",
+              "vi": "Ở tầng một.",
               "trap": "related-word",
-              "why_vi": "Đây là lời xin sữa."
+              "why_vi": "Câu này nói về tầng ở."
             },
             {
               "label": "C",
-              "en": "The red one, please.",
-              "vi": "Cho mình cái màu đỏ nhé.",
+              "en": "She's a designer.",
+              "vi": "Bạn ấy làm thiết kế.",
               "trap": "related-word",
-              "why_vi": "Đây là lời chọn một món đồ."
+              "why_vi": "Câu này giới thiệu nghề."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "what",
+          "kind": "who",
           "q": {
-            "en": "What's your brother's job?",
-            "vi": "Anh trai bạn làm nghề gì?"
+            "en": "Who lives with you now?",
+            "vi": "Bây giờ ai sống cùng bạn?"
           },
-          "answer": "C",
-          "explain_vi": "Người nghe cho biết anh trai làm thợ điện.",
+          "answer": "B",
+          "explain_vi": "My sister does cho biết chị hoặc em gái sống cùng người nói.",
           "options": [
             {
               "label": "A",
-              "en": "It's half past nine.",
-              "vi": "Bây giờ là chín giờ rưỡi.",
+              "en": "On the top floor.",
+              "vi": "Ở tầng trên cùng.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết giờ."
+              "why_vi": "Câu này nói về vị trí căn hộ."
             },
             {
               "label": "B",
-              "en": "That door is locked.",
-              "vi": "Cửa đó khóa rồi.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về tình trạng của một cánh cửa."
+              "en": "My sister does.",
+              "vi": "Chị gái mình sống cùng mình."
             },
             {
               "label": "C",
-              "en": "He's an electrician.",
-              "vi": "Anh ấy là thợ điện."
+              "en": "Yes, there are two rooms.",
+              "vi": "Vâng, có hai phòng.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết số phòng."
             }
           ]
         },
@@ -529,30 +529,30 @@ window.BS_UNITS.c02 = {
           "id": "qr6",
           "kind": "where",
           "q": {
-            "en": "Where's your new apartment?",
-            "vi": "Căn hộ mới của bạn ở đâu?"
+            "en": "Where is your boss from?",
+            "vi": "Sếp của bạn quê ở đâu?"
           },
-          "answer": "B",
-          "explain_vi": "Đáp án nêu địa điểm căn hộ.",
+          "answer": "C",
+          "explain_vi": "Her hometown is Huế cho biết quê của sếp là Huế.",
           "options": [
             {
               "label": "A",
-              "en": "I don't eat meat.",
-              "vi": "Mình không ăn thịt.",
+              "en": "She lives alone.",
+              "vi": "Sếp mình sống một mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về thói quen ăn uống."
+              "why_vi": "Câu này nói về việc ở một mình."
             },
             {
               "label": "B",
-              "en": "Across from the park.",
-              "vi": "Đối diện công viên."
+              "en": "She's my new neighbor.",
+              "vi": "Sếp mình là hàng xóm mới của mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết mối quan hệ hàng xóm."
             },
             {
               "label": "C",
-              "en": "It's my birthday today.",
-              "vi": "Hôm nay là sinh nhật mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này thông báo về sinh nhật."
+              "en": "Her hometown is Huế.",
+              "vi": "Sếp mình quê ở Huế."
             }
           ]
         },
@@ -560,185 +560,185 @@ window.BS_UNITS.c02 = {
           "id": "qr7",
           "kind": "what",
           "q": {
-            "en": "What country is Leo from?",
-            "vi": "Leo đến từ nước nào?"
+            "en": "What kind of place do you live in?",
+            "vi": "Nơi bạn sống là nơi như thế nào?"
           },
           "answer": "B",
-          "explain_vi": "Đáp án nêu tên một quốc gia.",
+          "explain_vi": "In a small village mô tả nơi người nói sống.",
           "options": [
             {
               "label": "A",
-              "en": "At the front desk.",
-              "vi": "Ở quầy lễ tân.",
+              "en": "My roommate is here.",
+              "vi": "Bạn cùng phòng của mình đang ở đây.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ một vị trí bên trong tòa nhà."
+              "why_vi": "Câu này nói bạn cùng phòng đang ở đâu."
             },
             {
               "label": "B",
-              "en": "Italy.",
-              "vi": "Ý."
+              "en": "In a small village.",
+              "vi": "Ở một ngôi làng nhỏ."
             },
             {
               "label": "C",
-              "en": "Two tickets, please.",
-              "vi": "Cho mình hai vé nhé.",
+              "en": "It has two doors.",
+              "vi": "Nhà có hai cửa.",
               "trap": "related-word",
-              "why_vi": "Đây là lời mua vé."
+              "why_vi": "Câu này mô tả căn nhà."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "how",
+          "kind": "who",
           "q": {
-            "en": "How long have you lived here?",
-            "vi": "Bạn sống ở đây được bao lâu rồi?"
+            "en": "Who is new in the building?",
+            "vi": "Ai mới chuyển đến tòa nhà này?"
           },
-          "answer": "C",
-          "explain_vi": "Đáp án nêu khoảng thời gian đã sống ở đây.",
+          "answer": "A",
+          "explain_vi": "The man upstairs xác định người mới đến.",
           "options": [
             {
               "label": "A",
-              "en": "The green bag is mine.",
-              "vi": "Chiếc túi xanh lá là của mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về chủ của chiếc túi."
+              "en": "The man upstairs.",
+              "vi": "Người đàn ông ở tầng trên."
             },
             {
               "label": "B",
-              "en": "I put sugar in my coffee.",
-              "vi": "Mình cho đường vào cà phê.",
+              "en": "Next to the café.",
+              "vi": "Cạnh quán cà phê.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về cách uống cà phê."
+              "why_vi": "Câu này chỉ một địa điểm."
             },
             {
               "label": "C",
-              "en": "About six months.",
-              "vi": "Khoảng sáu tháng."
+              "en": "It's a small town.",
+              "vi": "Đó là một thị trấn nhỏ.",
+              "trap": "related-word",
+              "why_vi": "Câu này mô tả một nơi."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "where",
+          "kind": "why",
           "q": {
-            "en": "Where does your dad work?",
-            "vi": "Bố bạn làm việc ở đâu?"
+            "en": "Why do you have to leave so soon?",
+            "vi": "Sao bạn phải đi sớm vậy?"
           },
-          "answer": "A",
-          "explain_vi": "Đáp án cho biết nơi bố người nghe làm việc.",
+          "answer": "C",
+          "explain_vi": "Work starts at nine nêu lý do người đó phải đi.",
           "options": [
             {
               "label": "A",
-              "en": "At the post office.",
-              "vi": "Ở bưu điện."
+              "en": "I go there by bus.",
+              "vi": "Mình đến đó bằng xe buýt.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói phương tiện đi lại."
             },
             {
               "label": "B",
-              "en": "It's too salty.",
-              "vi": "Nó mặn quá.",
+              "en": "Back to my apartment.",
+              "vi": "Về căn hộ của mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nhận xét vị của một món ăn."
+              "why_vi": "Câu này nói nơi sẽ đến."
             },
             {
               "label": "C",
-              "en": "They cost five dollars.",
-              "vi": "Chúng có giá năm đô la.",
-              "trap": "related-word",
-              "why_vi": "Câu này báo giá."
+              "en": "Work starts at nine.",
+              "vi": "Chín giờ bắt đầu làm việc."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "what",
+          "kind": "choice",
           "q": {
-            "en": "What do you make at the factory?",
-            "vi": "Bạn sản xuất gì ở nhà máy?"
+            "en": "Are you at home or still at work?",
+            "vi": "Bạn đang ở nhà hay vẫn ở chỗ làm?"
           },
           "answer": "C",
-          "explain_vi": "Đáp án nêu sản phẩm làm ở nhà máy.",
+          "explain_vi": "At the office nghĩa là người nói vẫn còn ở chỗ làm.",
           "options": [
             {
               "label": "A",
-              "en": "Please sit down.",
-              "vi": "Mời bạn ngồi.",
+              "en": "With an old friend.",
+              "vi": "Cùng một người bạn cũ.",
               "trap": "related-word",
-              "why_vi": "Đây là lời mời ngồi."
+              "why_vi": "Câu này cho biết người đi cùng."
             },
             {
               "label": "B",
-              "en": "She's my aunt.",
-              "vi": "Cô ấy là dì mình.",
+              "en": "No, she left early.",
+              "vi": "Không, bạn ấy đã đi sớm.",
               "trap": "related-word",
-              "why_vi": "Câu này giới thiệu người thân."
+              "why_vi": "Câu này nói về một người khác."
             },
             {
               "label": "C",
-              "en": "We build bikes.",
-              "vi": "Chúng mình sản xuất xe đạp."
+              "en": "At the office.",
+              "vi": "Ở văn phòng."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "where",
+          "kind": "which",
           "q": {
-            "en": "Where in Da Nang did you grow up?",
-            "vi": "Bạn lớn lên ở khu nào của Đà Nẵng?"
+            "en": "Which floor is your apartment on?",
+            "vi": "Căn hộ của bạn ở tầng mấy?"
           },
-          "answer": "A",
-          "explain_vi": "Đáp án dùng con sông làm mốc để nêu vị trí.",
+          "answer": "B",
+          "explain_vi": "It's on the second cho biết căn hộ ở tầng hai.",
           "options": [
             {
               "label": "A",
-              "en": "By the Han River.",
-              "vi": "Bên sông Hàn."
+              "en": "It's room sixteen.",
+              "vi": "Đó là phòng số mười sáu.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết số phòng."
             },
             {
               "label": "B",
-              "en": "I need a spoon.",
-              "vi": "Mình cần một cái thìa.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói người nghe cần vật gì."
+              "en": "It's on the second.",
+              "vi": "Căn hộ ở tầng hai."
             },
             {
               "label": "C",
-              "en": "It's too loud.",
-              "vi": "Tiếng to quá.",
+              "en": "It's my neighbor's.",
+              "vi": "Đó là của hàng xóm mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nhận xét âm lượng."
+              "why_vi": "Câu này cho biết căn hộ của ai."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "how",
+          "kind": "statement",
           "q": {
-            "en": "How do you get to work?",
-            "vi": "Bạn đi làm bằng cách nào?"
+            "en": "Sorry, I have to get going.",
+            "vi": "Xin lỗi, mình phải đi đây."
           },
-          "answer": "B",
-          "explain_vi": "Người nghe nói mình đi làm bằng xe máy.",
+          "answer": "A",
+          "explain_vi": "All right. Bye! đáp lại khi người kia báo phải đi.",
           "options": [
             {
               "label": "A",
-              "en": "He's twenty-four.",
-              "vi": "Anh ấy hai mươi bốn tuổi.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết tuổi."
+              "en": "All right. Bye!",
+              "vi": "Ừ, tạm biệt nhé!"
             },
             {
               "label": "B",
-              "en": "I ride my motorbike.",
-              "vi": "Mình đi xe máy."
+              "en": "The office is next door.",
+              "vi": "Văn phòng ở ngay bên cạnh.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ vị trí văn phòng."
             },
             {
               "label": "C",
-              "en": "They're on the shelf.",
-              "vi": "Chúng ở trên kệ.",
+              "en": "My roommate is at work.",
+              "vi": "Bạn cùng phòng của mình đang ở chỗ làm.",
               "trap": "related-word",
-              "why_vi": "Câu này chỉ chỗ để đồ."
+              "why_vi": "Câu này cho biết bạn cùng phòng đang ở đâu."
             }
           ]
         }
@@ -747,7 +747,7 @@ window.BS_UNITS.c02 = {
     {
       "id": "conv",
       "type": "conv",
-      "instruction_vi": "Đọc ba câu hỏi, nghe từng cuộc trò chuyện rồi chọn đáp án.",
+      "instruction_vi": "Nghe từng đoạn hội thoại rồi trả lời ba câu hỏi.",
       "sets": [
         {
           "id": "dialog1",
@@ -762,48 +762,53 @@ window.BS_UNITS.c02 = {
               "id": "M",
               "gender": "f",
               "accent": "us"
+            },
+            {
+              "id": "H",
+              "gender": "f",
+              "accent": "gb"
             }
           ],
           "lines": [
             {
               "s": "N",
-              "en": "Hey, Mai. You're here early today.",
-              "vi": "Chào Mai. Hôm nay Mai đến sớm nhỉ."
+              "en": "Hello, Mrs. Hạnh. Come meet Mai.",
+              "vi": "Cháu chào bà Hạnh. Mời bà làm quen với Mai ạ."
+            },
+            {
+              "s": "H",
+              "en": "Hello, dear. Are you new here?",
+              "vi": "Chào cháu. Cháu mới đến đây à?"
             },
             {
               "s": "M",
-              "en": "Yes, I start work at eight.",
-              "vi": "Ừ, mình bắt đầu làm lúc tám giờ."
+              "en": "Yes. I just moved here from Huế.",
+              "vi": "Dạ. Cháu vừa từ Huế chuyển đến đây ạ."
             },
             {
               "s": "N",
-              "en": "Is that your new office next door?",
-              "vi": "Văn phòng mới của Mai ở ngay bên cạnh à?"
+              "en": "Mai works at the design office down the street.",
+              "vi": "Mai làm ở văn phòng thiết kế cách đây một đoạn trên con phố này ạ."
+            },
+            {
+              "s": "H",
+              "en": "Oh, welcome! Do you live near the café?",
+              "vi": "Ồ, chào mừng cháu! Cháu có sống gần quán không?"
             },
             {
               "s": "M",
-              "en": "Yes. I design posters there.",
-              "vi": "Ừ. Mình thiết kế áp phích ở đó."
+              "en": "Yes. I live in the building with the blue door.",
+              "vi": "Dạ có. Cháu ở tòa nhà có cửa màu xanh dương ạ."
+            },
+            {
+              "s": "H",
+              "en": "That's my building, too!",
+              "vi": "Bà cũng ở tòa nhà đó!"
             },
             {
               "s": "N",
-              "en": "Oh, nice! How was your trip home?",
-              "vi": "Ồ, hay quá! Chuyến về quê của Mai thế nào?"
-            },
-            {
-              "s": "M",
-              "en": "It was great. I saw my parents in Huế.",
-              "vi": "Vui lắm. Mình đã gặp bố mẹ ở Huế."
-            },
-            {
-              "s": "N",
-              "en": "That's good. Here's your tea.",
-              "vi": "Thế thì vui rồi. Trà của Mai đây."
-            },
-            {
-              "s": "M",
-              "en": "Thanks, Nam. See you tomorrow!",
-              "vi": "Cảm ơn Nam. Hẹn gặp bạn ngày mai!"
+              "en": "What a nice surprise!",
+              "vi": "Thật bất ngờ và vui quá!"
             }
           ],
           "questions": [
@@ -811,40 +816,40 @@ window.BS_UNITS.c02 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "When does Mai start work?",
-                "vi": "Mai bắt đầu làm việc lúc mấy giờ?"
+                "en": "Where did the new neighbor live before?",
+                "vi": "Người hàng xóm mới trước đây sống ở đâu?"
               },
               "answer": "C",
               "evidence": [
-                1
+                2
               ],
-              "explain_vi": "Mai nói bạn ấy bắt đầu làm lúc tám giờ.",
+              "explain_vi": "Mai nói bạn ấy vừa từ Huế chuyển đến.",
               "options": [
                 {
                   "label": "A",
-                  "en": "At seven",
-                  "vi": "Lúc bảy giờ",
+                  "en": "In Vinh",
+                  "vi": "Ở Vinh",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói tám giờ."
+                  "why_vi": "Mai nói bạn ấy chuyển đến từ Huế."
                 },
                 {
                   "label": "B",
-                  "en": "At nine",
-                  "vi": "Lúc chín giờ",
+                  "en": "In Sa Pa",
+                  "vi": "Ở Sa Pa",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói tám giờ."
+                  "why_vi": "Mai nói bạn ấy chuyển đến từ Huế."
                 },
                 {
                   "label": "C",
-                  "en": "At eight",
-                  "vi": "Lúc tám giờ"
+                  "en": "In Huế",
+                  "vi": "Ở Huế"
                 },
                 {
                   "label": "D",
-                  "en": "At ten",
-                  "vi": "Lúc mười giờ",
+                  "en": "In Cà Mau",
+                  "vi": "Ở Cà Mau",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói tám giờ."
+                  "why_vi": "Mai nói bạn ấy chuyển đến từ Huế."
                 }
               ]
             },
@@ -852,40 +857,40 @@ window.BS_UNITS.c02 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "What does Mai design?",
-                "vi": "Mai thiết kế gì?"
+                "en": "Where does the new neighbor work?",
+                "vi": "Người hàng xóm mới làm việc ở đâu?"
               },
               "answer": "A",
               "evidence": [
                 3
               ],
-              "explain_vi": "Mai nói bạn ấy thiết kế áp phích.",
+              "explain_vi": "Nam nói Mai làm ở văn phòng thiết kế.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Posters",
-                  "vi": "Áp phích"
+                  "en": "At a design office",
+                  "vi": "Ở văn phòng thiết kế"
                 },
                 {
                   "label": "B",
-                  "en": "Dresses",
-                  "vi": "Váy liền",
+                  "en": "At a flower shop",
+                  "vi": "Ở cửa hàng hoa",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói đến áp phích."
+                  "why_vi": "Nam nói Mai làm ở văn phòng thiết kế."
                 },
                 {
                   "label": "C",
-                  "en": "Banners",
-                  "vi": "Băng rôn",
+                  "en": "At a coffee shop",
+                  "vi": "Ở quán cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói đến áp phích."
+                  "why_vi": "Hai người gặp Mai ở quán. Nam nói chỗ làm của Mai là văn phòng thiết kế."
                 },
                 {
                   "label": "D",
-                  "en": "Jackets",
-                  "vi": "Áo khoác",
+                  "en": "At a small hotel",
+                  "vi": "Ở một khách sạn nhỏ",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai nói đến áp phích."
+                  "why_vi": "Nam nói Mai làm ở văn phòng thiết kế."
                 }
               ]
             },
@@ -893,40 +898,41 @@ window.BS_UNITS.c02 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "Who did Mai see in Huế?",
-                "vi": "Mai đã gặp ai ở Huế?"
+                "en": "What color is the door to their building?",
+                "vi": "Cửa tòa nhà của hai bà cháu màu gì?"
               },
               "answer": "D",
               "evidence": [
-                5
+                5,
+                6
               ],
-              "explain_vi": "Mai nói bạn ấy gặp bố mẹ ở Huế.",
+              "explain_vi": "Mai nói cửa tòa nhà có màu xanh dương.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Her cousins",
-                  "vi": "Anh chị em họ của Mai",
+                  "en": "Red",
+                  "vi": "Đỏ",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai kể đã gặp bố mẹ."
+                  "why_vi": "Mai nói cửa màu xanh dương."
                 },
                 {
                   "label": "B",
-                  "en": "Her friends",
-                  "vi": "Bạn bè của Mai",
+                  "en": "Gray",
+                  "vi": "Xám",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai kể đã gặp bố mẹ."
+                  "why_vi": "Mai nói cửa màu xanh dương."
                 },
                 {
                   "label": "C",
-                  "en": "Her teachers",
-                  "vi": "Các thầy cô của Mai",
+                  "en": "Green",
+                  "vi": "Xanh lá",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai kể đã gặp bố mẹ."
+                  "why_vi": "Mai nói cửa màu xanh dương."
                 },
                 {
                   "label": "D",
-                  "en": "Her parents",
-                  "vi": "Bố mẹ của Mai"
+                  "en": "Blue",
+                  "vi": "Xanh dương"
                 }
               ]
             }
@@ -937,51 +943,56 @@ window.BS_UNITS.c02 = {
           "kind": "conversation",
           "speakers": [
             {
-              "id": "H",
+              "id": "N",
+              "gender": "m",
+              "accent": "us"
+            },
+            {
+              "id": "M",
               "gender": "f",
               "accent": "us"
             },
             {
-              "id": "N",
-              "gender": "m",
-              "accent": "us"
+              "id": "H",
+              "gender": "f",
+              "accent": "gb"
             }
           ],
           "lines": [
             {
               "s": "H",
-              "en": "Good morning, Nam. These flowers are for the café.",
-              "vi": "Chào buổi sáng, Nam. Bà tặng quán mấy bông hoa này."
+              "en": "Which apartment is yours, dear?",
+              "vi": "Cháu ở căn hộ số mấy?"
             },
             {
-              "s": "N",
-              "en": "Thank you! Are they from your garden?",
-              "vi": "Cháu cảm ơn bà! Hoa từ vườn của bà ạ?"
-            },
-            {
-              "s": "H",
-              "en": "Yes. I grow roses at home.",
-              "vi": "Ừ. Bà trồng hoa hồng ở nhà."
-            },
-            {
-              "s": "N",
-              "en": "They're lovely. Can I get you some hot tea?",
-              "vi": "Hoa đẹp quá. Cháu mời bà uống trà nóng nhé?"
+              "s": "M",
+              "en": "Mine is number twelve. I have a roommate.",
+              "vi": "Cháu ở căn số mười hai. Cháu có bạn ở cùng phòng ạ."
             },
             {
               "s": "H",
-              "en": "Yes, please. Do you come here by bus?",
-              "vi": "Ừ, cho bà xin nhé. Cháu đến đây bằng xe buýt à?"
+              "en": "I'm in number fifteen. Come see my flowers!",
+              "vi": "Bà ở căn số mười lăm. Cháu ghé xem hoa của bà nhé!"
+            },
+            {
+              "s": "M",
+              "en": "Thank you! Nam, do you live close by, too?",
+              "vi": "Cháu cảm ơn bà! Nam cũng sống gần đây à?"
             },
             {
               "s": "N",
-              "en": "I walk. My building is behind the café.",
-              "vi": "Cháu đi bộ. Tòa nhà cháu ở nằm sau quán."
+              "en": "Yes, one street over. I'm from Đà Nẵng, but I live here now.",
+              "vi": "Ừ, cách đây một con phố. Mình quê Đà Nẵng, giờ mình sống ở đây."
+            },
+            {
+              "s": "M",
+              "en": "I'd love to, but I have to get to work now.",
+              "vi": "Cháu rất muốn ghé, nhưng giờ cháu phải đi làm rồi ạ."
             },
             {
               "s": "H",
-              "en": "Oh, that's close!",
-              "vi": "Ồ, gần quá nhỉ!"
+              "en": "Another day, then. Bye, dear!",
+              "vi": "Vậy để hôm khác nhé. Chào cháu!"
             }
           ],
           "questions": [
@@ -989,40 +1000,40 @@ window.BS_UNITS.c02 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "What does Hanh grow at home?",
-                "vi": "Bà Hạnh trồng gì ở nhà?"
+                "en": "Which apartment does the older woman live in?",
+                "vi": "Bà Hạnh ở căn hộ số mấy?"
               },
               "answer": "B",
               "evidence": [
                 2
               ],
-              "explain_vi": "Bà Hạnh nói bà trồng hoa hồng ở nhà.",
+              "explain_vi": "Bà Hạnh nói bà ở căn số mười lăm.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Tomatoes",
-                  "vi": "Cà chua",
+                  "en": "Eleven",
+                  "vi": "Số mười một",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh nói đến hoa hồng."
+                  "why_vi": "Bà Hạnh ở căn số mười lăm."
                 },
                 {
                   "label": "B",
-                  "en": "Roses",
-                  "vi": "Hoa hồng"
+                  "en": "Fifteen",
+                  "vi": "Số mười lăm"
                 },
                 {
                   "label": "C",
-                  "en": "Carrots",
-                  "vi": "Cà rốt",
+                  "en": "Twelve",
+                  "vi": "Số mười hai",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh nói đến hoa hồng."
+                  "why_vi": "Đây là số căn hộ của Mai."
                 },
                 {
                   "label": "D",
-                  "en": "Beans",
-                  "vi": "Đậu",
+                  "en": "Fourteen",
+                  "vi": "Số mười bốn",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà Hạnh nói đến hoa hồng."
+                  "why_vi": "Bà Hạnh ở căn số mười lăm."
                 }
               ]
             },
@@ -1030,40 +1041,40 @@ window.BS_UNITS.c02 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "What drink does Nam offer Hanh?",
-                "vi": "Nam mời bà Hạnh uống gì?"
+                "en": "What is the man's hometown?",
+                "vi": "Nam quê ở đâu?"
               },
-              "answer": "D",
+              "answer": "C",
               "evidence": [
-                3
+                4
               ],
-              "explain_vi": "Nam mời bà Hạnh uống trà nóng.",
+              "explain_vi": "Nam nói quê mình ở Đà Nẵng.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Warm milk",
-                  "vi": "Sữa ấm",
+                  "en": "Hải Phòng",
+                  "vi": "Hải Phòng",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam mời bà Hạnh uống trà nóng."
+                  "why_vi": "Nam nói mình quê Đà Nẵng."
                 },
                 {
                   "label": "B",
-                  "en": "Cold soda",
-                  "vi": "Nước ngọt có ga lạnh",
+                  "en": "Hà Nội",
+                  "vi": "Hà Nội",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam mời bà Hạnh uống trà nóng."
+                  "why_vi": "Nam nói mình quê Đà Nẵng."
                 },
                 {
                   "label": "C",
-                  "en": "Iced tea",
-                  "vi": "Trà đá",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam mời bà Hạnh uống trà nóng."
+                  "en": "Đà Nẵng",
+                  "vi": "Đà Nẵng"
                 },
                 {
                   "label": "D",
-                  "en": "Hot tea",
-                  "vi": "Trà nóng"
+                  "en": "Cần Thơ",
+                  "vi": "Cần Thơ",
+                  "trap": "wrong-detail",
+                  "why_vi": "Nam nói mình quê Đà Nẵng."
                 }
               ]
             },
@@ -1071,40 +1082,40 @@ window.BS_UNITS.c02 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "Where is Nam's building?",
-                "vi": "Tòa nhà Nam ở nằm ở đâu?"
+                "en": "Why does the young woman have to leave?",
+                "vi": "Vì sao Mai phải đi?"
               },
               "answer": "A",
               "evidence": [
                 5
               ],
-              "explain_vi": "Nam nói tòa nhà bạn ấy ở nằm sau quán.",
+              "explain_vi": "Mai nói đến giờ đi làm.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Behind the café",
-                  "vi": "Phía sau quán cà phê"
+                  "en": "To go to work",
+                  "vi": "Để đi làm"
                 },
                 {
                   "label": "B",
-                  "en": "By the river",
-                  "vi": "Gần bờ sông",
+                  "en": "To buy some tea",
+                  "vi": "Để mua trà",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói tòa nhà ở phía sau quán."
+                  "why_vi": "Bà Hạnh mời Mai ghé xem hoa. Mai phải đi làm."
                 },
                 {
                   "label": "C",
-                  "en": "Across from the school",
-                  "vi": "Đối diện trường học",
+                  "en": "To meet a friend",
+                  "vi": "Để gặp một người bạn",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói tòa nhà ở phía sau quán."
+                  "why_vi": "Mai nói bạn ấy phải đi làm."
                 },
                 {
                   "label": "D",
-                  "en": "Next to the bank",
-                  "vi": "Bên cạnh ngân hàng",
+                  "en": "To help at home",
+                  "vi": "Để về nhà giúp việc",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói tòa nhà ở phía sau quán."
+                  "why_vi": "Mai nói bạn ấy phải đi làm."
                 }
               ]
             }
@@ -1115,97 +1126,97 @@ window.BS_UNITS.c02 = {
     {
       "id": "fill",
       "type": "fill",
-      "instruction_vi": "Nghe từng câu rồi gõ đúng từ còn thiếu.",
+      "instruction_vi": "Nghe và điền một từ vào mỗi chỗ trống.",
       "items": [
         {
           "id": "fill1",
-          "before": "Da Nang is my",
-          "after": "because I was born and grew up there.",
+          "before": "You're from Huế, right? Yes, I",
+          "after": "and so is my sister.",
           "answers": [
-            "hometown"
+            "am"
           ],
-          "explain_vi": "Hometown nghĩa là quê nhà. Người nói sinh ra và lớn lên ở Đà Nẵng."
+          "explain_vi": "Khi xác nhận mình quê ở Huế, dùng Yes, I am để đáp câu hỏi You're from Huế, right?"
         },
         {
           "id": "fill2",
-          "before": "I'm",
-          "after": "Vietnam, but I live in Singapore now.",
+          "before": "Are you both from Vietnam? Yes, we",
+          "after": "and we live here now.",
           "answers": [
-            "from"
+            "are"
           ],
-          "explain_vi": "From chỉ nơi xuất thân. Người nói quê ở Việt Nam và hiện sống ở Singapore."
+          "explain_vi": "Dùng Yes, we are để xác nhận cả hai đến từ Việt Nam."
         },
         {
           "id": "fill3",
-          "before": "I don't work at the shop. I",
-          "after": "upstairs with my family.",
+          "before": "Where",
+          "after": "your new roommate from?",
           "answers": [
-            "live"
+            "is"
           ],
-          "explain_vi": "Live nghĩa là sống. Người nói sống cùng gia đình ở tầng trên."
+          "explain_vi": "Your new roommate chỉ một người, nên dùng is để hỏi quê."
         },
         {
           "id": "fill4",
-          "before": "My aunt is a",
-          "after": "at a hotel. She makes lunch for the guests.",
+          "before": "Apartment 9 is their home. They live",
+          "after": "that apartment.",
           "answers": [
-            "cook"
+            "in"
           ],
-          "explain_vi": "Cook là đầu bếp. Cô của người nói nấu bữa trưa cho khách ở khách sạn."
+          "explain_vi": "Dùng in để nói họ sống trong căn hộ đó."
         },
         {
           "id": "fill5",
-          "before": "Mr. Lee is a bus",
-          "after": "on weekdays. He takes people to work.",
+          "before": "My roommate is",
+          "after": "Huế, but she lives in this city now.",
           "answers": [
-            "driver"
+            "from"
           ],
-          "explain_vi": "Driver là tài xế. Ông Lee lái xe buýt đưa mọi người đi làm vào các ngày trong tuần."
+          "explain_vi": "Is from Huế cho biết quê của bạn cùng phòng. Vế sau nói bạn ấy hiện sống ở thành phố này."
         },
         {
           "id": "fill6",
-          "before": "I work at a",
-          "after": "that sells fresh bread every morning.",
+          "before": "A",
+          "after": "is someone who shares a room with you.",
           "answers": [
-            "bakery"
+            "roommate"
           ],
-          "explain_vi": "Bakery là tiệm bánh. Tiệm này có bánh mì mới mỗi sáng."
+          "explain_vi": "Roommate nghĩa là người ở cùng phòng."
         },
         {
           "id": "fill7",
-          "before": "This",
-          "after": "is very small. Only twenty people live here.",
+          "before": "This is Nam. He",
+          "after": "the only barista at the café right now.",
           "answers": [
-            "village"
+            "is"
           ],
-          "explain_vi": "Village là làng. Ngôi làng này chỉ có hai mươi người sinh sống."
+          "explain_vi": "He đi với is khi nói Nam là nhân viên pha chế duy nhất có mặt hôm nay."
         },
         {
           "id": "fill8",
-          "before": "Ben and I are",
-          "after": "because we live next door to each other.",
+          "before": "I have",
+          "after": "leave for the office now.",
           "answers": [
-            "neighbors"
+            "to"
           ],
-          "explain_vi": "Neighbors nghĩa là hàng xóm. Ben và người nói sống sát nhà nhau."
+          "explain_vi": "Dùng have to trước động từ leave để diễn đạt việc phải làm."
         },
         {
           "id": "fill9",
-          "before": "Please write your",
-          "after": "here so I know where to send the letter.",
+          "before": "We do the same job. I'm a designer, and",
+          "after": "is my roommate.",
           "answers": [
-            "address"
+            "so"
           ],
-          "explain_vi": "Address là địa chỉ cần ghi để gửi thư."
+          "explain_vi": "So is my roommate nghĩa là bạn cùng phòng cũng làm thiết kế."
         },
         {
           "id": "fill10",
-          "before": "The bank is quite",
-          "after": "my house. It's only a two-minute walk.",
+          "before": "Do you live alone? No, I live",
+          "after": "another person.",
           "answers": [
-            "near"
+            "with"
           ],
-          "explain_vi": "Near nghĩa là gần. Từ nhà người nói đi bộ hai phút là đến ngân hàng."
+          "explain_vi": "Live with nghĩa là sống cùng ai đó."
         }
       ]
     }

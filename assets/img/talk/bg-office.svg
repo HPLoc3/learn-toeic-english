@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="office-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2ea"/>
+      <stop offset="100%" stop-color="#efe8f4"/>
+    </linearGradient>
+    <linearGradient id="office-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebd5bc"/>
+      <stop offset="100%" stop-color="#dfc2a1"/>
+    </linearGradient>
+    <linearGradient id="office-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dff0fa"/>
+      <stop offset="100%" stop-color="#f7efe6"/>
+    </linearGradient>
+    <radialGradient id="office-glow" cx="0.5" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#f6c945" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f6c945" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="office-sun" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#fff6d4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#fff6d4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Wall & Trim -->
+  <rect x="0" y="0" width="1600" height="640" fill="url(#office-wall)"/>
+  <rect x="0" y="486" width="1600" height="154" fill="#e6dfeb"/>
+  <rect x="0" y="482" width="1600" height="6" fill="#dad0e0"/>
+  <rect x="0" y="622" width="1600" height="18" fill="#d3c7da"/>
+
+  <!-- Floor -->
+  <rect x="0" y="640" width="1600" height="260" fill="url(#office-floor)"/>
+  <g stroke="#d2b18d" stroke-width="2" opacity="0.65">
+    <line x1="0" y1="640" x2="1600" y2="640"/>
+    <line x1="0" y1="688" x2="1600" y2="688"/>
+    <line x1="0" y1="742" x2="1600" y2="742"/>
+    <line x1="0" y1="802" x2="1600" y2="802"/>
+    <line x1="0" y1="864" x2="1600" y2="864"/>
+    <line x1="250" y1="640" x2="195" y2="900"/>
+    <line x1="560" y1="640" x2="530" y2="900"/>
+    <line x1="880" y1="640" x2="880" y2="900"/>
+    <line x1="1200" y1="640" x2="1240" y2="900"/>
+    <line x1="1460" y1="640" x2="1520" y2="900"/>
+  </g>
+  <!-- Soft center studio rug -->
+  <ellipse cx="800" cy="785" rx="345" ry="52" fill="#e7dcd3" stroke="#d5c6b9" stroke-width="3" opacity="0.75"/>
+
+  <!-- Large Studio Window (Center-Back) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="455" y="92" width="690" height="332" rx="14" fill="url(#office-sky)"/>
+    <!-- Outside clouds, soft skyline, greenery -->
+    <path d="M510,185 Q532,162 562,172 Q584,154 612,172 Q630,174 634,192 L505,192 Z" fill="#ffffff" opacity="0.82"/>
+    <path d="M940,165 Q960,144 988,154 Q1010,138 1036,156 Q1054,160 1056,176 L934,176 Z" fill="#ffffff" opacity="0.78"/>
+    <rect x="480" y="295" width="76" height="129" fill="#e2d9ea" opacity="0.75"/>
+    <rect x="572" y="270" width="92" height="154" fill="#d8cfe2" opacity="0.7"/>
+    <rect x="920" y="280" width="84" height="144" fill="#d8cfe2" opacity="0.7"/>
+    <rect x="1020" y="255" width="96" height="169" fill="#e2d9ea" opacity="0.75"/>
+    <circle cx="525" cy="396" r="42" fill="#b7d4bc"/>
+    <circle cx="620" cy="405" r="36" fill="#a8cbb0"/>
+    <circle cx="745" cy="408" r="38" fill="#c1dac5"/>
+    <circle cx="885" cy="404" r="40" fill="#b7d4bc"/>
+    <circle cx="1010" cy="398" r="44" fill="#a8cbb0"/>
+    <circle cx="1095" cy="404" r="34" fill="#c1dac5"/>
+
+    <!-- Sunbeams -->
+    <polygon points="480,140 730,140 910,640 590,640" fill="url(#office-sun)"/>
+    <polygon points="820,140 1120,140 1280,640 980,640" fill="url(#office-sun)"/>
+
+    <!-- Window Frame & Grid -->
+    <rect x="455" y="92" width="690" height="332" rx="14" fill="none" stroke="#c9996b" stroke-width="14"/>
+    <rect x="455" y="92" width="690" height="332" rx="14" fill="none" stroke="#8a6340" stroke-width="2.5"/>
+    <line x1="685" y1="92" x2="685" y2="424" stroke="#c9996b" stroke-width="10"/>
+    <line x1="915" y1="92" x2="915" y2="424" stroke="#c9996b" stroke-width="10"/>
+    <line x1="455" y1="258" x2="1145" y2="258" stroke="#c9996b" stroke-width="8"/>
+    <rect x="442" y="420" width="716" height="16" rx="5" fill="#dfb58b" stroke="#8a6340" stroke-width="2.5"/>
+    <!-- Small plant & pen cup on windowsill -->
+    <rect x="502" y="394" width="32" height="26" rx="6" fill="#8fb996" stroke="#5d8364" stroke-width="2"/>
+    <ellipse cx="518" cy="382" rx="12" ry="14" fill="#a2c7a8" stroke="#5d8364" stroke-width="2"/>
+    <rect x="1064" y="398" width="34" height="22" rx="4" fill="#f6c945" stroke="#a67c22" stroke-width="2"/>
+  </g>
+
+  <!-- Low Muted Back-Wall Credenza (Center Far Layer) -->
+  <g opacity="0.88" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="450" y="516" width="700" height="124" rx="6" fill="#dec8b3" stroke="#b3967c" stroke-width="2.5"/>
+    <rect x="444" y="506" width="712" height="14" rx="4" fill="#e6d3c1" stroke="#b3967c" stroke-width="2"/>
+    <rect x="468" y="534" width="212" height="86" rx="4" fill="#ede4dc" stroke="#c3b4a6" stroke-width="2"/>
+    <rect x="694" y="534" width="212" height="86" rx="4" fill="#ede4dc" stroke="#c3b4a6" stroke-width="2"/>
+    <rect x="920" y="534" width="212" height="86" rx="4" fill="#ede4dc" stroke="#c3b4a6" stroke-width="2"/>
+    <!-- Muted Books & Storage Boxes -->
+    <rect x="486" y="556" width="22" height="62" rx="3" fill="#b7d4bc"/>
+    <rect x="512" y="548" width="24" height="70" rx="3" fill="#f2d685"/>
+    <rect x="540" y="562" width="20" height="56" rx="3" fill="#d7cde2"/>
+    <rect x="720" y="566" width="76" height="52" rx="5" fill="#d8c8b8"/>
+    <rect x="812" y="566" width="76" height="52" rx="5" fill="#c7d8ca"/>
+    <rect x="945" y="554" width="24" height="64" rx="3" fill="#e6b8a8"/>
+    <rect x="973" y="562" width="22" height="56" rx="3" fill="#b7d4bc"/>
+  </g>
+
+  <!-- Overhead Studio Pendant Lights -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="170" cy="175" r="115" fill="url(#office-glow)"/>
+    <line x1="170" y1="0" x2="170" y2="96" stroke="#7a6354" stroke-width="3"/>
+    <path d="M132,130 Q140,96 170,96 Q200,96 208,130 Z" fill="#f6c945" stroke="#a67c22" stroke-width="2.5"/>
+
+    <circle cx="800" cy="135" r="110" fill="url(#office-glow)"/>
+    <line x1="800" y1="0" x2="800" y2="62" stroke="#7a6354" stroke-width="3"/>
+    <path d="M762,96 Q770,62 800,62 Q830,62 838,96 Z" fill="#f6c945" stroke="#a67c22" stroke-width="2.5"/>
+
+    <circle cx="1430" cy="175" r="115" fill="url(#office-glow)"/>
+    <line x1="1430" y1="0" x2="1430" y2="96" stroke="#7a6354" stroke-width="3"/>
+    <path d="M1392,130 Q1400,96 1430,96 Q1460,96 1468,130 Z" fill="#f6c945" stroke="#a67c22" stroke-width="2.5"/>
+  </g>
+
+  <!-- LEFT SIDE: Pinboard with Drawings -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="138" width="268" height="202" rx="10" fill="#e2be98" stroke="#c9996b" stroke-width="12"/>
+    <rect x="42" y="138" width="268" height="202" rx="10" fill="none" stroke="#8a6340" stroke-width="2.5"/>
+    <!-- Pinned Drawing 1: UI Layout Sketch -->
+    <rect x="64" y="158" width="84" height="72" rx="4" fill="#faf6f0" stroke="#c5b4a5" stroke-width="1.8"/>
+    <rect x="74" y="168" width="64" height="16" rx="3" fill="#d9cce6"/>
+    <circle cx="88" cy="204" r="11" fill="#8fb996"/>
+    <rect x="106" y="196" width="30" height="6" rx="2" fill="#c9996b"/>
+    <rect x="106" y="208" width="24" height="6" rx="2" fill="#d8c8b8"/>
+    <circle cx="106" cy="161" r="4.5" fill="#f6c945" stroke="#9e761e" stroke-width="1.5"/>
+    <!-- Pinned Drawing 2: Botanical Sketch -->
+    <rect x="164" y="162" width="66" height="82" rx="4" fill="#faf6f0" stroke="#c5b4a5" stroke-width="1.8"/>
+    <path d="M197,228 Q197,188 214,178 Q214,206 197,228" fill="#8fb996" stroke="#5d8364" stroke-width="1.8"/>
+    <path d="M197,228 Q182,202 176,196 Q180,218 197,228" fill="#a8cbb0" stroke="#5d8364" stroke-width="1.8"/>
+    <circle cx="197" cy="165" r="4.5" fill="#e69a8d" stroke="#9e5a4f" stroke-width="1.5"/>
+    <!-- Pinned Color Swatches Card -->
+    <rect x="242" y="160" width="52" height="74" rx="4" fill="#faf6f0" stroke="#c5b4a5" stroke-width="1.8"/>
+    <circle cx="268" cy="180" r="8" fill="#efe8f4" stroke="#b8acc4" stroke-width="1.5"/>
+    <circle cx="268" cy="198" r="8" fill="#c9996b"/>
+    <circle cx="268" cy="216" r="8" fill="#8fb996"/>
+    <circle cx="268" cy="163" r="4.5" fill="#8fb996" stroke="#537859" stroke-width="1.5"/>
+    <!-- Pinned Landscape Sketch & Sticky Notes -->
+    <rect x="70" y="246" width="96" height="72" rx="4" fill="#faf6f0" stroke="#c5b4a5" stroke-width="1.8"/>
+    <rect x="78" y="254" width="80" height="56" rx="3" fill="#dff0fa"/>
+    <circle cx="136" cy="272" r="9" fill="#f6c945"/>
+    <path d="M78,310 L106,282 L128,298 L144,286 L158,310 Z" fill="#8fb996"/>
+    <circle cx="118" cy="249" r="4.5" fill="#8fb996" stroke="#537859" stroke-width="1.5"/>
+    <rect x="184" y="260" width="48" height="48" rx="3" fill="#f9e28c" stroke="#cbb25a" stroke-width="1.6"/>
+    <path d="M194,282 Q208,272 222,286" fill="none" stroke="#9e8738" stroke-width="2.5"/>
+    <circle cx="208" cy="263" r="4" fill="#e69a8d" stroke="#9e5a4f" stroke-width="1.4"/>
+    <rect x="244" y="254" width="46" height="46" rx="3" fill="#d5e8d8" stroke="#9eb9a2" stroke-width="1.6"/>
+    <circle cx="267" cy="257" r="4" fill="#f6c945" stroke="#9e761e" stroke-width="1.4"/>
+  </g>
+
+  <!-- LEFT SIDE: Designer Desk, Monitor, Lamp & Chair -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="145" cy="744" rx="145" ry="15" fill="#be9c7a" opacity="0.42"/>
+    <!-- Desk Legs & Drawer Unit -->
+    <line x1="258" y1="532" x2="278" y2="736" stroke="#9e734b" stroke-width="10"/>
+    <rect x="14" y="532" width="104" height="202" rx="6" fill="#be8c5d" stroke="#8a6340" stroke-width="2.5"/>
+    <rect x="26" y="546" width="80" height="48" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <rect x="26" y="606" width="80" height="48" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <rect x="26" y="666" width="80" height="54" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <line x1="56" y1="570" x2="76" y2="570" stroke="#faf4ec" stroke-width="4"/>
+    <line x1="56" y1="630" x2="76" y2="630" stroke="#faf4ec" stroke-width="4"/>
+    <line x1="56" y1="693" x2="76" y2="693" stroke="#faf4ec" stroke-width="4"/>
+    <!-- Desktop -->
+    <rect x="0" y="512" width="298" height="22" rx="6" fill="#dfb58b" stroke="#8a6340" stroke-width="2.5"/>
+
+    <!-- Desk Monitor -->
+    <rect x="144" y="484" width="20" height="28" fill="#8b7d85" stroke="#5b5057" stroke-width="2"/>
+    <rect x="122" y="504" width="64" height="8" rx="3" fill="#9c8d96" stroke="#5b5057" stroke-width="2"/>
+    <rect x="74" y="384" width="164" height="106" rx="8" fill="#635861" stroke="#4a4148" stroke-width="2.5"/>
+    <rect x="83" y="393" width="146" height="88" rx="4" fill="#faf7fb"/>
+    <!-- Abstract Design Canvas on Screen -->
+    <rect x="89" y="399" width="28" height="76" rx="3" fill="#ebe3f2"/>
+    <circle cx="103" cy="414" r="6" fill="#f6c945"/>
+    <circle cx="103" cy="434" r="6" fill="#8fb996"/>
+    <circle cx="103" cy="454" r="6" fill="#e69a8d"/>
+    <rect x="125" y="405" width="96" height="64" rx="4" fill="#ffffff" stroke="#ded4e6" stroke-width="1.5"/>
+    <circle cx="158" cy="436" r="18" fill="#8fb996" opacity="0.85"/>
+    <path d="M168,452 L192,414 L214,452 Z" fill="#f6c945" opacity="0.85"/>
+    <path d="M134,456 Q168,412 208,424" fill="none" stroke="#c9996b" stroke-width="2.5"/>
+
+    <!-- Yellow Desk Lamp -->
+    <circle cx="52" cy="430" r="56" fill="url(#office-glow)"/>
+    <ellipse cx="32" cy="508" rx="18" ry="6" fill="#f6c945" stroke="#9e761e" stroke-width="2"/>
+    <polyline points="28,504 18,454 44,424" fill="none" stroke="#8a6340" stroke-width="4"/>
+    <path d="M36,434 Q46,412 68,424 L54,448 Z" fill="#f6c945" stroke="#9e761e" stroke-width="2.2"/>
+    <!-- Mug & Pencil Cup -->
+    <rect x="250" y="482" width="26" height="30" rx="5" fill="#8fb996" stroke="#5d8364" stroke-width="2"/>
+    <line x1="258" y1="482" x2="254" y2="462" stroke="#f6c945" stroke-width="3.5"/>
+    <line x1="266" y1="482" x2="270" y2="460" stroke="#e69a8d" stroke-width="3.5"/>
+
+    <!-- Studio Chair -->
+    <ellipse cx="210" cy="776" rx="46" ry="10" fill="#be9c7a" opacity="0.42"/>
+    <line x1="210" y1="686" x2="210" y2="764" stroke="#6d6269" stroke-width="8"/>
+    <line x1="174" y1="772" x2="246" y2="772" stroke="#6d6269" stroke-width="6"/>
+    <circle cx="174" cy="776" r="5" fill="#4f464c"/>
+    <circle cx="246" cy="776" r="5" fill="#4f464c"/>
+    <rect x="168" y="668" width="84" height="22" rx="10" fill="#8fb996" stroke="#5d8364" stroke-width="2.2"/>
+    <rect x="174" y="576" width="72" height="86" rx="16" fill="#9dc4a4" stroke="#5d8364" stroke-width="2.2"/>
+  </g>
+
+  <!-- RIGHT SIDE: Wall Shelf, Art, Designer Desk, Monitor & Tall Plant -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Two Framed Artworks -->
+    <rect x="1310" y="106" width="96" height="106" rx="8" fill="#faf4ec" stroke="#c9996b" stroke-width="7"/>
+    <rect x="1310" y="106" width="96" height="106" rx="8" fill="none" stroke="#8a6340" stroke-width="2"/>
+    <circle cx="1358" cy="150" r="22" fill="#f6c945" opacity="0.85"/>
+    <path d="M1324,196 Q1358,158 1392,196 Z" fill="#8fb996"/>
+
+    <rect x="1434" y="122" width="114" height="90" rx="8" fill="#faf4ec" stroke="#c9996b" stroke-width="7"/>
+    <rect x="1434" y="122" width="114" height="90" rx="8" fill="none" stroke="#8a6340" stroke-width="2"/>
+    <rect x="1452" y="140" width="34" height="54" rx="4" fill="#e69a8d" opacity="0.8"/>
+    <circle cx="1510" cy="166" r="20" fill="#8fb996" opacity="0.85"/>
+
+    <!-- Floating Shelf & Trailing Plant -->
+    <rect x="1308" y="276" width="248" height="16" rx="5" fill="#c9996b" stroke="#8a6340" stroke-width="2.5"/>
+    <rect x="1334" y="236" width="44" height="40" rx="8" fill="#e9b29a" stroke="#a66f58" stroke-width="2.2"/>
+    <path d="M1344,236 Q1334,204 1350,194 Q1362,212 1356,236" fill="#8fb996" stroke="#5d8364" stroke-width="2"/>
+    <path d="M1360,236 Q1372,198 1388,206 Q1384,228 1368,236" fill="#77a67f" stroke="#547a5b" stroke-width="2"/>
+    <path d="M1338,248 Q1318,274 1324,316" fill="none" stroke="#5d8364" stroke-width="2.5"/>
+    <ellipse cx="1322" cy="296" rx="8" ry="5" fill="#8fb996" stroke="#5d8364" stroke-width="1.8"/>
+    <!-- Stacked Design Books -->
+    <rect x="1426" y="260" width="96" height="16" rx="3" fill="#8fb996" stroke="#5d8364" stroke-width="2"/>
+    <rect x="1434" y="244" width="84" height="16" rx="3" fill="#f6c945" stroke="#a67c22" stroke-width="2"/>
+    <rect x="1442" y="228" width="70" height="16" rx="3" fill="#e5d9ee" stroke="#9e8fb0" stroke-width="2"/>
+
+    <!-- Right Designer Desk -->
+    <ellipse cx="1445" cy="744" rx="145" ry="15" fill="#be9c7a" opacity="0.42"/>
+    <line x1="1326" y1="532" x2="1308" y2="736" stroke="#9e734b" stroke-width="10"/>
+    <rect x="1474" y="532" width="104" height="202" rx="6" fill="#be8c5d" stroke="#8a6340" stroke-width="2.5"/>
+    <rect x="1486" y="546" width="80" height="48" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <rect x="1486" y="606" width="80" height="48" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <rect x="1486" y="666" width="80" height="54" rx="4" fill="#c9996b" stroke="#8a6340" stroke-width="2"/>
+    <rect x="1298" y="512" width="302" height="22" rx="6" fill="#dfb58b" stroke="#8a6340" stroke-width="2.5"/>
+
+    <!-- Right Desk Monitor -->
+    <rect x="1418" y="484" width="20" height="28" fill="#8b7d85" stroke="#5b5057" stroke-width="2"/>
+    <rect x="1396" y="504" width="64" height="8" rx="3" fill="#9c8d96" stroke="#5b5057" stroke-width="2"/>
+    <rect x="1348" y="384" width="164" height="106" rx="8" fill="#635861" stroke="#4a4148" stroke-width="2.5"/>
+    <rect x="1357" y="393" width="146" height="88" rx="4" fill="#faf7fb"/>
+    <rect x="1365" y="401" width="130" height="22" rx="3" fill="#dceaf4"/>
+    <rect x="1365" y="431" width="60" height="42" rx="4" fill="#8fb996" opacity="0.8"/>
+    <rect x="1433" y="431" width="62" height="18" rx="3" fill="#f6c945" opacity="0.85"/>
+    <rect x="1433" y="455" width="46" height="18" rx="3" fill="#e69a8d" opacity="0.8"/>
+
+    <!-- Right Desk Lamp & Sketchbook -->
+    <circle cx="1540" cy="430" r="56" fill="url(#office-glow)"/>
+    <ellipse cx="1558" cy="508" rx="18" ry="6" fill="#f6c945" stroke="#9e761e" stroke-width="2"/>
+    <polyline points="1562,504 1572,454 1546,424" fill="none" stroke="#8a6340" stroke-width="4"/>
+    <path d="M1554,434 Q1544,412 1522,424 L1536,448 Z" fill="#f6c945" stroke="#9e761e" stroke-width="2.2"/>
+    <rect x="1320" y="502" width="52" height="10" rx="3" fill="#faf4ec" stroke="#9e8b7b" stroke-width="1.8"/>
+
+    <!-- Studio Stool tucked at right desk -->
+    <ellipse cx="1390" cy="774" rx="42" ry="9" fill="#be9c7a" opacity="0.42"/>
+    <line x1="1390" y1="688" x2="1390" y2="764" stroke="#6d6269" stroke-width="8"/>
+    <line x1="1358" y1="770" x2="1422" y2="770" stroke="#6d6269" stroke-width="6"/>
+    <ellipse cx="1390" cy="680" rx="42" ry="12" fill="#f6c945" stroke="#a67c22" stroke-width="2.2"/>
+
+    <!-- Tall Corner Plant (Far Right) -->
+    <ellipse cx="1536" cy="804" rx="52" ry="12" fill="#be9c7a" opacity="0.45"/>
+    <path d="M1500,712 L1572,712 L1562,802 L1510,802 Z" fill="#faf4ec" stroke="#9e8b7b" stroke-width="2.5"/>
+    <rect x="1494" y="698" width="84" height="18" rx="6" fill="#f3e8dc" stroke="#9e8b7b" stroke-width="2.5"/>
+    <path d="M1536,698 Q1514,625 1492,626 Q1504,672 1536,698" fill="#77a67f" stroke="#547a5b" stroke-width="2.2"/>
+    <path d="M1536,698 Q1522,588 1502,576 Q1494,634 1536,698" fill="#8fb996" stroke="#547a5b" stroke-width="2.2"/>
+    <path d="M1536,698 Q1538,566 1554,554 Q1566,612 1536,698" fill="#8fb996" stroke="#547a5b" stroke-width="2.2"/>
+    <path d="M1536,698 Q1568,616 1586,618 Q1580,666 1536,698" fill="#77a67f" stroke="#547a5b" stroke-width="2.2"/>
+  </g>
+</svg>

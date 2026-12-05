@@ -2,58 +2,54 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c04 = {
   "id": "c04",
   "unitNo": 4,
-  "title_vi": "Đồ vật quanh ta và mượn đồ",
+  "title_vi": "Cái gì đây? Đồ vật trong túi",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Ở quán cà phê, Mai hỏi tên những món đồ trước mặt và tập mượn đồ. Cùng Nam và bà Hạnh, bạn sẽ luyện nói một món đồ đang ở trong, trên hay dưới một vật khác.",
+    "intro_vi": "Bà Hạnh hỏi mượn bút ở quán cà phê. Mai mở túi tìm bút và lấy ra hết món bất ngờ này đến món bất ngờ khác.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Chỉ vào một vật ở gần và hỏi What's this? Khi trả lời, dùng It's a trước danh từ số ít bắt đầu bằng âm phụ âm, hoặc It's an trước âm nguyên âm. Hỏi mượn lịch sự bằng Can I borrow rồi nói tên món đồ.",
+        "text_vi": "Dùng “What is it?” để hỏi một món đồ là gì. Dùng “It's a/an + danh từ số ít” để gọi tên và “It's not a/an + danh từ số ít” để nói món đó không phải thứ người nghe nghĩ. Chọn a trước âm phụ âm và an trước âm nguyên âm ngay sau mạo từ.",
         "examples": [
           {
-            "en": "What's this? It's an eraser.",
-            "vi": "Đây là gì? Đây là một cục tẩy."
+            "en": "What is it?",
+            "vi": "Đó là cái gì?"
           },
           {
-            "en": "Can I borrow your pencil?",
-            "vi": "Mình mượn bút chì của bạn được không?"
+            "en": "It's an eraser.",
+            "vi": "Đó là một cục tẩy."
+          },
+          {
+            "en": "It's not an old photo.",
+            "vi": "Đó không phải là một tấm ảnh cũ."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Hỏi Where is với một vật và Where are với nhiều vật. Dùng in khi vật ở bên trong, on khi vật nằm trên và tiếp xúc với bề mặt, under khi vật ở bên dưới.",
+        "text_vi": "Tính từ như big và little đứng trước danh từ. Hỏi “Do you have + đồ vật?” khi muốn biết người kia có món đồ đó không. Khi nói mình có một món đồ, có thể dùng “I have + đồ vật + in my bag” để nói món đồ nằm trong túi.",
         "examples": [
           {
-            "en": "Where is the spoon? It's in the drawer.",
-            "vi": "Cái thìa ở đâu? Nó ở trong ngăn kéo."
+            "en": "I have a big notebook in my bag.",
+            "vi": "Mình có một cuốn sổ lớn trong túi."
           },
           {
-            "en": "Where are the forks? They're on the tray.",
-            "vi": "Mấy cái nĩa ở đâu? Chúng nằm trên khay."
-          },
-          {
-            "en": "The basket is under my desk.",
-            "vi": "Cái giỏ ở dưới bàn làm việc của mình."
+            "en": "Do you have a little mirror?",
+            "vi": "Bạn có một chiếc gương nhỏ không?"
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Người Việt dễ bỏ âm cuối số nhiều. Sau các âm như /p/, /t/, /k/, đọc đuôi /s/ như trong cups. Sau nguyên âm và các âm như /b/, /g/, /m/, đọc /z/ như trong bags. Với /s/ và /z/, đưa đầu lưỡi sát gờ ngay sau răng trên, chừa khe cho hơi thoát qua. Cổ họng không rung ở /s/ và rung ở /z/. Sau các âm như /s/ hay /ʃ/, đọc thêm một âm tiết /ɪz/ như trong boxes. Khi đọc /ɪ/, nâng phần trước của lưỡi và giữ môi thả lỏng, không chu tròn. Tập nối đuôi số nhiều với từ, tránh chèn âm “ờ”.",
+        "text_vi": "Tập âm /æ/ trong bag và map. Hạ hàm, mở miệng khá rộng, đặt phần trước của lưỡi thấp trong miệng và giữ môi không tròn. Giữ khẩu hình ổn định trong suốt nguyên âm rồi mới chuyển sang âm cuối.",
         "examples": [
           {
-            "en": "two cups",
-            "vi": "hai cái tách"
+            "en": "bag",
+            "vi": "túi (âm /æ/ trước /ɡ/)"
           },
           {
-            "en": "three bags",
-            "vi": "ba cái túi"
-          },
-          {
-            "en": "four boxes",
-            "vi": "bốn cái hộp"
+            "en": "map",
+            "vi": "bản đồ (âm /æ/ trước /p/)"
           }
         ]
       }
@@ -63,7 +59,7 @@ window.BS_UNITS.c04 = {
     {
       "id": "v1",
       "en": "pen",
-      "vi": "bút",
+      "vi": "bút (viết bằng mực)",
       "group": "focus"
     },
     {
@@ -80,286 +76,286 @@ window.BS_UNITS.c04 = {
     },
     {
       "id": "v4",
+      "en": "book",
+      "vi": "sách",
+      "group": "focus"
+    },
+    {
+      "id": "v5",
       "en": "notebook",
       "vi": "sổ tay",
       "group": "focus"
     },
     {
-      "id": "v5",
-      "en": "paper",
-      "vi": "giấy",
-      "group": "focus"
-    },
-    {
       "id": "v6",
-      "en": "marker",
-      "vi": "bút lông",
-      "group": "focus"
-    },
-    {
-      "id": "v7",
-      "en": "phone",
-      "vi": "điện thoại",
-      "group": "focus"
-    },
-    {
-      "id": "v8",
-      "en": "charger",
-      "vi": "bộ sạc",
-      "group": "focus"
-    },
-    {
-      "id": "v9",
-      "en": "cable",
-      "vi": "dây cáp",
-      "group": "focus"
-    },
-    {
-      "id": "v10",
-      "en": "key",
-      "vi": "chìa khóa",
-      "group": "focus"
-    },
-    {
-      "id": "v11",
-      "en": "wallet",
-      "vi": "ví",
-      "group": "focus"
-    },
-    {
-      "id": "v12",
-      "en": "glasses",
-      "vi": "kính mắt",
-      "group": "focus"
-    },
-    {
-      "id": "v13",
       "en": "bag",
       "vi": "túi",
       "group": "focus"
     },
     {
+      "id": "v7",
+      "en": "pocket",
+      "vi": "ngăn túi",
+      "group": "focus"
+    },
+    {
+      "id": "v8",
+      "en": "map",
+      "vi": "bản đồ",
+      "group": "focus"
+    },
+    {
+      "id": "v9",
+      "en": "lamp",
+      "vi": "đèn",
+      "group": "focus"
+    },
+    {
+      "id": "v10",
+      "en": "pillow",
+      "vi": "gối",
+      "group": "focus"
+    },
+    {
+      "id": "v11",
+      "en": "toy",
+      "vi": "đồ chơi",
+      "group": "focus"
+    },
+    {
+      "id": "v12",
+      "en": "rabbit",
+      "vi": "con thỏ",
+      "group": "focus"
+    },
+    {
+      "id": "v13",
+      "en": "ball",
+      "vi": "quả bóng",
+      "group": "focus"
+    },
+    {
       "id": "v14",
-      "en": "box",
-      "vi": "hộp",
+      "en": "coffee",
+      "vi": "cà phê",
       "group": "focus"
     },
     {
       "id": "v15",
-      "en": "basket",
-      "vi": "giỏ",
-      "group": "focus"
-    },
-    {
-      "id": "v16",
       "en": "cup",
       "vi": "tách",
       "group": "focus"
     },
     {
+      "id": "v16",
+      "en": "bottle",
+      "vi": "chai",
+      "group": "focus"
+    },
+    {
       "id": "v17",
-      "en": "glass",
-      "vi": "ly thủy tinh",
+      "en": "key",
+      "vi": "chìa khóa",
       "group": "focus"
     },
     {
       "id": "v18",
-      "en": "spoon",
-      "vi": "thìa",
+      "en": "wallet",
+      "vi": "ví",
       "group": "focus"
     },
     {
       "id": "v19",
-      "en": "fork",
-      "vi": "nĩa",
+      "en": "mirror",
+      "vi": "gương",
       "group": "focus"
     },
     {
       "id": "v20",
-      "en": "straw",
-      "vi": "ống hút",
+      "en": "umbrella",
+      "vi": "ô, dù",
       "group": "focus"
     },
     {
       "id": "v21",
-      "en": "tray",
-      "vi": "khay",
+      "en": "apple",
+      "vi": "quả táo",
       "group": "focus"
     },
     {
       "id": "v22",
-      "en": "drawer",
-      "vi": "ngăn kéo",
+      "en": "box",
+      "vi": "hộp",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "shelf",
-      "vi": "kệ",
+      "en": "card",
+      "vi": "tấm thiệp",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "table",
-      "vi": "bàn",
+      "en": "paintbrush",
+      "vi": "cọ vẽ",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "chair",
-      "vi": "ghế",
+      "en": "big",
+      "vi": "to, lớn",
       "group": "focus"
     },
     {
       "id": "v26",
+      "en": "little",
+      "vi": "nhỏ",
+      "group": "focus"
+    },
+    {
+      "id": "v27",
       "en": "borrow",
       "vi": "mượn",
       "group": "focus"
     },
     {
-      "id": "v27",
-      "en": "lend",
-      "vi": "cho mượn",
-      "group": "focus"
-    },
-    {
       "id": "v28",
-      "en": "in",
-      "vi": "ở trong",
+      "en": "find",
+      "vi": "tìm thấy",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "on",
-      "vi": "ở trên bề mặt",
+      "en": "write",
+      "vi": "viết",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "under",
-      "vi": "ở bên dưới",
+      "en": "open",
+      "vi": "mở",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "What are these?",
-      "vi": "Đây là những cái gì?",
-      "group_vi": "Hỏi và nhận diện đồ vật"
+      "en": "a bag of coffee",
+      "vi": "một túi cà phê",
+      "group_vi": "Đồ vật hằng ngày"
     },
     {
       "id": "p2",
-      "en": "Is this yours?",
-      "vi": "Cái này của bạn à?",
-      "group_vi": "Hỏi và nhận diện đồ vật"
+      "en": "a desk lamp",
+      "vi": "đèn bàn",
+      "group_vi": "Đồ vật hằng ngày"
     },
     {
       "id": "p3",
-      "en": "That's my notebook.",
-      "vi": "Đó là sổ tay của mình.",
-      "group_vi": "Hỏi và nhận diện đồ vật"
+      "en": "a bottle of water",
+      "vi": "một chai nước",
+      "group_vi": "Đồ vật hằng ngày"
     },
     {
       "id": "p4",
-      "en": "It's made of glass.",
-      "vi": "Nó làm bằng thủy tinh.",
-      "group_vi": "Hỏi và nhận diện đồ vật"
+      "en": "a little box",
+      "vi": "một cái hộp nhỏ",
+      "group_vi": "Đồ vật hằng ngày"
     },
     {
       "id": "p5",
-      "en": "Could I use your charger?",
-      "vi": "Mình dùng nhờ bộ sạc của bạn được không?",
-      "group_vi": "Mượn và trả đồ"
+      "en": "in your bag",
+      "vi": "trong túi của bạn",
+      "group_vi": "Tìm đồ"
     },
     {
       "id": "p6",
-      "en": "You can use mine.",
-      "vi": "Bạn dùng cái của mình được.",
-      "group_vi": "Mượn và trả đồ"
+      "en": "look inside",
+      "vi": "nhìn vào bên trong",
+      "group_vi": "Tìm đồ"
     },
     {
       "id": "p7",
-      "en": "Here you go.",
-      "vi": "Đây, bạn cầm lấy.",
-      "group_vi": "Mượn và trả đồ"
+      "en": "take it out",
+      "vi": "lấy nó ra",
+      "group_vi": "Tìm đồ"
     },
     {
       "id": "p8",
-      "en": "I need it back later.",
-      "vi": "Lát nữa mình cần lấy lại.",
-      "group_vi": "Mượn và trả đồ"
+      "en": "at the bottom",
+      "vi": "ở dưới đáy",
+      "group_vi": "Tìm đồ"
     },
     {
       "id": "p9",
-      "en": "Thanks for lending it to me.",
-      "vi": "Cảm ơn bạn đã cho mình mượn.",
-      "group_vi": "Mượn và trả đồ"
+      "en": "one more thing",
+      "vi": "một món nữa",
+      "group_vi": "Tìm đồ"
     },
     {
       "id": "p10",
-      "en": "Inside the box.",
-      "vi": "Bên trong hộp.",
-      "group_vi": "Nói vị trí"
+      "en": "borrow a book",
+      "vi": "mượn một cuốn sách",
+      "group_vi": "Hỏi mượn"
     },
     {
       "id": "p11",
-      "en": "On the top shelf.",
-      "vi": "Trên kệ cao nhất.",
-      "group_vi": "Nói vị trí"
+      "en": "use my pencil",
+      "vi": "dùng bút chì của mình",
+      "group_vi": "Hỏi mượn"
     },
     {
       "id": "p12",
-      "en": "Under this chair.",
-      "vi": "Ở dưới cái ghế này.",
-      "group_vi": "Nói vị trí"
+      "en": "write your name",
+      "vi": "viết tên của bạn",
+      "group_vi": "Hỏi mượn"
     },
     {
       "id": "p13",
-      "en": "Next to the door.",
-      "vi": "Ngay cạnh cửa.",
-      "group_vi": "Nói vị trí"
+      "en": "Here you go.",
+      "vi": "Của bạn đây.",
+      "group_vi": "Đưa đồ"
     },
     {
       "id": "p14",
-      "en": "Right in front of you.",
-      "vi": "Ngay trước mặt bạn.",
-      "group_vi": "Nói vị trí"
+      "en": "Thanks for the help.",
+      "vi": "Cảm ơn bạn đã giúp.",
+      "group_vi": "Đưa đồ"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "My phone is in my coat pocket.",
-      "vi": "Điện thoại của mình ở trong túi áo khoác."
+      "en": "It's a gold key for the back door.",
+      "vi": "Đó là chìa khóa màu vàng để mở cửa sau."
     },
     {
       "id": "s2",
-      "en": "There are clean plates on the counter.",
-      "vi": "Có mấy cái đĩa sạch trên quầy."
+      "en": "The map is under the book.",
+      "vi": "Bản đồ ở dưới cuốn sách."
     },
     {
       "id": "s3",
-      "en": "Your shoes are under the bench.",
-      "vi": "Giày của bạn ở dưới ghế băng."
+      "en": "I have an old phone in this box.",
+      "vi": "Mình có một chiếc điện thoại cũ trong hộp này."
     },
     {
       "id": "s4",
-      "en": "This pencil is too short.",
-      "vi": "Cây bút chì này ngắn quá."
+      "en": "This little bag is for my lunch.",
+      "vi": "Chiếc túi nhỏ này dùng để đựng bữa trưa của mình."
     },
     {
       "id": "s5",
-      "en": "I can lend you a black marker.",
-      "vi": "Mình có thể cho bạn mượn một cây bút lông màu đen."
+      "en": "Can I use your umbrella today?",
+      "vi": "Hôm nay mình dùng ô của bạn được không?"
     },
     {
       "id": "s6",
-      "en": "The small glasses are for water.",
-      "vi": "Mấy cái ly nhỏ dùng để uống nước."
+      "en": "Put the empty cup on the table, please.",
+      "vi": "Bạn đặt cái tách rỗng lên bàn nhé."
     }
   ],
-  "sentences_title_vi": "Câu mẫu về đồ vật và vị trí",
+  "sentences_title_vi": "Câu luyện nghe về đồ vật trong túi",
   "exercises": [
     {
       "id": "qr",
@@ -370,61 +366,61 @@ window.BS_UNITS.c04 = {
           "id": "qr1",
           "kind": "what",
           "q": {
-            "en": "What's that round thing?",
-            "vi": "Cái tròn kia là gì?"
+            "en": "What is this thing called in English?",
+            "vi": "Vật này tiếng Anh gọi là gì?"
           },
           "answer": "B",
-          "explain_vi": "Người nghe gọi tên vật được chỉ.",
+          "explain_vi": "Câu đáp gọi tên đồ vật là ruler.",
           "options": [
             {
               "label": "A",
-              "en": "At half past four.",
-              "vi": "Lúc bốn giờ rưỡi.",
+              "en": "It's beside the pencils.",
+              "vi": "Nó ở cạnh mấy cây bút chì.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết giờ."
+              "why_vi": "Câu này chỉ vị trí."
             },
             {
               "label": "B",
-              "en": "It's a clock.",
-              "vi": "Đó là một cái đồng hồ."
+              "en": "It's a ruler.",
+              "vi": "Đó là một cây thước."
             },
             {
               "label": "C",
-              "en": "My name's Lan.",
-              "vi": "Mình tên Lan.",
+              "en": "It's ten inches long.",
+              "vi": "Vật đó dài mười inch.",
               "trap": "related-word",
-              "why_vi": "Câu này giới thiệu tên người nói."
+              "why_vi": "Câu này nói về độ dài."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "request",
+          "kind": "who",
           "q": {
-            "en": "I forgot my umbrella. Can I use yours?",
-            "vi": "Mình quên mang ô. Mình dùng ô của bạn được không?"
+            "en": "Whose notebook is this?",
+            "vi": "Cuốn sổ này của ai?"
           },
           "answer": "A",
-          "explain_vi": "Go ahead cho biết người nghe đồng ý cho mượn.",
+          "explain_vi": "My boss's cho biết cuốn sổ thuộc về sếp của người nói.",
           "options": [
             {
               "label": "A",
-              "en": "Of course. Go ahead.",
-              "vi": "Được chứ. Bạn cứ dùng đi."
+              "en": "It's my boss's.",
+              "vi": "Cuốn sổ của sếp mình."
             },
             {
               "label": "B",
-              "en": "I wake up at six.",
-              "vi": "Mình thức dậy lúc sáu giờ.",
+              "en": "It's on the chair.",
+              "vi": "Cuốn sổ ở trên ghế.",
               "trap": "related-word",
-              "why_vi": "Đây là giờ thức dậy."
+              "why_vi": "Câu này nêu vị trí."
             },
             {
               "label": "C",
-              "en": "She's twelve years old.",
-              "vi": "Bạn ấy mười hai tuổi.",
+              "en": "It's full of notes.",
+              "vi": "Cuốn sổ đầy ghi chép.",
               "trap": "related-word",
-              "why_vi": "Đây là thông tin về tuổi."
+              "why_vi": "Câu này nói về nội dung cuốn sổ."
             }
           ]
         },
@@ -432,278 +428,278 @@ window.BS_UNITS.c04 = {
           "id": "qr3",
           "kind": "where",
           "q": {
-            "en": "Where should I put this empty bottle?",
-            "vi": "Mình nên đặt chai rỗng này ở đâu?"
+            "en": "Where do you keep your wallet?",
+            "vi": "Bạn để ví ở đâu?"
           },
           "answer": "C",
-          "explain_vi": "Câu đáp chỉ chỗ đặt chai.",
+          "explain_vi": "Câu đáp chỉ chỗ cất ví.",
           "options": [
             {
               "label": "A",
-              "en": "His name is Ben.",
-              "vi": "Bạn ấy tên Ben.",
+              "en": "It's small and brown.",
+              "vi": "Ví nhỏ và có màu nâu.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết tên một người."
+              "why_vi": "Câu này tả kích cỡ và màu ví."
             },
             {
               "label": "B",
-              "en": "I'm from Hanoi.",
-              "vi": "Mình đến từ Hà Nội.",
+              "en": "I have five dollars.",
+              "vi": "Mình có năm đô la.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết quê quán của người nói."
+              "why_vi": "Câu này cho biết số tiền."
             },
             {
               "label": "C",
-              "en": "In the bin by the sink.",
-              "vi": "Trong thùng rác cạnh bồn rửa."
+              "en": "In my coat pocket.",
+              "vi": "Trong túi áo khoác của mình."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "which",
+          "kind": "what",
           "q": {
-            "en": "Which of these hats is yours?",
-            "vi": "Trong số những chiếc mũ này, cái nào là của bạn?"
+            "en": "What color is your pencil case?",
+            "vi": "Hộp bút của bạn màu gì?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp chỉ chiếc mũ của người nghe bằng màu sắc.",
+          "answer": "A",
+          "explain_vi": "Light green cho biết màu của hộp bút.",
           "options": [
             {
               "label": "A",
-              "en": "At seven every day.",
-              "vi": "Lúc bảy giờ mỗi ngày.",
-              "trap": "related-word",
-              "why_vi": "Câu này nêu giờ."
+              "en": "It's light green.",
+              "vi": "Hộp bút màu xanh lá nhạt."
             },
             {
               "label": "B",
-              "en": "The green one.",
-              "vi": "Cái màu xanh lá."
+              "en": "It has three pens.",
+              "vi": "Trong hộp có ba cây bút.",
+              "trap": "related-word",
+              "why_vi": "Câu này kể số bút trong hộp."
             },
             {
               "label": "C",
-              "en": "I'm thirty years old.",
-              "vi": "Mình ba mươi tuổi.",
+              "en": "It goes in here.",
+              "vi": "Hộp bút để vào đây.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu tuổi."
+              "why_vi": "Câu này chỉ chỗ để hộp."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "how",
+          "kind": "why",
           "q": {
-            "en": "How many handles does this bag have?",
-            "vi": "Cái túi này có mấy quai xách?"
+            "en": "What is that apple for?",
+            "vi": "Quả táo đó để làm gì?"
           },
           "answer": "C",
-          "explain_vi": "Two cho biết số quai xách.",
+          "explain_vi": "Câu đáp cho biết người nói mang táo để ăn sau.",
           "options": [
             {
               "label": "A",
-              "en": "I feel much better.",
-              "vi": "Mình thấy khỏe hơn nhiều rồi.",
+              "en": "It's in a box.",
+              "vi": "Táo nằm trong một cái hộp.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về tình trạng sức khỏe."
+              "why_vi": "Câu này nói quả táo được để ở đâu."
             },
             {
               "label": "B",
-              "en": "Good evening, everyone.",
-              "vi": "Chào buổi tối mọi người.",
+              "en": "It's next to a bottle.",
+              "vi": "Quả táo nằm cạnh một cái chai.",
               "trap": "related-word",
-              "why_vi": "Đây là lời chào."
+              "why_vi": "Câu này cho biết vị trí của quả táo."
             },
             {
               "label": "C",
-              "en": "Two.",
-              "vi": "Hai."
+              "en": "It's my snack for later.",
+              "vi": "Đó là đồ ăn nhẹ mình để dành ăn sau."
             }
           ]
         },
         {
           "id": "qr6",
-          "kind": "request",
+          "kind": "what",
           "q": {
-            "en": "Please pass me the salt.",
-            "vi": "Bạn đưa lọ muối cho mình với."
+            "en": "What do you write with at work?",
+            "vi": "Ở chỗ làm bạn viết bằng gì?"
           },
-          "answer": "A",
-          "explain_vi": "Người nghe đồng ý và đưa lọ muối.",
+          "answer": "B",
+          "explain_vi": "Câu đáp cho biết người nghe dùng bút có mực đen để viết.",
           "options": [
             {
               "label": "A",
-              "en": "I'll slide it over.",
-              "vi": "Mình đẩy lọ muối qua nhé."
+              "en": "On white paper.",
+              "vi": "Trên giấy trắng.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về bề mặt để viết."
             },
             {
               "label": "B",
-              "en": "My aunt is a nurse.",
-              "vi": "Cô mình là y tá.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về nghề nghiệp của một người thân."
+              "en": "A pen with black ink.",
+              "vi": "Một cây bút mực đen."
             },
             {
               "label": "C",
-              "en": "It's Monday today.",
-              "vi": "Hôm nay là thứ Hai.",
+              "en": "At my desk.",
+              "vi": "Ở bàn làm việc của mình.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết hôm nay là thứ mấy."
+              "why_vi": "Câu này chỉ chỗ người nghe ngồi viết."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "where",
+          "kind": "who",
           "q": {
-            "en": "Where's the menu for this table?",
-            "vi": "Thực đơn của bàn này ở đâu?"
+            "en": "Who needs this book for class?",
+            "vi": "Ai cần cuốn sách này để dùng trong lớp?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp chỉ vị trí của thực đơn.",
+          "answer": "C",
+          "explain_vi": "Người đáp tự nhận là người cần cuốn sách.",
           "options": [
             {
               "label": "A",
-              "en": "My sister is a doctor.",
-              "vi": "Chị mình là bác sĩ.",
+              "en": "It's on the top shelf.",
+              "vi": "Sách ở trên kệ cao nhất.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết nghề nghiệp của chị người nói."
+              "why_vi": "Câu này chỉ chỗ để sách."
             },
             {
               "label": "B",
-              "en": "Under the napkin.",
-              "vi": "Ở dưới khăn ăn."
+              "en": "Yes, you can borrow it.",
+              "vi": "Ừ, bạn có thể mượn cuốn này.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho phép mượn sách."
             },
             {
               "label": "C",
-              "en": "She's my cousin.",
-              "vi": "Bạn ấy là chị họ mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này giới thiệu người thân."
+              "en": "I do, thanks.",
+              "vi": "Mình cần, cảm ơn bạn."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "offer",
+          "kind": "how",
           "q": {
-            "en": "Do you need a new battery?",
-            "vi": "Bạn có cần pin mới không?"
+            "en": "How many toys are in the box?",
+            "vi": "Trong hộp có bao nhiêu món đồ chơi?"
           },
           "answer": "A",
-          "explain_vi": "Câu đáp từ chối vì pin cũ vẫn dùng được.",
+          "explain_vi": "Câu đáp cho biết tổng số món đồ chơi trong hộp.",
           "options": [
             {
               "label": "A",
-              "en": "No, thanks. The old one still works.",
-              "vi": "Không, cảm ơn. Viên cũ vẫn dùng được."
+              "en": "Just three this time.",
+              "vi": "Lần này chỉ có ba món."
             },
             {
               "label": "B",
-              "en": "I go there by bus.",
-              "vi": "Mình đến đó bằng xe buýt.",
+              "en": "It's a round box.",
+              "vi": "Đó là một cái hộp tròn.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về phương tiện đi lại."
+              "why_vi": "Câu này tả hình dáng của hộp."
             },
             {
               "label": "C",
-              "en": "They live with their dad.",
-              "vi": "Họ sống cùng bố.",
+              "en": "They're for the kids.",
+              "vi": "Chỗ đồ chơi đó dành cho các bé.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về việc sống với ai."
+              "why_vi": "Câu này nói ai sẽ dùng đồ chơi."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "what",
+          "kind": "where",
           "q": {
-            "en": "What color is your water bottle?",
-            "vi": "Bình nước của bạn màu gì?"
+            "en": "Where is the light for this room?",
+            "vi": "Đèn phòng này ở đâu?"
           },
-          "answer": "C",
-          "explain_vi": "Silver là màu bạc.",
+          "answer": "B",
+          "explain_vi": "Câu đáp chỉ vị trí của đèn.",
           "options": [
             {
               "label": "A",
-              "en": "There are five people.",
-              "vi": "Có năm người.",
+              "en": "It's very bright.",
+              "vi": "Đèn sáng lắm.",
               "trap": "related-word",
-              "why_vi": "Câu này đếm người."
+              "why_vi": "Câu này tả độ sáng."
             },
             {
               "label": "B",
-              "en": "I finish work at noon.",
-              "vi": "Mình tan làm lúc giữa trưa.",
-              "trap": "related-word",
-              "why_vi": "Câu này cho biết giờ tan làm."
+              "en": "Beside the big window.",
+              "vi": "Cạnh cửa sổ lớn."
             },
             {
               "label": "C",
-              "en": "It's silver.",
-              "vi": "Nó màu bạc."
+              "en": "Yes, it works.",
+              "vi": "Ừ, đèn vẫn dùng được.",
+              "trap": "related-word",
+              "why_vi": "Câu này xác nhận đèn hoạt động."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "yesno",
+          "kind": "what",
           "q": {
-            "en": "Are these gloves for children?",
-            "vi": "Những đôi găng tay này dành cho trẻ em à?"
+            "en": "What shape is the mirror?",
+            "vi": "Cái gương có hình gì?"
           },
-          "answer": "B",
-          "explain_vi": "Câu đáp xác nhận đối tượng sử dụng và nêu độ tuổi phù hợp.",
+          "answer": "C",
+          "explain_vi": "Round cho biết gương có hình tròn.",
           "options": [
             {
               "label": "A",
-              "en": "We eat at home.",
-              "vi": "Chúng mình ăn ở nhà.",
+              "en": "It's for my bathroom.",
+              "vi": "Cái gương dành cho phòng tắm của mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về nơi ăn."
+              "why_vi": "Câu này nói gương dùng ở đâu."
             },
             {
               "label": "B",
-              "en": "Yes. They fit kids aged six to eight.",
-              "vi": "Vâng. Chúng vừa với các bé từ sáu đến tám tuổi."
+              "en": "I have only one.",
+              "vi": "Mình chỉ có một cái.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết số lượng gương."
             },
             {
               "label": "C",
-              "en": "I'm on my lunch break.",
-              "vi": "Mình đang nghỉ trưa.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói người nghe đang trong giờ nghỉ."
+              "en": "It's round like a plate.",
+              "vi": "Gương tròn như cái đĩa."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "who",
+          "kind": "which",
           "q": {
-            "en": "Who left this scarf here?",
-            "vi": "Ai để chiếc khăn quàng này ở đây?"
+            "en": "Which box has the cups?",
+            "vi": "Mấy cái tách nằm trong hộp nào?"
           },
-          "answer": "A",
-          "explain_vi": "Người nghe nhận ra khăn của mình và nói mình đã để lại.",
+          "answer": "B",
+          "explain_vi": "Câu đáp dùng màu sắc để chỉ hộp có tách.",
           "options": [
             {
               "label": "A",
-              "en": "I did. It's mine.",
-              "vi": "Mình để đấy. Khăn của mình."
+              "en": "There are six cups.",
+              "vi": "Có sáu cái tách.",
+              "trap": "related-word",
+              "why_vi": "Câu này chỉ cho biết số tách."
             },
             {
               "label": "B",
-              "en": "I'm learning English.",
-              "vi": "Mình đang học tiếng Anh.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về việc học."
+              "en": "The blue one on top.",
+              "vi": "Cái hộp màu xanh dương ở trên cùng."
             },
             {
               "label": "C",
-              "en": "It's raining hard.",
-              "vi": "Trời đang mưa to.",
+              "en": "The cups are clean.",
+              "vi": "Mấy cái tách sạch rồi.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về thời tiết."
+              "why_vi": "Câu này tả tình trạng của tách."
             }
           ]
         },
@@ -711,30 +707,30 @@ window.BS_UNITS.c04 = {
           "id": "qr12",
           "kind": "when",
           "q": {
-            "en": "When do I have to return this ladder?",
-            "vi": "Khi nào mình phải trả cái thang này?"
+            "en": "When do you need the map back?",
+            "vi": "Khi nào bạn cần lấy lại bản đồ?"
           },
-          "answer": "C",
-          "explain_vi": "Before noon cho biết hạn trả thang.",
+          "answer": "A",
+          "explain_vi": "Câu đáp cho biết thời điểm người nghe cần lại bản đồ.",
           "options": [
             {
               "label": "A",
-              "en": "That's a nice song.",
-              "vi": "Bài hát hay đấy.",
-              "trap": "related-word",
-              "why_vi": "Câu này nhận xét về bài hát."
+              "en": "Before dinner, please.",
+              "vi": "Trước bữa tối nhé."
             },
             {
               "label": "B",
-              "en": "My shoes are wet.",
-              "vi": "Giày mình bị ướt.",
+              "en": "On my kitchen table.",
+              "vi": "Trên bàn bếp nhà mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về tình trạng của đôi giày."
+              "why_vi": "Câu này nêu chỗ để bản đồ."
             },
             {
               "label": "C",
-              "en": "Before noon, please.",
-              "vi": "Trước buổi trưa nhé."
+              "en": "It's a city map.",
+              "vi": "Đó là bản đồ thành phố.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết loại bản đồ."
             }
           ]
         }
@@ -743,12 +739,17 @@ window.BS_UNITS.c04 = {
     {
       "id": "conv",
       "type": "conv",
-      "instruction_vi": "Đọc ba câu hỏi của mỗi đoạn, nghe cuộc trò chuyện ở quán rồi chọn đáp án.",
+      "instruction_vi": "Nghe từng cuộc trò chuyện rồi trả lời ba câu hỏi.",
       "sets": [
         {
           "id": "dialog1",
           "kind": "conversation",
           "speakers": [
+            {
+              "id": "H",
+              "gender": "f",
+              "accent": "us"
+            },
             {
               "id": "M",
               "gender": "f",
@@ -762,34 +763,34 @@ window.BS_UNITS.c04 = {
           ],
           "lines": [
             {
-              "s": "M",
-              "en": "Nam, do you have any scissors?",
-              "vi": "Nam ơi, bạn có kéo không?"
-            },
-            {
-              "s": "N",
-              "en": "Yes. Do you want to use them?",
-              "vi": "Có. Bạn muốn dùng không?"
+              "s": "H",
+              "en": "Mai, do you have a pen? I want to write a card.",
+              "vi": "Mai ơi, cháu có bút không? Bà muốn viết một tấm thiệp."
             },
             {
               "s": "M",
-              "en": "Yes, please. I need to open this package.",
-              "vi": "Có, cho mình mượn nhé. Mình cần mở gói đồ này."
+              "en": "Yes, I do. Let me open my bag.",
+              "vi": "Cháu có ạ. Để cháu mở túi."
             },
             {
               "s": "N",
-              "en": "Of course. I need them back in five minutes.",
-              "vi": "Được chứ. Năm phút nữa mình cần lấy lại kéo."
+              "en": "Oh! What are you holding, Mai?",
+              "vi": "Ồ! Mai đang cầm gì vậy?"
             },
             {
               "s": "M",
-              "en": "No problem. I'll be quick.",
-              "vi": "Được. Mình làm nhanh thôi."
+              "en": "It's a toy rabbit. It sits on my desk at work.",
+              "vi": "Đó là một con thỏ đồ chơi. Cháu để nó trên bàn làm việc."
             },
             {
-              "s": "N",
-              "en": "You can give them back to me at the counter.",
-              "vi": "Bạn có thể trả kéo cho mình ở quầy."
+              "s": "H",
+              "en": "And what's that soft thing?",
+              "vi": "Còn cái món mềm mềm kia là gì?"
+            },
+            {
+              "s": "M",
+              "en": "That's a little pillow for the bus.",
+              "vi": "Đó là một cái gối nhỏ để dùng khi đi xe buýt."
             }
           ],
           "questions": [
@@ -797,42 +798,40 @@ window.BS_UNITS.c04 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "What does Mai want to use?",
-                "vi": "Mai muốn dùng gì?"
+                "en": "What does Mrs. Hạnh want to write?",
+                "vi": "Bà Hạnh muốn viết gì?"
               },
-              "answer": "C",
+              "answer": "B",
               "evidence": [
-                0,
-                1,
-                2
+                0
               ],
-              "explain_vi": "Mai hỏi Nam có kéo không rồi đồng ý khi Nam hỏi bạn ấy có muốn dùng kéo không.",
+              "explain_vi": "Bà Hạnh nói bà muốn viết một tấm thiệp.",
               "options": [
                 {
                   "label": "A",
-                  "en": "A ruler",
-                  "vi": "Một cây thước",
+                  "en": "A note",
+                  "vi": "Một lời nhắn",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai hỏi mượn kéo."
+                  "why_vi": "Bà Hạnh muốn viết thiệp."
                 },
                 {
                   "label": "B",
-                  "en": "Some tape",
-                  "vi": "Một ít băng dính",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai xin dùng kéo để mở gói đồ."
+                  "en": "A card",
+                  "vi": "Một tấm thiệp"
                 },
                 {
                   "label": "C",
-                  "en": "Scissors",
-                  "vi": "Một cái kéo"
+                  "en": "A list",
+                  "vi": "Một danh sách",
+                  "trap": "wrong-detail",
+                  "why_vi": "Bà Hạnh nói bà muốn viết thiệp."
                 },
                 {
                   "label": "D",
-                  "en": "A knife",
-                  "vi": "Một con dao",
+                  "en": "An email",
+                  "vi": "Một email",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai hỏi Nam có kéo không."
+                  "why_vi": "Bà Hạnh hỏi mượn bút để viết thiệp."
                 }
               ]
             },
@@ -840,40 +839,41 @@ window.BS_UNITS.c04 = {
               "id": "dialog1q2",
               "kind": "detail",
               "q": {
-                "en": "How soon does Nam need the item back?",
-                "vi": "Bao lâu nữa Nam cần lấy lại món đồ?"
+                "en": "What toy does Mai take out?",
+                "vi": "Mai lấy món đồ chơi gì ra?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
+                2,
                 3
               ],
-              "explain_vi": "Nam nói năm phút nữa bạn ấy cần lấy lại kéo.",
+              "explain_vi": "Mai lấy ra một con thỏ đồ chơi.",
               "options": [
                 {
                   "label": "A",
-                  "en": "In five minutes",
-                  "vi": "Năm phút nữa"
+                  "en": "A toy cat",
+                  "vi": "Một con mèo đồ chơi",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai gọi món đồ là thỏ đồ chơi."
                 },
                 {
                   "label": "B",
-                  "en": "In two minutes",
-                  "vi": "Hai phút nữa",
+                  "en": "A toy dog",
+                  "vi": "Một con chó đồ chơi",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói năm phút nữa."
+                  "why_vi": "Con vật đồ chơi là con thỏ."
                 },
                 {
                   "label": "C",
-                  "en": "In ten minutes",
-                  "vi": "Mười phút nữa",
+                  "en": "A toy bear",
+                  "vi": "Một con gấu đồ chơi",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam cần lấy lại kéo sau năm phút."
+                  "why_vi": "Mai nói đó là con thỏ."
                 },
                 {
                   "label": "D",
-                  "en": "In nine minutes",
-                  "vi": "Chín phút nữa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Thời gian Nam nói là năm phút."
+                  "en": "A toy rabbit",
+                  "vi": "Một con thỏ đồ chơi"
                 }
               ]
             },
@@ -881,40 +881,40 @@ window.BS_UNITS.c04 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "Where can Mai return the item?",
-                "vi": "Mai có thể trả món đồ ở đâu?"
+                "en": "Where does Mai use the pillow?",
+                "vi": "Mai dùng gối ở đâu?"
               },
-              "answer": "D",
+              "answer": "A",
               "evidence": [
                 5
               ],
-              "explain_vi": "Nam bảo Mai có thể trả kéo cho bạn ấy ở quầy.",
+              "explain_vi": "Mai nói chiếc gối nhỏ dùng khi đi xe buýt.",
               "options": [
                 {
                   "label": "A",
-                  "en": "At the door",
-                  "vi": "Ở cửa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam bảo Mai trả ở quầy."
+                  "en": "On the bus",
+                  "vi": "Trên xe buýt"
                 },
                 {
                   "label": "B",
-                  "en": "By the window",
-                  "vi": "Cạnh cửa sổ",
+                  "en": "In the car",
+                  "vi": "Trong ô tô",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam hẹn nhận lại kéo ở quầy."
+                  "why_vi": "Mai dùng gối khi đi xe buýt."
                 },
                 {
                   "label": "C",
-                  "en": "At her table",
-                  "vi": "Ở bàn của Mai",
+                  "en": "On the train",
+                  "vi": "Trên tàu hỏa",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam chỉ chỗ trả là quầy."
+                  "why_vi": "Mai nhắc đến xe buýt."
                 },
                 {
                   "label": "D",
-                  "en": "At the counter",
-                  "vi": "Ở quầy"
+                  "en": "On the plane",
+                  "vi": "Trên máy bay",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói gối dùng khi đi xe buýt."
                 }
               ]
             }
@@ -930,6 +930,11 @@ window.BS_UNITS.c04 = {
               "accent": "us"
             },
             {
+              "id": "M",
+              "gender": "f",
+              "accent": "us"
+            },
+            {
               "id": "N",
               "gender": "m",
               "accent": "us"
@@ -938,33 +943,33 @@ window.BS_UNITS.c04 = {
           "lines": [
             {
               "s": "H",
-              "en": "Nam, I can't find my white hat.",
-              "vi": "Nam ơi, bà không tìm thấy cái mũ trắng."
+              "en": "Is that a pen in your hand?",
+              "vi": "Vật cháu đang cầm là bút à?"
+            },
+            {
+              "s": "M",
+              "en": "It's not a pen. It's a paintbrush.",
+              "vi": "Đây không phải bút ạ. Đây là cọ vẽ."
             },
             {
               "s": "N",
-              "en": "Did you leave it by the door?",
-              "vi": "Bà có để mũ cạnh cửa không ạ?"
+              "en": "Try the pocket on the side, Mai.",
+              "vi": "Thử tìm trong ngăn bên hông xem, Mai."
+            },
+            {
+              "s": "M",
+              "en": "Oh, I see a blue pen in there!",
+              "vi": "Ồ, cháu thấy một cây bút màu xanh dương trong đó!"
+            },
+            {
+              "s": "M",
+              "en": "Here, you can use this one.",
+              "vi": "Bút đây ạ, bà dùng cây này nhé."
             },
             {
               "s": "H",
-              "en": "No. I had it at my table.",
-              "vi": "Không. Lúc ngồi ở bàn của bà, bà vẫn còn mũ."
-            },
-            {
-              "s": "N",
-              "en": "Oh, I see it. It's on the floor.",
-              "vi": "Ồ, cháu thấy rồi. Nó nằm trên sàn."
-            },
-            {
-              "s": "H",
-              "en": "Can you get it for me, please?",
-              "vi": "Cháu lấy giúp bà được không?"
-            },
-            {
-              "s": "N",
-              "en": "Sure. I'll bring it right over.",
-              "vi": "Vâng. Cháu mang lại cho bà ngay."
+              "en": "Thank you! Now I can write.",
+              "vi": "Cảm ơn cháu! Giờ bà viết được rồi."
             }
           ],
           "questions": [
@@ -972,40 +977,41 @@ window.BS_UNITS.c04 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "What is Hanh looking for?",
-                "vi": "Bà Hạnh đang tìm gì?"
+                "en": "What does Mrs. Hạnh see in Mai's hand at first?",
+                "vi": "Lúc đầu bà Hạnh nhìn thấy món gì trên tay Mai?"
               },
-              "answer": "B",
+              "answer": "C",
               "evidence": [
-                0
+                0,
+                1
               ],
-              "explain_vi": "Bà Hạnh nói bà không tìm thấy chiếc mũ trắng.",
+              "explain_vi": "Bà Hạnh tưởng đó là bút. Mai nói đó là cọ vẽ.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Her brown coat",
-                  "vi": "Áo khoác nâu của bà",
+                  "en": "A small key",
+                  "vi": "Một chiếc chìa khóa nhỏ",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà đang tìm chiếc mũ trắng."
+                  "why_vi": "Mai đang cầm cọ vẽ."
                 },
                 {
                   "label": "B",
-                  "en": "Her white hat",
-                  "vi": "Chiếc mũ trắng của bà"
+                  "en": "A pencil",
+                  "vi": "Một cây bút chì",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói món đang cầm là cọ vẽ."
                 },
                 {
                   "label": "C",
-                  "en": "Her black bag",
-                  "vi": "Chiếc túi đen của bà",
-                  "trap": "wrong-detail",
-                  "why_vi": "Món đồ bà tìm là chiếc mũ."
+                  "en": "A paintbrush",
+                  "vi": "Một cây cọ vẽ"
                 },
                 {
                   "label": "D",
-                  "en": "Her gray scarf",
-                  "vi": "Khăn quàng xám của bà",
+                  "en": "A long ruler",
+                  "vi": "Một cây thước dài",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nhắc đến chiếc mũ trắng."
+                  "why_vi": "Món đồ bà Hạnh nhìn thấy là cọ vẽ."
                 }
               ]
             },
@@ -1013,40 +1019,41 @@ window.BS_UNITS.c04 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "Where does Nam see it?",
-                "vi": "Nam thấy món đồ bị thất lạc ở đâu?"
+                "en": "Where does Mai find the pen?",
+                "vi": "Mai tìm thấy bút ở đâu?"
               },
-              "answer": "C",
+              "answer": "A",
               "evidence": [
+                2,
                 3
               ],
-              "explain_vi": "Nam nhìn thấy chiếc mũ nằm trên sàn.",
+              "explain_vi": "Nam gợi ý tìm trong ngăn bên hông túi. Mai tìm thấy bút ở đó.",
               "options": [
                 {
                   "label": "A",
-                  "en": "By the door",
-                  "vi": "Cạnh cửa",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam hỏi về chỗ này trước khi thấy mũ trên sàn."
+                  "en": "In the side pocket",
+                  "vi": "Trong ngăn bên hông túi"
                 },
                 {
                   "label": "B",
-                  "en": "On a seat",
-                  "vi": "Trên chỗ ngồi",
+                  "en": "Under the pillow",
+                  "vi": "Bên dưới cái gối",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nhìn thấy mũ trên sàn."
+                  "why_vi": "Mai tìm thấy bút trong ngăn bên hông túi."
                 },
                 {
                   "label": "C",
-                  "en": "On the floor",
-                  "vi": "Trên sàn"
+                  "en": "On the café table",
+                  "vi": "Trên bàn ở quán cà phê",
+                  "trap": "wrong-detail",
+                  "why_vi": "Bút ở ngăn bên hông túi."
                 },
                 {
                   "label": "D",
-                  "en": "In a basket",
-                  "vi": "Trong giỏ",
+                  "en": "By the coffee cup",
+                  "vi": "Cạnh tách cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Mũ nằm trên sàn."
+                  "why_vi": "Mai lấy bút từ ngăn bên hông túi."
                 }
               ]
             },
@@ -1054,41 +1061,41 @@ window.BS_UNITS.c04 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "What will Nam do next?",
-                "vi": "Nam sẽ làm gì tiếp theo?"
+                "en": "What color is the pen Mai gives Mrs. Hạnh?",
+                "vi": "Cây bút Mai đưa bà Hạnh màu gì?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
-                4,
-                5
+                3,
+                4
               ],
-              "explain_vi": "Bà Hạnh nhờ lấy mũ và Nam nói sẽ mang lại ngay.",
+              "explain_vi": "Mai nhìn thấy cây bút màu xanh dương rồi đưa cho bà Hạnh.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Get the item",
-                  "vi": "Đi lấy món đồ"
+                  "en": "Pink",
+                  "vi": "Hồng",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói bút màu xanh dương."
                 },
                 {
                   "label": "B",
-                  "en": "Move a table",
-                  "vi": "Dời một cái bàn",
+                  "en": "Black",
+                  "vi": "Đen",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói sẽ lấy mũ cho bà Hạnh."
+                  "why_vi": "Bút màu xanh dương."
                 },
                 {
                   "label": "C",
-                  "en": "Close the door",
-                  "vi": "Đóng cửa",
+                  "en": "Green",
+                  "vi": "Xanh lá",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam đồng ý đi lấy món đồ."
+                  "why_vi": "Mai nói blue là màu xanh dương."
                 },
                 {
                   "label": "D",
-                  "en": "Make some tea",
-                  "vi": "Pha trà",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam sẽ mang mũ lại cho bà Hạnh."
+                  "en": "Blue",
+                  "vi": "Xanh dương"
                 }
               ]
             }
@@ -1103,93 +1110,93 @@ window.BS_UNITS.c04 = {
       "items": [
         {
           "id": "fill1",
-          "before": "What's",
-          "after": "in my hand?",
+          "before": "This isn't a real rabbit. It's",
+          "after": "toy for kids.",
           "answers": [
-            "this"
+            "a"
           ],
-          "explain_vi": "This chỉ vật ở gần người nói. Câu hỏi có nghĩa là “Cái trên tay mình là gì?”"
+          "explain_vi": "Dùng a trước âm /t/ trong toy. Đó là đồ chơi cho trẻ em."
         },
         {
           "id": "fill2",
-          "before": "Can I",
-          "after": "your ruler for a minute?",
-          "answers": [
-            "borrow"
-          ],
-          "explain_vi": "Borrow là mượn. Người nói xin mượn thước của người nghe trong chốc lát."
-        },
-        {
-          "id": "fill3",
-          "before": "Where",
-          "after": "my headphones?",
-          "answers": [
-            "are"
-          ],
-          "explain_vi": "Dùng are vì headphones là danh từ số nhiều."
-        },
-        {
-          "id": "fill4",
-          "before": "Look",
-          "after": "the bottle to read the note inside.",
-          "answers": [
-            "in"
-          ],
-          "explain_vi": "In chỉ bên trong. Người nói bảo nhìn vào chai để đọc mẩu giấy ở trong đó."
-        },
-        {
-          "id": "fill5",
-          "before": "Put the books",
-          "after": "the table, please. The top is clear now.",
-          "answers": [
-            "on"
-          ],
-          "explain_vi": "On chỉ vị trí trên mặt bàn. Câu sau cho biết mặt bàn đã trống."
-        },
-        {
-          "id": "fill6",
-          "before": "The dog is",
-          "after": "my chair, right below my seat.",
-          "answers": [
-            "under"
-          ],
-          "explain_vi": "Under nghĩa là ở bên dưới. Right below my seat nói rõ con chó ở ngay bên dưới chỗ ngồi."
-        },
-        {
-          "id": "fill7",
-          "before": "Here are two",
-          "after": "for you to write with.",
-          "answers": [
-            "pens"
-          ],
-          "explain_vi": "Nghe âm /z/ ở cuối pens. Pens là số nhiều của pen, nghĩa là bút."
-        },
-        {
-          "id": "fill8",
-          "before": "That's",
-          "after": "old watch from my dad.",
+          "before": "Do you have",
+          "after": "eraser for this pencil mark?",
           "answers": [
             "an"
           ],
-          "explain_vi": "Dùng an trước old vì old bắt đầu bằng âm nguyên âm."
+          "explain_vi": "Dùng an trước âm nguyên âm đầu tiên của eraser. Người nói cần cục tẩy để xóa vết bút chì."
+        },
+        {
+          "id": "fill3",
+          "before": "Is it a lamp? No, it's",
+          "after": "a lamp. It's a clock.",
+          "answers": [
+            "not"
+          ],
+          "explain_vi": "No và câu sau cho biết vật đó là đồng hồ. Dùng not để phủ định cách gọi lamp."
+        },
+        {
+          "id": "fill4",
+          "before": "Does your bag",
+          "after": "a pocket for keys?",
+          "answers": [
+            "have"
+          ],
+          "explain_vi": "Dùng have sau does để hỏi cái túi có ngăn đựng chìa khóa không."
+        },
+        {
+          "id": "fill5",
+          "before": "I can't find my keys. Can I",
+          "after": "yours for a minute?",
+          "answers": [
+            "borrow"
+          ],
+          "explain_vi": "Borrow nghĩa là mượn. Người nói không thấy chìa khóa của mình nên hỏi mượn chùm của người nghe."
+        },
+        {
+          "id": "fill6",
+          "before": "I keep my phone",
+          "after": "the bag, not outside it.",
+          "answers": [
+            "inside"
+          ],
+          "explain_vi": "Inside nghĩa là ở bên trong. Cụm not outside it xác nhận người nói cất điện thoại trong túi."
+        },
+        {
+          "id": "fill7",
+          "before": "This bag is",
+          "after": "enough for all six books.",
+          "answers": [
+            "big"
+          ],
+          "explain_vi": "Big enough nghĩa là đủ lớn. Túi đủ lớn để đựng cả sáu cuốn sách."
+        },
+        {
+          "id": "fill8",
+          "before": "You can",
+          "after": "your name with this black pen.",
+          "answers": [
+            "write"
+          ],
+          "explain_vi": "Write nghĩa là viết. Người nói cho biết có thể dùng cây bút đen để viết tên."
         },
         {
           "id": "fill9",
-          "before": "Are",
-          "after": "your keys here in my hand?",
+          "before": "The zipper is stuck. I can't",
+          "after": "the bag.",
           "answers": [
-            "these"
+            "open"
           ],
-          "explain_vi": "These chỉ nhiều vật ở gần. Người nói đang cầm mấy chiếc chìa khóa trên tay."
+          "explain_vi": "Open nghĩa là mở. Khóa kéo bị kẹt nên người nói không mở được túi."
         },
         {
           "id": "fill10",
-          "before": "Mai, can you",
-          "after": "me your stapler for a second?",
+          "before": "At night I put my head on a",
+          "after": "and go to sleep.",
           "answers": [
-            "lend"
+            "pillow"
           ],
-          "explain_vi": "Lend là cho mượn. Người nói nhờ Mai cho mình mượn cái dập ghim một lát."
+          "explain_vi": "Pillow nghĩa là gối. Người nói đặt đầu lên gối rồi đi ngủ."
         }
       ]
     }

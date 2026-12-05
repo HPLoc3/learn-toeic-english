@@ -1,116 +1,22 @@
 window.BS_ANIMS = window.BS_ANIMS || {};
 window.BS_ANIMS.c01 = {
-  "v": 2,
-  "kind": "scenes",
-  "id": "c01",
-  "region_vi": "Hoạt hình làm quen ở quán cà phê",
-  "formula": [
-    [
-      "Chào hỏi và làm quen"
-    ]
+  v: 1,
+  kind: "talk",
+  id: "c01",
+  stage: { backgrounds: ["cafe"], alt_vi: "Nam và Mai đứng nói chuyện trong quán cà phê." },
+  cast: [
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
   ],
-  "sr_tail_vi": "Tập chào hỏi, giới thiệu tên và đáp lại lời làm quen.",
-  "img": {
-    "base": "assets/img/l01/scene/",
-    "hd": "assets/img-hd/l01/",
-    "w": [
-      800,
-      1600
-    ],
-    "ratio": "16:9"
-  },
-  "scenes": [
-    {
-      "id": "greet",
-      "img": "nam-wipe",
-      "dur": 9,
-      "alt_vi": "Nam nhìn lên và mỉm cười khi đang lau quầy.",
-      "en": "Good morning!",
-      "vi": "Chào buổi sáng!",
-      "pieces": [
-        [
-          "Good morning!"
-        ]
-      ],
-      "note_vi": "Nam chào Mai khi cô bước vào quán.",
-      "kb": {
-        "from": [
-          0.5,
-          0.5,
-          1
-        ],
-        "to": [
-          0.52,
-          0.5,
-          1.05
-        ]
-      }
-    },
-    {
-      "id": "wait",
-      "img": "nam-pour",
-      "dur": 9,
-      "alt_vi": "Nam đang rót nước từ ấm vào tách.",
-      "en": "One moment, please.",
-      "vi": "Bạn đợi một chút nhé.",
-      "pieces": [
-        [
-          "One moment, please."
-        ]
-      ],
-      "note_vi": "Nam nói khi đang pha đồ uống.",
-      "kb": {
-        "from": [
-          0.5,
-          0.5,
-          1
-        ],
-        "to": [
-          0.52,
-          0.5,
-          1.05
-        ]
-      }
-    },
-    {
-      "id": "meet",
-      "img": "duo-cafe",
-      "dur": 9,
-      "alt_vi": "Nam đưa tách qua quầy cho Mai. Hai người mỉm cười nhìn nhau.",
-      "en": "Hi, I'm Nam. Nice to meet you.",
-      "vi": "Chào, mình là Nam. Rất vui được gặp bạn.",
-      "pieces": [
-        [
-          "Hi, I'm Nam. Nice to meet you."
-        ]
-      ],
-      "note_vi": "Nam đưa tách cho Mai và giới thiệu tên.",
-      "kb": {
-        "from": [
-          0.5,
-          0.5,
-          1
-        ],
-        "to": [
-          0.52,
-          0.5,
-          1.05
-        ]
-      }
-    }
-  ],
-  "outro": {
-    "img": "duo-cafe",
-    "alt_vi": "Nam đưa tách qua quầy cho Mai. Hai người mỉm cười nhìn nhau.",
-    "dur": 6,
-    "title_vi": "Đáp lại Nam",
-    "segs": [
-      [
-        "I'm Mai. Nice to meet you, too."
-      ],
-      [
-        " Mình là Mai. Mình cũng rất vui được gặp bạn."
-      ]
-    ]
-  }
+  lines: [
+    { who: "nam", en: "Hi! Welcome to our café.", vi: "Chào bạn! Mời bạn vào quán.", fx: "wave" },
+    { who: "mai", en: "Hello! It's my first visit. Are you the barista?", vi: "Chào bạn! Đây là lần đầu mình đến. Bạn là người pha chế à?" },
+    { who: "nam", en: "Yes, I am. I'm Nam. What's your name?", vi: "Đúng rồi. Mình là Nam. Bạn tên gì?", fx: "question" },
+    { who: "mai", en: "I'm Mai. A latte, please.", vi: "Mình là Mai. Cho mình một ly latte nhé." },
+    { who: "nam", en: "Sure! How do you spell your name?", vi: "Được chứ! Bạn đánh vần tên mình thế nào?" },
+    { who: "mai", en: "It's M, A, I.", vi: "Tên mình đánh vần là M, A, I." },
+    { who: "nam", en: "Here's your latte, Mai. Nice to meet you!", vi: "Latte của bạn đây, Mai. Rất vui được gặp bạn!" },
+    { who: "mai", en: "You too! Thanks, Nam. See you!", vi: "Mình cũng vậy! Cảm ơn Nam. Hẹn gặp lại!", fx: "thanks" },
+    { who: "nam", en: "Bye, Mai! Have a nice day.", vi: "Chào Mai nhé! Chúc bạn một ngày vui vẻ.", fx: "wave" }
+  ]
 };

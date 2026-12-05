@@ -192,7 +192,7 @@ function loadCatalog() {
       if (!nonEmpty(u.title_vi)) err("catalog: unit '" + u.id + "' thiếu title_vi.");
       if (u.available && u.game === true) { /* kiem game o duoi */ }
       if (u.anim !== undefined && u.anim !== true) err("catalog: unit '" + u.id + "' có 'anim' không hợp lệ: chỉ nhận true (không còn đường dẫn). Hoạt hình nằm ở data/" + u.id + "-anim.js, xem tools/templates/HUONG-DAN-UNIT.txt.");
-      if (u.animKind !== undefined && u.animKind !== "rig" && u.animKind !== "scenes") err("catalog: unit '" + u.id + "' có 'animKind' không hợp lệ ('" + u.animKind + "'): chỉ nhận \"scenes\" hoặc \"rig\".");
+      if (u.animKind !== undefined && !["rig", "scenes", "talk"].includes(u.animKind)) err("catalog: unit '" + u.id + "' có 'animKind' không hợp lệ ('" + u.animKind + "'): chỉ nhận \"scenes\", \"rig\" hoặc \"talk\".");
       else if (u.animKind !== undefined && u.anim !== true) warn("catalog: unit '" + u.id + "' có animKind nhưng không bật \"anim\": true.");
       entries.push(u);
     });
@@ -1198,7 +1198,10 @@ function checkUnit(entry) {
 function checkAnim(entry, e, w) {
   const id = entry.id, file = "data/" + id + "-anim.js";
   const scenes = entry.animKind === "scenes";
-  const shared = scenes ? ["assets/js/anim-scenes.js"] : ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js"];
+  const talk = entry.animKind === "talk";
+  let shared = ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js"];
+  if (scenes) shared = ["assets/js/anim-scenes.js"];
+  if (talk) shared = ["assets/js/anim-talk.js"];
   if (!exists(file)) { e("catalog bật anim:true nhưng thiếu tệp " + file + "."); return; }
   const miss = shared.filter((f) => !exists(f));
   if (miss.length) { e("thiếu tệp dùng chung của hoạt hình: " + miss.join(", ") + "."); return; }
@@ -1217,6 +1220,17 @@ function checkAnim(entry, e, w) {
     if (RELEASE) e(m + " Không được phát hành (--release)."); else w(m);
   }
   if (scenes) { checkScenes(entry, def, file, win, e, w); return; }
+  if (talk) {
+    const errors = win.BSTalk.validate(def);
+    errors.forEach((message) => e(file + ": " + message));
+    if (def.id !== id) e(file + ": id trong dữ liệu ('" + def.id + "') khác catalog ('" + id + "').");
+    if (!errors.length) {
+      for (const image of win.BSTalk.assetPaths(def)) {
+        if (!exists(image)) e(file + ": thiếu ảnh " + image + ".");
+      }
+    }
+    return;
+  }
   if (!win.BSAnim || typeof win.BSAnim.validate !== "function" || !win.BSRig) { e("engine/rig không xuất BSAnim.validate / BSRig."); return; }
   let errs;
   try { errs = win.BSAnim.validate(def, win.BSRig); } catch (x) { e(file + ": validate ném lỗi: " + x.message); return; }

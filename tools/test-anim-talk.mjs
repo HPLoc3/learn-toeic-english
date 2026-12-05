@@ -1,0 +1,430 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import vm from "node:vm";
+
+const source = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const engine = source("assets/js/anim-talk.js");
+
+class Node extends EventTarget {
+  constructor(attrs = {}, children = []) {
+    super();
+    this.attrs = new Map();
+    this.children = [];
+    this.offsetHeight = 105;
+    this.clientHeight = 150;
+    this.scrollTop = 0;
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key.startsWith("on")) this.addEventListener(key.slice(2), value);
+      else if (key === "text") this.textContent = value;
+      else if (key === "checked" || key === "hidden") this[key] = !!value;
+      else if (value !== null) this.setAttribute(key, value);
+    }
+    for (const child of children) this.appendChild(child);
+  }
+  setAttribute(name, value) { this.attrs.set(name, String(value)); }
+  getAttribute(name) { return this.attrs.get(name); }
+  removeAttribute(name) { this.attrs.delete(name); }
+  appendChild(node) { this.children.push(node); node.parent = this; return node; }
+  replaceChildren(...children) {
+    this.children = [];
+    for (const child of children) this.appendChild(child);
+  }
+  get offsetTop() {
+    return this.parent.children.indexOf(this) * (this.offsetHeight + 5) + 6;
+  }
+  remove() { this.parent.children.splice(this.parent.children.indexOf(this), 1); }
+  get value() { return this.selectedValue ?? this.children[0]?.getAttribute("value"); }
+  set value(value) { this.selectedValue = value; }
+  click() { this.dispatchEvent(new Event("click")); }
+  focus(options) { this.focusOptions = options; }
+  find(predicate) {
+    if (predicate(this)) return this;
+    for (const child of this.children) {
+      const found = child.find(predicate);
+      if (found) return found;
+    }
+  }
+}
+
+function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = true, ambient = false } = {}) {
+  const timers = new Map();
+  const calls = [];
+  let now = 0, serial = 0, stops = 0;
+  const document = new EventTarget();
+  document.createElementNS = () => new Node();
+  const preference = new EventTarget();
+  preference.matches = reduced;
+  const host = new Node();
+  const sandbox = {
+    window: { matchMedia: () => preference, BS: {
+      el: (_tag, attrs, children) => new Node(attrs, children?.filter(Boolean)),
+      icon: () => new Node(),
+      hasVoice: () => hasVoice,
+      speakSeq(parts, options) {
+        const call = { parts, options, cancelled: false };
+        calls.push(call);
+        if (voiceStarts) options.onstart();
+        return { cancel: () => { call.cancelled = true; } };
+      },
+      stopSpeak() { stops++; }
+    } },
+    document,
+    performance: { now: () => now },
+    setTimeout(callback, ms) { timers.set(++serial, { callback, at: now + ms }); return serial; },
+    clearTimeout(id) { timers.delete(id); }
+  };
+  const advance = (ms) => {
+    const until = now + ms;
+    while (timers.size) {
+      const [id, task] = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
+      if (task.at > until) break;
+      now = task.at;
+      timers.delete(id);
+      task.callback();
+    }
+    now = until;
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(engine.replace("const AMBIENT = new Set(BACKGROUNDS);", "const AMBIENT = new Set(" + (ambient ? '["cafe"]' : "[]") + ");"),
+    sandbox, { filename: "anim-talk.js" });
+  const filename = "data/" + unit + "-anim.js";
+  vm.runInContext(source(filename), sandbox, { filename });
+  const { BSTalk, BS_ANIMS } = sandbox.window;
+  const def = BS_ANIMS[unit];
+  const api = BSTalk.mount(host, def);
+  const find = (text) => host.find((node) => node.textContent === text);
+  const attr = (name, value) => host.find((node) => node.getAttribute(name) === value);
+  return {
+    def, BSTalk, api, host, document, preference, calls, timers, advance, find, attr,
+    stops: () => stops,
+    finish: () => calls.at(-1).options.onend(),
+    status: () => attr("role", "status").textContent,
+    mode(value) {
+      const mode = attr("class", "talk-mode");
+      mode.value = value;
+      mode.dispatchEvent(new Event("change"));
+    }
+  };
+}
+
+test("dữ liệu và ảnh của chín bài hợp lệ, lời thoại riêng với bài tập", () => {
+  const stages = [
+    ["cafe", "nam", "mai"], ["cafe", "nam", "hanh", "mai"], ["cafe,kitchen", "nam", "mai"],
+    ["cafe", "hanh", "mai", "nam"], ["livingroom", "mai", "hanh", "nam"],
+    ["lobby", "nam", "mai"], ["office", "nam", "mai"], ["office", "nam", "mai"], ["street", "mai", "nam"]
+  ];
+  const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  for (const [index, [backgrounds, ...cast]] of stages.entries()) {
+    const unit = "c0" + (index + 1);
+    const { BSTalk, def, api } = setup({ unit });
+    assert.ok(api);
+    assert.equal(def.id, unit);
+    assert.equal(def.stage.backgrounds.join(), backgrounds);
+    assert.deepEqual(Array.from(def.cast, (actor) => actor.sprite), cast);
+    assert.deepEqual(Array.from(def.cast, (actor) => actor.side), cast.length === 3 ? ["left", "center", "right"] : ["left", "right"]);
+    assert.ok(def.lines.length >= 8 && def.lines.length <= (unit === "c01" ? 10 : 12));
+    assert.ok([2, 3, 4].includes(def.lines.filter((line) => line.fx).length));
+    for (const p of BSTalk.assetPaths(def)) assert.ok(existsSync(new URL("../" + p, import.meta.url)), p);
+    const data = { window: {} };
+    vm.runInNewContext(source("data/" + unit + ".js"), data);
+    const used = new Set(data.window.BS_UNITS[unit].exercises.flatMap((e) => {
+      if (e.type === "conv") return e.sets.flatMap((s) => s.lines.map((line) => normalize(line.en)));
+      if (e.type === "qr") return e.items.flatMap((item) => [item.q, ...item.options].map((line) => normalize(line.en)));
+      if (e.type === "fill") return e.items.flatMap((item) => item.answers.map((answer) => normalize(item.before + answer + item.after)));
+      return [];
+    }));
+    for (const line of def.lines) assert.ok(!used.has(normalize(line.en)), unit + ": " + line.en);
+  }
+});
+
+test("từ chối vị trí, vai, câu hoặc ảnh sai", () => {
+  const { BSTalk, def } = setup();
+  for (const corrupt of [
+    (d) => { d.cast[1].id = d.cast[0].id; },
+    (d) => { d.cast[0].side = "center"; },
+    (d) => { d.cast[0].side = d.cast[1].side; },
+    (d) => { d.lines[0].who = "missing"; },
+    (d) => { d.lines[0].vi = " "; },
+    (d) => { d.lines[0].fx = "surprise"; },
+    (d) => { d.cast[0].sprite = "../nam"; },
+    (d) => { d.stage.backgrounds[0] = "https://example.com/a.svg"; },
+    (d) => { d.stage.alt_vi = ""; },
+    (d) => { d.stage.backgrounds.push("office", "lobby"); }
+  ]) {
+    const invalid = structuredClone(def);
+    corrupt(invalid);
+    assert.ok(BSTalk.validate(invalid).length > 0);
+    assert.equal(BSTalk.mount(new Node(), invalid), null);
+  }
+});
+
+test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt nói", () => {
+  const e = setup({ unit: "c03" });
+  const stage = e.attr("class", "talk-stage");
+  assert.equal(stage.getAttribute("data-layout"), "split");
+  const [left, right, call] = stage.children;
+  for (const [panel, background, actor] of [[left, "cafe", "nam"], [right, "kitchen", "mai"]]) {
+    assert.equal(panel.children[0].children[0].getAttribute("src"), "assets/img/talk/bg-" + background + ".svg");
+    const figure = panel.find((node) => node.getAttribute("data-actor") === actor);
+    const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
+    assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + ".webp");
+    assert.equal(rig.children[4].getAttribute("src"), "assets/img/talk/" + actor + "-blink.webp");
+  }
+  assert.equal(call.getAttribute("data-connected"), "false");
+  e.find("Phát").click();
+  assert.equal(call.getAttribute("data-connected"), "true");
+  assert.equal(e.attr("data-actor", "mai").getAttribute("data-state"), "speaking");
+  assert.equal(e.attr("data-actor", "nam").getAttribute("data-state"), "listening");
+  e.finish();
+  e.advance(400);
+  assert.equal(left.getAttribute("data-shot"), "center");
+  assert.equal(right.getAttribute("data-shot"), "wide");
+  assert.equal(e.attr("data-actor", "nam").getAttribute("data-state"), "speaking");
+  e.api.pause();
+  assert.equal(e.attr("data-actor", "nam").getAttribute("data-state"), "idle");
+  assert.equal(call.getAttribute("data-connected"), "false");
+});
+
+test("phát theo thứ tự, chuyển sau khi đọc, cuộn chat, tua và nghe lại", () => {
+  const e = setup();
+  assert.equal(e.calls.length, 0);
+  assert.equal(e.timers.size, 0);
+  assert.equal(e.status(), "Câu 1/9 · Nam");
+  e.find("Phát").click();
+  assert.equal(e.calls[0].parts[0].who, "nam");
+  assert.equal(e.calls[0].options.cast[0].gender, "m");
+  assert.equal(e.calls[0].options.cast[1].gender, "f");
+  e.finish();
+  e.advance(399);
+  assert.equal(e.calls.length, 1);
+  e.advance(1);
+  assert.equal(e.calls[1].parts[0].who, "mai");
+  const chat = e.attr("class", "talk-chat");
+  assert.ok(chat.scrollTop > 0);
+  assert.equal(chat.children[1].getAttribute("aria-current"), "true");
+  assert.equal(chat.children[2].hidden, true);
+  e.find("Câu trước").click();
+  assert.equal(e.calls.at(-1).parts[0].who, "nam");
+  e.find("Câu tiếp").click();
+  assert.equal(e.calls.at(-1).parts[0].who, "mai");
+  e.attr("aria-label", "Nghe lại câu 1 của Nam").click();
+  assert.equal(e.calls.at(-1).parts[0].who, "nam");
+  e.finish();
+  e.advance(500);
+  assert.equal(e.status(), "Câu 2/9 · Mai");
+  assert.ok(e.find("Phát"));
+  e.find("Nghe lại từ đầu").click();
+  for (const line of e.def.lines) {
+    assert.equal(e.calls.at(-1).parts[0].text, line.en);
+    e.finish();
+    e.advance(400);
+  }
+  assert.match(e.status(), /Hết hội thoại/);
+  assert.equal(e.timers.size, 0);
+  e.find("Phát").click();
+  assert.equal(e.calls.at(-1).parts[0].text, e.def.lines[0].en);
+});
+
+test("mất giọng hoặc mất callback vẫn chuyển câu, và dừng giọng còn treo", () => {
+  const silent = setup({ hasVoice: false });
+  silent.find("Phát").click();
+  silent.advance(5000);
+  assert.match(silent.status(), /Câu 2\/9/);
+  assert.equal(silent.calls.length, 0);
+
+  const stuck = setup();
+  stuck.find("Phát").click();
+  stuck.advance(5000);
+  assert.match(stuck.status(), /Câu 2\/9/);
+  assert.equal(stuck.calls[0].cancelled, true);
+  assert.equal(stuck.stops(), 1);
+  stuck.calls[0].options.onend();
+  assert.match(stuck.status(), /Câu 2\/9/);
+});
+
+test("giọng báo lỗi trước khi đọc thì chạy khẩu hình theo thời gian ước tính", () => {
+  const e = setup({ voiceStarts: false, reduced: false });
+  const rig = e.attr("class", "talk-rig");
+  e.find("Phát").click();
+  assert.equal(rig.getAttribute("data-mouth"), undefined);
+  e.calls[0].options.onstop({ completed: true, started: false });
+  e.finish();
+  e.advance(40);
+  assert.equal(rig.getAttribute("data-mouth"), "m1");
+  e.advance(3000);
+  assert.match(e.status(), /Câu 2\/9/);
+});
+
+test("ba vai từ dữ liệu, đợi người học, nghe mẫu và tiếp tục bằng nút", () => {
+  const e = setup({ unit: "c02" });
+  assert.equal(e.BSTalk.validate(e.def).length, 0);
+  assert.ok(e.find("Nghe tất cả"));
+  assert.ok(e.find("Đóng vai Mrs. Hạnh"));
+  e.mode("hanh");
+  e.find("Phát").click();
+  for (let i = 0; i < 2; i++) { e.finish(); e.advance(400); }
+  assert.match(e.status(), /Đến lượt bạn \(Mrs\. Hạnh\)/);
+  e.advance(50000);
+  assert.equal(e.calls.length, 2);
+  assert.equal(e.attr("class", "talk-chat").children[2].getAttribute("aria-current"), "true");
+  assert.equal(e.attr("data-actor", "hanh").getAttribute("data-state"), "waiting");
+  e.find("Nghe mẫu").click();
+  assert.equal(e.calls.at(-1).parts[0].who, "hanh");
+  assert.match(e.status(), /Đến lượt bạn/);
+  e.find("Mình nói xong").click();
+  assert.equal(e.calls.at(-1).parts[0].text, e.def.lines[3].en);
+  assert.equal(e.calls[2].cancelled, true);
+  e.mode("nam");
+  e.find("Câu trước").click();
+  e.find("Câu trước").click();
+  e.find("Câu trước").click();
+  e.find("Phát").click();
+  assert.match(e.status(), /Đến lượt bạn \(Nam\)/);
+  assert.equal(e.calls.length, 4);
+});
+
+test("ẩn tiếng Anh, hé từng bong bóng, bật tắt bản dịch và đọc chậm", () => {
+  const e = setup();
+  const toggle = (label, value) => {
+    const input = e.find(label).parent.children[0];
+    input.checked = value;
+    input.dispatchEvent(new Event("change"));
+  };
+  const line = e.def.lines[0];
+  toggle("Hiện tiếng Việt", false);
+  assert.equal(e.find(line.vi).hidden, true);
+  toggle("Ẩn tiếng Anh", true);
+  assert.equal(e.find(line.en).hidden, true);
+  const reveal = e.attr("aria-label", "Hiện tiếng Anh câu 1");
+  reveal.click();
+  assert.equal(reveal.textContent, line.en);
+  assert.equal(reveal.getAttribute("aria-expanded"), "true");
+  toggle("Đọc chậm", true);
+  e.find("Phát").click();
+  assert.equal(e.calls.at(-1).options.rate, 0.7);
+  toggle("Đọc chậm", false);
+  assert.equal(e.calls[0].cancelled, true);
+  assert.equal(e.calls.at(-1).options.rate, 0.9);
+});
+
+test("pause, ẩn trang và destroy hủy tiếng, timer và callback cũ", () => {
+  const e = setup();
+  e.find("Phát").click();
+  e.api.pause();
+  assert.equal(e.calls[0].cancelled, true);
+  assert.equal(e.timers.size, 0);
+  e.calls[0].options.onend();
+  e.advance(60000);
+  assert.match(e.status(), /Câu 1\/9/);
+  e.find("Phát").click();
+  assert.equal(e.calls[1].parts[0].text, e.calls[0].parts[0].text);
+  e.finish();
+  assert.equal(e.timers.size, 1);
+  e.document.hidden = true;
+  e.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(e.timers.size, 0);
+  e.document.hidden = false;
+  e.find("Phát").click();
+  e.api.destroy();
+  e.api.destroy();
+  assert.equal(e.calls[2].cancelled, true);
+  assert.equal(e.timers.size, 0);
+  assert.equal(e.host.children.length, 0);
+  e.calls[2].options.onend();
+  assert.equal(e.timers.size, 0);
+});
+
+test("khẩu hình theo nguyên âm, ngắt dấu câu và giãn theo tốc độ", () => {
+  const e = setup();
+  const normal = e.BSTalk.speechTrack("Map, meet!", 1);
+  const slow = e.BSTalk.speechTrack("Map, meet!", 0.7);
+  assert.deepEqual(Array.from(normal.words, (word) => word.offset), [0, 5]);
+  assert.deepEqual(Array.from(normal.frames.filter((frame) => frame.word === 0), (frame) => frame.mouth),
+    ["m0", "m2", "base", "m0"]);
+  assert.ok(normal.frames.some((frame) => frame.word === 1 && frame.mouth === "m1"));
+  assert.equal(normal.words[1].at - normal.frames.find((frame) => frame.at > 100 && frame.mouth === "m0").at, 120);
+  assert.ok(slow.duration > normal.duration * 1.4);
+});
+
+test("khẩu hình và từ sáng dừng khi hết tiếng, đổi câu hoặc ẩn trang", () => {
+  const e = setup({ reduced: false });
+  const play = e.attr("aria-label", "Phát hội thoại");
+  const stage = e.attr("class", "talk-stage");
+  const words = () => e.attr("class", "talk-caption-en").children.filter((node) => node.getAttribute("data-lit") === "").length;
+  const rig = e.attr("data-actor", "nam").find((node) => node.getAttribute("class") === "talk-rig");
+  assert.equal(e.timers.size, 2);
+  play.click();
+  assert.equal(play.hidden, true);
+  assert.equal(stage.getAttribute("data-enter"), "");
+  assert.equal(rig.getAttribute("data-mouth"), "m0");
+  assert.equal(words(), 1);
+  e.advance(40);
+  assert.equal(rig.getAttribute("data-mouth"), "m1");
+  const first = e.calls[0].options;
+  first.onboundary({ name: "word", charIndex: 12 });
+  assert.equal(words(), 3);
+  first.onend();
+  assert.equal(rig.getAttribute("data-mouth"), undefined);
+  assert.equal(words(), 5);
+  e.advance(400);
+  e.find("Câu trước").click();
+  assert.equal(rig.getAttribute("data-mouth"), "m0");
+  e.api.pause();
+  assert.equal(rig.getAttribute("data-mouth"), undefined);
+  assert.equal(stage.getAttribute("data-running"), "false");
+  assert.equal(e.timers.size, 2);
+  e.advance(6000);
+  e.document.hidden = true;
+  e.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(rig.getAttribute("data-blink"), undefined);
+  assert.equal(e.timers.size, 0);
+  e.document.hidden = false;
+  e.document.dispatchEvent(new Event("visibilitychange"));
+  e.find("Phát").click();
+  e.api.destroy();
+  e.preference.dispatchEvent(new Event("change"));
+  e.document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(e.timers.size, 0);
+});
+
+test("vai người học và ẩn tiếng Anh không đưa tiếng Anh vào phụ đề, kể cả khi nghe mẫu", () => {
+  const e = setup({ reduced: false, hasVoice: false });
+  const caption = e.attr("class", "talk-caption-en");
+  const rig = e.attr("class", "talk-rig");
+  e.mode("nam");
+  e.find("Phát").click();
+  assert.equal(e.attr("class", "talk-caption-name").textContent, "Đến lượt bạn · Nam");
+  assert.equal(caption.children.length, 0);
+  e.find("Nghe mẫu").click();
+  e.advance(40);
+  assert.equal(rig.getAttribute("data-mouth"), "m1");
+  assert.equal(caption.children.length, 0);
+  e.preference.matches = true;
+  e.preference.dispatchEvent(new Event("change"));
+  assert.equal(rig.getAttribute("data-mouth"), undefined);
+  assert.equal(e.timers.size, 1);
+  e.advance(3000);
+  assert.equal(e.timers.size, 0);
+  e.mode("");
+  const hidden = e.find("Ẩn tiếng Anh").parent.children[0];
+  hidden.checked = true;
+  hidden.dispatchEvent(new Event("change"));
+  assert.equal(caption.children.length, 0);
+  e.attr("aria-label", "Hiện tiếng Anh câu 1").click();
+  assert.equal(caption.children.length, 0);
+});
+
+test("lớp không khí dùng chung khung nền và ngừng khi tạm dừng", () => {
+  const e = setup({ reduced: false, ambient: true });
+  const path = "assets/img/talk/fx-cafe.svg";
+  const overlay = e.attr("class", "talk-backdrop talk-ambient");
+  assert.ok(e.BSTalk.assetPaths(e.def).includes(path));
+  assert.equal(overlay.hidden, true);
+  e.find("Phát").click();
+  assert.equal(overlay.getAttribute("src"), path);
+  assert.equal(overlay.parent.children[0].getAttribute("class"), "talk-backdrop");
+  e.api.pause();
+  assert.equal(overlay.hidden, true);
+  assert.equal(overlay.getAttribute("src"), undefined);
+});

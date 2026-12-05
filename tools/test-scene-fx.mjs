@@ -168,9 +168,26 @@ function setup(initial = pour, withEffects = true, configuredScene = "nam-pour")
 }
 
 assert.match(read("unit.html"), /scene-fx\.js[\s\S]+lesson\.js/);
-assert.match(read("sw.js"), /"assets\/js\/scene-fx\.js"/);
-for (const path of [pourSheet, wipeSheet, "assets/img/l01/motion/duo-cafe-sheet.webp"]) {
-  assert.ok(read("sw.js").includes(`"${path}"`));
+const sw = read("sw.js");
+assert.match(sw, /"assets\/js\/scene-fx\.js"/);
+const release = { window: {} };
+runInNewContext(read("data/catalog.js"), release);
+runInNewContext(source, release);
+const releasedSheets = new Set();
+for (const part of release.window.BS_CATALOG.parts) {
+  for (const unit of part.units) {
+    if (unit.available !== true || unit.anim !== true || unit.animKind !== "scenes") continue;
+    runInNewContext(read("data/" + unit.id + "-anim.js"), release);
+    const def = release.window.BS_ANIMS[unit.id];
+    for (const sc of [...def.scenes, def.outro]) {
+      for (const path of release.window.BSSceneFX.spriteFiles(sc.img)) releasedSheets.add(path);
+    }
+  }
+}
+for (const path of releasedSheets) assert.ok(sw.includes(`"${path}"`));
+for (const path of [pourSheet, wipeSheet, cafeSheet]) {
+  assert.ok(existsSync(new URL("../" + path, import.meta.url)));
+  assert.equal(sw.includes(`"${path}"`), releasedSheets.has(path));
 }
 for (const path of [paperSheet, eyesSheet, shakeSheet, serveSheet, typeSheet, wearSheet, pointSheet, linePhoneSheet, lineEyesSheet, lampSheet, lakeSheet, cloudSheet, roadBushSheet, roadGrassSheet, baristaEyes, girlEyes, harborSheet]) {
   assert.ok(existsSync(new URL("../" + path, import.meta.url)));

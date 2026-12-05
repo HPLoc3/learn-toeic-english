@@ -2,58 +2,58 @@ window.BS_UNITS = window.BS_UNITS || {};
 window.BS_UNITS.c03 = {
   "id": "c03",
   "unitNo": 3,
-  "title_vi": "Con số, giờ và lịch hẹn",
+  "title_vi": "Gọi điện và hỏi chỗ gần đây",
   "part": "Chặng 1 · Làm quen và sinh tồn · A1",
   "focus": {
-    "intro_vi": "Nam và Mai dùng số để hỏi giá, đọc số điện thoại và hẹn giờ gặp. Hãy tập nghe từng con số và xác nhận lại khi chưa nghe rõ.",
+    "intro_vi": "Mai vừa chuyển vào căn hộ mới. Bạn ấy muốn tự nấu bữa tối nên gọi Nam để hỏi quanh đó có siêu thị không.",
     "tips": [
       {
         "id": "tip1",
-        "text_vi": "Khi hỏi giá, dùng How much. Khi đọc số điện thoại, đọc từng chữ số và ngắt nhẹ giữa các nhóm số. Có thể đọc số 0 là zero hoặc oh.",
+        "text_vi": "Dùng “Is there a + danh từ số ít + near here?” để hỏi gần chỗ mình có một địa điểm nào đó không. Có thể đáp ngắn bằng “Yes, there is” hoặc “No, there isn't”. Dùng at trước địa chỉ có số nhà và tên đường.",
         "examples": [
           {
-            "en": "How much is this tea?",
-            "vi": "Ly trà này giá bao nhiêu?"
+            "en": "Is there a bank near your office?",
+            "vi": "Gần văn phòng của bạn có ngân hàng không?"
           },
           {
-            "en": "It's twenty thousand dong.",
-            "vi": "Giá hai mươi nghìn đồng."
+            "en": "No, there isn't.",
+            "vi": "Không, gần đây không có."
           },
           {
-            "en": "The last three digits are zero, four, two.",
-            "vi": "Ba chữ số cuối là không, bốn, hai."
+            "en": "The café is at 16 Pine Street.",
+            "vi": "Quán cà phê ở số 16 đường Pine."
           }
         ]
       },
       {
         "id": "tip2",
-        "text_vi": "Dùng at trước giờ và on trước tên thứ. O'clock dùng khi nói giờ đúng. Half past đi với giờ vừa qua để nói giờ rưỡi.",
+        "text_vi": "Khi gọi điện, dùng “Is this + tên?” để hỏi có đúng người mình cần gặp không. Người nghe có thể xưng tên bằng “This is + tên” hoặc “It's + tên”. Khi đọc số điện thoại, đọc từng chữ số và ngắt nhẹ giữa các nhóm. Số 0 có thể đọc là zero hoặc oh.",
         "examples": [
           {
-            "en": "Let's meet at five o'clock.",
-            "vi": "Mình gặp nhau lúc năm giờ nhé."
+            "en": "Is this Mai?",
+            "vi": "Có phải Mai đang nghe máy không?"
           },
           {
-            "en": "Are you free on Tuesday?",
-            "vi": "Bạn có rảnh vào thứ Ba không?"
+            "en": "This is Mai from the office.",
+            "vi": "Mai ở văn phòng đây."
           },
           {
-            "en": "I'll be there at half past six.",
-            "vi": "Mình sẽ đến đó lúc sáu giờ rưỡi."
+            "en": "My number ends in zero, two, nine.",
+            "vi": "Số điện thoại của mình có ba chữ số cuối là không, hai, chín."
           }
         ]
       },
       {
         "id": "tip3",
-        "text_vi": "Người Việt tập nói cả hai số bằng cách đặt nhẹ đầu lưỡi giữa hai hàm răng và thổi hơi ra để tạo /θ/. Khi đọc riêng từng số, thường nhấn TEEN trong thir-TEEN và THIR trong THIR-ty. Cuối thirteen có /n/: chạm đầu lưỡi vào gờ ngay sau răng trên và cho hơi thoát qua mũi. Cuối thirty là nguyên âm /i/, giữ lưỡi cao về phía trước, môi không tròn.",
+        "text_vi": "Phân biệt âm đầu của three và there. Đặt nhẹ đầu lưỡi giữa hai hàm răng, chừa khe nhỏ cho hơi thoát ra. Với /θ/ trong three, dây thanh không rung khi phát âm đầu. Với /ð/ trong there, giữ nguyên vị trí lưỡi và cho dây thanh rung ngay từ âm đầu.",
         "examples": [
           {
-            "en": "thirteen (thir-TEEN)",
-            "vi": "mười ba (nhấn âm tiết cuối khi đọc riêng)"
+            "en": "three",
+            "vi": "ba (âm đầu /θ/ không rung)"
           },
           {
-            "en": "thirty (THIR-ty)",
-            "vi": "ba mươi (nhấn âm tiết đầu)"
+            "en": "there",
+            "vi": "ở đó (âm đầu /ð/ có rung)"
           }
         ]
       }
@@ -122,244 +122,244 @@ window.BS_UNITS.c03 = {
     },
     {
       "id": "v11",
-      "en": "ten",
-      "vi": "mười",
+      "en": "call",
+      "vi": "gọi điện",
       "group": "focus"
     },
     {
       "id": "v12",
-      "en": "twelve",
-      "vi": "mười hai",
+      "en": "phone",
+      "vi": "điện thoại",
       "group": "focus"
     },
     {
       "id": "v13",
-      "en": "thirteen",
-      "vi": "mười ba",
+      "en": "number",
+      "vi": "số",
       "group": "focus"
     },
     {
       "id": "v14",
-      "en": "twenty",
-      "vi": "hai mươi",
+      "en": "digit",
+      "vi": "chữ số",
       "group": "focus"
     },
     {
       "id": "v15",
-      "en": "thirty",
-      "vi": "ba mươi",
+      "en": "wrong",
+      "vi": "nhầm, sai",
       "group": "focus"
     },
     {
       "id": "v16",
-      "en": "forty",
-      "vi": "bốn mươi",
+      "en": "right",
+      "vi": "đúng",
       "group": "focus"
     },
     {
       "id": "v17",
-      "en": "fifty",
-      "vi": "năm mươi",
+      "en": "apartment",
+      "vi": "căn hộ",
       "group": "focus"
     },
     {
       "id": "v18",
-      "en": "Monday",
-      "vi": "thứ Hai",
+      "en": "address",
+      "vi": "địa chỉ",
       "group": "focus"
     },
     {
       "id": "v19",
-      "en": "Tuesday",
-      "vi": "thứ Ba",
+      "en": "street",
+      "vi": "đường phố",
       "group": "focus"
     },
     {
       "id": "v20",
-      "en": "Wednesday",
-      "vi": "thứ Tư",
+      "en": "corner",
+      "vi": "góc đường",
       "group": "focus"
     },
     {
       "id": "v21",
-      "en": "Thursday",
-      "vi": "thứ Năm",
+      "en": "supermarket",
+      "vi": "siêu thị",
       "group": "focus"
     },
     {
       "id": "v22",
-      "en": "Friday",
-      "vi": "thứ Sáu",
+      "en": "market",
+      "vi": "chợ",
       "group": "focus"
     },
     {
       "id": "v23",
-      "en": "Saturday",
-      "vi": "thứ Bảy",
+      "en": "shop",
+      "vi": "cửa hàng",
       "group": "focus"
     },
     {
       "id": "v24",
-      "en": "Sunday",
-      "vi": "Chủ nhật",
+      "en": "here",
+      "vi": "ở đây",
       "group": "focus"
     },
     {
       "id": "v25",
-      "en": "price",
-      "vi": "giá",
+      "en": "there",
+      "vi": "ở đó",
       "group": "focus"
     },
     {
       "id": "v26",
-      "en": "phone number",
-      "vi": "số điện thoại",
+      "en": "near",
+      "vi": "gần",
       "group": "focus"
     },
     {
       "id": "v27",
-      "en": "half past",
-      "vi": "qua nửa giờ, dùng khi nói giờ rưỡi",
+      "en": "cook",
+      "vi": "nấu ăn",
       "group": "focus"
     },
     {
       "id": "v28",
-      "en": "quarter past",
-      "vi": "qua mười lăm phút",
+      "en": "dinner",
+      "vi": "bữa tối",
       "group": "focus"
     },
     {
       "id": "v29",
-      "en": "noon",
-      "vi": "mười hai giờ trưa",
+      "en": "rice",
+      "vi": "gạo, cơm",
       "group": "focus"
     },
     {
       "id": "v30",
-      "en": "o'clock",
-      "vi": "giờ đúng",
+      "en": "eggs",
+      "vi": "trứng",
       "group": "focus"
     }
   ],
   "phrases": [
     {
       "id": "p1",
-      "en": "a hundred thousand dong",
-      "vi": "một trăm nghìn đồng",
-      "group_vi": "Giá và số lượng"
+      "en": "pick up the phone",
+      "vi": "nhấc máy",
+      "group_vi": "Gọi điện"
     },
     {
       "id": "p2",
-      "en": "How much are these?",
-      "vi": "Những món này giá bao nhiêu?",
-      "group_vi": "Giá và số lượng"
+      "en": "call me back",
+      "vi": "gọi lại cho mình",
+      "group_vi": "Gọi điện"
     },
     {
       "id": "p3",
-      "en": "ten thousand each",
-      "vi": "mỗi cái mười nghìn",
-      "group_vi": "Giá và số lượng"
+      "en": "talk on the phone",
+      "vi": "nói chuyện qua điện thoại",
+      "group_vi": "Gọi điện"
     },
     {
       "id": "p4",
-      "en": "two cups, please",
-      "vi": "cho mình hai ly nhé",
-      "group_vi": "Giá và số lượng"
+      "en": "the first digit",
+      "vi": "chữ số đầu tiên",
+      "group_vi": "Đọc số"
     },
     {
       "id": "p5",
-      "en": "my mobile number",
-      "vi": "số điện thoại di động của mình",
-      "group_vi": "Số điện thoại"
+      "en": "read each digit",
+      "vi": "đọc từng chữ số",
+      "group_vi": "Đọc số"
     },
     {
       "id": "p6",
-      "en": "write it down",
-      "vi": "ghi lại",
-      "group_vi": "Số điện thoại"
+      "en": "say it slowly",
+      "vi": "nói chậm thôi",
+      "group_vi": "Đọc số"
     },
     {
       "id": "p7",
-      "en": "the first digit",
-      "vi": "chữ số đầu tiên",
-      "group_vi": "Số điện thoại"
+      "en": "right here",
+      "vi": "ngay đây",
+      "group_vi": "Vị trí"
     },
     {
       "id": "p8",
-      "en": "say it again",
-      "vi": "nói lại",
-      "group_vi": "Số điện thoại"
+      "en": "over there",
+      "vi": "ở đằng kia",
+      "group_vi": "Vị trí"
     },
     {
       "id": "p9",
-      "en": "at a quarter to nine",
-      "vi": "lúc chín giờ kém mười lăm",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "around the corner",
+      "vi": "ngay qua góc đường",
+      "group_vi": "Vị trí"
     },
     {
       "id": "p10",
-      "en": "on Thursday morning",
-      "vi": "vào sáng thứ Năm",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "across from the park",
+      "vi": "đối diện công viên",
+      "group_vi": "Vị trí"
     },
     {
       "id": "p11",
-      "en": "after lunch",
-      "vi": "sau bữa trưa",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "on this street",
+      "vi": "trên đường này",
+      "group_vi": "Vị trí"
     },
     {
       "id": "p12",
-      "en": "before noon",
-      "vi": "trước mười hai giờ trưa",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "buy some food",
+      "vi": "mua ít đồ ăn",
+      "group_vi": "Bữa tối"
     },
     {
       "id": "p13",
-      "en": "See you then.",
-      "vi": "Hẹn gặp bạn lúc đó.",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "cook at home",
+      "vi": "nấu ăn ở nhà",
+      "group_vi": "Bữa tối"
     },
     {
       "id": "p14",
-      "en": "Does that time work for you?",
-      "vi": "Giờ đó có tiện cho bạn không?",
-      "group_vi": "Giờ và lịch hẹn"
+      "en": "make dinner",
+      "vi": "nấu bữa tối",
+      "group_vi": "Bữa tối"
     }
   ],
   "sentences": [
     {
       "id": "s1",
-      "en": "One sandwich costs forty thousand dong.",
-      "vi": "Một chiếc bánh mì kẹp giá bốn mươi nghìn đồng."
+      "en": "Please check the number before you call.",
+      "vi": "Bạn kiểm tra số trước khi gọi nhé."
     },
     {
       "id": "s2",
-      "en": "There are thirteen chairs in this room.",
-      "vi": "Phòng này có mười ba chiếc ghế."
+      "en": "Dinner is ready. Come to the kitchen!",
+      "vi": "Bữa tối xong rồi. Vào bếp đi!"
     },
     {
       "id": "s3",
-      "en": "Please leave your number after the beep.",
-      "vi": "Vui lòng để lại số điện thoại sau tiếng bíp."
+      "en": "There's a fruit shop by the bus stop.",
+      "vi": "Có một cửa hàng trái cây cạnh trạm xe buýt."
     },
     {
       "id": "s4",
-      "en": "The number ends in seven, not one.",
-      "vi": "Dãy số đó kết thúc bằng số bảy, không phải số một."
+      "en": "Our door is open. You can come here now.",
+      "vi": "Cửa nhà mình đang mở. Bạn có thể đến đây ngay."
     },
     {
       "id": "s5",
-      "en": "My lunch break starts at a quarter past twelve.",
-      "vi": "Giờ nghỉ trưa của mình bắt đầu lúc mười hai giờ mười lăm."
+      "en": "The shop is at 45 River Road.",
+      "vi": "Cửa hàng ở số 45 đường River."
     },
     {
       "id": "s6",
-      "en": "We can meet outside the bank on Monday.",
-      "vi": "Mình có thể gặp nhau bên ngoài ngân hàng vào thứ Hai."
+      "en": "Listen for four, zero, and then seven.",
+      "vi": "Nghe lần lượt các số bốn, không rồi đến bảy."
     }
   ],
-  "sentences_title_vi": "Câu mẫu về giá, số điện thoại và lịch hẹn",
+  "sentences_title_vi": "Câu luyện nghe về cuộc gọi và địa điểm",
   "exercises": [
     {
       "id": "qr",
@@ -368,373 +368,373 @@ window.BS_UNITS.c03 = {
       "items": [
         {
           "id": "qr1",
-          "kind": "how",
+          "kind": "who",
           "q": {
-            "en": "How many bottles of water do you need?",
-            "vi": "Bạn cần bao nhiêu chai nước?"
+            "en": "Who is on the phone?",
+            "vi": "Ai đang nghe máy vậy?"
           },
           "answer": "B",
-          "explain_vi": "Đáp án nêu số chai mà người nghe cần.",
+          "explain_vi": "Người nghe tự xưng tên bằng It's.",
           "options": [
             {
               "label": "A",
-              "en": "It's on TV tonight.",
-              "vi": "Tối nay chương trình đó chiếu trên ti vi.",
+              "en": "At the new apartment.",
+              "vi": "Ở căn hộ mới.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về lịch chiếu chương trình."
+              "why_vi": "Câu này chỉ chỗ ở."
             },
             {
               "label": "B",
-              "en": "Three will be enough.",
-              "vi": "Ba chai là đủ."
+              "en": "Hi, it's your boss.",
+              "vi": "A lô, sếp của bạn đây."
             },
             {
               "label": "C",
-              "en": "My name is Linh.",
-              "vi": "Mình tên Linh.",
+              "en": "There are seven digits.",
+              "vi": "Có bảy chữ số.",
               "trap": "related-word",
-              "why_vi": "Câu này dùng để giới thiệu tên."
+              "why_vi": "Câu này đếm chữ số."
             }
           ]
         },
         {
           "id": "qr2",
-          "kind": "how",
+          "kind": "where",
           "q": {
-            "en": "How much do I owe you for both cakes?",
-            "vi": "Mình phải trả bạn bao nhiêu cho cả hai cái bánh?"
+            "en": "Where is the small bakery?",
+            "vi": "Tiệm bánh nhỏ ở đâu?"
           },
           "answer": "A",
-          "explain_vi": "Người nghe báo tổng giá của hai cái bánh.",
+          "explain_vi": "Câu đáp chỉ vị trí của tiệm bánh.",
           "options": [
             {
               "label": "A",
-              "en": "Sixty thousand dong in total.",
-              "vi": "Tổng cộng sáu mươi nghìn đồng."
+              "en": "Next to the market.",
+              "vi": "Cạnh chợ."
             },
             {
               "label": "B",
-              "en": "My uncle is a teacher.",
-              "vi": "Chú mình là giáo viên.",
+              "en": "It sells fresh bread.",
+              "vi": "Tiệm bán bánh mì mới ra lò.",
               "trap": "related-word",
-              "why_vi": "Câu này giới thiệu nghề của người thân."
+              "why_vi": "Câu này cho biết tiệm bán gì."
             },
             {
               "label": "C",
-              "en": "My office is upstairs.",
-              "vi": "Văn phòng mình ở tầng trên.",
+              "en": "It opens at eight.",
+              "vi": "Tiệm mở cửa lúc tám giờ.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết vị trí văn phòng."
+              "why_vi": "Câu này cho biết giờ mở cửa."
             }
           ]
         },
         {
           "id": "qr3",
-          "kind": "choice",
+          "kind": "what",
           "q": {
-            "en": "Did you say fourteen or forty?",
-            "vi": "Bạn vừa nói mười bốn hay bốn mươi?"
+            "en": "What number do I dial for the front desk?",
+            "vi": "Mình bấm số nào để gọi quầy lễ tân?"
           },
           "answer": "C",
-          "explain_vi": "Người nghe xác nhận số vừa nói bằng cách đọc hai chữ số của nó.",
+          "explain_vi": "Câu đáp đọc dãy số dùng để gọi quầy lễ tân.",
           "options": [
             {
               "label": "A",
-              "en": "I'm going home now.",
-              "vi": "Mình về nhà đây.",
+              "en": "It's on the second floor.",
+              "vi": "Quầy lễ tân ở tầng hai.",
               "trap": "related-word",
-              "why_vi": "Câu này báo người nghe sắp về nhà."
+              "why_vi": "Đây là vị trí của văn phòng."
             },
             {
               "label": "B",
-              "en": "This one is mine.",
-              "vi": "Cái này là của mình.",
+              "en": "It's open until five.",
+              "vi": "Quầy lễ tân mở cửa đến năm giờ.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết đồ vật thuộc về ai."
+              "why_vi": "Đây là giờ đóng cửa."
             },
             {
               "label": "C",
-              "en": "Four zero.",
-              "vi": "Bốn, không."
+              "en": "It's five, five, one, nine.",
+              "vi": "Số là năm, năm, một, chín."
             }
           ]
         },
         {
           "id": "qr4",
-          "kind": "what",
+          "kind": "where",
           "q": {
-            "en": "What's the number for the front desk?",
-            "vi": "Số gọi quầy lễ tân là số mấy?"
+            "en": "Where can we buy milk?",
+            "vi": "Mình có thể mua sữa ở đâu?"
           },
           "answer": "C",
-          "explain_vi": "Người nghe cho biết số cần bấm để gọi lễ tân.",
+          "explain_vi": "Câu đáp chỉ một cửa hàng bán sữa.",
           "options": [
             {
               "label": "A",
-              "en": "The bus is full.",
-              "vi": "Xe buýt đầy rồi.",
+              "en": "In a glass bottle.",
+              "vi": "Đựng trong chai thủy tinh.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về chỗ trên xe buýt."
+              "why_vi": "Câu này nói về đồ đựng sữa."
             },
             {
               "label": "B",
-              "en": "I'm from Bangkok.",
-              "vi": "Mình đến từ Bangkok.",
+              "en": "Two bottles, please.",
+              "vi": "Cho mình hai chai nhé.",
               "trap": "related-word",
-              "why_vi": "Câu này giới thiệu quê quán."
+              "why_vi": "Câu này dùng để đặt mua sữa."
             },
             {
               "label": "C",
-              "en": "Just dial zero.",
-              "vi": "Bạn chỉ cần bấm số không."
+              "en": "At the shop downstairs.",
+              "vi": "Ở cửa hàng dưới tầng."
             }
           ]
         },
         {
           "id": "qr5",
-          "kind": "when",
+          "kind": "what",
           "q": {
-            "en": "When does the morning bus leave?",
-            "vi": "Xe buýt buổi sáng khởi hành lúc mấy giờ?"
+            "en": "What do you need from the supermarket?",
+            "vi": "Bạn cần mua gì ở siêu thị?"
           },
-          "answer": "B",
-          "explain_vi": "Đáp án cho biết giờ xe khởi hành.",
+          "answer": "A",
+          "explain_vi": "Câu đáp nêu món người nói muốn mua.",
           "options": [
             {
               "label": "A",
-              "en": "My glasses are dirty.",
-              "vi": "Kính của mình bị bẩn.",
-              "trap": "related-word",
-              "why_vi": "Câu này nói về chiếc kính."
+              "en": "Some fish, please.",
+              "vi": "Cho mình ít cá nhé."
             },
             {
               "label": "B",
-              "en": "At seven fifteen.",
-              "vi": "Lúc bảy giờ mười lăm."
+              "en": "It's on King Street.",
+              "vi": "Siêu thị ở đường King.",
+              "trap": "related-word",
+              "why_vi": "Đây là vị trí của siêu thị."
             },
             {
               "label": "C",
-              "en": "I have a younger sister.",
-              "vi": "Mình có một em gái.",
+              "en": "Yes, it's near here.",
+              "vi": "Ừ, siêu thị gần đây.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về người thân."
+              "why_vi": "Câu này xác nhận siêu thị ở gần."
             }
           ]
         },
         {
           "id": "qr6",
-          "kind": "what",
+          "kind": "when",
           "q": {
-            "en": "When is your birthday?",
-            "vi": "Sinh nhật bạn là khi nào?"
+            "en": "When can I call you?",
+            "vi": "Khi nào mình có thể gọi cho bạn?"
           },
-          "answer": "A",
-          "explain_vi": "Người nghe cho biết ngày sinh nhật.",
+          "answer": "B",
+          "explain_vi": "Câu đáp cho biết lúc nào có thể gọi.",
           "options": [
             {
               "label": "A",
-              "en": "June ninth.",
-              "vi": "Ngày chín tháng Sáu."
+              "en": "This is my work phone.",
+              "vi": "Đây là điện thoại công việc của mình.",
+              "trap": "related-word",
+              "why_vi": "Câu này giới thiệu điện thoại."
             },
             {
               "label": "B",
-              "en": "It's in my bag.",
-              "vi": "Nó ở trong túi xách của mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ chỗ để một vật."
+              "en": "After lunch is fine.",
+              "vi": "Sau bữa trưa thì được."
             },
             {
               "label": "C",
-              "en": "There's milk in the fridge.",
-              "vi": "Có sữa trong tủ lạnh.",
+              "en": "The last digit is two.",
+              "vi": "Chữ số cuối là số hai.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết sữa ở đâu."
+              "why_vi": "Câu này nói về một chữ số."
             }
           ]
         },
         {
           "id": "qr7",
-          "kind": "suggestion",
+          "kind": "why",
           "q": {
-            "en": "Let's have breakfast together this weekend.",
-            "vi": "Cuối tuần này mình ăn sáng cùng nhau nhé."
+            "en": "Why do you need that pot?",
+            "vi": "Sao bạn cần cái nồi đó?"
           },
-          "answer": "B",
-          "explain_vi": "Người nghe nhận lời và đề xuất một buổi phù hợp.",
+          "answer": "C",
+          "explain_vi": "Câu đáp nêu mục đích dùng nồi.",
           "options": [
             {
               "label": "A",
-              "en": "I lost my bus ticket.",
-              "vi": "Mình làm mất vé xe buýt rồi.",
+              "en": "It's next to the sink.",
+              "vi": "Nồi ở cạnh bồn rửa.",
               "trap": "related-word",
-              "why_vi": "Câu này thông báo về một chiếc vé bị mất."
+              "why_vi": "Câu này chỉ chỗ để nồi."
             },
             {
               "label": "B",
-              "en": "Great. Saturday morning is good for me.",
-              "vi": "Hay đấy. Sáng thứ Bảy mình rảnh."
+              "en": "It costs ten dollars.",
+              "vi": "Cái nồi giá mười đô la.",
+              "trap": "related-word",
+              "why_vi": "Câu này cho biết giá của cái nồi."
             },
             {
               "label": "C",
-              "en": "The bathroom is downstairs.",
-              "vi": "Nhà vệ sinh ở tầng dưới.",
-              "trap": "related-word",
-              "why_vi": "Câu này chỉ đường đến nhà vệ sinh."
+              "en": "To make some soup.",
+              "vi": "Để nấu súp."
             }
           ]
         },
         {
           "id": "qr8",
-          "kind": "what",
+          "kind": "which",
           "q": {
-            "en": "What time is it now?",
-            "vi": "Bây giờ là mấy giờ?"
+            "en": "Which digit comes after the first zero?",
+            "vi": "Chữ số nào đứng sau số không đầu tiên?"
           },
-          "answer": "C",
-          "explain_vi": "Người nghe đọc giờ hiện tại.",
+          "answer": "B",
+          "explain_vi": "Câu đáp chỉ ra chữ số đứng ở vị trí được hỏi.",
           "options": [
             {
               "label": "A",
-              "en": "I'm an English teacher.",
-              "vi": "Mình là giáo viên tiếng Anh.",
+              "en": "There are two zeros.",
+              "vi": "Có hai số không.",
               "trap": "related-word",
-              "why_vi": "Câu này giới thiệu nghề nghiệp."
+              "why_vi": "Câu này chỉ đếm số lần số không xuất hiện."
             },
             {
               "label": "B",
-              "en": "It's my left shoe.",
-              "vi": "Đó là chiếc giày bên trái của mình.",
-              "trap": "related-word",
-              "why_vi": "Câu này nhận diện một chiếc giày."
+              "en": "The next one is six.",
+              "vi": "Số ngay sau đó là sáu."
             },
             {
               "label": "C",
-              "en": "It's just after ten.",
-              "vi": "Vừa qua mười giờ."
+              "en": "Zero is the first one.",
+              "vi": "Số không đứng đầu.",
+              "trap": "related-word",
+              "why_vi": "Câu này nói về vị trí đầu dãy."
             }
           ]
         },
         {
           "id": "qr9",
-          "kind": "how",
+          "kind": "where",
           "q": {
-            "en": "How many tickets would you like?",
-            "vi": "Bạn muốn mua bao nhiêu vé?"
+            "en": "Where do I wait for you?",
+            "vi": "Mình đợi bạn ở đâu?"
           },
           "answer": "A",
-          "explain_vi": "Người nghe chọn mua một vé.",
+          "explain_vi": "Câu đáp chỉ chỗ hẹn.",
           "options": [
             {
               "label": "A",
-              "en": "Just one, please.",
-              "vi": "Cho mình một vé thôi nhé."
+              "en": "Outside the café.",
+              "vi": "Bên ngoài quán cà phê."
             },
             {
               "label": "B",
-              "en": "My dad is cooking.",
-              "vi": "Bố mình đang nấu ăn.",
+              "en": "At half past four.",
+              "vi": "Lúc bốn giờ rưỡi.",
               "trap": "related-word",
-              "why_vi": "Câu này nói bố người nghe đang làm gì."
+              "why_vi": "Câu này cho biết giờ hẹn."
             },
             {
               "label": "C",
-              "en": "The window is open.",
-              "vi": "Cửa sổ đang mở.",
+              "en": "Yes, the café is open.",
+              "vi": "Ừ, quán cà phê đang mở cửa.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về tình trạng của cửa sổ."
+              "why_vi": "Câu này xác nhận quán đang mở."
             }
           ]
         },
         {
           "id": "qr10",
-          "kind": "request",
+          "kind": "who",
           "q": {
-            "en": "Can you read me the number on that door?",
-            "vi": "Bạn đọc giúp mình số ghi trên cửa kia được không?"
+            "en": "Who can give me the address?",
+            "vi": "Ai có thể cho mình địa chỉ?"
           },
           "answer": "B",
-          "explain_vi": "Người nghe đọc từng chữ số trên cửa.",
+          "explain_vi": "Câu đáp chỉ người có thể cung cấp địa chỉ.",
           "options": [
             {
               "label": "A",
-              "en": "I'm a good swimmer.",
-              "vi": "Mình bơi giỏi.",
+              "en": "It's on Lake Street.",
+              "vi": "Địa chỉ đó nằm trên đường Lake.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về khả năng bơi."
+              "why_vi": "Câu này nhắc đến tên đường."
             },
             {
               "label": "B",
-              "en": "It's two oh five.",
-              "vi": "Số hai, không, năm."
+              "en": "The woman at the door.",
+              "vi": "Người phụ nữ ở cửa."
             },
             {
               "label": "C",
-              "en": "They live in Japan.",
-              "vi": "Họ sống ở Nhật Bản.",
+              "en": "At nine this morning.",
+              "vi": "Lúc chín giờ sáng nay.",
               "trap": "related-word",
-              "why_vi": "Câu này nêu nước họ đang sống."
+              "why_vi": "Câu này nêu thời gian."
             }
           ]
         },
         {
           "id": "qr11",
-          "kind": "when",
+          "kind": "what",
           "q": {
-            "en": "When can we talk about the posters?",
-            "vi": "Khi nào mình có thể bàn về mấy tấm áp phích?"
+            "en": "What do you want to eat tonight?",
+            "vi": "Tối nay bạn muốn ăn gì?"
           },
           "answer": "C",
-          "explain_vi": "Đáp án đề xuất một thời điểm để nói chuyện.",
+          "explain_vi": "Câu đáp nêu món muốn ăn.",
           "options": [
             {
               "label": "A",
-              "en": "I can't find my keys.",
-              "vi": "Mình không tìm thấy chìa khóa.",
+              "en": "In my new kitchen.",
+              "vi": "Trong bếp mới của mình.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về đồ vật bị thất lạc."
+              "why_vi": "Câu này chỉ địa điểm."
             },
             {
               "label": "B",
-              "en": "I don't like onions.",
-              "vi": "Mình không thích hành tây.",
+              "en": "At seven, please.",
+              "vi": "Bảy giờ nhé.",
               "trap": "related-word",
-              "why_vi": "Câu này nói về sở thích ăn uống."
+              "why_vi": "Câu này đề nghị một giờ."
             },
             {
               "label": "C",
-              "en": "Tomorrow during my break.",
-              "vi": "Ngày mai vào giờ nghỉ của mình."
+              "en": "Chicken and rice, please.",
+              "vi": "Cho mình cơm với thịt gà nhé."
             }
           ]
         },
         {
           "id": "qr12",
-          "kind": "how",
+          "kind": "which",
           "q": {
-            "en": "How long is the wait for a table?",
-            "vi": "Phải chờ bao lâu mới có bàn?"
+            "en": "What's your street called?",
+            "vi": "Đường bạn ở tên gì?"
           },
           "answer": "A",
-          "explain_vi": "Người nghe cho biết thời gian phải chờ.",
+          "explain_vi": "Câu đáp nêu tên đường.",
           "options": [
             {
               "label": "A",
-              "en": "Around fifteen minutes.",
-              "vi": "Khoảng mười lăm phút."
+              "en": "I live on Flower Road.",
+              "vi": "Mình sống trên đường Flower."
             },
             {
               "label": "B",
-              "en": "That jacket is mine.",
-              "vi": "Chiếc áo khoác kia là của mình.",
+              "en": "I'm in apartment five.",
+              "vi": "Mình ở căn hộ số năm.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết chiếc áo thuộc về ai."
+              "why_vi": "Câu này cho số căn hộ."
             },
             {
               "label": "C",
-              "en": "He works at a school.",
-              "vi": "Anh ấy làm ở một trường học.",
+              "en": "My door is blue.",
+              "vi": "Cửa nhà mình màu xanh dương.",
               "trap": "related-word",
-              "why_vi": "Câu này cho biết nơi làm việc."
+              "why_vi": "Câu này cho biết màu cửa."
             }
           ]
         }
@@ -743,58 +743,58 @@ window.BS_UNITS.c03 = {
     {
       "id": "conv",
       "type": "conv",
-      "instruction_vi": "Đọc ba câu hỏi, nghe từng cuộc trò chuyện rồi chọn đáp án.",
+      "instruction_vi": "Nghe từng cuộc trò chuyện rồi trả lời ba câu hỏi.",
       "sets": [
         {
           "id": "dialog1",
           "kind": "conversation",
           "speakers": [
             {
-              "id": "H",
+              "id": "M",
               "gender": "f",
               "accent": "us"
             },
             {
-              "id": "N",
+              "id": "X",
               "gender": "m",
               "accent": "us"
             }
           ],
           "lines": [
             {
-              "s": "H",
-              "en": "Hi, Nam. I'd like a lemonade. What's the price?",
-              "vi": "Chào Nam. Cho bà một ly nước chanh nhé. Giá bao nhiêu vậy cháu?"
+              "s": "M",
+              "en": "Hi! Is this Nam from the café?",
+              "vi": "A lô! Có phải Nam ở quán cà phê không?"
             },
             {
-              "s": "N",
-              "en": "It's eighteen thousand dong.",
-              "vi": "Dạ, mười tám nghìn đồng ạ."
+              "s": "X",
+              "en": "Hello? Who's calling, please?",
+              "vi": "A lô? Xin hỏi ai đang gọi vậy?"
             },
             {
-              "s": "H",
-              "en": "Okay, I'll take three. Two are for my friends.",
-              "vi": "Ừ, cho bà ba ly nhé. Hai ly cho các bạn của bà."
+              "s": "M",
+              "en": "It's Mai. I'm in my new apartment. I want to cook dinner.",
+              "vi": "Mai đây. Mình đang ở căn hộ mới. Mình muốn nấu bữa tối."
             },
             {
-              "s": "N",
-              "en": "Sure. Do you want ice in them?",
-              "vi": "Dạ được. Bà muốn cho đá vào mấy ly không ạ?"
+              "s": "X",
+              "en": "You have the wrong number. There's no Nam here.",
+              "vi": "Bạn gọi nhầm số rồi. Ở đây không có ai tên Nam."
             },
             {
-              "s": "H",
-              "en": "No ice, thanks. Can I pay by card?",
-              "vi": "Bà không lấy đá, cảm ơn cháu. Bà trả bằng thẻ được không?"
+              "s": "M",
+              "en": "I'm sorry. Does your number end in five, six?",
+              "vi": "Xin lỗi. Hai số cuối trong số điện thoại của bạn là năm, sáu phải không?"
             },
             {
-              "s": "N",
-              "en": "Of course. You can tap your card here.",
-              "vi": "Dạ được ạ. Bà chạm thẻ vào đây nhé."
+              "s": "X",
+              "en": "No. The last two are five, eight.",
+              "vi": "Không. Hai số cuối là năm, tám."
             },
             {
-              "s": "H",
-              "en": "Thanks. I'll wait by the door.",
-              "vi": "Cảm ơn cháu. Bà đợi cạnh cửa nhé."
+              "s": "M",
+              "en": "Oh, I see. Thanks for your help!",
+              "vi": "À, mình hiểu rồi. Cảm ơn bạn đã giúp!"
             }
           ],
           "questions": [
@@ -802,82 +802,82 @@ window.BS_UNITS.c03 = {
               "id": "dialog1q1",
               "kind": "detail",
               "q": {
-                "en": "How much is one lemonade?",
-                "vi": "Một ly nước chanh giá bao nhiêu?"
+                "en": "Where is Mai now?",
+                "vi": "Mai đang ở đâu?"
               },
-              "answer": "D",
+              "answer": "C",
               "evidence": [
-                0,
-                1
+                2
               ],
-              "explain_vi": "Nam báo một ly có giá mười tám nghìn đồng.",
+              "explain_vi": "Mai nói bạn ấy đang ở căn hộ mới.",
               "options": [
                 {
                   "label": "A",
-                  "en": "16,000 dong",
-                  "vi": "16.000 đồng",
+                  "en": "At the coffee shop",
+                  "vi": "Ở quán cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam báo giá mười tám nghìn đồng."
+                  "why_vi": "Mai nhắc đến quán khi hỏi có phải Nam đang nghe máy không."
                 },
                 {
                   "label": "B",
-                  "en": "17,000 dong",
-                  "vi": "17.000 đồng",
+                  "en": "At the local market",
+                  "vi": "Ở chợ gần đó",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam báo giá mười tám nghìn đồng."
+                  "why_vi": "Mai đang ở căn hộ mới."
                 },
                 {
                   "label": "C",
-                  "en": "19,000 dong",
-                  "vi": "19.000 đồng",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam báo giá mười tám nghìn đồng."
+                  "en": "In her new apartment",
+                  "vi": "Trong căn hộ mới của Mai"
                 },
                 {
                   "label": "D",
-                  "en": "18,000 dong",
-                  "vi": "18.000 đồng"
+                  "en": "In her old apartment",
+                  "vi": "Trong căn hộ cũ của Mai",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nói đó là căn hộ mới."
                 }
               ]
             },
             {
               "id": "dialog1q2",
-              "kind": "detail",
+              "kind": "problem",
               "q": {
-                "en": "How many lemonades does Hanh order?",
-                "vi": "Bà Hạnh gọi mấy ly nước chanh?"
+                "en": "Why does Mai say sorry?",
+                "vi": "Vì sao Mai xin lỗi?"
               },
-              "answer": "B",
+              "answer": "A",
               "evidence": [
-                2
+                3,
+                4
               ],
-              "explain_vi": "Bà Hạnh gọi ba ly.",
+              "explain_vi": "Người nghe báo Mai gọi nhầm số, rồi Mai xin lỗi.",
               "options": [
                 {
                   "label": "A",
-                  "en": "One cup",
-                  "vi": "Một ly",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà gọi ba ly, trong đó có một ly cho bạn."
+                  "en": "She calls the wrong person.",
+                  "vi": "Mai gọi nhầm người."
                 },
                 {
                   "label": "B",
-                  "en": "Three cups",
-                  "vi": "Ba ly"
+                  "en": "She forgets her address.",
+                  "vi": "Mai quên địa chỉ.",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai xin lỗi vì gọi nhầm số."
                 },
                 {
                   "label": "C",
-                  "en": "Two cups",
-                  "vi": "Hai ly",
+                  "en": "She can't hear the man.",
+                  "vi": "Mai không nghe được người đàn ông nói gì.",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà gọi ba ly."
+                  "why_vi": "Mai nghe người đàn ông báo gọi nhầm số."
                 },
                 {
                   "label": "D",
-                  "en": "Four cups",
-                  "vi": "Bốn ly",
+                  "en": "She calls too late.",
+                  "vi": "Mai gọi muộn quá.",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà gọi ba ly."
+                  "why_vi": "Người nghe nói Mai gọi nhầm số."
                 }
               ]
             },
@@ -885,40 +885,40 @@ window.BS_UNITS.c03 = {
               "id": "dialog1q3",
               "kind": "detail",
               "q": {
-                "en": "Where will Hanh wait?",
-                "vi": "Bà Hạnh sẽ đợi ở đâu?"
+                "en": "How does the man's number end?",
+                "vi": "Số điện thoại của người đàn ông kết thúc bằng hai số nào?"
               },
-              "answer": "A",
+              "answer": "D",
               "evidence": [
-                6
+                5
               ],
-              "explain_vi": "Bà Hạnh nói sẽ đợi cạnh cửa.",
+              "explain_vi": "Người nghe nói hai số cuối là năm, tám.",
               "options": [
                 {
                   "label": "A",
-                  "en": "By the door",
-                  "vi": "Cạnh cửa"
+                  "en": "Five, six",
+                  "vi": "Năm, sáu",
+                  "trap": "wrong-detail",
+                  "why_vi": "Đây là hai số Mai hỏi để kiểm tra."
                 },
                 {
                   "label": "B",
-                  "en": "By the wall",
-                  "vi": "Cạnh bức tường",
+                  "en": "Eight, five",
+                  "vi": "Tám, năm",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói sẽ đợi cạnh cửa."
+                  "why_vi": "Số năm đứng trước số tám."
                 },
                 {
                   "label": "C",
-                  "en": "By the window",
-                  "vi": "Cạnh cửa sổ",
+                  "en": "Six, eight",
+                  "vi": "Sáu, tám",
                   "trap": "wrong-detail",
-                  "why_vi": "Bà nói sẽ đợi cạnh cửa."
+                  "why_vi": "Chữ số áp cuối là năm."
                 },
                 {
                   "label": "D",
-                  "en": "By the counter",
-                  "vi": "Cạnh quầy",
-                  "trap": "wrong-detail",
-                  "why_vi": "Bà nói sẽ đợi cạnh cửa."
+                  "en": "Five, eight",
+                  "vi": "Năm, tám"
                 }
               ]
             }
@@ -941,39 +941,39 @@ window.BS_UNITS.c03 = {
           ],
           "lines": [
             {
+              "s": "N",
+              "en": "Hello, it's Nam.",
+              "vi": "A lô, Nam đây."
+            },
+            {
               "s": "M",
-              "en": "Nam, there's a flower market this week. Want to go?",
-              "vi": "Nam ơi, tuần này có chợ hoa. Nam muốn đi không?"
+              "en": "Hi, Nam. Is there a supermarket near here?",
+              "vi": "Chào Nam. Gần chỗ mình có siêu thị không?"
             },
             {
               "s": "N",
-              "en": "Yes! Is Friday okay for you?",
-              "vi": "Có chứ! Thứ Sáu Mai đi được không?"
+              "en": "Where are you now?",
+              "vi": "Bạn đang ở đâu?"
             },
             {
               "s": "M",
-              "en": "I work late on Friday. How about Sunday?",
-              "vi": "Thứ Sáu mình làm đến muộn. Chủ nhật thì sao?"
+              "en": "I'm at 24 Lake Street.",
+              "vi": "Mình đang ở số 24 đường Lake."
             },
             {
               "s": "N",
-              "en": "That works. The market opens at nine thirty.",
-              "vi": "Được đấy. Chợ mở cửa lúc chín giờ rưỡi."
+              "en": "Yes, there's one by the park. You can walk there.",
+              "vi": "Có, có một siêu thị cạnh công viên. Bạn đi bộ đến đó được."
             },
             {
               "s": "M",
-              "en": "Ten thirty at the bus stop?",
-              "vi": "Mười giờ rưỡi ở trạm xe buýt nhé?"
+              "en": "Great. I need some vegetables.",
+              "vi": "Tốt quá. Mình cần ít rau."
             },
             {
               "s": "N",
-              "en": "Okay. I'll bring a bag for the flowers.",
-              "vi": "Được. Mình sẽ mang túi để đựng hoa."
-            },
-            {
-              "s": "M",
-              "en": "Good idea. I'll bring some water.",
-              "vi": "Hay đấy. Mình sẽ mang theo ít nước."
+              "en": "They have good vegetables there.",
+              "vi": "Ở đó có rau ngon."
             }
           ],
           "questions": [
@@ -981,41 +981,40 @@ window.BS_UNITS.c03 = {
               "id": "dialog2q1",
               "kind": "detail",
               "q": {
-                "en": "What day will they go to the market?",
-                "vi": "Hai bạn sẽ đi chợ vào thứ mấy?"
+                "en": "What place does Mai ask about?",
+                "vi": "Mai hỏi về chỗ nào?"
               },
-              "answer": "C",
+              "answer": "B",
               "evidence": [
-                2,
-                3
+                1
               ],
-              "explain_vi": "Mai đề xuất Chủ nhật và Nam đồng ý.",
+              "explain_vi": "Mai hỏi quanh đây có siêu thị không.",
               "options": [
                 {
                   "label": "A",
-                  "en": "Friday",
-                  "vi": "Thứ Sáu",
+                  "en": "A coffee shop",
+                  "vi": "Một quán cà phê",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai làm về muộn vào thứ Sáu."
+                  "why_vi": "Mai hỏi về siêu thị."
                 },
                 {
                   "label": "B",
-                  "en": "Monday",
-                  "vi": "Thứ Hai",
-                  "trap": "wrong-detail",
-                  "why_vi": "Hai bạn chốt Chủ nhật."
+                  "en": "A supermarket",
+                  "vi": "Một siêu thị"
                 },
                 {
                   "label": "C",
-                  "en": "Sunday",
-                  "vi": "Chủ nhật"
+                  "en": "A bus station",
+                  "vi": "Một bến xe buýt",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai hỏi về nơi mua đồ ăn."
                 },
                 {
                   "label": "D",
-                  "en": "Saturday",
-                  "vi": "Thứ Bảy",
+                  "en": "A bookshop",
+                  "vi": "Một hiệu sách",
                   "trap": "wrong-detail",
-                  "why_vi": "Hai bạn chốt Chủ nhật."
+                  "why_vi": "Mai hỏi Nam về siêu thị."
                 }
               ]
             },
@@ -1023,41 +1022,40 @@ window.BS_UNITS.c03 = {
               "id": "dialog2q2",
               "kind": "detail",
               "q": {
-                "en": "What time will they meet?",
-                "vi": "Hai bạn sẽ gặp nhau lúc mấy giờ?"
+                "en": "Which address does Mai give?",
+                "vi": "Mai cho biết địa chỉ nào?"
               },
-              "answer": "B",
+              "answer": "D",
               "evidence": [
-                4,
-                5
+                3
               ],
-              "explain_vi": "Mai hẹn gặp lúc mười giờ rưỡi và Nam đồng ý.",
+              "explain_vi": "Mai nói bạn ấy đang ở số 24 đường Lake.",
               "options": [
                 {
                   "label": "A",
-                  "en": "At 9:30",
-                  "vi": "Lúc 9 giờ 30",
+                  "en": "42 Lake Street",
+                  "vi": "Số 42 đường Lake",
                   "trap": "wrong-detail",
-                  "why_vi": "Đây là giờ chợ mở cửa."
+                  "why_vi": "Mai nói số 24."
                 },
                 {
                   "label": "B",
-                  "en": "At 10:30",
-                  "vi": "Lúc 10 giờ 30"
+                  "en": "24 King Street",
+                  "vi": "Số 24 đường King",
+                  "trap": "wrong-detail",
+                  "why_vi": "Tên đường Mai nói là Lake."
                 },
                 {
                   "label": "C",
-                  "en": "At 10:00",
-                  "vi": "Lúc 10 giờ",
+                  "en": "12 Lake Street",
+                  "vi": "Số 12 đường Lake",
                   "trap": "wrong-detail",
-                  "why_vi": "Mai hẹn lúc mười giờ rưỡi."
+                  "why_vi": "Mai nói số 24."
                 },
                 {
                   "label": "D",
-                  "en": "At 11:30",
-                  "vi": "Lúc 11 giờ 30",
-                  "trap": "wrong-detail",
-                  "why_vi": "Mai hẹn lúc mười giờ rưỡi."
+                  "en": "24 Lake Street",
+                  "vi": "Số 24 đường Lake"
                 }
               ]
             },
@@ -1065,40 +1063,40 @@ window.BS_UNITS.c03 = {
               "id": "dialog2q3",
               "kind": "detail",
               "q": {
-                "en": "What will Nam bring?",
-                "vi": "Nam sẽ mang gì?"
+                "en": "What does Mai need to buy?",
+                "vi": "Mai cần mua gì?"
               },
-              "answer": "D",
+              "answer": "C",
               "evidence": [
                 5
               ],
-              "explain_vi": "Nam sẽ mang một chiếc túi để đựng hoa.",
+              "explain_vi": "Mai nói bạn ấy cần ít rau.",
               "options": [
                 {
                   "label": "A",
-                  "en": "A hat",
-                  "vi": "Một chiếc mũ",
+                  "en": "Some eggs",
+                  "vi": "Một ít trứng",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói sẽ mang túi."
+                  "why_vi": "Mai cần mua rau."
                 },
                 {
                   "label": "B",
-                  "en": "A map",
-                  "vi": "Một tấm bản đồ",
+                  "en": "Some fresh meat",
+                  "vi": "Một ít thịt tươi",
                   "trap": "wrong-detail",
-                  "why_vi": "Nam nói sẽ mang túi."
+                  "why_vi": "Mai nói bạn ấy cần rau."
                 },
                 {
                   "label": "C",
-                  "en": "A box",
-                  "vi": "Một cái hộp",
-                  "trap": "wrong-detail",
-                  "why_vi": "Nam nói sẽ mang túi."
+                  "en": "Some vegetables",
+                  "vi": "Một ít rau"
                 },
                 {
                   "label": "D",
-                  "en": "A bag",
-                  "vi": "Một chiếc túi"
+                  "en": "Some fresh fruit",
+                  "vi": "Một ít trái cây tươi",
+                  "trap": "wrong-detail",
+                  "why_vi": "Mai nhắc đến rau."
                 }
               ]
             }
@@ -1113,93 +1111,93 @@ window.BS_UNITS.c03 = {
       "items": [
         {
           "id": "fill1",
-          "before": "The total is",
-          "after": "dollars. The coffee is three and the cake is ten.",
+          "before": "Is",
+          "after": "a food shop near your home?",
           "answers": [
-            "thirteen"
+            "there"
           ],
-          "explain_vi": "Thirteen là mười ba. Cà phê ba đô la và bánh mười đô la, cộng lại là mười ba đô la."
+          "explain_vi": "Mẫu Is there a ...? dùng để hỏi có một địa điểm nào đó không."
         },
         {
           "id": "fill2",
-          "before": "We need",
-          "after": "cups: ten for this table and twenty for that one.",
+          "before": "There",
+          "after": "a store on this road. There are no stores at all.",
           "answers": [
-            "thirty"
+            "isn't"
           ],
-          "explain_vi": "Thirty là ba mươi. Một bàn cần mười ly và bàn kia cần hai mươi ly."
+          "explain_vi": "Câu sau xác nhận con đường hoàn toàn không có cửa hàng. Dùng isn't để nói không có cửa hàng nào."
         },
         {
           "id": "fill3",
-          "before": "The shop closes",
-          "after": "six sharp every evening.",
+          "before": "I",
+          "after": "six instead of eight when I called.",
           "answers": [
-            "at"
+            "pressed"
           ],
-          "explain_vi": "Dùng at trước giờ. Cửa hàng đóng cửa đúng sáu giờ mỗi tối."
+          "explain_vi": "Pressed nghĩa là đã bấm. Người nói bấm số sáu thay vì số tám khi gọi."
         },
         {
           "id": "fill4",
-          "before": "The market is closed",
-          "after": "Mondays, so let's go tomorrow.",
+          "before": "This",
+          "after": "the front desk. How can I help?",
           "answers": [
-            "on"
+            "is"
           ],
-          "explain_vi": "Dùng on trước tên thứ để nói chợ đóng cửa vào các ngày thứ Hai."
+          "explain_vi": "This is dùng để tự giới thiệu khi nhấc máy. Người nghe cho biết đây là quầy lễ tân."
         },
         {
           "id": "fill5",
-          "before": "I'm free on",
-          "after": "this week. Tuesday is too early, and Thursday is too late.",
+          "before": "The post office is",
+          "after": "32 Green Road.",
           "answers": [
-            "Wednesday"
+            "at"
           ],
-          "explain_vi": "Wednesday là thứ Tư. Người nói rảnh thứ Tư vì thứ Ba quá sớm và thứ Năm quá muộn."
+          "explain_vi": "Dùng at trước địa chỉ cụ thể gồm số nhà và tên đường."
         },
         {
           "id": "fill6",
-          "before": "Call me at",
-          "after": "when we stop for lunch.",
+          "before": "I want",
+          "after": "make a hot meal tonight.",
           "answers": [
-            "noon"
+            "to"
           ],
-          "explain_vi": "Noon là mười hai giờ trưa. Người nói muốn được gọi vào lúc nghỉ ăn trưa."
+          "explain_vi": "Muốn làm gì dùng want to rồi đến động từ. Người nói muốn nấu một bữa ăn nóng tối nay."
         },
         {
           "id": "fill7",
-          "before": "It's a quarter",
-          "after": "three. Our bus is at three thirty, so we have fifteen minutes.",
+          "before": "Can I",
+          "after": "to my boss, please?",
           "answers": [
-            "past"
+            "speak"
           ],
-          "explain_vi": "A quarter past three là ba giờ mười lăm. Còn mười lăm phút nữa đến giờ xe chạy lúc ba giờ rưỡi."
+          "explain_vi": "Dùng speak to để xin nói chuyện với ai đó qua điện thoại."
         },
         {
           "id": "fill8",
-          "before": "The number starts with",
-          "after": "and ends with a nine. Don't skip the first digit.",
+          "before": "I'm by the door. Come",
+          "after": "and stand next to me.",
           "answers": [
-            "zero"
+            "here"
           ],
-          "explain_vi": "Zero là số không. Khi đọc số điện thoại, hãy đọc cả số không ở đầu."
+          "explain_vi": "Here chỉ chỗ người nói đang đứng. Người nói gọi người nghe lại đứng cạnh mình."
         },
         {
           "id": "fill9",
-          "before": "Please text me your phone",
-          "after": "so I can call you later.",
+          "before": "Look at that shop across the road. We can get bread",
+          "after": "after work.",
           "answers": [
-            "number"
+            "there"
           ],
-          "explain_vi": "Phone number là số điện thoại. Người nói xin số để gọi lại sau."
+          "explain_vi": "There chỉ cửa hàng bên kia đường vừa được nhắc đến."
         },
         {
           "id": "fill10",
-          "before": "Let's split the bill. It's forty thousand, so we pay twenty thousand",
-          "after": "for our drinks.",
+          "before": "The office number has four",
+          "after": "in it. It's two, six, six, five.",
           "answers": [
-            "each"
+            "digits"
           ],
-          "explain_vi": "Each là mỗi người. Hóa đơn bốn mươi nghìn đồng, chia đôi là mỗi người hai mươi nghìn đồng."
+          "explain_vi": "Digits là các chữ số. Câu sau đọc đủ bốn chữ số của số điện thoại."
         }
       ]
     }

@@ -1,7 +1,7 @@
 /* loader.js - nap du lieu unit theo yeu cau (data/<id>.js, data/<id>-game.js; hoat hinh nap rieng bang loadAnim). Khong goi mang ngoai.
  * Chi nap id co trong BS_CATALOG, khop ^[a-z0-9-]+$ va available:true (localhost + che do bien tap: xem truoc ca unit chua mo).
  * API: BS.catalogUnit(id), BS.availableUnits(), BS.loadUnit(id, cb(u|null, err)), BS.loadUnits(ids, cb(map)),
- * BS.loadAnim(id, cb(def|null, err)) (chi khi catalog anim === true; animKind "scenes" nap anim-scenes.js, con lai nap engine/rig/cast). Phat su kien bs:units. */
+ * BS.loadAnim(id, cb(def|null, err)) (chi khi catalog anim === true). Phat su kien bs:units. */
 (function () {
   "use strict";
   var BS = window.BS;
@@ -98,19 +98,24 @@
     });
   }
 
-  /* ---- hoat hinh: nap rieng khi mo tab; moi kind (rig | scenes) co danh sach chung, trang thai va hang doi rieng ---- */
+  /* ---- hoat hinh: nap rieng khi mo tab; moi kind co danh sach chung, trang thai va hang doi rieng ---- */
   var ANIM_SHARED = {
     rig: ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js"],
-    scenes: ["assets/js/anim-scenes.js"]
+    scenes: ["assets/js/anim-scenes.js"],
+    talk: ["assets/js/anim-talk.js"]
   };
   var kindReady = {
     rig: function () { return !!(window.BSAnim && window.BSRig); },
-    scenes: function () { return !!window.BSScenes; }
+    scenes: function () { return !!window.BSScenes; },
+    talk: function () { return !!window.BSTalk; }
   };
   var shared = {}; /* kind -> { state: null|"loading"|"ok", wait: [] } */
   var animPending = {}; /* id -> [callbacks] */
 
-  function animKind(entry) { return entry && entry.animKind === "scenes" ? "scenes" : "rig"; }
+  function animKind(entry) {
+    if (entry.animKind === "talk" || entry.animKind === "scenes") return entry.animKind;
+    return "rig";
+  }
 
   function loadShared(kind, cb) {
     var st = shared[kind] || (shared[kind] = { state: null, wait: [] });

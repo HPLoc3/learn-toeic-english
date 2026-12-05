@@ -104,7 +104,9 @@
         return;
       }
       var api = null;
-      var eng = def.kind === "scenes" ? window.BSScenes : window.BSAnim;
+      var eng = window.BSAnim;
+      if (def.kind === "talk") eng = window.BSTalk;
+      if (def.kind === "scenes") eng = window.BSScenes;
       try { api = eng && typeof eng.mount === "function" ? eng.mount(host, def) : null; }
       catch (e) { api = null; }
       if (!api) {
