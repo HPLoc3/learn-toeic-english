@@ -15,8 +15,8 @@ window.BS_ANIMS.c05 = {
     { who: "nam", en: "I thought you were in the kitchen, Mai.", vi: "Mình tưởng Mai đang ở trong bếp." },
     { who: "mai", en: "No, I'm here. Where's the bathroom, Mrs. Hạnh?", vi: "Không, mình ở đây mà. Bà Hạnh ơi, phòng tắm ở đâu ạ?", fx: "question" },
     { who: "hanh", en: "It's by the stairs, dear.", vi: "Nó ở cạnh cầu thang đấy cháu." },
-    { who: "nam", en: "And which room is yours, Mrs. Hạnh?", vi: "Thế phòng của bà là phòng nào ạ?" },
-    { who: "hanh", en: "My bedroom is upstairs, next to the small window.", vi: "Phòng ngủ của bà ở trên lầu, cạnh cửa sổ nhỏ." },
+    { who: "nam", en: "And which room is yours, Mrs. Hạnh?", vi: "Thế phòng của bà là phòng nào ạ?", away: ["mai"] },
+    { who: "hanh", en: "My bedroom is upstairs, next to the small window.", vi: "Phòng ngủ của bà ở trên lầu, cạnh cửa sổ nhỏ.", away: ["mai"] },
     { who: "mai", en: "Do you drink tea in the kitchen?", vi: "Bà uống trà trong bếp ạ?" },
     { who: "hanh", en: "I drink tea here. We can have tea together after lunch.", vi: "Bà uống trà ở đây. Sau bữa trưa, bà cháu mình có thể uống trà cùng nhau.", fx: "idea" },
     { who: "nam", en: "That sounds nice!", vi: "Hay quá ạ!", fx: "happy" }

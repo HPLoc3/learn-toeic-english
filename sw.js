@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 59@9b57e603cee8148a
+// content-hash: 60@37ebff7f1f7dfa2a
 "use strict";
 
-var VERSION = "59";
+var VERSION = "60";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -36,18 +36,16 @@ var PRECACHE = [
   "assets/icons/icon-512.png",
   "assets/icons/icon-maskable-512.png",
   "assets/icons/icon.svg",
-  "assets/img/talk/bg-cafe.svg",
-  "assets/img/talk/bg-kitchen.svg",
-  "assets/img/talk/bg-livingroom.svg",
-  "assets/img/talk/bg-lobby.svg",
-  "assets/img/talk/bg-office.svg",
-  "assets/img/talk/bg-street.svg",
-  "assets/img/talk/fx-cafe.svg",
-  "assets/img/talk/fx-kitchen.svg",
-  "assets/img/talk/fx-livingroom.svg",
-  "assets/img/talk/fx-lobby.svg",
-  "assets/img/talk/fx-office.svg",
-  "assets/img/talk/fx-street.svg",
+  "assets/img/talk/bg-breakroom.webp",
+  "assets/img/talk/bg-cafe.webp",
+  "assets/img/talk/bg-corner.webp",
+  "assets/img/talk/bg-kitchen.webp",
+  "assets/img/talk/bg-livingroom.webp",
+  "assets/img/talk/bg-lobby.webp",
+  "assets/img/talk/bg-office.webp",
+  "assets/img/talk/bg-street.webp",
+  "assets/img/talk/bg-terrace.webp",
+  "assets/img/talk/fx-air.svg",
   "assets/img/talk/hanh-blink.webp",
   "assets/img/talk/hanh-m0.webp",
   "assets/img/talk/hanh-m1.webp",

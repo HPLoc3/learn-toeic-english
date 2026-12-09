@@ -110,9 +110,9 @@ function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = tr
 
 test("dữ liệu và ảnh của chín bài hợp lệ, lời thoại riêng với bài tập", () => {
   const stages = [
-    ["cafe", "nam", "mai"], ["cafe", "nam", "hanh", "mai"], ["cafe,kitchen", "nam", "mai"],
-    ["cafe", "hanh", "mai", "nam"], ["livingroom", "mai", "hanh", "nam"],
-    ["lobby", "nam", "mai"], ["office", "nam", "mai"], ["office", "nam", "mai"], ["street", "mai", "nam"]
+    ["cafe", "nam", "mai"], ["terrace", "nam", "hanh", "mai"], ["cafe,kitchen", "nam", "mai"],
+    ["corner", "hanh", "mai", "nam"], ["livingroom", "mai", "hanh", "nam"],
+    ["lobby", "nam", "mai"], ["office", "nam", "mai"], ["breakroom", "nam", "mai"], ["street", "mai", "nam"]
   ];
   const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   for (const [index, [backgrounds, ...cast]] of stages.entries()) {
@@ -165,7 +165,7 @@ test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt
   assert.equal(stage.getAttribute("data-layout"), "split");
   const [left, right, call] = stage.children;
   for (const [panel, background, actor] of [[left, "cafe", "nam"], [right, "kitchen", "mai"]]) {
-    assert.equal(panel.children[0].children[0].getAttribute("src"), "assets/img/talk/bg-" + background + ".svg");
+    assert.equal(panel.children[0].children[0].getAttribute("src"), "assets/img/talk/bg-" + background + ".webp");
     const figure = panel.find((node) => node.getAttribute("data-actor") === actor);
     const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
     assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + ".webp");
@@ -417,7 +417,7 @@ test("vai người học và ẩn tiếng Anh không đưa tiếng Anh vào ph�
 
 test("lớp không khí dùng chung khung nền và ngừng khi tạm dừng", () => {
   const e = setup({ reduced: false, ambient: true });
-  const path = "assets/img/talk/fx-cafe.svg";
+  const path = "assets/img/talk/fx-air.svg";
   const overlay = e.attr("class", "talk-backdrop talk-ambient");
   assert.ok(e.BSTalk.assetPaths(e.def).includes(path));
   assert.equal(overlay.hidden, true);
@@ -427,4 +427,21 @@ test("lớp không khí dùng chung khung nền và ngừng khi tạm dừng", (
   e.api.pause();
   assert.equal(overlay.hidden, true);
   assert.equal(overlay.getAttribute("src"), undefined);
+});
+
+test("vai thứ ba rời cảnh, quay lại đúng lượt và không bị nhìn tới khi vắng", () => {
+  const e = setup({ unit: "c02" });
+  const nam = e.attr("data-actor", "nam"), hanh = e.attr("data-actor", "hanh");
+  const next = e.find("Câu tiếp");
+  assert.ok(!nam.getAttribute("data-away"));
+  for (let i = 0; i < 5; i++) next.click();
+  assert.equal(nam.getAttribute("data-away"), "true");
+  assert.equal(hanh.getAttribute("data-lean"), "right");
+  for (let i = 0; i < 4; i++) next.click();
+  assert.equal(nam.getAttribute("data-away"), "back");
+  const bad = JSON.parse(JSON.stringify(e.def));
+  bad.lines[0].away = [bad.lines[0].who];
+  assert.ok(e.BSTalk.validate(bad).length);
+  bad.lines[0].away = ["nobody"];
+  assert.ok(e.BSTalk.validate(bad).length);
 });

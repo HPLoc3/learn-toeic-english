@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><style>
+.m{fill:#fff3c4;opacity:0;animation:mote 9s ease-in-out infinite}
+.b{fill:#fff;opacity:.05;animation:beam 7s ease-in-out infinite alternate}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}40%{opacity:.85}100%{opacity:0;transform:translate(34px,-90px)}}
+@keyframes beam{from{opacity:.02;transform:translateX(-30px)}to{opacity:.11;transform:translateX(36px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.m{display:none}}
+</style><polygon class="b" points="420,0 640,0 300,900 40,900"/><polygon class="b" points="1050,0 1180,0 940,900 760,900" style="animation-delay:-3s"/><circle class="m" cx="180" cy="520" r="4" style="animation-delay:-0.0s"/><circle class="m" cx="320" cy="300" r="5" style="animation-delay:-1.7s"/><circle class="m" cx="470" cy="610" r="6" style="animation-delay:-3.4s"/><circle class="m" cx="640" cy="240" r="4" style="animation-delay:-5.1s"/><circle class="m" cx="830" cy="430" r="5" style="animation-delay:-6.8s"/><circle class="m" cx="990" cy="200" r="6" style="animation-delay:-8.5s"/><circle class="m" cx="1140" cy="560" r="4" style="animation-delay:-1.2s"/><circle class="m" cx="1290" cy="330" r="5" style="animation-delay:-2.9s"/><circle class="m" cx="1420" cy="480" r="6" style="animation-delay:-4.6s"/><circle class="m" cx="760" cy="640" r="4" style="animation-delay:-6.3s"/></svg>

@@ -419,8 +419,8 @@
   from { transform: translate(-.55%, .15%) scale(1.005); }
   to { transform: translate(.55%, -.5%) scale(1.025); }
 }
-.talk-stage [data-side="left"] { --talk-position: 29%; --entry-x: -230%; }
-.talk-stage [data-side="right"] { --talk-position: 71%; --entry-x: 230%; }
+.talk-stage [data-side="left"] { --talk-position: 33%; --entry-x: -230%; }
+.talk-stage [data-side="right"] { --talk-position: 67%; --entry-x: 230%; }
 .talk-stage[data-layout="trio"] [data-side="left"] { --talk-position: 21%; }
 .talk-stage[data-layout="trio"] [data-side="right"] { --talk-position: 79%; }
 .talk-stage[data-layout="split"] [data-side] { --talk-position: 50%; }
@@ -431,6 +431,16 @@
 .talk-entry, .talk-body, .talk-gesture, .talk-rig { position: absolute; inset: 0; }
 .talk-body, .talk-gesture { transform-origin: center 86%; }
 .talk-sprite { display: block; width: 100%; height: 100%; }
+.talk-stage .talk-actor[data-away="true"][data-side] { visibility: hidden; }
+.talk-stage .talk-actor[data-away="true"][data-side="left"], .talk-stage .talk-actor[data-away="true"][data-side="center"] { left: -20%; }
+.talk-stage .talk-actor[data-away="true"][data-side="right"] { left: 120%; }
+.talk-stage .talk-label[data-away="true"] { display: none; }
+.talk[data-motion="true"] .talk-actor[data-away="true"] { transition: left 1.1s ease-in, visibility 0s 1.1s; }
+.talk[data-motion="true"] .talk-actor[data-away="back"] { transition: left .9s ease-out; }
+.talk[data-motion="true"] .talk-stage .talk-actor[data-away="true"] .talk-entry { animation: talk-step .36s ease-in-out 3; }
+.talk[data-motion="true"] .talk-stage .talk-actor[data-away="back"] .talk-entry { animation: talk-step .3s ease-in-out 3; }
+@keyframes talk-step { 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
+.talk-actor[data-flip="true"] .talk-rig { transform: scaleX(-1); }
 .talk-patch { position: absolute; opacity: 0; }
 .talk-rig[data-mouth="m0"] [data-patch="m0"],
 .talk-rig[data-mouth="m1"] [data-patch="m1"],
@@ -448,16 +458,18 @@
 .talk[data-motion="true"] .talk-actor[data-side="right"] .talk-body { animation-delay: -1.8s; }
 @keyframes talk-breathe { 50% { transform: scale(1.006, 1.012); } }
 .talk[data-motion="true"] .talk-actor[data-state="speaking"] .talk-body {
-  animation: talk-speak .72s ease-in-out infinite;
+  --lean: 1.8deg; animation: talk-speak .72s ease-in-out infinite;
 }
 @keyframes talk-speak {
-  25% { transform: translateY(-1.4%) rotate(-1.1deg); }
-  65% { transform: translateY(-.65%) rotate(.9deg); }
+  0%, 100% { transform: rotate(var(--lean)); }
+  25% { transform: translateY(-1.4%) rotate(calc(var(--lean) - 1.1deg)); }
+  65% { transform: translateY(-.65%) rotate(calc(var(--lean) + .9deg)); }
 }
 .talk[data-motion="true"] .talk-actor[data-state="listening"] .talk-body {
   --lean: 2deg; animation: talk-listen 3.5s ease-in-out infinite;
 }
 .talk[data-motion="true"] .talk-actor[data-lean="left"][data-state="listening"] .talk-body { --lean: -2deg; }
+.talk[data-motion="true"] .talk-actor[data-lean="left"][data-state="speaking"] .talk-body { --lean: -1.8deg; }
 @keyframes talk-listen {
   14%, 55%, 70%, 92% { transform: rotate(var(--lean)); }
   63% { transform: translateY(1.7%) rotate(var(--lean)) scaleY(.98); }

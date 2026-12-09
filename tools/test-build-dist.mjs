@@ -58,7 +58,7 @@ try {
     const set = new Set(files);
     check("dist có các trang gốc", ["index.html", "unit.html", "review.html", "404.html"].every((f) => set.has(f)));
     check("dist có _headers, sw.js, manifest, favicon", ["_headers", "sw.js", "manifest.webmanifest", "favicon.ico"].every((f) => set.has(f)));
-    check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.svg", "assets/img/talk/nam.webp",
+    check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/nam.webp",
       "assets/img/talk/mai.webp", "assets/img/talk/mai-m2.webp", "assets/img/talk/hanh-blink.webp",
       "data/c01-anim.js", "data/c09-anim.js"].every((f) => set.has(f)));
     check("dist loại ảnh gộp cũ và bản HD", !set.has("assets/img/l01/scene/duo-cafe-800.webp") &&

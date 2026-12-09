@@ -104,8 +104,8 @@ const okFetch = (url) => {
     }
     check("PRECACHE gồm mọi file của unit available theo catalog (" + need.length + " file)", need.length > 0 && need.every((f) => t.PRECACHE.includes(f)));
     check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/anim-talk.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
-    const talkImages = ["bg-cafe.svg", "bg-kitchen.svg", "bg-livingroom.svg", "bg-lobby.svg", "bg-office.svg",
-      "bg-street.svg", ...["cafe", "kitchen", "livingroom", "lobby", "office", "street"].map((name) => "fx-" + name + ".svg"), ...["hanh", "mai", "nam"].flatMap((name) =>
+    const talkImages = [...["breakroom","cafe","corner","kitchen","livingroom","lobby","office","street","terrace"].map((name) => "bg-" + name + ".webp"), "fx-air.svg",
+      ...["hanh", "mai", "nam"].flatMap((name) =>
         ["-blink", "-m0", "-m1", "-m2", ""].map((suffix) => name + suffix + ".webp")
       )].map((name) => "assets/img/talk/" + name).sort();
     check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1",

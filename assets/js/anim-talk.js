@@ -4,12 +4,12 @@
 
   const ID = /^[a-z][a-z0-9-]{0,31}$/;
   const ASSET_DIR = "assets/img/talk/";
-  const BACKGROUNDS = ["cafe", "kitchen", "livingroom", "lobby", "office", "street"];
+  const BACKGROUNDS = ["cafe", "terrace", "corner", "kitchen", "livingroom", "lobby", "office", "breakroom", "street"];
   const AMBIENT = new Set(BACKGROUNDS);
   const SPRITES = new Map([
-    ["nam", [315, 717, [142, 153, 200, 180], [122, 103, 212, 125]]],
-    ["mai", [249, 645, [103, 149, 151, 173], [82, 100, 176, 125]]],
-    ["hanh", [326, 644, [93, 167, 149, 194], [76, 121, 160, 143]]]
+    ["nam", [213, 722, [127, 117, 154, 138], [122, 80, 150, 104], "right"]],
+    ["mai", [209, 650, [58, 95, 84, 114], [71, 56, 99, 86], "left"]],
+    ["hanh", [216, 635, [142, 115, 167, 131], [136, 78, 153, 92], "right"]]
   ]);
   const MOUTHS = ["m0", "m1", "m2"];
   const EXPRESSIONS = new Map([
@@ -19,16 +19,18 @@
     ["idea", "M9 16c0-3-3-3-3-7a6 6 0 1 1 12 0c0 4-3 4-3 7z M9 19h6 M10 22h4"],
     ["thanks", "M12 20 4 12a4.5 4.5 0 0 1 6-6l2 2 2-2a4.5 4.5 0 0 1 6 6z"]
   ]);
-  const backgroundPath = (name) => ASSET_DIR + "bg-" + name + ".svg";
-  const ambientPath = (name) => ASSET_DIR + "fx-" + name + ".svg";
+  const backgroundPath = (name) => ASSET_DIR + "bg-" + name + ".webp";
+  const ambientPath = () => ASSET_DIR + "fx-air.svg";
   const spritePath = (name, patch) => ASSET_DIR + name + (patch ? "-" + patch : "") + ".webp";
+  // line.away: vai đang rời khỏi cảnh trong lượt đó.
+  const isAway = (line, id) => !!line?.away?.includes(id);
   const matches = (value, re) => typeof value === "string" && value === value.trim() && re.test(value);
   const filled = (value) => typeof value === "string" && !!value.trim();
 
   function assetPaths(def) {
     return [...new Set([
       ...def.stage.backgrounds.map(backgroundPath),
-      ...def.stage.backgrounds.filter((name) => AMBIENT.has(name)).map(ambientPath),
+      ...def.stage.backgrounds.filter((name) => AMBIENT.has(name)).map(() => ambientPath()),
       ...def.cast.flatMap(({ sprite }) => [spritePath(sprite), ...[...MOUTHS, "blink"].map((patch) => spritePath(sprite, patch))])
     ])];
   }
@@ -102,6 +104,10 @@
       if (line && line.fx !== undefined && !EXPRESSIONS.has(line.fx)) {
         errors.push("lines[" + i + "].fx không hợp lệ.");
       }
+      if (line && line.away !== undefined && !(Array.isArray(line.away) && line.away.length === 1 &&
+          def.cast?.length === 3 && backgrounds?.length === 1 && ids.has(line.away[0]) && line.away[0] !== line.who)) {
+        errors.push("lines[" + i + "].away chỉ nhận một vai không nói, ở cảnh chung ba người.");
+      }
     }
     for (const id of ids) if (!speakers.has(id)) errors.push("Vai " + id + " chưa có lượt nói.");
     return errors;
@@ -167,7 +173,7 @@
         el("div", { class: "talk-camera" }, [el("div", { class: "talk-drift" }, figuresInPanel)]),
         ...cast.map(({ id }) => figures.get(id).label)
       ]);
-      return { panel, ambient, background, cast };
+      return { panel, ambient, cast };
     });
     const callText = split ? el("span", { text: "Cuộc gọi" }) : null;
     const call = split ? el("div", { class: "talk-call", "aria-hidden": "true" }, [
@@ -347,27 +353,47 @@
       const talking = voicing;
       const running = !document.hidden && (state === "playing" || preview !== -1);
       const side = actors.get(lines[active].who).side;
-      const wide = active === 0 || active === lines.length - 1 || active % 4 === 3;
+      // Có người ra hoặc vào thì quay toàn cảnh để thấy họ bước đi.
+      const moving = active > 0 && String(lines[active].away || "") !== String(lines[active - 1].away || "");
+      const wide = moving || active === 0 || active === lines.length - 1 || active % 4 === 3;
       stage.setAttribute("data-running", String(running));
-      for (const { panel, cast, ambient, background } of panels) {
+      for (const { panel, cast, ambient } of panels) {
         if (talking) {
           const focus = running && !wide && cast.some(({ id }) => id === lines[active].who);
           panel.setAttribute("data-shot", focus ? (split ? "center" : side) : "wide");
-        }
+        } else if (!running || moving) panel.setAttribute("data-shot", "wide");
         if (ambient) {
           const show = running && !preference.matches;
           ambient.hidden = !show;
-          if (show && !ambient.getAttribute("src")) ambient.setAttribute("src", ambientPath(background));
+          if (show && !ambient.getAttribute("src")) ambient.setAttribute("src", ambientPath());
           else if (!show) ambient.removeAttribute("src");
         }
       }
       const sides = ["left", "center", "right"];
+      // Người nghe nhìn người nói; người nói nhìn người vừa trò chuyện với mình.
+      const speaker = lines[active].who;
+      const here = (id) => id !== speaker && !isAway(lines[active], id);
+      const partner = (lines.slice(0, active).reverse().find(({ who }) => here(who)) ||
+        lines.slice(active).find(({ who }) => here(who)))?.who || def.cast.find(({ id }) => here(id))?.id;
       for (const [id, { figure, label }] of figures) {
         const current = id === lines[active].who;
         const pose = current && talking ? "speaking" : current && waiting ? "waiting" : talking ? "listening" : "idle";
         figure.setAttribute("data-state", pose);
         label.setAttribute("data-state", pose);
-        figure.setAttribute("data-lean", sides.indexOf(side) > sides.indexOf(actors.get(id).side) ? "right" : "left");
+        const target = actors.get(id === speaker ? partner : speaker) || actors.get(id);
+        const away = isAway(lines[active], id);
+        // Lúc đi ra thì quay mặt về phía lối ra.
+        const exit = actors.get(id).side === "right" ? "right" : "left";
+        const look = away ? exit : sides.indexOf(target.side) > sides.indexOf(actors.get(id).side) ? "right" : "left";
+        if (away) {
+          figure.setAttribute("data-away", "true");
+          label.setAttribute("data-away", "true");
+        } else if (figure.getAttribute("data-away")) {
+          figure.setAttribute("data-away", "back");
+          label.setAttribute("data-away", "back");
+        }
+        figure.setAttribute("data-lean", look);
+        figure.setAttribute("data-flip", String(look !== SPRITES.get(actors.get(id).sprite)[4]));
       }
       overlay.hidden = opened || preview !== -1;
       renderCaptions(active, waiting);
@@ -511,10 +537,15 @@
         return;
       }
       state = "playing";
-      read(index, () => {
+      const speak = () => read(index, () => {
         render();
         timer = setTimeout(advance, 400);
       });
+      // Người vừa quay lại cần bước vào xong rồi mới nói.
+      if (!preference.matches && isAway(lines[index - 1], lines[index].who)) {
+        render();
+        timer = setTimeout(speak, 900);
+      } else speak();
     }
 
     function advance() {
