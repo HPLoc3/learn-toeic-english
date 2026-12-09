@@ -1,4 +1,4 @@
-/* mascot.js - linh vat "Cam" (cao con, SVG tu ve). Khong rAF/am thanh/mang/XP. Chi dung prefs.mascot qua BS.pref/setPref. */
+/* mascot.js - linh vat "Cam" (meo con deo tai nghe, SVG tu ve). Khong rAF/am thanh/mang/XP. Chi dung prefs.mascot qua BS.pref/setPref. */
 (function () {
   "use strict";
   var BS = window.BS;
@@ -12,23 +12,31 @@
   function svg(m, o) {
     o = o || {};
     var F = ' class="mf"', C = ' class="mc"', D = ' class="md"';
-    return '<svg class="mascot' + (o.mini ? " mascot-mini" : "") + '" viewBox="' + (o.mini ? "34 12 52 56" : "0 0 120 120") +
+    return '<svg class="mascot' + (o.mini ? " mascot-mini" : "") + '" viewBox="' + (o.mini ? "27 10 66 62" : "0 0 120 120") +
       '" aria-hidden="true" focusable="false"' + (o.bare ? "" : ' data-mood="' + mood(m) + '"') + ">" +
       '<g class="m-steps"><rect x="16" y="106" width="88" height="10" rx="3"/><rect x="28" y="98" width="64" height="9" rx="3"/><rect x="40" y="90" width="40" height="9" rx="3"/></g>' +
-      '<g class="m-all"><g class="m-tail"><g transform="rotate(25 86 72)"><ellipse' + F + ' cx="86" cy="72" rx="9" ry="20"/>' +
-      '<path class="mt" d="M78.8 60A9 20 0 0 1 93.2 60Z"/><path class="ms" d="M81 66h10M79.5 72h13M78.5 78h15"/></g></g>' +
-      "<rect" + F + ' x="46" y="60" width="28" height="30" rx="10"/><rect' + C + ' x="52" y="68" width="16" height="19" rx="7"/>' +
-      "<rect" + D + ' x="49" y="86" width="9" height="5" rx="2.5"/><rect' + D + ' x="62" y="86" width="9" height="5" rx="2.5"/>' +
-      '<rect class="mf m-armL" x="40" y="66" width="8" height="19" rx="4"/><rect class="mf m-armR" x="72" y="66" width="8" height="19" rx="4"/>' +
-      '<g class="m-head"><polygon class="mo" points="42,34 43,17 57,30"/><polygon class="mo" points="78,34 77,17 63,30"/>' +
-      '<polygon class="mi" points="46,31 46,23 53,29"/><polygon class="mi" points="74,31 74,23 67,29"/>' +
-      "<rect" + F + ' x="40" y="28" width="40" height="35" rx="12"/>' +
-      "<path" + C + ' d="M44 50Q60 44 76 50V53Q76 63 66 63H54Q44 63 44 53Z"/><ellipse' + D + ' cx="60" cy="52" rx="3.2" ry="2.4"/>' +
-      '<g class="m-eyes"><circle' + D + ' cx="51" cy="43" r="2.6"/><circle' + D + ' cx="69" cy="43" r="2.6"/></g>' +
-      '<path class="ml m-happy" d="M48.5 44Q51 40.5 53.5 44M66.5 44Q69 40.5 71.5 44"/><path class="ml m-brows" d="M47 38L54 40M73 38L66 40"/>' +
-      '<path class="ml m-smile" d="M55 57Q60 61 65 57"/><path class="ml m-flat" d="M55 59Q60 56 65 59"/>' +
-      '<path class="md m-open" d="M55.5 56Q60 64 64.5 56Z"/></g>' +
-      '<rect class="m-scarf" x="44" y="61" width="32" height="8" rx="4"/><rect class="m-scarf" x="67" y="65" width="8" height="16" rx="3"/></g></svg>';
+      '<g class="m-all"><g class="m-tail"><path class="mq" d="M72 86C93 91 101 76 91 65"/><path class="mu" d="M93.5 69C93 67 92 66 91 65"/></g>' +
+      "<ellipse" + F + ' cx="60" cy="77" rx="17" ry="14"/><ellipse' + C + ' cx="60" cy="80" rx="10" ry="10"/>' +
+      "<ellipse" + C + ' cx="51.5" cy="89.5" rx="6.5" ry="3.8"/><ellipse' + C + ' cx="68.5" cy="89.5" rx="6.5" ry="3.8"/>' +
+      '<g class="m-head"><path class="m-band" d="M33 44C31 12 89 12 87 44"/>' +
+      '<g class="m-earL"><polygon class="mo" points="36,37 37,15 55,27"/><polygon class="mi" points="40,31 40.5,21 49,27"/></g>' +
+      '<g class="m-earR"><polygon class="mo" points="84,37 83,15 65,27"/><polygon class="mi" points="80,31 79.5,21 71,27"/></g>' +
+      "<ellipse" + F + ' cx="60" cy="45" rx="27" ry="22"/>' +
+      '<path class="ms" d="M60 24.5v7M53 25.5l1.3 5M67 25.5l-1.3 5"/>' +
+      "<ellipse" + C + ' cx="60" cy="56" rx="15" ry="9.5"/>' +
+      '<ellipse class="mb" cx="42" cy="53.5" rx="5" ry="3"/><ellipse class="mb" cx="78" cy="53.5" rx="5" ry="3"/>' +
+      '<path class="mw" d="M37 50l-9-2M37 56l-9 1.5M83 50l9-2M83 56l9 1.5"/>' +
+      '<polygon class="mn" points="57.4,50.5 62.6,50.5 60,53.4"/>' +
+      '<g class="m-eyes"><circle' + D + ' cx="49" cy="44.5" r="5"/><circle' + D + ' cx="71" cy="44.5" r="5"/>' +
+      '<circle class="mt" cx="50.8" cy="42.6" r="1.8"/><circle class="mt" cx="72.8" cy="42.6" r="1.8"/>' +
+      '<circle class="mt" cx="47.3" cy="46.7" r="0.8"/><circle class="mt" cx="69.3" cy="46.7" r="0.8"/></g>' +
+      '<path class="ml m-happy" d="M44.5 46Q49 40 53.5 46M66.5 46Q71 40 75.5 46"/><path class="ml m-brows" d="M45 35.5L53 38M75 35.5L67 38"/>' +
+      '<path class="ml m-smile" d="M54 56Q57 59.8 60 55.5Q63 59.8 66 56"/><path class="ml m-flat" d="M55 59.5Q60 55.5 65 59.5"/>' +
+      '<path class="md m-open" d="M55 56Q60 66 65 56Z"/>' +
+      '<rect class="m-scarf" x="28.5" y="36" width="9" height="18" rx="4.5"/><rect class="m-scarf" x="82.5" y="36" width="9" height="18" rx="4.5"/></g>' +
+      '<rect class="m-scarf" x="47" y="65" width="26" height="4.5" rx="2.2"/><circle class="mg" cx="60" cy="71.5" r="3.6"/><path class="ml" d="M60 71.5v3"/>' +
+      '<rect class="mf m-armL" x="42" y="70" width="9" height="17" rx="4.5"/><rect class="mf m-armR" x="69" y="70" width="9" height="17" rx="4.5"/>' +
+      '<g class="m-love"><path class="mn" d="M27 20c-3-6-12-2-8 4l8 7 8-7c4-6-5-10-8-4z"/><path class="mn" d="M96 14c-2-4-8-1-5 3l5 5 5-5c3-4-3-7-5-3z"/></g></g></svg>';
   }
 
   /* cau thoai (ham thuan, tat dinh khi tiem rnd) */
@@ -78,6 +86,39 @@
   /* bo host da bi go khoi DOM (vd review.js clear()) de khong ro ri / ve vao nut da tach */
   function live() { insts = insts.filter(function (x) { return x.host.isConnected !== false; }); return insts; }
 
+  /* cu dong: vai giay mot dong tac ngan, khong chay lien tuc; bo qua khi giam chuyen dong hoac an trang */
+  var ACTS = ["wag", "tilt", "ears", "lick", "stretch", "wink"], actTimer = null;
+  function calm() { return !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function act(host, name, ms) {
+    if (calm() || !enabled()) return;
+    if (host.mTimer) clearTimeout(host.mTimer);
+    host.removeAttribute("data-act");
+    void host.offsetWidth; /* de dong tac cu chay lai tu dau */
+    host.setAttribute("data-act", name);
+    host.mTimer = setTimeout(function () { host.removeAttribute("data-act"); }, ms || 2400);
+  }
+  function idle() {
+    if (actTimer || calm()) return;
+    actTimer = setTimeout(function () {
+      actTimer = null;
+      var all = live().map(function (x) { return x.host; });
+      if (face) all.push(face);
+      if (!all.length) return;
+      if (!DOC.hidden) all.forEach(function (h) { act(h, pick(ACTS)); });
+      idle();
+    }, 3000 + Math.random() * 3000);
+  }
+  function look(e) {
+    if (calm()) return;
+    live().forEach(function (it) {
+      var eyes = it.host.querySelector && it.host.querySelector(".m-eyes");
+      if (!eyes || !eyes.getBoundingClientRect) return;
+      var r = eyes.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      var d = Math.sqrt(x * x + y * y) || 1, k = Math.min(1, d / 120) * 1.8;
+      eyes.style.transform = "translate(" + (x / d * k).toFixed(2) + "px," + (y / d * k).toFixed(2) + "px)";
+    });
+  }
+
   function draw(it) {
     var h = it.host;
     if (!enabled()) { h.innerHTML = ""; h.hidden = true; return; }
@@ -97,6 +138,12 @@
     try { host.classList.add("mascot-host", "mascot-" + it.variant); } catch (e) { /* bo qua */ }
     insts.push(it);
     draw(it);
+    if (!host.mPet && host.addEventListener) {
+      host.mPet = true;
+      host.addEventListener("click", function () { act(host, "love", 1600); });
+    }
+    act(host, "hop", 1100);
+    idle();
     return {
       set: function (m) {
         if (it.dead) return;
@@ -152,6 +199,7 @@
     face.setAttribute("data-mood", "idle");
     sync();
     hud.appendChild(b);
+    idle();
     document.addEventListener("bs:pref", sync);
   }
 
@@ -165,6 +213,8 @@
       wasOn = on;
       live().forEach(draw);
     });
+    document.addEventListener("pointermove", look, { passive: true });
+    document.addEventListener("pointerdown", look, { passive: true });
     document.addEventListener("bs:xp", function (e) { if (e && e.detail && e.detail.hit) react("goal"); });
     if (DOC.readyState === "loading") DOC.addEventListener("DOMContentLoaded", hudButton);
     else hudButton();

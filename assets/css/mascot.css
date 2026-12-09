@@ -5,22 +5,30 @@
 .mascot{display:block;flex:0 0 auto;width:80px;height:80px;overflow:visible}
 .mascot-mini{width:28px;height:28px;overflow:hidden}
 .site-header .mascot-hero{--m-scarf:var(--hd-focus,#ffd24a)}
-.mf{fill:#e8892b}
-.mo{fill:#e8892b;stroke:#e8892b;stroke-width:3;stroke-linejoin:round}
-.mi{fill:#8a4314}
-.mc{fill:#fff0d2}
+.mf{fill:#f7a844}
+.mf.m-armL,.mf.m-armR{stroke:#b9661d;stroke-width:1.4}
+.mo{fill:#f7a844;stroke:#f7a844;stroke-width:4;stroke-linejoin:round}
+.mi{fill:#ffa8a8;stroke:#ffa8a8;stroke-width:2;stroke-linejoin:round}
+.mc{fill:#fff4de}
 .mt{fill:#fff}
-.md{fill:#4a2a14}
-.ml{fill:none;stroke:#4a2a14;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ms{fill:none;stroke:#b8591c;stroke-width:2.2;stroke-linecap:round}
+.md{fill:#3d2418}
+.mn{fill:#e8637a;stroke:#e8637a;stroke-width:1.2;stroke-linejoin:round}
+.mb{fill:#ff7f8a;opacity:.5}
+.mg{fill:#ffd24a;stroke:#b8860b;stroke-width:1}
+.ml{fill:none;stroke:#3d2418;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mw{fill:none;stroke:#c9742a;stroke-width:1.3;stroke-linecap:round}
+.ms{fill:none;stroke:#d9762a;stroke-width:3;stroke-linecap:round}
+.mq{fill:none;stroke:#f7a844;stroke-width:9;stroke-linecap:round}
+.mu{fill:none;stroke:#fff4de;stroke-width:9;stroke-linecap:round}
+.m-band{fill:none;stroke:var(--m-scarf,var(--pri,#5a3df0));stroke-width:4.5;stroke-linecap:round}
 .m-scarf{fill:var(--m-scarf,var(--pri,#5a3df0))}
 .m-steps rect{fill:var(--line-strong,#9a95c0)}
 .site-header .m-steps rect{fill:var(--hd-sub,#ece6ff)}
 .m-happy,.m-brows,.m-flat,.m-open{display:none}
-.m-armL{transform-origin:44px 67px}
-.m-armR{transform-origin:76px 67px}
-.m-head{transform-origin:60px 63px}
-.m-tail{transform-origin:78px 86px;animation:m-wag .5s ease-in-out 6 alternate}
+.m-armL{transform-origin:46.5px 73px}
+.m-armR{transform-origin:73.5px 73px}
+.m-head{transform-origin:60px 66px}
+.m-tail{transform-origin:72px 86px;animation:m-wag .5s ease-in-out 6 alternate}
 .m-eyes circle{transform-box:fill-box;transform-origin:center;animation:m-blink 5s 2}
 [data-mood=wave] .m-armR{transform:rotate(-140deg);animation:m-wv .7s ease-in-out 4 alternate}
 [data-mood=cheer] .m-armR{transform:rotate(-150deg)}
@@ -37,4 +45,30 @@
 @keyframes m-jump{50%{transform:translateY(-7px)}}
 @keyframes m-wag{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 @keyframes m-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mascot-host{cursor:pointer}
+.m-love{display:none}
+.m-eyes{transition:transform .12s}
+.m-earL{transform-origin:45px 32px}
+.m-earR{transform-origin:75px 32px}
+.m-all{transform-origin:60px 92px}
+[data-act=love] .m-love{display:inline;animation:m-float 1.5s ease-out 1}
+[data-act=love] .m-happy,[data-act=lick] .m-happy{display:inline}
+[data-act=love] .m-eyes,[data-act=lick] .m-eyes{display:none}
+[data-act=love] .m-all,[data-act=hop] .m-all{animation:m-jump .5s ease-in-out 2}
+[data-act=wag] .m-tail{animation:m-flick .4s ease-in-out 6 alternate}
+[data-act=tilt] .m-head{animation:m-tilt 2.2s ease-in-out 1}
+[data-act=ears] .m-earL{animation:m-ear .25s ease-in-out 6 alternate}
+[data-act=ears] .m-earR{animation:m-ear .25s ease-in-out .12s 6 alternate-reverse}
+[data-act=lick] .m-armR{animation:m-lick 2.3s ease-in-out 1}
+[data-act=lick] .m-head{animation:m-nod .45s ease-in-out 5}
+[data-act=stretch] .m-all{animation:m-stretch 1.8s ease-in-out 1}
+[data-act=wink] .m-eyes circle{animation:m-blink2 .6s 3}
+@keyframes m-float{from{transform:translateY(8px);opacity:0}25%{opacity:1}to{transform:translateY(-12px);opacity:0}}
+@keyframes m-flick{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+@keyframes m-tilt{25%,75%{transform:rotate(-11deg)}}
+@keyframes m-ear{to{transform:rotate(-13deg)}}
+@keyframes m-lick{20%,45%,70%{transform:rotate(134deg)}32%,58%{transform:rotate(120deg)}}
+@keyframes m-nod{50%{transform:rotate(5deg) translateY(2px)}}
+@keyframes m-stretch{30%{transform:scale(1.1,.86)}60%{transform:scale(.92,1.12)}}
+@keyframes m-blink2{50%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){.mascot *{animation:none!important}}

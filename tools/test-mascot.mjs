@@ -309,11 +309,11 @@ t("9 HTML: 3 trang co mascot.css + mascot.js sau core.js; 404.html khong co; tra
 });
 
 /* 10 */
-t("10 kich thuoc: mascot.js <= 10KB (tran nang tu 9KB sau khi them loc host da go), mascot.css <= 2.5KB, an toan cu phap", () => {
+t("10 kich thuoc: mascot.js <= 13KB, mascot.css <= 5KB (nang khi doi sang meo va them cu dong), an toan cu phap", () => {
   const js = fs.statSync(path.join(root, "assets/js/mascot.js")).size;
   const css = fs.statSync(path.join(root, "assets/css/mascot.css")).size;
-  assert.ok(js <= 10240, "mascot.js " + js);
-  assert.ok(css <= 2500, "mascot.css " + css);
+  assert.ok(js <= 13312, "mascot.js " + js);
+  assert.ok(css <= 5120, "mascot.css " + css);
   assert.ok(!/@import|url\(|https?:/.test(read("assets/css/mascot.css")));
   const css2 = read("assets/css/mascot.css");
   assert.match(css2, /prefers-reduced-motion:\s*reduce/);
