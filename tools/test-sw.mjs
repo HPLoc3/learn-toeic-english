@@ -106,8 +106,8 @@ const okFetch = (url) => {
     check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/anim-talk.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
     const talkImages = [...["breakroom","cafe","corner","kitchen","livingroom","lobby","office","street","terrace","market","bedroom","hallway","backdoor","gym","meetingroom","beach"].map((name) => "bg-" + name + ".webp"), "fx-air.svg",
       ...["hanh", "mai", "nam"].flatMap((name) =>
-        ["-blink", "-m0", "-m1", "-m2", ""].map((suffix) => name + suffix + ".webp")
-      ), "mai-walk.webp", "nam-walk.webp"].map((name) => "assets/img/talk/" + name).sort();
+        ["-blink", "-m0", "-m1", "-m2", ""].map((suffix) => name + "-v2" + suffix + ".webp")
+      ), "mai-v2-walk.webp", "nam-v2-walk.webp"].map((name) => "assets/img/talk/" + name).sort();
     check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1",
       JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/")).sort()) === JSON.stringify(talkImages) &&
       !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));

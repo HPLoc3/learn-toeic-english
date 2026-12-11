@@ -4,6 +4,9 @@
 
   const ID = /^[a-z][a-z0-9-]{0,31}$/;
   const ASSET_DIR = "assets/img/talk/";
+  // Ảnh được trả từ bộ nhớ đệm trước: vẽ lại nhân vật thì PHẢI tăng số này (đổi tên file),
+  // nếu không máy người học ghép ảnh cũ với toạ độ miệng, mắt mới.
+  const ART = "-v2";
   const BACKGROUNDS = ["cafe", "terrace", "corner", "kitchen", "livingroom", "lobby", "office", "breakroom", "street",
     "market", "bedroom", "hallway", "backdoor", "gym", "meetingroom", "beach"];
   const AMBIENT = new Set(BACKGROUNDS);
@@ -22,7 +25,7 @@
   ]);
   const backgroundPath = (name) => ASSET_DIR + "bg-" + name + ".webp";
   const ambientPath = () => ASSET_DIR + "fx-air.svg";
-  const spritePath = (name, patch) => ASSET_DIR + name + (patch ? "-" + patch : "") + ".webp";
+  const spritePath = (name, patch) => ASSET_DIR + name + ART + (patch ? "-" + patch : "") + ".webp";
   // Mục thứ sáu của SPRITES: [rộng một khung, lệch trái] của dải đi bộ bốn khung.
   // line.away: vai đang rời khỏi cảnh trong lượt đó.
   const isAway = (line, id) => !!line?.away?.includes(id);

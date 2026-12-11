@@ -168,8 +168,8 @@ test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt
     assert.equal(panel.children[0].children[0].getAttribute("src"), "assets/img/talk/bg-" + background + ".webp");
     const figure = panel.find((node) => node.getAttribute("data-actor") === actor);
     const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
-    assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + ".webp");
-    assert.equal(rig.children[4].getAttribute("src"), "assets/img/talk/" + actor + "-blink.webp");
+    assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + "-v2.webp");
+    assert.equal(rig.children[4].getAttribute("src"), "assets/img/talk/" + actor + "-v2-blink.webp");
   }
   assert.equal(call.getAttribute("data-connected"), "false");
   e.find("Phát").click();
