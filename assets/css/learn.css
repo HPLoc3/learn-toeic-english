@@ -447,8 +447,18 @@
 .talk-stage .talk-panel[data-pic="true"] [data-side="right"] { --talk-position: 83%; }
 .talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="left"] { --talk-position: 11%; }
 .talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="center"] { --talk-position: 28%; }
-.talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="right"] { --talk-position: 86%; }
-.talk-stage[data-layout="split"] .talk-panel[data-pic="true"] [data-side] { --talk-position: 76%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="right"] { --talk-position: 82%; }
+.talk-stage[data-layout="split"] .talk-panel[data-pic="true"] [data-side] { --talk-position: 72%; }
+/* Nhãn tên ở nửa trái không được chui xuống dưới huy hiệu cuộc gọi nằm giữa. */
+.talk-stage[data-layout="split"] .talk-panel:first-child .talk-label { left: min(var(--talk-position, 50%), calc(100% - 4.4rem)); }
+/* Màn hẹp: ảnh nhỏ làm hai vai bên trái đứng sát, nên nhãn của vai giữa xuống hàng dưới. */
+@container (max-width: 459px) {
+  .talk-stage[data-layout="trio"] .talk-pic { left: 41%; width: 33%; }
+  .talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] .talk-label[data-side="left"] { left: max(var(--talk-position), 2.8rem); }
+  .talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] .talk-label[data-side="center"] { top: 27px; z-index: 2; }
+}
+/* Ảnh nhỏ hiện ra thì chuyển thẳng về toàn cảnh, không thu dần làm vai bị cắt ở mép. */
+.talk[data-motion="true"] .talk-stage[data-running="true"] .talk-panel[data-pic="true"] :is(.talk-camera, .talk-scenery) { transition: none; }
 .talk-actor {
   position: absolute; left: var(--talk-position, 50%); bottom: 0;
   height: var(--talk-height); aspect-ratio: var(--talk-ratio); transform: translateX(-50%);
