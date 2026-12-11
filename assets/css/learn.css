@@ -384,7 +384,7 @@
 }
 .talk-screen { position: relative; }
 .talk-stage {
-  position: relative; display: grid; aspect-ratio: 16 / 9; overflow: hidden;
+  position: relative; display: grid; aspect-ratio: 2 / 1; overflow: hidden;
   isolation: isolate; background: var(--card-2);
 }
 .talk-stage[data-layout="split"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -572,12 +572,6 @@
 .talk-caption-vi { display: block; font-size: .73rem; color: #e0e8f4; }
 .talk-progress { height: 4px; background: #39465b; }
 .talk-progress > span { display: block; height: 100%; background: #ffd982; transform-origin: left; }
-@container (min-width: 455px) {
-  .talk-captions {
-    position: absolute; inset: auto 0 4px; padding: 6px 12px;
-    background: #111a2ce8; pointer-events: none;
-  }
-}
 .talk-chat {
   position: relative; height: clamp(130px, 23vh, 200px); margin: 0; padding: 6px;
   display: flex; flex-direction: column; gap: 5px; list-style: none;
@@ -620,7 +614,6 @@
     max-width: none; font-size: clamp(1.45rem, 5vw, 1.7rem);
   }
   .talk { margin-block: 6px; }
-  .talk-stage { aspect-ratio: 2 / 1; }
   .talk-chat { height: clamp(126px, 17vh, 148px); }
 }
 @media (prefers-reduced-motion: reduce) {
