@@ -47,7 +47,7 @@ class Node extends EventTarget {
   }
 }
 
-function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = true, ambient = false } = {}) {
+function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = true, ambient = false, lines } = {}) {
   const timers = new Map();
   const calls = [];
   let now = 0, serial = 0, stops = 0;
@@ -86,12 +86,13 @@ function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = tr
     now = until;
   };
   vm.createContext(sandbox);
+  vm.runInContext("Math.random = () => 0;", sandbox);
   vm.runInContext(engine.replace("const AMBIENT = new Set(BACKGROUNDS);", "const AMBIENT = new Set(" + (ambient ? '["cafe"]' : "[]") + ");"),
     sandbox, { filename: "anim-talk.js" });
   const filename = "data/" + unit + "-anim.js";
   vm.runInContext(source(filename), sandbox, { filename });
   const { BSTalk, BS_ANIMS } = sandbox.window;
-  const def = BS_ANIMS[unit];
+  const def = lines ? { ...BS_ANIMS[unit], lines } : BS_ANIMS[unit];
   const api = BSTalk.mount(host, def);
   const find = (text) => host.find((node) => node.textContent === text);
   const attr = (name, value) => host.find((node) => node.getAttribute(name) === value);
@@ -169,7 +170,8 @@ test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt
     const figure = panel.find((node) => node.getAttribute("data-actor") === actor);
     const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
     assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + "-v2.webp");
-    assert.equal(rig.children[4].getAttribute("src"), "assets/img/talk/" + actor + "-v2-blink.webp");
+    assert.equal(rig.find((node) => node.getAttribute("data-patch") === "blink").getAttribute("src"),
+      "assets/img/talk/" + actor + "-v2-blink.webp");
   }
   assert.equal(call.getAttribute("data-connected"), "false");
   e.find("Phát").click();
@@ -184,6 +186,77 @@ test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt
   e.api.pause();
   assert.equal(e.attr("data-actor", "nam").getAttribute("data-state"), "idle");
   assert.equal(call.getAttribute("data-connected"), "false");
+});
+
+test("biểu cảm theo câu đang chọn khi tạm dừng, giảm chuyển động và nghe lại từ đầu", () => {
+  const steps = [
+    ["nam", "wave", "happy"], ["mai", "happy", "happy"], ["hanh", "question", "ask"],
+    ["hanh", "idea", "wow"], ["hanh"], ["mai", "thanks", "thanks"]
+  ];
+  const lines = steps.map(([who, fx]) => ({ who, fx, en: "Hello!", vi: "Xin chào!" }));
+  const e = setup({ unit: "c02", lines });
+  const rigs = new Map(e.def.cast.map(({ id }) => [id,
+    e.attr("data-actor", id).find((node) => node.getAttribute("class") === "talk-rig")]));
+  const check = (i) => {
+    const [speaker, , face] = steps[i];
+    for (const [id, rig] of rigs) {
+      assert.equal(rig.getAttribute("data-face"), id === speaker ? face : undefined);
+    }
+  };
+  const assets = e.BSTalk.assetPaths(e.def);
+  for (const [id, rig] of rigs) {
+    const mouth = rig.children.findIndex((node) => node.getAttribute("data-patch") === "m0");
+    for (const face of ["happy", "ask", "wow", "thanks"]) {
+      const path = "assets/img/talk/" + id + "-v2-" + face + ".webp";
+      const patch = rig.children.findIndex((node) => node.getAttribute("src") === path && node.getAttribute("data-patch") === face);
+      assert.ok(assets.includes(path), path);
+      assert.ok(patch > 0 && patch < mouth, path);
+    }
+  }
+  check(0);
+  for (let i = 1; i < steps.length; i++) {
+    e.find("Câu tiếp").click();
+    check(i);
+  }
+  e.find("Câu trước").click();
+  check(4);
+  e.find("Câu tiếp").click();
+  check(5);
+  assert.equal(e.calls.length, 0);
+  e.find("Nghe lại từ đầu").click();
+  check(0);
+});
+
+test("biểu cảm giữ sau cử chỉ và lời thoại, chặn chớp mắt nhưng giữ khẩu hình", () => {
+  const e = setup({ reduced: false });
+  const nam = e.attr("data-actor", "nam");
+  const namRig = nam.find((node) => node.getAttribute("class") === "talk-rig");
+  const maiRig = e.attr("data-actor", "mai").find((node) => node.getAttribute("class") === "talk-rig");
+  e.find("Câu tiếp").click();
+  e.advance(2300);
+  assert.equal(namRig.getAttribute("data-blink"), "");
+  e.find("Câu trước").click();
+  assert.equal(namRig.getAttribute("data-face"), "happy");
+  assert.equal(namRig.getAttribute("data-blink"), undefined);
+  e.advance(2415);
+  assert.equal(namRig.getAttribute("data-blink"), undefined);
+  assert.equal(maiRig.getAttribute("data-blink"), "");
+
+  e.find("Phát").click();
+  assert.equal(nam.getAttribute("data-fx"), "wave");
+  assert.equal(namRig.getAttribute("data-mouth"), "m0");
+  e.advance(40);
+  assert.equal(namRig.getAttribute("data-mouth"), "m1");
+  assert.equal(namRig.getAttribute("data-face"), "happy");
+  e.advance(1400);
+  assert.equal(namRig.getAttribute("data-face"), "happy");
+  e.finish();
+  assert.equal(nam.getAttribute("data-fx"), undefined);
+  assert.equal(namRig.getAttribute("data-mouth"), undefined);
+  assert.equal(namRig.getAttribute("data-face"), "happy");
+  e.advance(400);
+  assert.equal(namRig.getAttribute("data-face"), undefined);
+  assert.equal(maiRig.getAttribute("data-face"), undefined);
 });
 
 test("phát theo thứ tự, chuyển sau khi đọc, cuộn chat, tua và nghe lại", () => {

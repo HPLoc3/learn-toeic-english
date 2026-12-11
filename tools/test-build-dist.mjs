@@ -60,6 +60,8 @@ try {
     check("dist có _headers, sw.js, manifest, favicon", ["_headers", "sw.js", "manifest.webmanifest", "favicon.ico"].every((f) => set.has(f)));
     check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/nam-v2.webp",
       "assets/img/talk/mai-v2.webp", "assets/img/talk/mai-v2-m2.webp", "assets/img/talk/hanh-v2-blink.webp",
+      ...["hanh", "mai", "nam"].flatMap((sprite) => ["ask", "happy", "thanks", "wow"]
+        .map((face) => "assets/img/talk/" + sprite + "-v2-" + face + ".webp")),
       "data/c01-anim.js", "data/c09-anim.js"].every((f) => set.has(f)));
     check("dist loại ảnh gộp cũ và bản HD", !set.has("assets/img/l01/scene/duo-cafe-800.webp") &&
       !set.has("assets/img-hd/l01/duo-cafe-1600.webp"));

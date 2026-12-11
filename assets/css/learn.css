@@ -409,6 +409,12 @@
 .talk-panel[data-shot="right"] { --shot-scale: 1.42; --shot-x: -16%; --scenery-x: -3%; --scenery-scale: 1.14; }
 .talk-panel[data-shot="center"] { --shot-scale: 1.34; --scenery-scale: 1.12; }
 .talk-stage[data-layout="split"] .talk-panel[data-shot="center"] { --shot-scale: 1.26; }
+.talk-stage .talk-panel[data-close="true"][data-shot] { --shot-scale: 2.2; }
+.talk-stage .talk-panel[data-close="true"][data-shot="left"] { --shot-x: 34%; }
+.talk-stage .talk-panel[data-close="true"][data-shot="right"] { --shot-x: -34%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-close="true"][data-shot="left"] { --shot-x: 57%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-close="true"][data-shot="right"] { --shot-x: -57%; }
+.talk-stage[data-layout="split"] .talk-panel[data-close="true"][data-shot="center"] { --shot-scale: 1.7; }
 .talk[data-motion="true"] .talk-camera {
   transform-origin: 50% 22%;
   transform: translateX(var(--shot-x, 0%)) scale(var(--shot-scale, 1));
@@ -473,6 +479,10 @@
 @keyframes talk-stride { to { transform: translateX(-100%); } }
 .talk-actor[data-flip="true"] .talk-rig { transform: scaleX(-1); }
 .talk-patch { position: absolute; opacity: 0; }
+.talk-rig[data-face="happy"] [data-patch="happy"],
+.talk-rig[data-face="ask"] [data-patch="ask"],
+.talk-rig[data-face="wow"] [data-patch="wow"],
+.talk-rig[data-face="thanks"] [data-patch="thanks"],
 .talk-rig[data-mouth="m0"] [data-patch="m0"],
 .talk-rig[data-mouth="m1"] [data-patch="m1"],
 .talk-rig[data-mouth="m2"] [data-patch="m2"],

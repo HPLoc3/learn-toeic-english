@@ -11,11 +11,13 @@
     "market", "bedroom", "hallway", "backdoor", "gym", "meetingroom", "beach"];
   const AMBIENT = new Set(BACKGROUNDS);
   const SPRITES = new Map([
-    ["nam", [213, 722, [127, 117, 154, 138], [122, 80, 150, 104], "right", [382, -92]]],
-    ["mai", [209, 650, [58, 95, 84, 114], [71, 56, 99, 86], "left", [382, -67]]],
-    ["hanh", [216, 635, [142, 115, 167, 131], [136, 78, 153, 92], "right"]]
+    ["nam", [213, 722, [127, 117, 154, 138], [122, 80, 150, 104], [122, 62, 155, 103], "right", [382, -92]]],
+    ["mai", [209, 650, [58, 95, 84, 114], [71, 56, 99, 86], [68, 38, 97, 86], "left", [382, -67]]],
+    ["hanh", [216, 635, [142, 115, 167, 131], [136, 78, 153, 92], [129, 56, 158, 93], "right"]]
   ]);
   const MOUTHS = ["m0", "m1", "m2"];
+  const FACES = new Map([["wave", "happy"], ["happy", "happy"], ["question", "ask"], ["idea", "wow"], ["thanks", "thanks"]]);
+  const FACE_PATCHES = [...new Set(FACES.values())];
   const EXPRESSIONS = new Map([
     ["wave", "M4 13l3 3V8a1.5 1.5 0 0 1 3 0v4-6a1.5 1.5 0 0 1 3 0v6-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1c-2 0-4-1-6-3l-3-3a1.4 1.4 0 0 1 1-2z M2 9l2-3 M19 3l2 2"],
     ["question", "M8 8a4 4 0 1 1 6 3.5c-2 1-2 2-2 3.5 M12 19v.2"],
@@ -26,7 +28,7 @@
   const backgroundPath = (name) => ASSET_DIR + "bg-" + name + ".webp";
   const ambientPath = () => ASSET_DIR + "fx-air.svg";
   const spritePath = (name, patch) => ASSET_DIR + name + ART + (patch ? "-" + patch : "") + ".webp";
-  // Mục thứ sáu của SPRITES: [rộng một khung, lệch trái] của dải đi bộ bốn khung.
+  // Mục thứ bảy của SPRITES: [rộng một khung, lệch trái] của dải đi bộ bốn khung.
   // line.away: vai đang rời khỏi cảnh trong lượt đó.
   const isAway = (line, id) => !!line?.away?.includes(id);
   const matches = (value, re) => typeof value === "string" && value === value.trim() && re.test(value);
@@ -41,7 +43,8 @@
       ...sceneBackgrounds(def).map(backgroundPath),
       ...sceneBackgrounds(def).filter((name) => AMBIENT.has(name)).map(() => ambientPath()),
       ...def.cast.flatMap(({ sprite }) => [spritePath(sprite),
-        ...[...MOUTHS, "blink", ...(SPRITES.get(sprite)[5] ? ["walk"] : [])].map((patch) => spritePath(sprite, patch))])
+        ...[...MOUTHS, "blink", ...FACE_PATCHES, ...(SPRITES.get(sprite)[6] ? ["walk"] : [])]
+          .map((patch) => spritePath(sprite, patch))])
     ])];
   }
 
@@ -146,7 +149,7 @@
     const panels = def.stage.backgrounds.map((background, i) => {
       const cast = split ? def.cast.filter((actor) => actor.side === (i === 0 ? "left" : "right")) : def.cast;
       const figuresInPanel = cast.map((actor) => {
-        const [width, height, mouth, eyes, , walk] = SPRITES.get(actor.sprite);
+        const [width, height, mouth, eyes, face, , walk] = SPRITES.get(actor.sprite);
         const sprite = el("img", { class: "talk-sprite", src: spritePath(actor.sprite), alt: "", width, height });
         function patch(name, [x0, y0, x1, y1]) {
           return el("img", {
@@ -161,7 +164,8 @@
         svg.appendChild(icon);
         const rig = el("div", {
           class: "talk-rig", style: "aspect-ratio:" + width + "/" + height
-        }, [sprite, ...MOUTHS.map((name) => patch(name, mouth)), patch("blink", eyes)]);
+        }, [sprite, ...FACE_PATCHES.map((name) => patch(name, face)),
+          ...MOUTHS.map((name) => patch(name, mouth)), patch("blink", eyes)]);
         for (const image of rig.children) image.decode?.().catch(() => {});
         if (walk) {
           const [cell, left] = walk;
@@ -325,6 +329,10 @@
 
     function scheduleBlink(actor) {
       actor.blinkTimer = setTimeout(() => {
+        if (actor.rig.getAttribute("data-face")) {
+          scheduleBlink(actor);
+          return;
+        }
         actor.rig.setAttribute("data-blink", "");
         actor.blinkTimer = setTimeout(() => {
           actor.rig.removeAttribute("data-blink");
@@ -388,7 +396,8 @@
       // Có người ra hoặc vào thì quay toàn cảnh để thấy họ bước đi.
       const moving = active > 0 && (String(lines[active].away || "") !== String(lines[active - 1].away || "") ||
         panels.some(({ sceneAt }) => sceneAt(active) !== sceneAt(active - 1)));
-      const wide = moving || active === 0 || active === lines.length - 1 || active % 4 === 3;
+      const face = FACES.get(lines[active].fx);
+      const wide = moving || active === 0 || (!face && (active === lines.length - 1 || active % 4 === 3));
       stage.setAttribute("data-running", String(running));
       for (const { panel, cast, ambient, layers, sceneAt, pics, mine } of panels) {
         // Có ảnh nhỏ thì các vai dạt ra hai bên và máy quay toàn cảnh.
@@ -400,7 +409,11 @@
         if (talking) {
           const focus = running && !wide && !pic && cast.some(({ id }) => id === lines[active].who);
           panel.setAttribute("data-shot", focus ? (split ? "center" : side) : "wide");
-        } else if (!running || moving || pic) panel.setAttribute("data-shot", "wide");
+          panel.setAttribute("data-close", String(focus && !!face));
+        } else if (!running || moving || pic) {
+          panel.setAttribute("data-shot", "wide");
+          panel.setAttribute("data-close", "false");
+        }
         if (ambient) {
           const show = running && !preference.matches;
           ambient.hidden = !show;
@@ -414,8 +427,12 @@
       const here = (id) => id !== speaker && !isAway(lines[active], id);
       const partner = (lines.slice(0, active).reverse().find(({ who }) => here(who)) ||
         lines.slice(active).find(({ who }) => here(who)))?.who || def.cast.find(({ id }) => here(id))?.id;
-      for (const [id, { figure, label }] of figures) {
-        const current = id === lines[active].who;
+      for (const [id, { figure, rig, label }] of figures) {
+        const current = id === speaker;
+        if (current && face) {
+          rig.removeAttribute("data-blink");
+          rig.setAttribute("data-face", face);
+        } else rig.removeAttribute("data-face");
         const pose = current && talking ? "speaking" : current && waiting ? "waiting" : talking ? "listening" : "idle";
         figure.setAttribute("data-state", pose);
         label.setAttribute("data-state", pose);
@@ -438,7 +455,7 @@
           }
         }
         figure.setAttribute("data-lean", look);
-        figure.setAttribute("data-flip", String(look !== SPRITES.get(actors.get(id).sprite)[4]));
+        figure.setAttribute("data-flip", String(look !== SPRITES.get(actors.get(id).sprite)[5]));
       }
       overlay.hidden = opened || preview !== -1;
       renderCaptions(active, waiting);
