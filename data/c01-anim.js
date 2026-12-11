@@ -16,7 +16,7 @@ window.BS_ANIMS.c01 = {
     { who: "nam", en: "Sure! How do you spell your name?", vi: "Được chứ! Bạn đánh vần tên mình thế nào?" },
     { who: "mai", en: "It's M, A, I.", vi: "Tên mình đánh vần là M, A, I." },
     { who: "nam", en: "Here's your latte, Mai. Nice to meet you!", vi: "Latte của bạn đây, Mai. Rất vui được gặp bạn!" },
-    { bg: "terrace", who: "mai", en: "You too! Thanks, Nam. See you!", vi: "Mình cũng vậy! Cảm ơn Nam. Hẹn gặp lại!", fx: "thanks" },
+    { who: "mai", en: "You too! Thanks, Nam. See you!", vi: "Mình cũng vậy! Cảm ơn Nam. Hẹn gặp lại!", fx: "thanks" },
     { who: "nam", en: "Bye, Mai! Have a nice day.", vi: "Chào Mai nhé! Chúc bạn một ngày vui vẻ.", fx: "wave" }
   ]
 };
