@@ -13,7 +13,7 @@ window.BS_ANIMS.c04 = {
     { who: "hanh", en: "Oh dear, my pen is at home.", vi: "Ôi, bà để bút ở nhà rồi.", away: ["nam"] },
     { who: "mai", en: "Do you need it now, Mrs. Hạnh?", vi: "Bà Hạnh cần bút ngay bây giờ ạ?", fx: "question", away: ["nam"] },
     { who: "hanh", en: "Yes, I need it for my shopping list.", vi: "Ừ, bà cần bút để viết danh sách mua đồ.", away: ["nam"] },
-    { who: "nam", en: "I have a pencil, but it's at the counter.", vi: "Cháu có bút chì, nhưng để ở quầy ạ." },
+    { pic: "cafe", who: "nam", en: "I have a pencil, but it's at the counter.", vi: "Cháu có bút chì, nhưng để ở quầy ạ." },
     { who: "mai", en: "I think I have a pen in my bag.", vi: "Cháu nghĩ trong túi cháu có bút ạ.", fx: "idea" },
     { who: "nam", en: "What else do you keep in there, Mai?", vi: "Mai còn để gì trong túi nữa?" },
     { who: "mai", en: "A small mirror and an orange.", vi: "Một cái gương nhỏ và một quả cam." },

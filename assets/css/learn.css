@@ -392,6 +392,19 @@
 .talk-panel + .talk-panel { border-inline-start: 2px solid var(--card); }
 .talk-scenery, .talk-camera, .talk-drift { position: absolute; inset: 0; }
 .talk-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.talk-set { opacity: 0; }
+.talk-set[data-on="true"] { opacity: 1; }
+.talk[data-motion="true"] .talk-set { transition: opacity .7s ease; }
+.talk-pic {
+  position: absolute; z-index: 1; top: 13%; left: 28%; width: 44%; aspect-ratio: 16 / 9; height: auto; object-fit: cover;
+  border: 3px solid #fff; border-radius: 12px; box-shadow: 0 6px 18px #0006; opacity: 0; pointer-events: none;
+}
+.talk-pic[data-on="true"] { opacity: 1; }
+.talk[data-motion="true"] .talk-pic { transform: scale(.85); transition: opacity .4s ease, transform .4s ease; }
+.talk[data-motion="true"] .talk-pic[data-on="true"] { transform: none; }
+.talk[data-motion="true"] :is(.talk-actor, .talk-label) { transition: left .6s ease; }
+.talk-stage[data-layout="trio"] .talk-pic { left: 38.5%; width: 36%; }
+.talk-stage[data-layout="split"] .talk-pic { left: 4%; width: 54%; top: 22%; }
 .talk-panel[data-shot="left"] { --shot-scale: 1.42; --shot-x: 16%; --scenery-x: 3%; --scenery-scale: 1.14; }
 .talk-panel[data-shot="right"] { --shot-scale: 1.42; --shot-x: -16%; --scenery-x: -3%; --scenery-scale: 1.14; }
 .talk-panel[data-shot="center"] { --shot-scale: 1.34; --scenery-scale: 1.12; }
@@ -424,6 +437,12 @@
 .talk-stage[data-layout="trio"] [data-side="left"] { --talk-position: 21%; }
 .talk-stage[data-layout="trio"] [data-side="right"] { --talk-position: 79%; }
 .talk-stage[data-layout="split"] [data-side] { --talk-position: 50%; }
+.talk-stage .talk-panel[data-pic="true"] [data-side="left"] { --talk-position: 17%; }
+.talk-stage .talk-panel[data-pic="true"] [data-side="right"] { --talk-position: 83%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="left"] { --talk-position: 11%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="center"] { --talk-position: 28%; }
+.talk-stage[data-layout="trio"] .talk-panel[data-pic="true"] [data-side="right"] { --talk-position: 86%; }
+.talk-stage[data-layout="split"] .talk-panel[data-pic="true"] [data-side] { --talk-position: 76%; }
 .talk-actor {
   position: absolute; left: var(--talk-position, 50%); bottom: 0;
   height: var(--talk-height); aspect-ratio: var(--talk-ratio); transform: translateX(-50%);
@@ -435,25 +454,44 @@
 .talk-stage .talk-actor[data-away="true"][data-side="left"], .talk-stage .talk-actor[data-away="true"][data-side="center"] { left: -20%; }
 .talk-stage .talk-actor[data-away="true"][data-side="right"] { left: 120%; }
 .talk-stage .talk-label[data-away="true"] { display: none; }
-.talk[data-motion="true"] .talk-actor[data-away="true"] { transition: left 1.1s ease-in, visibility 0s 1.1s; }
-.talk[data-motion="true"] .talk-actor[data-away="back"] { transition: left .9s ease-out; }
-.talk[data-motion="true"] .talk-stage .talk-actor[data-away="true"] .talk-entry { animation: talk-step .36s ease-in-out 3; }
-.talk[data-motion="true"] .talk-stage .talk-actor[data-away="back"] .talk-entry { animation: talk-step .3s ease-in-out 3; }
+.talk[data-motion="true"] .talk-actor[data-away="true"] { transition: left 1.4s linear, visibility 0s 1.4s; }
+.talk[data-motion="true"] .talk-actor[data-away="back"] { transition: left 1.05s linear; }
+/* Vai có dải đi bộ thì bước thật; vai chưa có thì nhún nhẹ. */
+.talk-walk { position: absolute; top: 0; bottom: 0; overflow: hidden; opacity: 0; }
+.talk-walk img { display: block; width: 400%; max-width: none; height: 100%; }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away="true"] { --walk-time: 1.4s; --walk-steps: 2; }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away="back"] { --walk-time: 1.05s; --walk-steps: 1.5; }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away] .talk-walk { animation: talk-walk-show var(--walk-time) linear; }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away] :is(.talk-sprite, .talk-patch) { animation: talk-walk-hide var(--walk-time) linear; }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away] .talk-walk img { animation: talk-stride .7s steps(4) var(--walk-steps); }
+.talk[data-motion="true"] .talk-actor[data-walks][data-away] .talk-body { animation: none; }
+.talk[data-motion="true"] .talk-stage .talk-actor:not([data-walks])[data-away="true"] .talk-entry { animation: talk-step .36s ease-in-out 3; }
+.talk[data-motion="true"] .talk-stage .talk-actor:not([data-walks])[data-away="back"] .talk-entry { animation: talk-step .3s ease-in-out 3; }
 @keyframes talk-step { 50% { transform: translateY(-2.2%) rotate(1.2deg); } }
+@keyframes talk-walk-show { from, to { opacity: 1; } }
+@keyframes talk-walk-hide { from, to { opacity: 0; } }
+@keyframes talk-stride { to { transform: translateX(-100%); } }
 .talk-actor[data-flip="true"] .talk-rig { transform: scaleX(-1); }
 .talk-patch { position: absolute; opacity: 0; }
 .talk-rig[data-mouth="m0"] [data-patch="m0"],
 .talk-rig[data-mouth="m1"] [data-patch="m1"],
 .talk-rig[data-mouth="m2"] [data-patch="m2"],
 .talk-rig[data-blink] [data-patch="blink"] { opacity: 1; }
-.talk[data-motion="true"] .talk-stage[data-enter] .talk-entry { animation: talk-enter .64s ease-out; }
-.talk[data-motion="true"] .talk-actor[data-side="center"] .talk-entry { animation-duration: .76s; --entry-x: -135%; }
-@keyframes talk-enter {
-  0% { transform: translate(var(--entry-x), 5%) rotate(-4deg); opacity: 0; }
-  65% { transform: translate(0, -2%) rotate(1.5deg); opacity: 1; }
-  85% { transform: translateY(1%); }
-  100% { transform: translate(0); }
+/* Mở màn: vai hai bên có dải đi bộ thì bước vào, vai còn lại hiện dần. */
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-entry { animation: talk-fade .7s ease-out; }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-actor[data-walks]:is([data-side="left"], [data-side="right"]) {
+  --walk-time: .7s; --walk-steps: 1;
 }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-actor[data-walks]:is([data-side="left"], [data-side="right"]) .talk-entry { animation: talk-enter .7s linear; }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-actor[data-walks]:is([data-side="left"], [data-side="right"]) .talk-walk { animation: talk-walk-show var(--walk-time) linear; }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-actor[data-walks]:is([data-side="left"], [data-side="right"]) :is(.talk-sprite, .talk-patch) { animation: talk-walk-hide var(--walk-time) linear; }
+.talk[data-motion="true"] .talk-stage[data-enter] .talk-actor[data-walks]:is([data-side="left"], [data-side="right"]) .talk-walk img { animation: talk-stride var(--walk-time) steps(4) var(--walk-steps); }
+@keyframes talk-enter {
+  0% { transform: translateX(var(--entry-x)); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(0); }
+}
+@keyframes talk-fade { from { opacity: 0; } }
 .talk[data-motion="true"] .talk-body { animation: talk-breathe 4.5s ease-in-out infinite; }
 .talk[data-motion="true"] .talk-actor[data-side="right"] .talk-body { animation-delay: -1.8s; }
 @keyframes talk-breathe { 50% { transform: scale(1.006, 1.012); } }
