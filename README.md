@@ -1,6 +1,6 @@
 # Tiếng Anh Mỗi Ngày
 
-Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Hiện mở chặng 1 gồm 9 bài, bắt đầu từ **Chào hỏi và đánh vần tên** (A1). Khung bài chặng 1 tham khảo khoá Let's Learn English - Level 1 của VOA Learning English (learningenglish.voanews.com); trang không liên kết với VOA, hội thoại và bài tập do trang tự soạn. Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán. Toàn bộ nội dung học do dự án tự soạn.
+Web app học tiếng Anh giao tiếp bằng HTML, CSS và JavaScript thuần. Lộ trình gồm 36 bài qua bốn chặng. Hiện mở 18 bài ở chặng 1 và 2, bắt đầu từ **Chào hỏi và đánh vần tên** (A1). Khung bài 1–18 tham khảo khoá Let's Learn English - Level 1 của VOA Learning English (learningenglish.voanews.com). Trang không liên kết với VOA. Hội thoại và bài tập do dự án tự soạn. Trong bài đầu, Mai ghé quán cà phê và làm quen với Nam, nhân viên của quán.
 
 ## Chạy thử
 
@@ -14,9 +14,10 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 
 - `index.html`: trang chủ (nút bắt đầu, lộ trình, giới thiệu). `404.html`: trang báo lỗi cho máy chủ hỗ trợ trang 404 tùy chỉnh. Lưu ý: `404.html` dùng đường dẫn gốc (`/assets/...`, `/`), giả định trang được phục vụ ở gốc tên miền; nếu đặt ở thư mục con thì phải đổi các đường dẫn đó.
 - `review.html`: ôn tập. `sw.js`, `manifest.webmanifest`, `assets/icons/`, `_headers`: PWA và cấu hình Cloudflare Pages.
-- `unit.html?u=c01` mở Bài 1. Cả 9 bài chặng 1 đều có các tab Bài học, Hoạt hình, Từ vựng, Luyện nghe và Bài tập.
+- `unit.html?u=c01` mở Bài 1. Cả 18 bài đã mở đều có các tab Bài học, Hoạt hình, Từ vựng, Luyện nghe và Bài tập.
 - `data/catalog.js` khai báo các chặng và bài học. Bài có `available: true` xuất hiện dưới dạng liên kết. Các bài còn lại có nhãn **Sắp có**.
-- `data/c01.js` đến `data/c09.js` chứa nội dung 9 bài. Các tệp `data/c01-anim.js` đến `data/c09-anim.js` chứa hội thoại hoạt hình tương ứng. Trình nạp `assets/js/loader.js` lấy dữ liệu theo bài đang mở.
+- `data/c01.js` đến `data/c18.js` chứa nội dung 18 bài. Các tệp `data/c01-anim.js` đến `data/c18-anim.js` chứa hội thoại hoạt hình tương ứng. Trình nạp `assets/js/loader.js` lấy dữ liệu theo bài đang mở.
+- Hai ảnh nền `assets/img/talk/bg-park.webp` và `assets/img/talk/bg-shop.webp` được tạo bằng công cụ AI.
 - `assets/css/`: `site.css` (token màu, giao diện chung, có chế độ tối), `nav.css`, `home-extra.css` (trang chủ và 404), `hud.css`, `learn.css`, `game.css`, `review.css`, `backup.css`, `pwa.css`, `mascot.css`. `assets/img/<id>/`: hình minh họa.
 
 ## Tiến độ học lưu ở đâu

@@ -85,56 +85,74 @@ window.BS_CATALOG = {
         {
           "id": "c10",
           "no": 10,
-          "title_vi": "Nhà và khu phố",
-          "available": false
+          "title_vi": "Ghé nhà mình chơi",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c11",
           "no": 11,
-          "title_vi": "Hỏi đường",
-          "available": false
+          "title_vi": "Khu phố của mình",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c12",
           "no": 12,
-          "title_vi": "Mua sắm",
-          "available": false
+          "title_vi": "Gia đình mình",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c13",
           "no": 13,
-          "title_vi": "Món ăn Việt",
-          "available": false
+          "title_vi": "Chúc mừng sinh nhật!",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c14",
           "no": 14,
-          "title_vi": "Hẹn và mời đi chơi",
-          "available": false
+          "title_vi": "Mặc gì đây?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c15",
           "no": 15,
-          "title_vi": "Ngoại hình và tính cách",
-          "available": false
+          "title_vi": "Ngắm người qua lại",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c16",
           "no": 16,
-          "title_vi": "Khả năng và nhờ giúp",
-          "available": false
+          "title_vi": "Bạn đến từ nước nào?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c17",
           "no": 17,
-          "title_vi": "Sức khoẻ và xin nghỉ",
-          "available": false
+          "title_vi": "Thứ Sáu bạn rảnh không?",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         },
         {
           "id": "c18",
           "no": 18,
-          "title_vi": "Ôn chặng 2",
-          "available": false
+          "title_vi": "Cô ấy lúc nào cũng vậy",
+          "available": true,
+          "anim": true,
+          "animKind": "talk"
         }
       ]
     },

@@ -104,15 +104,16 @@ const okFetch = (url) => {
     }
     check("PRECACHE gồm mọi file của unit available theo catalog (" + need.length + " file)", need.length > 0 && need.every((f) => t.PRECACHE.includes(f)));
     check("PRECACHE có engine hoạt hình và Cam", ["assets/js/anim-engine.js", "assets/js/anim-rig.js", "assets/js/anim-cast.js", "assets/js/anim-scenes.js", "assets/js/anim-talk.js", "assets/js/mascot.js", "assets/css/mascot.css"].every((f) => t.PRECACHE.includes(f)));
-    const talkImages = [...["breakroom","cafe","corner","kitchen","livingroom","lobby","office","street","terrace","market","bedroom","hallway","backdoor","gym","meetingroom","beach"].map((name) => "bg-" + name + ".webp"), "fx-air.svg",
+    const talkImages = [...["breakroom","cafe","corner","kitchen","livingroom","lobby","office","street","terrace","market","bedroom","hallway","backdoor","gym","meetingroom","beach","park","shop"].map((name) => "bg-" + name + ".webp"), "fx-air.svg",
       ...["hanh", "mai", "nam"].flatMap((name) =>
         ["-ask", "-blink", "-happy", "-m0", "-m1", "-m2", "-thanks", "-wow", ""].map((suffix) => name + "-v2" + suffix + ".webp")
       ), "mai-v2-walk.webp", "nam-v2-walk.webp"].map((name) => "assets/img/talk/" + name).sort();
-    check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1",
+    check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1 và 2",
       JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/")).sort()) === JSON.stringify(talkImages) &&
       !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
-    const stageData = Array.from({ length: 9 }, (_, i) => ["data/c0" + (i + 1) + "-anim.js", "data/c0" + (i + 1) + ".js"]).flat();
-    check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1",
+    const stageData = Array.from({ length: 18 }, (_, i) => "data/c" + String(i + 1).padStart(2, "0"))
+      .flatMap((base) => [base + "-anim.js", base + ".js"]);
+    check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1 và 2",
       t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === [...stageData, "data/catalog.js"].join());
   }
   await t.fire("install", {});

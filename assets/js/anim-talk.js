@@ -8,7 +8,7 @@
   // nếu không máy người học ghép ảnh cũ với toạ độ miệng, mắt mới.
   const ART = "-v2";
   const BACKGROUNDS = ["cafe", "terrace", "corner", "kitchen", "livingroom", "lobby", "office", "breakroom", "street",
-    "market", "bedroom", "hallway", "backdoor", "gym", "meetingroom", "beach"];
+    "market", "bedroom", "hallway", "backdoor", "gym", "meetingroom", "beach", "park", "shop"];
   const AMBIENT = new Set(BACKGROUNDS);
   const SPRITES = new Map([
     ["nam", [213, 722, [127, 117, 154, 138], [122, 80, 150, 104], [122, 62, 155, 103], "right", [382, -92]]],

@@ -109,15 +109,19 @@ function setup({ hasVoice = true, voiceStarts = true, unit = "c01", reduced = tr
   };
 }
 
-test("dữ liệu và ảnh của chín bài hợp lệ, lời thoại riêng với bài tập", () => {
+test("dữ liệu và ảnh của 18 bài hợp lệ, lời thoại riêng với bài tập", () => {
   const stages = [
     ["cafe", "nam", "mai"], ["terrace", "nam", "hanh", "mai"], ["cafe,kitchen", "nam", "mai"],
     ["corner", "hanh", "mai", "nam"], ["livingroom", "mai", "hanh", "nam"],
-    ["lobby", "nam", "mai"], ["office", "nam", "mai"], ["breakroom", "nam", "mai"], ["street", "mai", "nam"]
+    ["lobby", "nam", "mai"], ["office", "nam", "mai"], ["breakroom", "nam", "mai"], ["street", "mai", "nam"],
+    ["street,livingroom", "nam", "mai"], ["street", "nam", "mai"], ["cafe", "mai", "hanh", "nam"],
+    ["cafe", "mai", "hanh", "nam"], ["shop", "hanh", "mai"], ["park", "mai", "nam"],
+    ["cafe", "mai", "nam"], ["terrace", "mai", "nam"], ["office", "mai", "nam"]
   ];
+  const stage2FxCounts = [5, 5, 4, 5, 4, 5, 4, 4, 4];
   const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   for (const [index, [backgrounds, ...cast]] of stages.entries()) {
-    const unit = "c0" + (index + 1);
+    const unit = "c" + String(index + 1).padStart(2, "0");
     const { BSTalk, def, api } = setup({ unit });
     assert.ok(api);
     assert.equal(def.id, unit);
@@ -125,7 +129,9 @@ test("dữ liệu và ảnh của chín bài hợp lệ, lời thoại riêng v�
     assert.deepEqual(Array.from(def.cast, (actor) => actor.sprite), cast);
     assert.deepEqual(Array.from(def.cast, (actor) => actor.side), cast.length === 3 ? ["left", "center", "right"] : ["left", "right"]);
     assert.ok(def.lines.length >= 8 && def.lines.length <= (unit === "c01" ? 10 : 12));
-    assert.ok([2, 3, 4].includes(def.lines.filter((line) => line.fx).length));
+    const fxCount = def.lines.filter((line) => line.fx).length;
+    if (index < 9) assert.ok([2, 3, 4].includes(fxCount), unit);
+    else assert.equal(fxCount, stage2FxCounts[index - 9], unit);
     for (const p of BSTalk.assetPaths(def)) assert.ok(existsSync(new URL("../" + p, import.meta.url)), p);
     const data = { window: {} };
     vm.runInNewContext(source("data/" + unit + ".js"), data);

@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 66@3ff6cbaf366bb2a2
+// content-hash: 67@6356ee95e350401d
 "use strict";
 
-var VERSION = "66";
+var VERSION = "67";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -50,6 +50,8 @@ var PRECACHE = [
   "assets/img/talk/bg-livingroom.webp",
   "assets/img/talk/bg-lobby.webp",
   "assets/img/talk/bg-office.webp",
+  "assets/img/talk/bg-park.webp",
+  "assets/img/talk/bg-shop.webp",
   "assets/img/talk/bg-street.webp",
   "assets/img/talk/bg-terrace.webp",
   "assets/img/talk/fx-air.svg",
@@ -128,6 +130,24 @@ var PRECACHE = [
   "data/c08.js",
   "data/c09-anim.js",
   "data/c09.js",
+  "data/c10-anim.js",
+  "data/c10.js",
+  "data/c11-anim.js",
+  "data/c11.js",
+  "data/c12-anim.js",
+  "data/c12.js",
+  "data/c13-anim.js",
+  "data/c13.js",
+  "data/c14-anim.js",
+  "data/c14.js",
+  "data/c15-anim.js",
+  "data/c15.js",
+  "data/c16-anim.js",
+  "data/c16.js",
+  "data/c17-anim.js",
+  "data/c17.js",
+  "data/c18-anim.js",
+  "data/c18.js",
   "data/catalog.js",
   "favicon.ico",
   "index.html",

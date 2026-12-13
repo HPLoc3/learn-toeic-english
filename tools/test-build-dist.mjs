@@ -58,11 +58,12 @@ try {
     const set = new Set(files);
     check("dist có các trang gốc", ["index.html", "unit.html", "review.html", "404.html"].every((f) => set.has(f)));
     check("dist có _headers, sw.js, manifest, favicon", ["_headers", "sw.js", "manifest.webmanifest", "favicon.ico"].every((f) => set.has(f)));
-    check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/nam-v2.webp",
+    check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/bg-park.webp",
+      "assets/img/talk/bg-shop.webp", "assets/img/talk/nam-v2.webp",
       "assets/img/talk/mai-v2.webp", "assets/img/talk/mai-v2-m2.webp", "assets/img/talk/hanh-v2-blink.webp",
       ...["hanh", "mai", "nam"].flatMap((sprite) => ["ask", "happy", "thanks", "wow"]
         .map((face) => "assets/img/talk/" + sprite + "-v2-" + face + ".webp")),
-      "data/c01-anim.js", "data/c09-anim.js"].every((f) => set.has(f)));
+      "data/c01-anim.js", "data/c09-anim.js", "data/c10-anim.js", "data/c18-anim.js"].every((f) => set.has(f)));
     check("dist loại ảnh gộp cũ và bản HD", !set.has("assets/img/l01/scene/duo-cafe-800.webp") &&
       !set.has("assets/img-hd/l01/duo-cafe-1600.webp"));
     check("dist không có .md/.txt", !files.some((f) => /\.(md|txt)$/i.test(f)), files.filter((f) => /\.(md|txt)$/i.test(f)));
@@ -209,7 +210,8 @@ try {
   const closed = all.filter((u) => u.available !== true).map((u) => u.id), opened = all.filter((u) => u.available === true).map((u) => u.id);
   check("catalog thật: unavailableIds đúng bằng các unit chưa mở theo catalog (" + closed.length + "/" + all.length + ")", all.length >= 36 && JSON.stringify(realSkip) === JSON.stringify(closed), realSkip.join());
   check("catalog thật: unit đã mở không bị loại, unit chưa mở bị loại khỏi dist (cả tệp -game, -anim)", opened.every((id) => ["", "-game", "-anim"].every((x) => !isUnreleasedData("data/" + id + x + ".js", realSkip))) && closed.every((id) => ["", "-game", "-anim"].every((x) => isUnreleasedData("data/" + id + x + ".js", realSkip))));
-  check("catalog thật: mở chặng 1 (c01-c09)", opened.join() === "c01,c02,c03,c04,c05,c06,c07,c08,c09", opened.join());
+  const expected = Array.from({ length: 18 }, (_, i) => "c" + String(i + 1).padStart(2, "0"));
+  check("catalog thật: mở chặng 1 và 2 (c01-c18)", opened.join() === expected.join(), opened.join());
 }
 
 {

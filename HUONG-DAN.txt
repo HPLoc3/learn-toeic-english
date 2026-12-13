@@ -1,7 +1,8 @@
 TIẾNG ANH MỖI NGÀY
 
 1. Trong thư mục dự án, chạy python -m http.server 8000 rồi mở http://localhost:8000/.
-2. Chọn Bắt đầu Bài 1 để học chào hỏi và làm quen cùng Mai và Nam. Mục lục có 36 bài trong bốn chặng. Bài 1 đến Bài 9 đã mở. Các bài ở chặng sau mang nhãn Sắp có.
+2. Chọn Bắt đầu Bài 1 để học chào hỏi và làm quen cùng Mai và Nam. Mục lục có 36 bài trong bốn chặng. Chặng 1 và 2 đã mở 18 bài. Các bài ở chặng sau mang nhãn Sắp có. Khung bài 1–18 tham khảo khoá Let's Learn English - Level 1 của VOA Learning English (learningenglish.voanews.com). Trang không liên kết với VOA.
+   Hai ảnh nền assets/img/talk/bg-park.webp và assets/img/talk/bg-shop.webp được tạo bằng công cụ AI.
 3. Xem mẫu câu ở tab Bài học. Mở tab Hoạt hình ở mỗi bài đã mở để nghe hoặc đóng vai hội thoại. Tab Bài tập có nghe hỏi đáp, nghe hội thoại và điền từ.
 4. Vào Ôn tập để luyện lại các thẻ đến hạn. Tiến độ, XP và chuỗi ngày lưu trên trình duyệt. Bạn có thể xuất hoặc nhập tệp sao lưu ở trang chủ.
 5. Khi Hỏi Cam được bật, bạn có thể nhờ Cam giải thích, sửa câu hoặc đóng vai hội thoại ngắn. Hỏi Cam cần mạng. Gợi ý học vẫn dùng được ngoại tuyến.

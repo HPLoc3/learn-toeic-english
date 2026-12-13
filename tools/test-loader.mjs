@@ -211,16 +211,23 @@ t("ma nguon loader: khong con dang duong dan anim, khong chuoi mang", async () =
   assert.ok(!/validAnim/.test(s));
   assert.ok(!/https?:\/\/|fetch\s*\(|XMLHttpRequest/.test(s));
 });
-t("catalog thật mở chặng 1, nạp bài và hoạt hình theo yêu cầu", async () => {
+t("catalog thật mở chặng 1 và 2, nạp bài và hoạt hình theo yêu cầu", async () => {
   const E = env({ real: true });
-  assert.deepEqual(Array.from(E.BS.availableUnits(), (u) => u.id), ["c01","c02","c03","c04","c05","c06","c07","c08","c09"]);
+  const ids = Array.from({ length: 18 }, (_, i) => "c" + String(i + 1).padStart(2, "0"));
+  assert.deepEqual(Array.from(E.BS.availableUnits(), (u) => u.id), ids);
   assert.equal(E.BS.catalogUnit("l01"), null);
-  assert.equal((await later(E.BS, "loadUnit", "c10")).v, null);
+  assert.equal((await later(E.BS, "loadUnit", "c19")).v, null);
   assert.equal((await later(E.BS, "loadUnit", "c01")).v.id, "c01");
   assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js"]);
   assert.equal(E.BS.catalogUnit("c01").animKind, "talk");
   assert.equal((await later(E.BS, "loadAnim", "c01")).v.id, "c01");
   assert.deepEqual(E.added.map((x) => x.src), ["data/c01.js", "assets/js/anim-talk.js", "data/c01-anim.js"]);
+  assert.equal(E.BS.catalogUnit("c18").animKind, "talk");
+  assert.equal((await later(E.BS, "loadUnit", "c18")).v.id, "c18");
+  assert.equal((await later(E.BS, "loadAnim", "c18")).v.id, "c18");
+  assert.deepEqual(E.added.map((x) => x.src), [
+    "data/c01.js", "assets/js/anim-talk.js", "data/c01-anim.js", "data/c18.js", "data/c18-anim.js"
+  ]);
 });
 
 t("loadUnit chỉ nạp dữ liệu Thử mới khi catalog bật lab", async () => {
