@@ -6,7 +6,7 @@ window.BS_ANIMS.c15 = {
   stage: { backgrounds: ["park"], alt_vi: "Mai và Nam trò chuyện trong công viên vào giờ ăn trưa. Mai bất ngờ nhận ra sếp ở gần đó." },
   cast: [
     { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "It's nice to have lunch in the park.", vi: "Ăn trưa ở công viên thích thật.", fx: "happy" },

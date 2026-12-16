@@ -5,8 +5,8 @@ window.BS_ANIMS.c11 = {
   id: "c11",
   stage: { backgrounds: ["street"], alt_vi: "Mai và Nam nói chuyện trên phố rồi vào quán cà phê ăn kem sau khi xong việc." },
   cast: [
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Hi, Nam! Can you help me with my errands?", vi: "Chào Nam! Bạn giúp mình đi làm mấy việc vặt được không?", fx: "wave" },

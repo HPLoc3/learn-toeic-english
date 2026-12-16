@@ -5,8 +5,8 @@ window.BS_ANIMS.c16 = {
   id: "c16",
   stage: { backgrounds: ["cafe"], alt_vi: "Mai tập phỏng vấn khách du lịch ở quán cà phê, còn Nam đóng vai khách." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Can we practice? You can be a tourist.", vi: "Mình tập thử nhé? Nam đóng vai khách du lịch đi.", fx: "idea" },

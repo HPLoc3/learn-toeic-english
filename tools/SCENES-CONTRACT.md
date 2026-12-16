@@ -1,5 +1,7 @@
 # Hop dong "scenes" (hoat hinh anh tinh Ken Burns) - Executors A..E lam song song, khong hoi nhau
 
+Với hội thoại `kind: "talk"`, xem [quy ước trang phục và ảnh đi bộ của BSTalk](ANIM-TALK-CONTRACT.md).
+
 Mot dinh nghia duy nhat duoi day la hop dong. Engine SVG cu (anim-engine/rig/cast) KHONG sua. Chuoi du lieu chi vao DOM qua textContent/setAttribute (tru `srcset`/`src` do engine tu ghep tu `img.*`, da kiem regex).
 
 ## 0. Quan sat tu code hien co (de mirror)

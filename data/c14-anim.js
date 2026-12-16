@@ -5,8 +5,8 @@ window.BS_ANIMS.c14 = {
   id: "c14",
   stage: { backgrounds: ["shop"], alt_vi: "Mai hỏi ý kiến bà Hạnh khi chọn đồ để đi xem kịch tại cửa hàng quần áo." },
   cast: [
-    { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", outfit: "dressy", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Can you help me choose something for the play tonight?", vi: "Bà giúp cháu chọn đồ đi xem kịch tối nay được không ạ?", fx: "question" },

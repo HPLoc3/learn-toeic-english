@@ -5,8 +5,8 @@ window.BS_ANIMS.c10 = {
   id: "c10",
   stage: { backgrounds: ["street", "livingroom"], alt_vi: "Nam gọi từ ngoài phố, Mai nghe máy trong phòng khách căn hộ." },
   cast: [
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "home", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Hi, Nam! Are you close?", vi: "Chào Nam! Bạn đến gần chưa?", fx: "wave" },

@@ -7,7 +7,7 @@ window.BS_ANIMS.c02 = {
   cast: [
     { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
     { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", side: "center" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "nam", en: "Mrs. Hạnh, this is my friend Mai.", vi: "Bà Hạnh ơi, đây là Mai, bạn cháu ạ.", fx: "wave" },

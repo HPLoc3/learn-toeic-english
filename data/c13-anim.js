@@ -5,9 +5,9 @@ window.BS_ANIMS.c13 = {
   id: "c13",
   stage: { backgrounds: ["cafe"], alt_vi: "Mai nghe tiếng nhạc ở quán cà phê, nơi Nam đang tổ chức sinh nhật cho bà Hạnh." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
-    { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", side: "center" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
+    { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", outfit: "dressy", side: "center" },
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "smart", side: "right" }
   ],
   lines: [
     { who: "mai", en: "I'm bored because Sundays are usually so quiet.", vi: "Mình chán vì Chủ nhật thường yên ắng lắm." },

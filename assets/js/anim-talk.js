@@ -15,6 +15,12 @@
     ["mai", [209, 650, [58, 95, 84, 114], [71, 56, 99, 86], [68, 38, 97, 86], "left", [382, -67]]],
     ["hanh", [216, 635, [142, 115, 167, 131], [136, 78, 153, 92], [129, 56, 158, 93], "right"]]
   ]);
+  // Mọi bộ dùng chung mảnh mặt gốc. Chỉ sprite có thông số bước trong SPRITES mới cần dải đi bộ.
+  const OUTFITS = new Map([
+    ["nam", ["casual", "smart"]],
+    ["mai", ["casual", "home"]],
+    ["hanh", ["dressy"]]
+  ]);
   const MOUTHS = ["m0", "m1", "m2"];
   const FACES = new Map([["wave", "happy"], ["happy", "happy"], ["question", "ask"], ["idea", "wow"], ["thanks", "thanks"]]);
   const FACE_PATCHES = [...new Set(FACES.values())];
@@ -27,7 +33,10 @@
   ]);
   const backgroundPath = (name) => ASSET_DIR + "bg-" + name + ".webp";
   const ambientPath = () => ASSET_DIR + "fx-air.svg";
-  const spritePath = (name, patch) => ASSET_DIR + name + ART + (patch ? "-" + patch : "") + ".webp";
+  function spritePath({ sprite, outfit }, patch) {
+    const variant = outfit && (!patch || patch === "walk") ? "-" + outfit : "";
+    return ASSET_DIR + sprite + ART + variant + (patch ? "-" + patch : "") + ".webp";
+  }
   // Mục thứ bảy của SPRITES: [rộng một khung, lệch trái] của dải đi bộ bốn khung.
   // line.away: vai đang rời khỏi cảnh trong lượt đó.
   const isAway = (line, id) => !!line?.away?.includes(id);
@@ -42,9 +51,9 @@
     return [...new Set([
       ...sceneBackgrounds(def).map(backgroundPath),
       ...sceneBackgrounds(def).filter((name) => AMBIENT.has(name)).map(() => ambientPath()),
-      ...def.cast.flatMap(({ sprite }) => [spritePath(sprite),
-        ...[...MOUTHS, "blink", ...FACE_PATCHES, ...(SPRITES.get(sprite)[6] ? ["walk"] : [])]
-          .map((patch) => spritePath(sprite, patch))])
+      ...def.cast.flatMap((actor) => [spritePath(actor),
+        ...[...MOUTHS, "blink", ...FACE_PATCHES, ...(SPRITES.get(actor.sprite)[6] ? ["walk"] : [])]
+          .map((patch) => spritePath(actor, patch))])
     ])];
   }
 
@@ -106,6 +115,9 @@
           !allowedSides.includes(actor.side) || sides.has(actor.side) || !SPRITES.has(actor.sprite)) {
         errors.push("cast[" + i + "] cần tên, giới tính, giọng, ảnh và vị trí hợp lệ, không trùng vị trí.");
       }
+      if (actor.outfit !== undefined && !OUTFITS.get(actor.sprite)?.includes(actor.outfit)) {
+        errors.push("cast[" + i + "].outfit không hợp lệ cho nhân vật này.");
+      }
       sides.add(actor.side);
     }
     const speakers = new Set();
@@ -150,10 +162,10 @@
       const cast = split ? def.cast.filter((actor) => actor.side === (i === 0 ? "left" : "right")) : def.cast;
       const figuresInPanel = cast.map((actor) => {
         const [width, height, mouth, eyes, face, , walk] = SPRITES.get(actor.sprite);
-        const sprite = el("img", { class: "talk-sprite", src: spritePath(actor.sprite), alt: "", width, height });
+        const sprite = el("img", { class: "talk-sprite", src: spritePath(actor), alt: "", width, height });
         function patch(name, [x0, y0, x1, y1]) {
           return el("img", {
-            class: "talk-patch", "data-patch": name, src: spritePath(actor.sprite, name), alt: "",
+            class: "talk-patch", "data-patch": name, src: spritePath(actor, name), alt: "",
             style: "left:" + 100 * x0 / width + "%;top:" + 100 * y0 / height + "%;width:" +
               100 * (x1 - x0) / width + "%;height:" + 100 * (y1 - y0) / height + "%"
           });
@@ -169,7 +181,7 @@
         for (const image of rig.children) image.decode?.().catch(() => {});
         if (walk) {
           const [cell, left] = walk;
-          const strip = el("img", { src: spritePath(actor.sprite, "walk"), alt: "", width: cell * 4, height });
+          const strip = el("img", { src: spritePath(actor, "walk"), alt: "", width: cell * 4, height });
           strip.decode?.().catch(() => {});
           rig.appendChild(el("div", {
             class: "talk-walk", style: "left:" + 100 * left / width + "%;width:" + 100 * cell / width + "%"

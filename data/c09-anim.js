@@ -5,8 +5,8 @@ window.BS_ANIMS.c09 = {
   id: "c09",
   stage: { backgrounds: ["street"], alt_vi: "Mai và Nam đứng trước quán cà phê trên con phố có nắng." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Oh, it's warm out here!", vi: "Ồ, ngoài này ấm thật!", fx: "happy" },

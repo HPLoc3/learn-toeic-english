@@ -6,7 +6,7 @@ window.BS_ANIMS.c18 = {
   stage: { backgrounds: ["office"], alt_vi: "Mai tập đọc bản tin ở văn phòng, Nam nghe và góp ý cách kể sự việc." },
   cast: [
     { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Nam, can I read my news report to you?", vi: "Nam ơi, mình đọc bản tin của mình cho Nam nghe nhé?" },

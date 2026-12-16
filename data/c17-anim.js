@@ -5,7 +5,7 @@ window.BS_ANIMS.c17 = {
   id: "c17",
   stage: { backgrounds: ["terrace"], alt_vi: "Mai và Nam bàn ngày đi xem phim trên sân hiên quán cà phê." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
     { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
   ],
   lines: [

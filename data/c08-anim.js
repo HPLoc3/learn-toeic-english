@@ -5,7 +5,7 @@ window.BS_ANIMS.c08 = {
   id: "c08",
   stage: { backgrounds: ["breakroom"], alt_vi: "Nam và Mai đứng nói chuyện trong phòng nghỉ ở văn phòng của Mai." },
   cast: [
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "left" },
     { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
   ],
   lines: [

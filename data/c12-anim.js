@@ -5,7 +5,7 @@ window.BS_ANIMS.c12 = {
   id: "c12",
   stage: { backgrounds: ["cafe"], alt_vi: "Mai kể về những bức ảnh gia đình cho bà Hạnh và Nam tại quán cà phê." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
     { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "gb", sprite: "hanh", side: "center" },
     { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
   ],

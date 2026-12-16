@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 67@6356ee95e350401d
+// content-hash: 71@f0611b5ea0b136d5
 "use strict";
 
-var VERSION = "67";
+var VERSION = "71";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -57,6 +57,7 @@ var PRECACHE = [
   "assets/img/talk/fx-air.svg",
   "assets/img/talk/hanh-v2-ask.webp",
   "assets/img/talk/hanh-v2-blink.webp",
+  "assets/img/talk/hanh-v2-dressy.webp",
   "assets/img/talk/hanh-v2-happy.webp",
   "assets/img/talk/hanh-v2-m0.webp",
   "assets/img/talk/hanh-v2-m1.webp",
@@ -66,7 +67,11 @@ var PRECACHE = [
   "assets/img/talk/hanh-v2.webp",
   "assets/img/talk/mai-v2-ask.webp",
   "assets/img/talk/mai-v2-blink.webp",
+  "assets/img/talk/mai-v2-casual.webp",
+  "assets/img/talk/mai-v2-casual-walk.webp",
   "assets/img/talk/mai-v2-happy.webp",
+  "assets/img/talk/mai-v2-home.webp",
+  "assets/img/talk/mai-v2-home-walk.webp",
   "assets/img/talk/mai-v2-walk.webp",
   "assets/img/talk/mai-v2-m0.webp",
   "assets/img/talk/mai-v2-m1.webp",
@@ -76,11 +81,15 @@ var PRECACHE = [
   "assets/img/talk/mai-v2.webp",
   "assets/img/talk/nam-v2-ask.webp",
   "assets/img/talk/nam-v2-blink.webp",
+  "assets/img/talk/nam-v2-casual.webp",
+  "assets/img/talk/nam-v2-casual-walk.webp",
   "assets/img/talk/nam-v2-happy.webp",
   "assets/img/talk/nam-v2-walk.webp",
   "assets/img/talk/nam-v2-m0.webp",
   "assets/img/talk/nam-v2-m1.webp",
   "assets/img/talk/nam-v2-m2.webp",
+  "assets/img/talk/nam-v2-smart.webp",
+  "assets/img/talk/nam-v2-smart-walk.webp",
   "assets/img/talk/nam-v2-thanks.webp",
   "assets/img/talk/nam-v2-wow.webp",
   "assets/img/talk/nam-v2.webp",

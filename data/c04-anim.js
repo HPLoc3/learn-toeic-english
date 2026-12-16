@@ -6,7 +6,7 @@ window.BS_ANIMS.c04 = {
   stage: { backgrounds: ["corner"], alt_vi: "Bà Hạnh, Mai và Nam đứng nói chuyện ở góc cửa sổ trong quán cà phê." },
   cast: [
     { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "center" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "center" },
     { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
   ],
   lines: [

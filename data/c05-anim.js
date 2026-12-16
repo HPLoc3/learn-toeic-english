@@ -5,9 +5,9 @@ window.BS_ANIMS.c05 = {
   id: "c05",
   stage: { backgrounds: ["livingroom"], alt_vi: "Mai, bà Hạnh và Nam đứng nói chuyện trong phòng khách nhà bà Hạnh." },
   cast: [
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "left" },
     { id: "hanh", name: "Mrs. Hạnh", gender: "f", accent: "us", sprite: "hanh", side: "center" },
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Your living room is lovely, Mrs. Hạnh.", vi: "Phòng khách của bà đẹp quá, bà Hạnh ạ.", fx: "happy" },

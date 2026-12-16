@@ -5,8 +5,8 @@ window.BS_ANIMS.c06 = {
   id: "c06",
   stage: { backgrounds: ["lobby"], alt_vi: "Nam và Mai đứng ở sảnh tòa nhà, gần lối vào phòng tập." },
   cast: [
-    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", outfit: "casual", side: "left" },
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "mai", en: "Nam, can you help me find the gym?", vi: "Nam ơi, bạn chỉ mình đường đến phòng tập được không?", fx: "question" },

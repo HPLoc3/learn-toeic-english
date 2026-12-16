@@ -1,5 +1,7 @@
 # Hop dong BSRig.register(kind, name, spec) - goi A (engine+rig) <-> goi B (cast + du lieu)
 
+Hội thoại `kind: "talk"` dùng [quy ước sprite WebP](ANIM-TALK-CONTRACT.md). Trường `outfit` ở đó là một chuỗi, tách biệt với mảng lớp SVG của BSRig bên dưới.
+
 Tat ca duoi day la hop dong. B dang ky trong assets/js/anim-cast.js (nap SAU anim-rig.js). Ten: /^[a-z][a-z0-9]{0,15}$/.
 Chuoi SVG trong spec la MA TINH cua kho (khong chua chuoi cua du lieu unit). Cam: script, image, href, on*=, foreignObject, thuoc tinh id.
 Muon dat ten cho phan tu can dieu khien/ghi: dung `data-r="~ten"`; rig doi `~` thanh `<idDoiTuong>.` (vd data-r="~water" -> data-r="cup.water").

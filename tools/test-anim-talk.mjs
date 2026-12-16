@@ -145,6 +145,79 @@ test("dữ liệu và ảnh của 18 bài hợp lệ, lời thoại riêng với
   }
 });
 
+test("18 bài chọn đúng bộ, ảnh đứng và đi bộ cùng bộ, các mảnh mặt dùng chung", () => {
+  const namCasual = ["c05", "c06", "c08", "c09", "c10", "c11", "c15", "c16", "c18"];
+  const maiCasual = ["c02", "c03", "c04", "c05", "c06", "c09", "c11", "c12", "c13", "c14", "c16", "c17"];
+  const src = (node) => node.getAttribute("src");
+  for (let i = 1; i <= 18; i++) {
+    const unit = "c" + String(i).padStart(2, "0");
+    const e = setup({ unit, reduced: false });
+    const paths = e.BSTalk.assetPaths(e.def);
+    const expected = {};
+    if (namCasual.includes(unit)) expected.nam = "casual";
+    if (unit === "c13") expected.nam = "smart";
+    if (maiCasual.includes(unit)) expected.mai = "casual";
+    if (unit === "c10") expected.mai = "home";
+    if (unit === "c13" || unit === "c14") expected.hanh = "dressy";
+    for (const { id, sprite, outfit } of e.def.cast) {
+      assert.equal(outfit, expected[sprite], unit + " " + id);
+      const figure = e.attr("data-actor", id);
+      const base = "assets/img/talk/" + sprite + "-v2";
+      const body = base + (outfit ? "-" + outfit : "");
+      const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
+      const walk = rig.find((node) => node.getAttribute("class") === "talk-walk");
+      assert.equal(src(rig.children[0]), body + ".webp");
+      assert.equal(!!walk, sprite !== "hanh");
+      if (walk) assert.equal(src(walk.children[0]), body + "-walk.webp");
+      const images = [body + ".webp", ...(walk ? [body + "-walk.webp"] : [])];
+      for (const patch of ["m0", "m1", "m2", "blink", "happy", "ask", "wow", "thanks"]) {
+        const path = base + "-" + patch + ".webp";
+        assert.equal(src(rig.find((node) => node.getAttribute("data-patch") === patch)), path);
+        images.push(path);
+      }
+      assert.deepEqual(Array.from(paths).filter((p) => p.startsWith(base)).sort(), images.sort());
+    }
+    e.api.destroy();
+  }
+});
+
+test("c11 giữ trang phục khi hiện ảnh quán rồi chuyển cảnh từ phố vào quán", () => {
+  const e = setup({ unit: "c11", reduced: false });
+  assert.ok(e.def.lines.some((line) => line.pic === "cafe"));
+  assert.ok(e.def.lines.some((line) => line.bg === "cafe"));
+  for (const [index, line] of e.def.lines.entries()) {
+    if (index) e.find("Câu tiếp").click();
+    if (!line.pic && !line.bg) continue;
+    for (const { id, sprite } of e.def.cast) {
+      const actor = e.attr("data-actor", id);
+      const path = "assets/img/talk/" + sprite + "-v2-casual";
+      assert.equal(actor.find((node) => node.getAttribute("class") === "talk-sprite").getAttribute("src"), path + ".webp");
+      assert.equal(actor.find((node) => node.getAttribute("class") === "talk-walk").children[0].getAttribute("src"), path + "-walk.webp");
+    }
+  }
+  e.api.destroy();
+});
+
+test("WebP trang phục giữ khung đứng, bốn khung bước và kênh alpha", () => {
+  for (const [name, width, height] of [
+    ["nam-v2-casual", 213, 722], ["nam-v2-smart", 213, 722],
+    ["mai-v2-casual", 209, 650], ["mai-v2-home", 209, 650],
+    ["hanh-v2-dressy", 216, 635]
+  ]) {
+    for (const suffix of name === "hanh-v2-dressy" ? [""] : ["", "-walk"]) {
+      const path = "../assets/img/talk/" + name + suffix + ".webp";
+      const b = readFileSync(new URL(path, import.meta.url));
+      // WebP lossless (VP8L), 14 bit mỗi chiều và 1 bit alpha.
+      assert.equal(b.toString("ascii", 8, 16), "WEBPVP8L", path);
+      assert.equal(b[20], 0x2f, path);
+      const bits = b.readUInt32LE(21);
+      assert.equal((bits & 0x3fff) + 1, suffix ? 4 * 382 : width, path);
+      assert.equal(((bits >>> 14) & 0x3fff) + 1, height, path);
+      assert.ok(bits & (1 << 28), path);
+    }
+  }
+});
+
 test("từ chối vị trí, vai, câu hoặc ảnh sai", () => {
   const { BSTalk, def } = setup();
   for (const corrupt of [
@@ -155,6 +228,14 @@ test("từ chối vị trí, vai, câu hoặc ảnh sai", () => {
     (d) => { d.lines[0].vi = " "; },
     (d) => { d.lines[0].fx = "surprise"; },
     (d) => { d.cast[0].sprite = "../nam"; },
+    (d) => { d.cast[0].outfit = "../casual"; },
+    (d) => { d.cast[0].outfit = "constructor"; },
+    (d) => { d.cast[0].outfit = ""; },
+    (d) => { d.cast[0].outfit = null; },
+    (d) => { d.cast[0].outfit = ["casual"]; },
+    (d) => { d.cast[0].outfit = "home"; },
+    (d) => { d.cast[1].outfit = "smart"; },
+    (d) => { d.cast[1].outfit = "dressy"; },
     (d) => { d.stage.backgrounds[0] = "https://example.com/a.svg"; },
     (d) => { d.stage.alt_vi = ""; },
     (d) => { d.stage.backgrounds.push("office", "lobby"); }
@@ -175,7 +256,7 @@ test("hai nửa cuộc gọi có ảnh riêng và đổi chỉ báo theo lượt
     assert.equal(panel.children[0].children[0].getAttribute("src"), "assets/img/talk/bg-" + background + ".webp");
     const figure = panel.find((node) => node.getAttribute("data-actor") === actor);
     const rig = figure.find((node) => node.getAttribute("class") === "talk-rig");
-    assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + actor + "-v2.webp");
+    assert.equal(rig.children[0].getAttribute("src"), "assets/img/talk/" + (actor === "nam" ? "nam-v2" : "mai-v2-casual") + ".webp");
     assert.equal(rig.find((node) => node.getAttribute("data-patch") === "blink").getAttribute("src"),
       "assets/img/talk/" + actor + "-v2-blink.webp");
   }

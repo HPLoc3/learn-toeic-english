@@ -107,7 +107,9 @@ const okFetch = (url) => {
     const talkImages = [...["breakroom","cafe","corner","kitchen","livingroom","lobby","office","street","terrace","market","bedroom","hallway","backdoor","gym","meetingroom","beach","park","shop"].map((name) => "bg-" + name + ".webp"), "fx-air.svg",
       ...["hanh", "mai", "nam"].flatMap((name) =>
         ["-ask", "-blink", "-happy", "-m0", "-m1", "-m2", "-thanks", "-wow", ""].map((suffix) => name + "-v2" + suffix + ".webp")
-      ), "mai-v2-walk.webp", "nam-v2-walk.webp"].map((name) => "assets/img/talk/" + name).sort();
+      ), "hanh-v2-dressy.webp", "mai-v2-walk.webp", "nam-v2-walk.webp",
+      ...["mai-v2-casual", "mai-v2-home", "nam-v2-casual", "nam-v2-smart"].flatMap((name) => [name + ".webp", name + "-walk.webp"])
+    ].map((name) => "assets/img/talk/" + name).sort();
     check("PRECACHE chỉ có ảnh ghép lớp dùng trong chặng 1 và 2",
       JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/")).sort()) === JSON.stringify(talkImages) &&
       !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
