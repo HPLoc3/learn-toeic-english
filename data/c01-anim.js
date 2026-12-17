@@ -6,7 +6,7 @@ window.BS_ANIMS.c01 = {
   stage: { backgrounds: ["cafe"], alt_vi: "Nam và Mai đứng nói chuyện trong quán cà phê." },
   cast: [
     { id: "nam", name: "Nam", gender: "m", accent: "us", sprite: "nam", side: "left" },
-    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", side: "right" }
+    { id: "mai", name: "Mai", gender: "f", accent: "us", sprite: "mai", outfit: "casual", side: "right" }
   ],
   lines: [
     { who: "nam", en: "Hi! Welcome to our café.", vi: "Chào bạn! Mời bạn vào quán.", fx: "wave" },

@@ -147,7 +147,7 @@ test("dữ liệu và ảnh của 18 bài hợp lệ, lời thoại riêng với
 
 test("18 bài chọn đúng bộ, ảnh đứng và đi bộ cùng bộ, các mảnh mặt dùng chung", () => {
   const namCasual = ["c05", "c06", "c08", "c09", "c10", "c11", "c15", "c16", "c18"];
-  const maiCasual = ["c02", "c03", "c04", "c05", "c06", "c09", "c11", "c12", "c13", "c14", "c16", "c17"];
+  const maiCasual = ["c01", "c02", "c03", "c04", "c05", "c06", "c09", "c11", "c12", "c13", "c14", "c16", "c17"];
   const src = (node) => node.getAttribute("src");
   for (let i = 1; i <= 18; i++) {
     const unit = "c" + String(i).padStart(2, "0");
