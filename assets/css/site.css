@@ -30,6 +30,12 @@ a{color:var(--pri);font-weight:600;text-underline-offset:.15em}
   color: var(--muted);
 }
 .site-footer p { margin: 0; }
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
 .footer-privacy { margin: 0 0 4px; }
 .footer-privacy > summary {
   width: fit-content;

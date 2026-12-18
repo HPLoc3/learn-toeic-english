@@ -27,7 +27,7 @@ function gitFixture(root, ...args) {
 }
 
 // --- allowlist (hàm thuần) ---
-for (const f of ["index.html", "unit.html", "review.html", "404.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
+for (const f of ["index.html", "unit.html", "review.html", "404.html", "privacy.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
   check("allowlist nhận " + f, isSiteFile(f));
 }
 for (const f of ["README.md", "CREDITS-IMAGES.md", "HUONG-DAN.txt", ".gitignore", ".gitattributes", ".nojekyll", ".claude/settings.json", "tools/check-units.mjs", "tools/templates/x.js", "assets/notes.md", "data/a.txt", "dist/index.html", "../x.html", "/etc/x.html"]) {
@@ -40,10 +40,22 @@ const site = mkdtempSync(join(tmpdir(), "tb-build-site-"));
 const dist = join(site, "dist");
 try {
   const tracked = gitFiles(ROOT).filter((f) => isSiteFile(f) || f.startsWith("tools/"));
-  const precache = parsePrecache(readFileSync(join(ROOT, "sw.js"), "utf8"));
+  const swSource = readFileSync(join(ROOT, "sw.js"), "utf8");
+  const precache = parsePrecache(swSource);
   for (const f of new Set([...tracked, ...precache])) copyFixtureFile(site, f);
   gitFixture(site, "init", "--quiet");
   gitFixture(site, "add", "--force", "--", ...tracked);
+  // Hash chờ phát hành phải chặn build. Chỉ cập nhật bản sao tạm để tiếp tục kiểm build thật.
+  if (/^\/\/ content-hash: \d+@0{16}$/m.test(swSource)) {
+    const pending = build(site, { log: quiet });
+    check("build chặn hash precache chờ phát hành", !pending.ok && !existsSync(dist) &&
+      pending.errors.some((e) => /check-sw.+thất bại[\s\S]*hash/.test(e)), pending.errors);
+    const refresh = { ...GATE[1], args: [...GATE[1].args, "--bump"] };
+    const errors = runGate(site, [refresh], quiet);
+    check("ghi hash precache cho bản sao tạm", errors.length === 0, errors);
+  }
+  const fail1 = runGate(site, [{ name: "giả-lỗi", args: ["-e", "process.exit(3)"] }, GATE[1]], quiet);
+  check("runGate báo lỗi khi một lệnh exit != 0", fail1.length === 1 && /giả-lỗi/.test(fail1[0]), fail1);
   const missing = precache.filter((f) => !tracked.includes(f));
   if (missing.length) {
     const blocked = build(site, { log: quiet });
@@ -56,7 +68,7 @@ try {
   if (r.ok) {
     const files = walkFiles(dist);
     const set = new Set(files);
-    check("dist có các trang gốc", ["index.html", "unit.html", "review.html", "404.html"].every((f) => set.has(f)));
+    check("dist có các trang gốc", ["index.html", "unit.html", "review.html", "404.html", "privacy.html"].every((f) => set.has(f)));
     check("dist có _headers, sw.js, manifest, favicon", ["_headers", "sw.js", "manifest.webmanifest", "favicon.ico"].every((f) => set.has(f)));
     check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/bg-park.webp",
       "assets/img/talk/bg-shop.webp", "assets/img/talk/nam-v2.webp",
@@ -95,8 +107,6 @@ try {
 check("bản sao tạm đã được dọn", !existsSync(site));
 
 // --- cổng phát hành: lệnh lỗi ---
-const fail1 = runGate(ROOT, [{ name: "giả-lỗi", args: ["-e", "process.exit(3)"] }, GATE[1]], quiet);
-check("runGate báo lỗi khi một lệnh exit != 0", fail1.length === 1 && /giả-lỗi/.test(fail1[0]), fail1);
 check("runGate qua khi mọi lệnh exit 0", runGate(ROOT, [{ name: "ok", args: ["-e", "0"] }], quiet).length === 0);
 const gateSite = mkdtempSync(join(tmpdir(), "tb-build-gate-"));
 try {

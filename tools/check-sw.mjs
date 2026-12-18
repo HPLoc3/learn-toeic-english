@@ -86,7 +86,7 @@ for (const u of units) {
   unitFiles.push(...walk("assets/img/" + u.id));
 }
 const expected = new Set([
-  "index.html", "unit.html", "review.html", "404.html", "manifest.webmanifest", "favicon.ico", "data/catalog.js",
+  "index.html", "unit.html", "review.html", "404.html", "privacy.html", "manifest.webmanifest", "favicon.ico", "data/catalog.js",
   ...walk("assets/css"), ...walk("assets/icons"),
   ...walk("assets/js"), // gồm anim-engine/rig/cast và mascot.js (dùng chung)
   ...unitFiles,

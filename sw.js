@@ -1,12 +1,12 @@
 /* sw.js - service worker của Tiếng Anh Mỗi Ngày.
  * Chỉ lưu file của chính trang này vào bộ nhớ đệm của trình duyệt để học được khi không có mạng.
- * Không gửi dữ liệu đi đâu, không đụng request khác nguồn, không đụng localStorage.
+ * Không gửi dữ liệu đi đâu, không đụng request khác nguồn hay /api/, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 72@f79ba5c03b3c9355
+// content-hash: 73@518ff7c3151cb6b9
 "use strict";
 
-var VERSION = "72";
+var VERSION = "73";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -121,6 +121,7 @@ var PRECACHE = [
   "assets/js/review.js",
   "assets/js/scene-fx.js",
   "assets/js/srs.js",
+  "assets/js/sync.js",
   "data/c01-anim.js",
   "data/c01.js",
   "data/c02-anim.js",
@@ -161,6 +162,7 @@ var PRECACHE = [
   "favicon.ico",
   "index.html",
   "manifest.webmanifest",
+  "privacy.html",
   "review.html",
   "unit.html"
 ];
@@ -174,6 +176,8 @@ var PAGES = {
   "unit.html": "unit.html",
   "review": "review.html",
   "review.html": "review.html",
+  "privacy": "privacy.html",
+  "privacy.html": "privacy.html",
   "404.html": "404.html"
 };
 
@@ -252,6 +256,14 @@ async function purgeOld() {
     } catch (e) { /* không chép được thì vẫn dọn cache cũ */ }
   }
   await Promise.all(old.map(function (k) { return caches.delete(k); }));
+  try {
+    var own = await caches.open(CACHE);
+    var kept = await own.keys();
+    for (var n = 0; n < kept.length; n++) {
+      var req = kept[n];
+      if (isApi(new URL(typeof req === "string" ? req : req.url))) await own.delete(req);
+    }
+  } catch (e) { /* không đọc được cache thì vẫn kích hoạt bản mới */ }
   if (self.clients && self.clients.claim) await self.clients.claim();
 }
 

@@ -36,4 +36,43 @@ h4.bk-h{font-size:.98rem}
 .bk-err{padding:10px 12px;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);border-radius:var(--radius-sm);font-weight:600}
 .bk-ok{padding:10px 12px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok);border-radius:var(--radius-sm);font-weight:600}
 .bk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#account-root .fold.bk {
+  padding: 0;
+  border: 2px solid var(--line-strong);
+  border-bottom: 4px solid var(--key-edge);
+  background: var(--card-2);
+}
+#account-root .fold.bk > summary {
+  margin: 0;
+  padding: 10px clamp(12px, 3vw, 20px);
+  font-weight: 800;
+}
+#account-root .bk-body {
+  padding: clamp(12px, 3vw, 20px);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+#account-root .bk-note { max-width: 72ch; }
+#account-root :is(.bk-mine, .bk-panel):empty { display: none; }
+#account-root a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+#account-root .bk-btn {
+  border-color: var(--pri);
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none;
+}
+#account-root .bk-go { border-color: var(--key-edge); }
+.play-home .site-header a.bk-header-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  text-decoration: none;
+}
 @media (prefers-reduced-motion:reduce){.bk-body *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

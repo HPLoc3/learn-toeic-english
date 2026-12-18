@@ -481,7 +481,7 @@
     }
 
     /* hoan tac */
-    var undo = el("button", { type: "button", class: "btn bk-btn", text: "Hoàn tác lần nhập gần nhất", hidden: true });
+    var undo = el("button", { type: "button", class: "btn bk-btn", text: "Khôi phục bản đã cất trước đó", hidden: true });
     /* hai buoc: xem thoi diem -> xac nhan. Truoc khi khoi phuc, ban hien tai duoc ghi vao .bak nen hoan tac duoc lai (khong mat du lieu). */
     var undoBox = el("div", { class: "bk-panel" });
     function readBak() {
@@ -528,7 +528,7 @@
     alt.addEventListener("toggle", function () { if (alt.open) fillExport(); });
 
     var body = el("div", { class: "bk-body" }, [
-      el("p", { class: "bk-note", text: "Tiến độ chỉ lưu trong trình duyệt này. Hãy sao lưu để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt. Tệp không chứa thông tin cá nhân." }),
+      el("p", { class: "bk-note", text: "Tiến độ được lưu trong trình duyệt này. Nếu không đăng nhập để đồng bộ, hãy sao lưu để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt. Tệp sao lưu có cả câu trả lời bạn đã nhập." }),
       mine,
       el("h3", { class: "bk-h", text: "Xuất" }),
       el("div", { class: "bk-row" }, [dl]),

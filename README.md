@@ -22,16 +22,16 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 
 ## Tiến độ học lưu ở đâu
 
-Tiến độ bài tập, thẻ đã thuộc, XP, chuỗi ngày học và tùy chọn giao diện lưu trong trình duyệt của người học (localStorage, khóa `tungbuoc.v1`). Trang không có tài khoản, cookie hay công cụ theo dõi. XP từ hoạt động lặp lại (trò chơi, ôn lại thẻ) được tính tối đa 60 XP mỗi ngày. Xóa dữ liệu trình duyệt hoặc đổi trình duyệt/thiết bị thì mất tiến độ nếu chưa sao lưu.
+Tiến độ bài tập, thẻ đã thuộc, XP, chuỗi ngày học và tùy chọn giao diện lưu trong trình duyệt của người học (localStorage, khóa `tungbuoc.v1`). Đăng nhập Google là tùy chọn. Khi đăng nhập, trang dùng cookie để giữ phiên và đồng bộ tiến độ giữa các thiết bị. Trang không dùng công cụ theo dõi. XP từ hoạt động lặp lại (trò chơi, ôn lại thẻ) được tính tối đa 60 XP mỗi ngày. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, bạn có thể lấy lại tiến độ từ bản sao lưu hoặc từ tài khoản đã đồng bộ. Xem [Quyền riêng tư](privacy.html) để biết cách trang dùng dữ liệu.
 
 ## Ôn tập và sao lưu
 
 - **Ôn tập thông minh** (`review.html`, `assets/js/srs.js`): thẻ từ vựng được lặp lại ngắt quãng theo 6 hộp; mỗi phiên tối đa 20 thẻ đến hạn của mọi bài đã mở.
-- **Sao lưu và khôi phục** (trang chủ, mục sao lưu): xuất tiến độ ra tệp JSON hoặc văn bản để dán, rồi nhập lại trên máy khác hoặc sau khi xóa dữ liệu. Khôi phục chỉ nhận các trường đã biết và hợp lệ; tệp sai định dạng bị từ chối nguyên tệp. Nên sao lưu định kỳ vì tiến độ chỉ nằm trên máy.
+- **Sao lưu và khôi phục** (trang chủ, mục sao lưu): xuất tiến độ ra tệp JSON hoặc văn bản để dán, rồi nhập lại trên máy khác hoặc sau khi xóa dữ liệu. Khôi phục chỉ nhận các trường đã biết và hợp lệ; tệp sai định dạng bị từ chối nguyên tệp. Nếu học không đăng nhập, nên sao lưu định kỳ vì tiến độ chỉ nằm trên máy.
 
 ## Học khi không có mạng (PWA)
 
-Trang là ứng dụng web cài được. Service worker (`sw.js`) **chỉ lưu các file của chính trang này** vào bộ nhớ đệm của trình duyệt để mở lại khi không có mạng; nó không gửi dữ liệu đi đâu, không gọi tên miền khác, không đọc hay ghi tiến độ học.
+Trang là ứng dụng web cài được. Service worker (`sw.js`) **chỉ lưu các file của chính trang này** vào bộ nhớ đệm của trình duyệt để mở lại khi không có mạng; nó không gửi dữ liệu đi đâu, không gọi tên miền khác, không đọc hay ghi tiến độ học và bỏ qua các yêu cầu đến `/api/`.
 
 - Khi cài, service worker lưu sẵn khung trang (HTML, CSS, JS dùng chung, `data/catalog.js`, icon) và toàn bộ bài đã mở (`available: true` trong `data/catalog.js`: dữ liệu, trò chơi, `data/<id>-anim.js` nếu có hoạt hình, hình minh họa), nên học và ôn tập được ngay khi không có mạng. Danh sách này nằm trong `PRECACHE` của `sw.js` và do `tools/check-sw.mjs` kiểm theo catalog. Khi đổi bản, mục đã lưu lúc chạy được chép sang bản mới trước khi xóa bản cũ.
 - Chỉ đăng ký trên https. Trên localhost mặc định **không** đăng ký (tránh dính cache khi biên soạn); thêm `?pwa=1` để thử. `?pwa=0` chỉ gỡ **tạm thời** service worker và xóa cache `tb-*` của lần đó; lần vào https bình thường sau đó sẽ đăng ký lại.
@@ -70,6 +70,17 @@ Thiết lập dự án trên Cloudflare Pages (kết nối kho Git):
 Chạy thử cục bộ: `node tools/build-dist.mjs`, rồi `cd dist` và `python -m http.server 8000`.
 
 Sau khi deploy, kiểm bằng `curl -I`: `/sw.js` có `Cache-Control: no-cache`, `/manifest.webmanifest` trả `Content-Type: application/manifest+json` (hoặc JSON), các trang có `X-Robots-Tag`. Kiểm thêm `/README.md` và `/tools/check-units.mjs` phải trả 404.
+
+### Bật đăng nhập Google và đồng bộ tiến độ
+
+Tính năng tùy chọn này dùng Pages Function tại `functions/api/[[path]].js` và cơ sở dữ liệu D1. Nếu thiếu cấu hình đăng nhập, trang ẩn mục đồng bộ và vẫn lưu tiến độ trong trình duyệt.
+
+1. Tạo cơ sở dữ liệu D1 và chạy lược đồ `db/schema.sql`. Nếu bật Hỏi Cam, chạy thêm `db/chat-schema.sql` trên cùng cơ sở dữ liệu.
+2. Gắn cơ sở dữ liệu vào dự án Cloudflare Pages với tên `DB`. Dùng cơ sở dữ liệu riêng nếu cần thử đăng nhập trong môi trường Preview.
+3. Tạo Google OAuth web client dùng phạm vi `openid`. Đăng ký đường dẫn `/api/auth/callback` cho mỗi tên miền dùng để đăng nhập. Google yêu cầu URI đầy đủ gồm cả giao thức và tên miền.
+4. Đặt `GOOGLE_CLIENT_ID` và lưu `GOOGLE_CLIENT_SECRET` dưới dạng secret trong cấu hình Cloudflare Pages của môi trường cần bật tính năng.
+5. Nếu dùng quy tắc giới hạn tần suất, áp dụng cho đường dẫn `/api/*` trên tên miền dùng để đăng nhập.
+6. Chạy `node tools/test-sync.mjs` bằng Node từ 22.5 trở lên để kiểm tra cục bộ với Google và D1 giả.
 
 ## Soạn bài giao tiếp
 

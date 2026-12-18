@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Tiếng Anh Mỗi Ngày: học tiếng Anh giao tiếp qua các tình huống hằng ngày, vài phút mỗi ngày, ngay trên trình duyệt.">
+<meta name="description" content="Tiếng Anh Mỗi Ngày: học tiếng Anh giao tiếp qua các tình huống hằng ngày, vài phút mỗi ngày, ngay trên trình duyệt. Đăng nhập là tùy chọn để đồng bộ tiến độ.">
 <meta name="theme-color" content="#153e34">
 <meta name="apple-mobile-web-app-title" content="Tiếng Anh Mỗi Ngày">
 <meta property="og:title" content="Tiếng Anh Mỗi Ngày | Học tiếng Anh giao tiếp">
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/css/coach.css">
 <link rel="stylesheet" href="assets/css/chat.css">
 <link rel="stylesheet" href="assets/css/home-extra.css">
+<link rel="stylesheet" href="assets/css/backup.css">
 <script>(function(){try{var o=JSON.parse(localStorage.getItem("tungbuoc.v1"));var p=o&&o.prefs;if(!p)return;if(p.theme==="light"||p.theme==="dark")document.documentElement.setAttribute("data-theme",p.theme);if(p.mascot===0||p.mascot===false)document.documentElement.setAttribute("data-cam-hidden","");}catch(e){}})();</script>
 </head>
 <body>
@@ -33,6 +34,7 @@
         <p class="muted-on-dark">Học từng bài một, mỗi ngày một chút</p>
         <p class="hero-pitch">Học tiếng Anh giao tiếp qua các tình huống hằng ngày, vài phút mỗi ngày.</p>
         <a id="start-cta" class="btn-start" href="unit.html?u=c01">Bắt đầu Bài 1 →</a>
+        <a id="account-link" class="btn bk-btn bk-header-link" href="#account-root" hidden>Đăng nhập &amp; đồng bộ</a>
       </div>
       <div class="hero-art">
         <svg class="hero-svg" viewBox="0 0 400 150" fill="none" aria-hidden="true" focusable="false">
@@ -90,7 +92,7 @@
         <dl class="privacy-facts">
           <div>
             <dt>Tiến độ và theo dõi</dt>
-            <dd>Tiến độ học lưu trong trình duyệt của bạn. Trang không dùng cookie hay công cụ theo dõi.</dd>
+            <dd>Tiến độ học lưu trong trình duyệt của bạn. Đăng nhập Google là tùy chọn. Khi bạn đăng nhập, tiến độ được đồng bộ giữa các thiết bị. Trang không dùng công cụ theo dõi.</dd>
           </div>
           <div>
             <dt>Dữ liệu gửi khi hỏi Cam</dt>
@@ -112,10 +114,13 @@
         <div id="pwa-root"></div>
       </section>
     </div>
+    <div id="account-root"></div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <p>Cookie chỉ dùng khi bạn chọn đăng nhập Google để đồng bộ tiến độ.</p>
+    <p><a href="privacy.html">Quyền riêng tư</a></p>
   </div>
 </footer>
 <script src="data/catalog.js"></script>
@@ -128,6 +133,7 @@
 <script defer src="assets/js/chat.js"></script>
 <script defer src="assets/js/coach.js"></script>
 <script defer src="assets/js/backup.js"></script>
+<script defer src="assets/js/sync.js"></script>
 <script defer src="assets/js/pwa.js"></script>
 </body>
 </html>

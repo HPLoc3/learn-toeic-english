@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 
 const facts = [
   "Tiến độ học lưu trong trình duyệt của bạn.",
-  "Trang không dùng cookie hay công cụ theo dõi.",
+  "Đăng nhập Google là tùy chọn.",
+  "Khi bạn đăng nhập, tiến độ được đồng bộ giữa các thiết bị.",
+  "Trang không dùng công cụ theo dõi.",
   "Khi bạn hỏi Cam, câu hỏi và vài lượt trò chuyện gần nhất được gửi đến AI của Cloudflare.",
   "Nếu hỏi về bài tập, nội dung câu đã chấm, câu trả lời của bạn và lời giải cũng được gửi.",
   "Cam không gửi tiến độ hay gợi ý học.",
@@ -35,10 +37,21 @@ for (const page of pages) {
     assert.equal(text.split(fact).length - 1, 1, `${page}: expected one copy of "${fact}"`);
   }
   assert.doesNotMatch(text, /\bETS\b/i, page + ": remove the old trademark disclaimer");
+  assert.doesNotMatch(text, /\bTOEIC\b/i, page + ": remove the old brand");
+  const cookie = "Cookie chỉ dùng khi bạn chọn đăng nhập Google để đồng bộ tiến độ.";
+  assert.ok(plainText(footer).includes(cookie), page + ": missing cookie notice");
+  assert.equal(text.split(cookie).length - 1, 1, page + ": expected one cookie notice");
+  assert.ok(footer.includes('<a href="' + (page === "404.html" ? "/" : "") + 'privacy.html">Quyền riêng tư</a>'), page + ": missing privacy link");
   assert.ok(html.includes('<meta name="robots" content="noindex,nofollow">'), `${page}: missing noindex`);
   if (home) {
     assert.ok(html.includes('<p id="contact" hidden></p>'), "index.html: keep contact empty and hidden");
     assert.ok(html.includes('<div id="pwa-root"></div>'), "index.html: missing PWA mount");
   }
 }
-console.log("Privacy: all seven statements appear once on each of the four pages.");
+const policy = readFileSync(new URL("../privacy.html", import.meta.url), "utf8");
+assert.match(policy, /Quyền riêng tư \| Tiếng Anh Mỗi Ngày/);
+assert.doesNotMatch(plainText(policy), /\b(?:TOEIC|ETS)\b/i);
+for (const fact of ["openid", "sub", "__Host-tbo", "__Host-tbs", ...facts.slice(4)]) {
+  assert.ok(plainText(policy).includes(fact), "privacy.html: " + fact);
+}
+console.log("Privacy: checked the four public pages and the full policy.");

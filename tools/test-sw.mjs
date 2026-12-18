@@ -88,7 +88,7 @@ const okFetch = (url) => {
 // ---------- 1. cài đặt ----------
 {
   const t = loadSw(okFetch);
-  check("PRECACHE có 4 trang HTML", ["index.html", "unit.html", "review.html", "404.html"].every((f) => t.PRECACHE.includes(f)));
+  check("PRECACHE có các trang HTML, gồm Quyền riêng tư", ["index.html", "unit.html", "review.html", "404.html", "privacy.html"].every((f) => t.PRECACHE.includes(f)));
   {
     const sb = { window: {} };
     vm.runInNewContext(readFileSync(join(ROOT, "data/catalog.js"), "utf8"), sb);
@@ -180,13 +180,13 @@ async function installed(fetchImpl) {
 
 {
   const t = await installed();
-  for (const req of [t.nav("/api/chat"), t.sub("/api/chat?status=1"), t.sub("/api/test.png")]) {
+  for (const req of [t.nav("/api"), t.nav("/api/auth/login"), t.nav("/api/chat"), t.sub("/api/chat?status=1"), t.sub("/api/test.png")]) {
     check("service worker bỏ qua " + req.url, !(await t.fire("fetch", req)).responded);
   }
 }
 {
   const t = await installed();
-  const cases = [["/", "/index.html"], ["/unit", "/unit.html"], ["/unit.html?u=c01", "/unit.html"], ["/review", "/review.html"], ["/review.html", "/review.html"], ["/index.html", "/index.html"]];
+  const cases = [["/", "/index.html"], ["/unit", "/unit.html"], ["/unit.html?u=c01", "/unit.html"], ["/review", "/review.html"], ["/review.html", "/review.html"], ["/privacy", "/privacy.html"], ["/privacy.html", "/privacy.html"], ["/index.html", "/index.html"]];
   for (const [path, key] of cases) {
     t.caches.stores.get(CN).clear();
     const r = await t.fire("fetch", t.nav(path));

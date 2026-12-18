@@ -135,6 +135,10 @@
   function reload(quiet) {
     var fresh = readStored();
     if (!fresh) return false;
+    /* Giữ tham chiếu bài đang mở khi tab khác ghi bản chưa có bài đó. */
+    Object.keys(state.units).forEach(function (id) {
+      if (!Object.prototype.hasOwnProperty.call(fresh.units, id)) fresh.units[id] = ensureUnit({});
+    });
     syncInto(state, fresh);
     if (!quiet) {
       applyTheme();
@@ -159,6 +163,7 @@
     try { window.localStorage.setItem(KEY, JSON.stringify(state)); ok = true; }
     catch (e) { announceSaveFail(); }
     emit("bs:progress");
+    if (ok) emit("bs:save", null);
     return ok;
   }
   function unit(id) {

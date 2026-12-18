@@ -7,4 +7,7 @@ TIẾNG ANH MỖI NGÀY
 4. Vào Ôn tập để luyện lại các thẻ đến hạn. Tiến độ, XP và chuỗi ngày lưu trên trình duyệt. Bạn có thể xuất hoặc nhập tệp sao lưu ở trang chủ.
 5. Khi Hỏi Cam được bật, bạn có thể nhờ Cam giải thích, sửa câu hoặc đóng vai hội thoại ngắn. Hỏi Cam cần mạng. Gợi ý học vẫn dùng được ngoại tuyến.
 6. Dùng nút Cài ứng dụng hoặc menu trình duyệt để cài PWA. Trên localhost, mở ?pwa=1 để thử lưu trang và các bài đã mở cho lần học ngoại tuyến.
+   Service worker bỏ qua các đường dẫn /api/.
 7. Trước khi phát hành, chạy node tools/check-units.mjs --release và node tools/check-sw.mjs. Lệnh node tools/build-dist.mjs kiểm lại hai bước này và đóng gói website. Xem README.md để biết cách cập nhật phiên bản bộ nhớ đệm.
+8. Đăng nhập Google là tùy chọn. Trong mục Về trang này, chọn Đăng nhập để đồng bộ tiến độ giữa các thiết bị. Xem privacy.html để biết cách trang dùng dữ liệu và cookie khi đồng bộ hoặc khi bạn hỏi Cam.
+9. Để bật đăng nhập, chạy db/schema.sql trên D1, gắn binding DB và thiết lập GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET trong Cloudflare Pages. Đăng ký đường dẫn /api/auth/callback với Google OAuth. Xem mục Bật đăng nhập Google và đồng bộ tiến độ trong README.md.
