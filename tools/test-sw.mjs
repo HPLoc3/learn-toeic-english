@@ -89,6 +89,7 @@ const okFetch = (url) => {
 {
   const t = loadSw(okFetch);
   check("PRECACHE có các trang HTML, gồm Quyền riêng tư", ["index.html", "unit.html", "review.html", "404.html", "privacy.html"].every((f) => t.PRECACHE.includes(f)));
+  check("PRECACHE có mã tab Luyện nói", t.PRECACHE.includes("assets/js/speak.js"));
   {
     const sb = { window: {} };
     vm.runInNewContext(readFileSync(join(ROOT, "data/catalog.js"), "utf8"), sb);

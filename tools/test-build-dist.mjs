@@ -27,7 +27,7 @@ function gitFixture(root, ...args) {
 }
 
 // --- allowlist (hàm thuần) ---
-for (const f of ["index.html", "unit.html", "review.html", "404.html", "privacy.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
+for (const f of ["index.html", "unit.html", "review.html", "404.html", "privacy.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/js/speak.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
   check("allowlist nhận " + f, isSiteFile(f));
 }
 for (const f of ["README.md", "CREDITS-IMAGES.md", "HUONG-DAN.txt", ".gitignore", ".gitattributes", ".nojekyll", ".claude/settings.json", "tools/check-units.mjs", "tools/templates/x.js", "assets/notes.md", "data/a.txt", "dist/index.html", "../x.html", "/etc/x.html"]) {
@@ -45,10 +45,12 @@ try {
   for (const f of new Set([...tracked, ...precache])) copyFixtureFile(site, f);
   gitFixture(site, "init", "--quiet");
   gitFixture(site, "add", "--force", "--", ...tracked);
-  // Hash chờ phát hành phải chặn build. Chỉ cập nhật bản sao tạm để tiếp tục kiểm build thật.
-  if (/^\/\/ content-hash: \d+@0{16}$/m.test(swSource)) {
+  // Hash chờ phát hành hoặc đã cũ phải chặn build. Chỉ cập nhật bản sao tạm.
+  const cacheErrors = runGate(site, [GATE[1]], quiet);
+  const staleHash = /Nội dung file precache đã đổi \(hash|sw\.js ghi \S+ nhưng hiện là \S+: chạy node tools\/check-sw\.mjs --write/;
+  if (/^\/\/ content-hash: \d+@0{16}$/m.test(swSource) || cacheErrors.some((e) => staleHash.test(e))) {
     const pending = build(site, { log: quiet });
-    check("build chặn hash precache chờ phát hành", !pending.ok && !existsSync(dist) &&
+    check("build chặn hash precache chờ phát hành hoặc đã cũ", !pending.ok && !existsSync(dist) &&
       pending.errors.some((e) => /check-sw.+thất bại[\s\S]*hash/.test(e)), pending.errors);
     const refresh = { ...GATE[1], args: [...GATE[1].args, "--bump"] };
     const errors = runGate(site, [refresh], quiet);
@@ -69,6 +71,9 @@ try {
     const files = walkFiles(dist);
     const set = new Set(files);
     check("dist có các trang gốc", ["index.html", "unit.html", "review.html", "404.html", "privacy.html"].every((f) => set.has(f)));
+    const unitHtml = readFileSync(join(dist, "unit.html"), "utf8");
+    check("dist có mã và panel của tab Luyện nói", set.has("assets/js/speak.js") &&
+      localRefs(unitHtml).includes("assets/js/speak.js") && /<section\b[^>]*\bid="panel-speak"[^>]*\baria-labelledby="tab-speak"/.test(unitHtml));
     check("dist có _headers, sw.js, manifest, favicon", ["_headers", "sw.js", "manifest.webmanifest", "favicon.ico"].every((f) => set.has(f)));
     check("dist có ảnh ghép lớp và dữ liệu", ["assets/img/talk/bg-cafe.webp", "assets/img/talk/bg-park.webp",
       "assets/img/talk/bg-shop.webp", "assets/img/talk/nam-v2.webp",

@@ -54,4 +54,13 @@ assert.doesNotMatch(plainText(policy), /\b(?:TOEIC|ETS)\b/i);
 for (const fact of ["openid", "sub", "__Host-tbo", "__Host-tbs", ...facts.slice(4)]) {
   assert.ok(plainText(policy).includes(fact), "privacy.html: " + fact);
 }
+const speak = policy.match(/<h2>Luyện nói<\/h2>([\s\S]*?)(?=<h2>)/)?.[1];
+assert.ok(speak, "privacy.html: missing Luyện nói section");
+for (const fact of [
+  "Trang chỉ giữ bản ghi âm trong bộ nhớ của trang đang mở để bạn nghe lại.",
+  "Bản ghi mất khi bạn đóng hoặc tải lại trang.",
+  "Khi chấm từng từ, Chrome (kể cả trên Android) có thể gửi âm thanh đến Google để nhận dạng giọng nói.",
+]) {
+  assert.ok(plainText(speak).includes(fact), "privacy.html: " + fact);
+}
 console.log("Privacy: checked the four public pages and the full policy.");

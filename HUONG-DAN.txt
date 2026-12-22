@@ -4,6 +4,7 @@ TIẾNG ANH MỖI NGÀY
 2. Chọn Bắt đầu Bài 1 để học chào hỏi và làm quen cùng Mai và Nam. Mục lục có 36 bài trong bốn chặng. Chặng 1 và 2 đã mở 18 bài. Các bài ở chặng sau mang nhãn Sắp có. Khung bài 1–18 tham khảo khoá Let's Learn English - Level 1 của VOA Learning English (learningenglish.voanews.com). Trang không liên kết với VOA.
    Hai ảnh nền assets/img/talk/bg-park.webp và assets/img/talk/bg-shop.webp được tạo bằng công cụ AI.
 3. Xem mẫu câu ở tab Bài học. Mở tab Hoạt hình ở mỗi bài đã mở để nghe hoặc đóng vai hội thoại. Tab Bài tập có nghe hỏi đáp, nghe hội thoại và điền từ.
+   Trong tab Luyện nói, bạn có thể ghi âm khi đọc theo câu mẫu, nghe lại giọng mình và xem kết quả chấm từng từ khi Chrome (kể cả trên Android) hỗ trợ nhận dạng giọng nói. Trang chỉ giữ bản ghi âm tạm thời để nghe lại, còn Chrome có thể gửi âm thanh đến Google để nhận dạng.
 4. Vào Ôn tập để luyện lại các thẻ đến hạn. Tiến độ, XP và chuỗi ngày lưu trên trình duyệt. Bạn có thể xuất hoặc nhập tệp sao lưu ở trang chủ.
 5. Khi Hỏi Cam được bật, bạn có thể nhờ Cam giải thích, sửa câu hoặc đóng vai hội thoại ngắn. Hỏi Cam cần mạng. Gợi ý học vẫn dùng được ngoại tuyến.
 6. Dùng nút Cài ứng dụng hoặc menu trình duyệt để cài PWA. Trên localhost, mở ?pwa=1 để thử lưu trang và các bài đã mở cho lần học ngoại tuyến.

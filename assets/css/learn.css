@@ -640,3 +640,19 @@
   .talk .btn { transition: none; }
   .talk .btn:active { transform: none; }
 }
+
+/* Tab Luyện nói */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sp-list{list-style:none;padding:0}
+.sp-group h3{margin:18px 0 6px}
+.sp-card{padding:12px 4px;border-top:1px solid var(--line,#d9dee7)}
+.sp-en{font-size:1.1rem;margin:0 0 2px}
+.sp-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sp-card .btn{min-height:44px;min-width:44px}
+.sp-rec.sp-on{background:var(--bad,#b42318);border-color:var(--bad,#b42318);color:#fff}
+.sp-best{display:block;font-size:.9rem;color:var(--muted,#5b6475)}
+.sp-score{font-weight:700;margin:6px 0}
+.sp-ok{color:var(--ok,#177245)}
+.sp-low{color:var(--warn-ink,#8a4b00)}
+.sp-miss{text-decoration:underline wavy;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sp-rec{transition:none}}
