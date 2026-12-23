@@ -661,3 +661,16 @@
 .wr-vi{display:block;font-weight:600;margin-bottom:8px}
 .wr-input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;font:inherit;border:1px solid var(--line,#d9dee7);border-radius:10px;background:var(--card,#fff);color:inherit}
 .wr-hint{font-family:ui-monospace,monospace;letter-spacing:.04em}
+
+/* Nhap vai */
+.rp-roles{gap:10px;flex-wrap:wrap}
+.rp-sub{font-weight:400;opacity:.85}
+.rp-head{justify-content:space-between;align-items:center;margin:8px 0}
+.rp-log{list-style:none;margin:8px 0;padding:8px 14px;max-height:46vh;overflow:auto}
+.rp-line{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line,#d9dee7)}
+.rp-line:first-child{border-top:0}
+.rp-who{font-size:.8rem;font-weight:700;opacity:.75}
+.rp-me .rp-who{color:var(--primary,#2556c4)}
+.rp-mark{font-size:.9rem}
+.rp-cur{margin:12px 0}
+.rp-end{margin-top:12px}

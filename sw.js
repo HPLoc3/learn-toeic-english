@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn hay /api/, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 79@125c8d0455c0e354
+// content-hash: 80@88751c0831c3d4a1
 "use strict";
 
-var VERSION = "79";
+var VERSION = "80";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -127,6 +127,7 @@ var PRECACHE = [
   "assets/js/scene-fx.js",
   "assets/js/speak.js",
   "assets/js/write.js",
+  "assets/js/roleplay.js",
   "assets/js/srs.js",
   "assets/js/sync.js",
   "data/c01-anim.js",
