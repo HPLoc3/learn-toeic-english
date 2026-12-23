@@ -141,3 +141,25 @@ h1, h2, h3, .playground h1, .playground h2, .playground h3 { font-family: var(--
 .play-unit .tab[aria-selected="true"] { background: transparent; color: var(--pri); border-bottom-color: var(--pri); }
 .play-unit .site-header .back { border: 0; border-bottom-width: 0; background: transparent; padding-inline: 0; font-weight: 700; color: var(--pri); }
 .play-unit .site-header .badge { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+/* the canh "Hoc tiep" tren trang chu: nen quan + Nam, Mai, tieu de serif, mot nut chinh */
+.play-home .site-header a.btn-start { display: none; }
+.resume { margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+.resume[hidden] { display: none; }
+.resume-scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card-2); }
+.resume-scene img { position: absolute; display: block; }
+.rs-bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rs-nam, .rs-mai { bottom: 0; height: 84%; width: auto; filter: drop-shadow(0 2px 3px rgb(44 33 27 / .25)); }
+.rs-nam { left: 26%; }
+.rs-mai { right: 26%; transform: scaleX(-1); }
+.resume-body { padding: 14px 16px 16px; }
+.resume-eyebrow { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pri); }
+.resume-title { margin: 2px 0 4px; font-size: clamp(1.3rem, 5vw, 1.8rem); line-height: 1.2; }
+.resume-meta { margin: 0 0 12px; color: var(--muted); }
+.resume-go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: var(--pri); color: var(--pri-ink); border-radius: 10px; font-weight: 700; text-decoration: none; }
+.resume-go:hover { background: var(--pri-hover); }
+@media (min-width: 720px) {
+  .resume { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .resume-scene { aspect-ratio: auto; min-height: 260px; }
+  .resume-body { align-self: center; padding: 24px; }
+}

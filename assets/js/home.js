@@ -114,6 +114,48 @@
     });
 
     cta(cat);
+    heroCard(cat);
+  }
+
+
+  /* the canh lon "Hoc tiep": nen quan + Nam, Mai (anh co san trong assets/img/talk), chon bai dang do hoac bai dau chua xong */
+  var HERO_BG = { c01: "cafe", c02: "terrace", c03: "cafe", c04: "corner", c05: "livingroom", c06: "lobby", c07: "office", c08: "breakroom",
+    c09: "street", c10: "street", c11: "street", c12: "cafe", c13: "cafe", c14: "shop", c15: "park", c16: "cafe", c17: "terrace", c18: "office" };
+
+  function pickNext(cat) {
+    var first = null, firstAny = null;
+    cat.parts.forEach(function (p) {
+      (p.units || []).forEach(function (un) {
+        if (!un.available) return;
+        if (!firstAny) firstAny = un;
+        if (!first && BS.unitProgress(un.id).pct < 100) first = un;
+      });
+    });
+    return first || firstAny;
+  }
+
+  function heroCard(cat) {
+    var box = document.getElementById("resume-card");
+    if (!box) return;
+    box.textContent = "";
+    var un = loaded ? pickNext(cat) : null;
+    if (!un) { box.hidden = true; return; }
+    var pr = BS.unitProgress(un.id);
+    var bg = HERO_BG[un.id] || "cafe";
+    var scene = el("div", { class: "resume-scene", "aria-hidden": "true" }, [
+      el("img", { class: "rs-bg", src: "assets/img/talk/bg-" + bg + ".webp", alt: "", width: 1280, height: 720, decoding: "async" }),
+      el("img", { class: "rs-nam", src: "assets/img/talk/nam-v2.webp", alt: "", width: 213, height: 722, decoding: "async" }),
+      el("img", { class: "rs-mai", src: "assets/img/talk/mai-v2.webp", alt: "", width: 213, height: 722, decoding: "async" })
+    ]);
+    var started = pr.pct > 0;
+    box.hidden = false;
+    box.appendChild(scene);
+    box.appendChild(el("div", { class: "resume-body" }, [
+      el("p", { class: "resume-eyebrow", text: (started ? "Học tiếp" : "Bắt đầu") + " · Bài " + un.no }),
+      el("h2", { class: "resume-title", text: un.title_vi || ("Bài " + un.no) }),
+      el("p", { class: "resume-meta", text: started ? "Đã xong " + pr.pct + "%, còn " + (pr.total - pr.done) + " mục" : pr.total + " mục, mất vài phút" }),
+      el("a", { class: "resume-go", href: "unit.html?u=" + encodeURIComponent(un.id), text: started ? "Học tiếp" : "Bắt đầu học" })
+    ]));
   }
 
   /* nut bat dau: unit dau tien da mo; co tien do thi doi thanh "Tiep tuc" */
