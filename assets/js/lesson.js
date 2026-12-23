@@ -69,6 +69,7 @@
     { id: "vocab", label: "Từ vựng" },
     { id: "listen", label: "Luyện nghe" },
     { id: "speak", label: "Luyện nói" },
+    { id: "write", label: "Luyện viết" },
     { id: "quiz", label: "Bài tập" },
     { id: "game", label: "Trò chơi" },
     { id: "lab", label: "Thử mới" }

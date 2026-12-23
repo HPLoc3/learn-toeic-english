@@ -27,7 +27,7 @@ function gitFixture(root, ...args) {
 }
 
 // --- allowlist (hàm thuần) ---
-for (const f of ["index.html", "unit.html", "review.html", "404.html", "privacy.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/js/speak.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
+for (const f of ["index.html", "unit.html", "review.html", "404.html", "privacy.html", "_headers", "_redirects", "sw.js", "manifest.webmanifest", "favicon.ico", "assets/js/core.js", "assets/js/speak.js", "assets/js/write.js", "assets/img-hd/l01/x.webp", "data/catalog.js"]) {
   check("allowlist nhận " + f, isSiteFile(f));
 }
 for (const f of ["README.md", "CREDITS-IMAGES.md", "HUONG-DAN.txt", ".gitignore", ".gitattributes", ".nojekyll", ".claude/settings.json", "tools/check-units.mjs", "tools/templates/x.js", "assets/notes.md", "data/a.txt", "dist/index.html", "../x.html", "/etc/x.html"]) {

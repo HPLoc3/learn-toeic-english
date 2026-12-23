@@ -656,3 +656,8 @@
 .sp-low{color:var(--warn-ink,#8a4b00)}
 .sp-miss{text-decoration:underline wavy;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.sp-rec{transition:none}}
+.wr-list{list-style:none;padding:0}
+.wr-card{padding:12px 4px;border-top:1px solid var(--line,#d9dee7)}
+.wr-vi{display:block;font-weight:600;margin-bottom:8px}
+.wr-input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;font:inherit;border:1px solid var(--line,#d9dee7);border-radius:10px;background:var(--card,#fff);color:inherit}
+.wr-hint{font-family:ui-monospace,monospace;letter-spacing:.04em}
