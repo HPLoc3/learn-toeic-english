@@ -54,6 +54,7 @@ for (const u of units) {
   if (u.available !== true) continue;
   unitFiles.push("data/" + u.id + ".js");
   if (u.game === true) unitFiles.push("data/" + u.id + "-game.js");
+  if (/^c\d\d$/.test(u.id)) unitFiles.push("data/" + u.id + "-read.js");
   if (u.anim === true) {
     const file = "data/" + u.id + "-anim.js";
     unitFiles.push(file);

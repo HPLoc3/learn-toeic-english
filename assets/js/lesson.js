@@ -70,6 +70,7 @@
     { id: "listen", label: "Luyện nghe" },
     { id: "speak", label: "Luyện nói" },
     { id: "write", label: "Luyện viết" },
+    { id: "reading", label: "Đọc hiểu" },
     { id: "role", label: "Nhập vai" },
     { id: "quiz", label: "Bài tập" },
     { id: "game", label: "Trò chơi" },
@@ -206,6 +207,7 @@
     var TABS = ALL_TABS.filter(function (t) {
       if (t.id === "anim") return entry.anim === true;
       if (t.id === "role") return entry.anim === true;
+      if (t.id === "reading") return /^c\d\d$/.test(id);
       if (t.id === "game") return !!entry.game;
       if (t.id === "lab") return entry.lab === true;
       return true;

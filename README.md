@@ -14,10 +14,11 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 
 - `index.html`: trang chủ (nút bắt đầu, lộ trình, giới thiệu). `404.html`: trang báo lỗi cho máy chủ hỗ trợ trang 404 tùy chỉnh. Lưu ý: `404.html` dùng đường dẫn gốc (`/assets/...`, `/`), giả định trang được phục vụ ở gốc tên miền; nếu đặt ở thư mục con thì phải đổi các đường dẫn đó.
 - `review.html`: ôn tập. `sw.js`, `manifest.webmanifest`, `assets/icons/`, `_headers`: PWA và cấu hình Cloudflare Pages.
-- `unit.html?u=c01` mở Bài 1. Cả 18 bài đã mở đều có các tab Bài học, Hoạt hình, Từ vựng, Luyện nghe, Luyện nói, Luyện viết, Nhập vai và Bài tập.
+- `unit.html?u=c01` mở Bài 1. Cả 18 bài đã mở đều có các tab Bài học, Hoạt hình, Từ vựng, Luyện nghe, Luyện nói, Luyện viết, Nhập vai, Đọc hiểu và Bài tập.
 - Tab **Luyện nói** cho bạn ghi âm khi đọc theo câu mẫu, nghe lại giọng mình và xem kết quả chấm từng từ khi Chrome (kể cả trên Android) hỗ trợ nhận dạng giọng nói. Trang chỉ giữ bản ghi âm tạm thời để nghe lại, còn Chrome có thể gửi âm thanh đến Google để nhận dạng.
 - Tab **Luyện viết** cho bạn đọc nghĩa tiếng Việt rồi gõ câu tiếng Anh, so với câu mẫu từng từ (không phân biệt hoa thường, dấu câu). Có gợi ý chữ cái đầu và xem đáp án. Câu bạn gõ không được lưu, chỉ lưu điểm tốt nhất.
 - Tab **Nhập vai** (bài nào có hoạt hình): chọn một nhân vật trong hội thoại, người kia tự đọc, đến lượt bạn thì gõ câu tiếng Anh theo nghĩa tiếng Việt. Câu gõ không được lưu, chỉ lưu điểm tốt nhất mỗi câu.
+- Tab **Đọc hiểu** (Bài 1 đến 18): một bài đọc ngắn kèm 3 câu hỏi chọn A, B hoặc C, có nghĩa tiếng Việt (ẩn mặc định) và lời giải thích. Lưu lựa chọn gần nhất của mỗi câu.
 - `data/catalog.js` khai báo các chặng và bài học. Bài có `available: true` xuất hiện dưới dạng liên kết. Các bài còn lại có nhãn **Sắp có**.
 - `data/c01.js` đến `data/c18.js` chứa nội dung 18 bài. Các tệp `data/c01-anim.js` đến `data/c18-anim.js` chứa hội thoại hoạt hình tương ứng. Trình nạp `assets/js/loader.js` lấy dữ liệu theo bài đang mở.
 - Hai ảnh nền `assets/img/talk/bg-park.webp` và `assets/img/talk/bg-shop.webp` được tạo bằng công cụ AI.

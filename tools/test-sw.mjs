@@ -100,6 +100,7 @@ const okFetch = (url) => {
       need.push("data/" + u.id + ".js");
       if (u.game === true) need.push("data/" + u.id + "-game.js");
       if (u.anim === true) need.push("data/" + u.id + "-anim.js");
+      if (/^c\d\d$/.test(u.id)) need.push("data/" + u.id + "-read.js");
       if (u.lab === true) need.push("data/" + u.id + "-lab.js");
       const walkImg = (rel) => { for (const e of readdirSync(join(ROOT, rel), { withFileTypes: true })) { if (e.isDirectory()) walkImg(rel + "/" + e.name); else need.push(rel + "/" + e.name); } };
       if (existsSync(join(ROOT, "assets/img/" + u.id))) walkImg("assets/img/" + u.id);
@@ -116,7 +117,7 @@ const okFetch = (url) => {
       JSON.stringify(t.PRECACHE.filter((f) => f.startsWith("assets/img/")).sort()) === JSON.stringify(talkImages) &&
       !t.PRECACHE.some((f) => f.startsWith("assets/img-hd/")));
     const stageData = Array.from({ length: 18 }, (_, i) => "data/c" + String(i + 1).padStart(2, "0"))
-      .flatMap((base) => [base + "-anim.js", base + ".js"]);
+      .flatMap((base) => [base + "-anim.js", base + "-read.js", base + ".js"]);
     check("PRECACHE chỉ chứa dữ liệu catalog và chặng 1 và 2",
       t.PRECACHE.filter((f) => f.startsWith("data/")).sort().join() === [...stageData, "data/catalog.js"].join());
   }

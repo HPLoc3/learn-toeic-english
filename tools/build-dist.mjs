@@ -88,7 +88,7 @@ export function unavailableIds(root = ROOT) {
 }
 // data/<id>.js, data/<id>-game.js, data/<id>-anim.js của unit chưa mở không được phát hành (nội dung nháp/chưa kiểm).
 export function isUnreleasedData(rel, ids) {
-  const m = /^data\/([a-z0-9-]+?)(?:-(?:game|anim|lab))?\.js$/.exec(rel);
+  const m = /^data\/([a-z0-9-]+?)(?:-(?:game|anim|lab|read))?\.js$/.exec(rel);
   return !!m && ids.includes(m[1]);
 }
 
