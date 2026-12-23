@@ -1,5 +1,9 @@
 /* theme-cam.css - giao dien "Chuyen nha Cam": giay kem, muc nau, cam dat. Nap SAU cac css khac de ghi de token va vai thanh phan.
- * Chu: Lora (tieu de) + Be Vietnam Pro (noi dung) neu da tu luu WOFF2 trong assets/fonts, neu khong thi dung font he thong. */
+ * Chu: Lora (tieu de) + Be Vietnam Pro (noi dung), tu luu WOFF2 trong assets/fonts (giay phep SIL OFL 1.1, xem OFL-*.txt). */
+@font-face{font-family:"Lora";src:url("../fonts/Lora-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("../fonts/BeVietnamPro-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("../fonts/BeVietnamPro-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("../fonts/BeVietnamPro-700.woff2") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
 :root {
   --font-head: "Lora", Cambria, "Noto Serif", Georgia, serif;
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
