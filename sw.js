@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn hay /api/, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 75@1d8c4d3ce5b32cb5
+// content-hash: 76@5cdbb94ed344a080
 "use strict";
 
-var VERSION = "75";
+var VERSION = "76";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -31,6 +31,7 @@ var PRECACHE = [
   "assets/css/pwa.css",
   "assets/css/review.css",
   "assets/css/site.css",
+  "assets/css/theme-cam.css",
   "assets/icons/apple-touch-icon.png",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
