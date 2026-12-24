@@ -3,10 +3,10 @@
  * Không gửi dữ liệu đi đâu, không đụng request khác nguồn hay /api/, không đụng localStorage.
  * Mỗi lần deploy có file precache đổi: sửa VERSION rồi chạy `node tools/check-sw.mjs --write`.
  */
-// content-hash: 81@1eb404022e365ad2
+// content-hash: 82@68b0d8bb341d6496
 "use strict";
 
-var VERSION = "81";
+var VERSION = "82";
 var PREFIX = "tb-";
 var CACHE = PREFIX + VERSION;
 var NAV_TIMEOUT = 3000;
@@ -112,6 +112,7 @@ var PRECACHE = [
   "assets/js/fx.js",
   "assets/js/game.js",
   "assets/js/home.js",
+  "assets/js/skills.js",
   "assets/js/lab-build.js",
   "assets/js/lab-teach.js",
   "assets/js/lab-trap.js",

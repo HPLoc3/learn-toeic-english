@@ -115,6 +115,7 @@
 
     cta(cat);
     heroCard(cat);
+    if (loaded && typeof BS.renderSkills === "function") BS.renderSkills(document.getElementById("skills-card"), cat);
   }
 
 

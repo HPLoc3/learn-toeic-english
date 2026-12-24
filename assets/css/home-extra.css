@@ -75,3 +75,15 @@
 .play-privacy article h2:first-child { margin-top: 0; }
 .play-privacy article ul { padding-inline-start: 1.4em; }
 .play-privacy article li + li { margin-top: .4em; }
+
+/* Ky nang tren trang chu */
+.skills{margin:12px 0}
+.sk-rows{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
+.sk-row{display:grid;grid-template-columns:3.2rem 1fr 4.2rem;gap:10px;align-items:center}
+.sk-name{font-weight:700}
+.sk-num{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.sk-note{font-size:.85rem}
+.sk-scroll{overflow-x:auto}
+.sk-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+.sk-table th,.sk-table td{padding:6px 8px;text-align:center;border-top:1px solid var(--line,#d9dee7)}
+.sk-table th:first-child{text-align:left}

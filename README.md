@@ -19,6 +19,7 @@ Mở `http://localhost:8000/` (thư mục gốc dự án). Không cần cài đ�
 - Tab **Luyện viết** cho bạn đọc nghĩa tiếng Việt rồi gõ câu tiếng Anh, so với câu mẫu từng từ (không phân biệt hoa thường, dấu câu). Có gợi ý chữ cái đầu và xem đáp án. Câu bạn gõ không được lưu, chỉ lưu điểm tốt nhất.
 - Tab **Nhập vai** (bài nào có hoạt hình): chọn một nhân vật trong hội thoại, người kia tự đọc, đến lượt bạn thì gõ câu tiếng Anh theo nghĩa tiếng Việt. Câu gõ không được lưu, chỉ lưu điểm tốt nhất mỗi câu.
 - Tab **Đọc hiểu** (Bài 1 đến 18): một bài đọc ngắn kèm 3 câu hỏi chọn A, B hoặc C, có nghĩa tiếng Việt (ẩn mặc định) và lời giải thích. Lưu lựa chọn gần nhất của mỗi câu.
+- Trang chủ có thẻ **Kỹ năng của bạn**: thanh tiến độ Nghe, Nói, Đọc, Viết cộng dồn qua các bài đã mở và bảng phần trăm từng bài. Chỉ đọc tiến độ đã lưu, không gửi đi đâu.
 - `data/catalog.js` khai báo các chặng và bài học. Bài có `available: true` xuất hiện dưới dạng liên kết. Các bài còn lại có nhãn **Sắp có**.
 - `data/c01.js` đến `data/c18.js` chứa nội dung 18 bài. Các tệp `data/c01-anim.js` đến `data/c18-anim.js` chứa hội thoại hoạt hình tương ứng. Trình nạp `assets/js/loader.js` lấy dữ liệu theo bài đang mở.
 - Hai ảnh nền `assets/img/talk/bg-park.webp` và `assets/img/talk/bg-shop.webp` được tạo bằng công cụ AI.
